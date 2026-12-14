@@ -110,6 +110,26 @@
     font-size:34px;font-weight:800;letter-spacing:-1px;line-height:1.1;
     color:var(--text);margin-top:-4px;
   }
+  .hero-pending{
+    display:none;align-items:center;gap:6px;width:fit-content;
+    font-size:12px;font-weight:700;padding:5px 10px;border-radius:10px;
+    background:var(--amber-soft);color:var(--amber);
+  }
+  .pay-badge{
+    border:0;font-family:inherit;font-size:11px;font-weight:700;
+    padding:3px 8px;border-radius:999px;cursor:pointer;
+    background:var(--teal-soft);color:var(--teal);
+  }
+  .pay-badge.wait{background:var(--amber-soft);color:var(--amber)}
+  .year-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  }
+  .ystat{
+    background:var(--card-2);border-radius:14px;padding:12px;
+    display:flex;flex-direction:column;gap:4px;
+  }
+  .ystat small{font-size:11.5px;color:var(--muted);font-weight:600}
+  .ystat strong{font-size:15.5px;font-weight:800;color:var(--text)}
   .hero-grid{
     display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
     background:var(--card-2);border-radius:16px;padding:12px 14px;
@@ -329,6 +349,7 @@
         <span class="hero-badge" id="heroMonthTag">2026년 12월</span>
       </div>
       <div class="hero-amt" id="sumNet">0원</div>
+      <div class="hero-pending" id="heroPending"></div>
       <div class="hero-grid">
         <div class="hstat"><small>세전 총수입</small><strong id="sumGross">0원</strong></div>
         <div class="hstat"><small>원천징수·공제</small><strong id="sumTax">0원</strong></div>
@@ -503,6 +524,16 @@
   <!-- VIEW 3: REPORT -->
   <main class="view" id="viewReport">
     <section class="card">
+      <div class="seg two">
+        <button class="seg-btn on" id="repModeMonth">이번 달</button>
+        <button class="seg-btn" id="repModeYear">올해 전체 (종소세)</button>
+      </div>
+      <div class="year-grid" id="yearSummaryGrid" style="display:none">
+        <div class="ystat"><small>올해 누적 실수령</small><strong id="yrNet">0원</strong></div>
+        <div class="ystat"><small>세전 총수입</small><strong id="yrGross">0원</strong></div>
+        <div class="ystat"><small>기납부 세금·공제</small><strong id="yrTax">0원</strong></div>
+        <div class="ystat"><small>올해 등록 경비</small><strong id="yrExp">0원</strong></div>
+      </div>
       <div class="card-head">
         <h2 class="card-title">수입원별 비중</h2>
         <span class="card-sub" id="breakdownSub">이번 달 기준</span>
@@ -523,10 +554,22 @@
 
     <section class="card">
       <div class="card-head">
-        <h2 class="card-title">이번 달 전체 내역</h2>
+        <h2 class="card-title" id="reportListTitle">이번 달 전체 내역</h2>
         <span class="card-sub" id="countLbl">0건</span>
       </div>
       <div class="list" id="list"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">데이터 백업 · 복원</h2>
+        <span class="card-sub">기기 변경 대비</span>
+      </div>
+      <div class="grid2">
+        <a class="qbtn sel" id="backupExport" download="freetax-backup.json" href="#" style="text-align:center;text-decoration:none;padding:12px">백업 파일 저장</a>
+        <button class="qbtn" id="backupImportBtn" type="button" style="padding:12px">백업 불러오기</button>
+        <input type="file" id="backupFileInp" accept=".json,application/json" style="display:none">
+      </div>
     </section>
   </main>
 </div>
@@ -647,6 +690,7 @@
   var rateOverride = 0.033;
   var afMode = 'student';
   var activeSchool = '';
+  var reportScope = 'month';
   var COLORS = ['#3182f6', '#00b87c', '#7c3aed', '#f59e0b', '#ec4899', '#64748b'];
 
   function fmt(n){ return Math.round(n).toLocaleString('ko-KR') + '원'; }
@@ -1093,11 +1137,30 @@
 
     var sub = document.createElement('div');
     sub.className = 'item-sub';
-    sub.textContent = item.kind === 'exp'
+    var subTxt = document.createElement('span');
+    subTxt.textContent = item.kind === 'exp'
       ? (item.date + ' · 경비')
       : (item.rate === 0
-          ? (item.date.slice(0,7) + ' · 세금 없음(0%)')
+          ? (item.date.slice(0,7) + ' · 세금 0%')
           : (item.date.slice(0,7) + ' · 공제 ' + (item.rate * 100).toFixed(2).replace(/\.00$/,'').replace(/(\.\d)0$/,'$1') + '%'));
+    sub.appendChild(subTxt);
+    if(item.kind === 'inc'){
+      var isPaid = item.paid !== false;
+      var pb = document.createElement('button');
+      pb.className = 'pay-badge' + (isPaid ? '' : ' wait');
+      pb.textContent = isPaid ? '입금완료' : '입금대기';
+      pb.addEventListener('click', function(){
+        var arr = loadList(KEY);
+        var idx = arr.findIndex(function(x){ return x.id === item.id; });
+        if(idx >= 0){
+          arr[idx].paid = !(arr[idx].paid !== false);
+          saveList(KEY, arr);
+          render();
+          toast(arr[idx].paid ? '입금완료로 바꿨어요' : '입금대기로 표시했어요');
+        }
+      });
+      sub.appendChild(pb);
+    }
     main.appendChild(title); main.appendChild(sub);
     leftWrap.appendChild(ico); leftWrap.appendChild(main);
 
@@ -1185,13 +1248,11 @@
     var all = loadList(KEY);
     var items = all.filter(function(x){ return (x.date || '').slice(0,7) === m; });
 
-    var gross = 0, tax = 0, net = 0, exp = 0;
-    var sources = {};
+    var gross = 0, tax = 0, net = 0, exp = 0, pendingNet = 0;
     items.forEach(function(x){
       if(x.kind === 'inc'){
         gross += x.gross; tax += x.tax; net += x.net;
-        var label = (x.memo || '기타').split('(')[0].trim() || '기타';
-        sources[label] = (sources[label] || 0) + x.net;
+        if(x.paid === false) pendingNet += x.net;
       } else { exp += x.gross; }
     });
 
@@ -1199,11 +1260,39 @@
     document.getElementById('sumGross').textContent = fmt(gross);
     document.getElementById('sumTax').textContent = fmt(tax);
     document.getElementById('sumExp').textContent = fmt(exp);
-    document.getElementById('countLbl').textContent = items.length + '건';
 
-    renderDonut(sources, net);
+    var pendEl = document.getElementById('heroPending');
+    if(pendingNet > 0){
+      pendEl.style.display = 'inline-flex';
+      pendEl.textContent = '입금 대기 중 ' + fmt(pendingNet);
+    } else {
+      pendEl.style.display = 'none';
+    }
 
-    // Lists (Home full list for selected month + Report full list)
+    // Report scope (month vs year)
+    var curYear = parts[0];
+    var repItems = reportScope === 'year'
+      ? all.filter(function(x){ return (x.date || '').slice(0,4) === curYear; })
+      : items;
+    var rGross = 0, rTax = 0, rNet = 0, rExp = 0;
+    var sources = {};
+    repItems.forEach(function(x){
+      if(x.kind === 'inc'){
+        rGross += x.gross; rTax += x.tax; rNet += x.net;
+        var label = (x.memo || '기타').split('(')[0].trim() || '기타';
+        sources[label] = (sources[label] || 0) + x.net;
+      } else { rExp += x.gross; }
+    });
+    document.getElementById('yearSummaryGrid').style.display = reportScope === 'year' ? 'grid' : 'none';
+    document.getElementById('yrNet').textContent = fmt(rNet);
+    document.getElementById('yrGross').textContent = fmt(rGross);
+    document.getElementById('yrTax').textContent = fmt(rTax);
+    document.getElementById('yrExp').textContent = fmt(rExp);
+    document.getElementById('reportListTitle').textContent = reportScope === 'year' ? (curYear + '년 전체 내역') : '이번 달 전체 내역';
+    document.getElementById('countLbl').textContent = repItems.length + '건';
+
+    renderDonut(sources, rNet);
+
     var homeListEl = document.getElementById('homeList');
     var listEl = document.getElementById('list');
     homeListEl.innerHTML = ''; listEl.innerHTML = '';
@@ -1215,15 +1304,16 @@
       e1.className = 'empty';
       e1.textContent = '위 학교 카드를 누르면 5초 만에 정산돼요!';
       homeListEl.appendChild(e1);
+    } else {
+      items.forEach(function(item){ homeListEl.appendChild(makeItemRow(item)); });
+    }
+    if(repItems.length === 0){
       var e2 = document.createElement('div');
       e2.className = 'empty';
-      e2.textContent = '이번 달 기록이 없어요.';
+      e2.textContent = reportScope === 'year' ? '올해 기록이 없어요.' : '이번 달 기록이 없어요.';
       listEl.appendChild(e2);
     } else {
-      items.forEach(function(item){
-        homeListEl.appendChild(makeItemRow(item));
-        listEl.appendChild(makeItemRow(item));
-      });
+      repItems.forEach(function(item){ listEl.appendChild(makeItemRow(item)); });
     }
 
     // 6-Month Chart
@@ -1268,7 +1358,52 @@
     if(link._url) URL.revokeObjectURL(link._url);
     link._url = URL.createObjectURL(blob);
     link.href = link._url;
+
+    // JSON Backup link
+    var bak = { version: 1, exportedAt: new Date().toISOString(), records: all, schools: loadSchools() };
+    var bBlob = new Blob([JSON.stringify(bak, null, 2)], { type:'application/json;charset=utf-8' });
+    var bLink = document.getElementById('backupExport');
+    if(bLink._url) URL.revokeObjectURL(bLink._url);
+    bLink._url = URL.createObjectURL(bBlob);
+    bLink.href = bLink._url;
+    bLink.download = 'freetax-backup-' + todayStr + '.json';
   }
+
+  document.getElementById('repModeMonth').addEventListener('click', function(){
+    reportScope = 'month';
+    document.getElementById('repModeMonth').classList.add('on');
+    document.getElementById('repModeYear').classList.remove('on');
+    render();
+  });
+  document.getElementById('repModeYear').addEventListener('click', function(){
+    reportScope = 'year';
+    document.getElementById('repModeYear').classList.add('on');
+    document.getElementById('repModeMonth').classList.remove('on');
+    render();
+  });
+  document.getElementById('backupImportBtn').addEventListener('click', function(){
+    document.getElementById('backupFileInp').click();
+  });
+  document.getElementById('backupFileInp').addEventListener('change', function(e){
+    var file = e.target.files && e.target.files[0];
+    if(!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      try {
+        var data = JSON.parse(reader.result);
+        if(Array.isArray(data.records)) saveList(KEY, data.records);
+        if(Array.isArray(data.schools)) saveList(KEY_SCHOOLS, data.schools);
+        renderQuickSchools();
+        renderSchoolChips();
+        render();
+        toast('백업 데이터를 복원했어요!');
+      } catch(err){
+        toast('올바른 백업 파일이 아니에요');
+      }
+      e.target.value = '';
+    };
+    reader.readAsText(file, 'utf-8');
+  });
 
   document.getElementById('monthFilter').addEventListener('change', render);
   renderQuickSchools();
