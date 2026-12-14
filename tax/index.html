@@ -688,6 +688,24 @@
   </main>
 </div>
 
+
+<!-- Job Detail Modal -->
+<div class="modal-bg" id="jobDetailModalBg">
+  <div class="modal" id="jobDetailModal">
+    <div class="modal-head">
+      <h3 class="modal-title" id="jdmOrg">공고 상세</h3>
+      <button class="close-x" id="jdmCloseBtn" type="button">✕</button>
+    </div>
+    <div id="jdmBadges" style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px"></div>
+    <div id="jdmTitle" style="font-size:16px;font-weight:800;color:var(--text);line-height:1.4;margin-bottom:8px"></div>
+    <div id="jdmMeta" style="font-size:13px;color:var(--sub);line-height:1.6;margin-bottom:14px;background:var(--bg);padding:10px 12px;border-radius:10px"></div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <a class="btn-primary" id="jdmExtLink" href="#" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;text-decoration:none;padding:12px;font-size:14px">교육청·공식 원문 열기 ↗</a>
+      <button class="btn-sec" id="jdmCopyBtn" type="button" style="padding:11px;font-size:13px">공고 링크 복사하기</button>
+    </div>
+  </div>
+</div>
+
 <!-- Left Slide-Out Drawer -->
 <div class="drawer-bg" id="sideDrawerBg">
   <aside class="drawer" aria-label="전체 메뉴">
@@ -1816,6 +1834,12 @@
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       link.textContent = '공고 자세히 보기 →';
+      (function(jobItem){
+        link.addEventListener('click', function(e){
+          // In mini-app or webviews where target=_blank is suppressed, show internal detail modal
+          openJobModal(jobItem);
+        });
+      })(j);
 
       card.appendChild(badges);
       card.appendChild(org);
@@ -1840,6 +1864,39 @@
   if(sinp){
     sinp.addEventListener('input', function(){ renderJobs(); });
   }
+
+  var jdmBg = document.getElementById('jobDetailModalBg');
+  var jdmClose = document.getElementById('jdmCloseBtn');
+  var currentJobUrl = '';
+  function openJobModal(job){
+    if(!jdmBg) return;
+    currentJobUrl = job.url;
+    document.getElementById('jdmOrg').textContent = job.org + ' · ' + (job.type || '채용');
+    document.getElementById('jdmTitle').textContent = job.title;
+    document.getElementById('jdmMeta').innerHTML = '<strong>지역:</strong> ' + job.area + '<br>' +
+      '<strong>급여:</strong> ' + (job.pay || '공고문 참고') + '<br>' +
+      '<strong>접수:</strong> ' + (job.apply || '상세 참고') + '<br>' +
+      '<strong>마감일:</strong> ' + (job.deadline || '상시채용');
+    var bBox = document.getElementById('jdmBadges');
+    bBox.innerHTML = '<span class="jbadge reg">' + job.region + '</span>' +
+      (job.sports ? job.sports.map(function(s){ return '<span class="jbadge">' + s + '</span>'; }).join('') : '');
+    var ext = document.getElementById('jdmExtLink');
+    ext.href = job.url;
+    jdmBg.classList.add('open');
+  }
+  if(jdmClose){ jdmClose.addEventListener('click', function(){ jdmBg.classList.remove('open'); }); }
+  if(jdmBg){ jdmBg.addEventListener('click', function(e){ if(e.target === jdmBg) jdmBg.classList.remove('open'); }); }
+  var copyBtn = document.getElementById('jdmCopyBtn');
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(){
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(currentJobUrl).then(function(){ toast('공고 원문 주소를 복사했어요!'); }).catch(function(){ prompt('아래 주소를 복사해 주세요:', currentJobUrl); });
+      } else {
+        prompt('아래 주소를 복사해 주세요:', currentJobUrl);
+      }
+    });
+  }
+
   renderJobs();
 
 })();
