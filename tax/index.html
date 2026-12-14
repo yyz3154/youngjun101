@@ -401,10 +401,13 @@
   .job-title{font-size:15px;font-weight:800;color:var(--text);line-height:1.4}
   .job-meta{font-size:12.5px;color:var(--sub);line-height:1.5}
   .job-link{
-    margin-top:4px;display:inline-flex;align-items:center;justify-content:center;
-    padding:10px 14px;border-radius:12px;background:var(--blue-soft);color:var(--blue);
-    font-size:13px;font-weight:800;text-decoration:none;
+    margin-top:8px;display:flex;align-items:center;justify-content:center;
+    padding:12px 16px;border-radius:12px;background:var(--blue);color:#ffffff;
+    font-size:14px;font-weight:800;text-decoration:none;cursor:pointer;
+    -webkit-tap-highlight-color:rgba(49,130,246,0.3);
+    touch-action:manipulation;user-select:none;
   }
+  .job-link:active{transform:scale(0.98);opacity:0.9}
 
 </style>
 </head>
@@ -1812,10 +1815,19 @@
       link.href = j.url;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      link.style.cursor = 'pointer';
       link.textContent = '공고 자세히 보기 →';
-      link.setAttribute('target', '_blank');
-      link.setAttribute('rel', 'noopener noreferrer');
+      (function(targetUrl){
+        link.addEventListener('click', function(ev){
+          // Let default <a href target="_blank"> work, but if in in-app webview where popup is blocked, open location or alert
+          try {
+            if(!window.open(targetUrl, '_blank')){
+              location.href = targetUrl;
+            }
+          } catch(e) {
+            location.href = targetUrl;
+          }
+        });
+      })(j.url);
 
       card.appendChild(badges);
       card.appendChild(org);
