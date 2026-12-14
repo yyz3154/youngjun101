@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>프리랜서 · 방과후 세금 트래커 (테스트)</title>
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#f5f4ef;
+    --card:#ffffff;
+    --card-2:#eeece5;
+    --line:#e2dfd6;
+    --text:#171a18;
+    --muted:#69706b;
+    --accent:#0f766e;
+    --accent-soft:#e6f4f1;
+    --accent-ink:#ffffff;
+    --amber:#b45309;
+    --amber-soft:#fef3c7;
+    --danger:#dc2626;
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b0e0d;
+      --card:#131917;
+      --card-2:#1a2220;
+      --line:#242e2b;
+      --text:#ecf2ef;
+      --muted:#87948e;
+      --accent:#2dd4bf;
+      --accent-soft:#102a27;
+      --accent-ink:#071412;
+      --amber:#fbbf24;
+      --amber-soft:#2b210b;
+      --danger:#f87171;
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:Pretendard, system-ui, -apple-system, sans-serif;
+    min-height:100dvh;
+  }
+  .app{
+    max-width:920px;margin:0 auto;
+    padding:14px 14px calc(28px + env(safe-area-inset-bottom));
+    display:flex;flex-direction:column;gap:12px;
+  }
+  .top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+  h1{font-family:"Do Hyeon", Pretendard, sans-serif;font-size:23px;line-height:1.15;margin:0;letter-spacing:-.2px}
+  .sub{margin:3px 0 0;font-size:12px;color:var(--muted)}
+  .badge{
+    font-size:11px;font-weight:800;padding:5px 10px;border-radius:999px;
+    background:var(--accent-soft);color:var(--accent);white-space:nowrap;
+  }
+
+  /* Summary Hero */
+  .hero{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px;display:flex;flex-direction:column;gap:10px;
+  }
+  .month-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .month-row input[type=month]{
+    font-family:"JetBrains Mono", Pretendard, sans-serif;font-size:13px;font-weight:700;
+    background:var(--card-2);border:1px solid var(--line);border-radius:10px;
+    color:var(--text);padding:6px 10px;
+  }
+  .csvbtn{
+    font-family:inherit;font-size:12px;font-weight:700;
+    background:var(--card-2);border:1px solid var(--line);border-radius:10px;
+    color:var(--text);padding:7px 11px;cursor:pointer;text-decoration:none;
+  }
+  .net-big{display:flex;flex-direction:column;gap:2px}
+  .net-big small{font-size:11.5px;color:var(--muted);font-weight:700}
+  .net-big strong{
+    font-family:"JetBrains Mono", ui-monospace, monospace;
+    font-size:28px;font-weight:800;letter-spacing:-1px;color:var(--accent);
+  }
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .stat{
+    background:var(--card-2);border-radius:12px;padding:9px 10px;
+    display:flex;flex-direction:column;gap:3px;min-width:0;
+  }
+  .stat small{font-size:10.5px;color:var(--muted);font-weight:700}
+  .stat strong{
+    font-family:"JetBrains Mono", ui-monospace, monospace;
+    font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .reserve-note{
+    background:var(--amber-soft);color:var(--amber);
+    border-radius:11px;padding:8px 11px;font-size:11.5px;font-weight:700;line-height:1.45;
+  }
+
+  /* Tabs */
+  .tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;background:var(--card-2);padding:4px;border-radius:12px}
+  .tab{
+    border:0;background:transparent;color:var(--muted);font-family:inherit;
+    font-size:12.5px;font-weight:700;padding:8px 4px;border-radius:9px;cursor:pointer;white-space:nowrap;
+  }
+  .tab.on{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+
+  /* Input Card */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px;display:flex;flex-direction:column;gap:10px;
+  }
+  .field{display:flex;flex-direction:column;gap:5px}
+  .field label{font-size:11.5px;font-weight:700;color:var(--muted)}
+  .inp{
+    width:100%;font-family:inherit;font-size:15px;font-weight:600;
+    background:var(--card-2);border:1px solid var(--line);border-radius:11px;
+    color:var(--text);padding:10px 12px;outline:none;
+  }
+  .inp:focus{border-color:var(--accent)}
+  .inp.mono{font-family:"JetBrains Mono", ui-monospace, monospace;font-size:18px;font-weight:700}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .quick{display:flex;gap:6px;flex-wrap:wrap}
+  .qbtn{
+    font-family:inherit;font-size:11.5px;font-weight:700;
+    background:var(--card-2);border:1px solid var(--line);border-radius:999px;
+    color:var(--text);padding:5px 10px;cursor:pointer;
+  }
+  .qbtn.sel{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+
+  .preview{
+    background:var(--card-2);border-radius:12px;padding:10px 12px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  .preview .left{display:flex;flex-direction:column;gap:2px}
+  .preview .left span{font-size:11px;color:var(--muted);font-weight:700}
+  .preview .left b{font-family:"JetBrains Mono", monospace;font-size:18px;color:var(--accent)}
+  .preview .right{text-align:right;font-size:11.5px;color:var(--muted);line-height:1.4}
+
+  .submit{
+    width:100%;border:0;border-radius:12px;padding:12px;
+    background:var(--accent);color:var(--accent-ink);
+    font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer;
+  }
+
+  /* List */
+  .list{display:flex;flex-direction:column;gap:8px}
+  .item{
+    background:var(--card);border:1px solid var(--line);border-radius:13px;
+    padding:11px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  .item-main{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .item-title{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .item-sub{font-size:11px;color:var(--muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .pill{
+    font-size:10px;font-weight:800;padding:2px 6px;border-radius:999px;
+    background:var(--accent-soft);color:var(--accent);
+  }
+  .pill.exp{background:var(--amber-soft);color:var(--amber)}
+  .item-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .item-amt{text-align:right}
+  .item-amt strong{
+    display:block;font-family:"JetBrains Mono", monospace;font-size:14px;font-weight:800;
+  }
+  .item-amt small{font-size:10.5px;color:var(--muted)}
+  .del{
+    border:0;background:transparent;color:var(--muted);font-size:16px;padding:4px 6px;cursor:pointer;
+  }
+  .del:active{color:var(--danger)}
+  .editbtn{
+    border:1px solid var(--line);background:var(--card-2);color:var(--text);
+    font-family:inherit;font-size:11px;font-weight:700;padding:4px 8px;border-radius:8px;cursor:pointer;
+  }
+  .modal-bg{
+    position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:30;
+    display:none;align-items:flex-end;justify-content:center;padding:12px;
+  }
+  .modal-bg.open{display:flex}
+  .modal{
+    width:100%;max-width:460px;background:var(--card);border:1px solid var(--line);
+    border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;
+    margin-bottom:env(safe-area-inset-bottom);
+  }
+  .modal-head{display:flex;align-items:center;justify-content:space-between}
+  .modal-head strong{font-size:15px}
+  .empty{text-align:center;padding:26px 12px;font-size:12.5px;color:var(--muted)}
+
+  .toast{
+    position:fixed;left:50%;transform:translateX(-50%) translateY(10px);
+    bottom:calc(20px + env(safe-area-inset-bottom));
+    background:var(--text);color:var(--bg);
+    font-size:12px;font-weight:700;padding:9px 14px;border-radius:999px;
+    opacity:0;transition:opacity .18s, transform .18s;pointer-events:none;z-index:20;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (min-width:740px){
+    [data-wide] .main-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div>
+      <h1>프리랜서 세금 트래커</h1>
+      <p class="sub">방과후 · 프리랜서 3.3% 실수령액 계산</p>
+    </div>
+    <span class="badge" id="ruleBadge">3.3% 적용</span>
+  </header>
+
+  <section class="hero">
+    <div class="month-row">
+      <input type="month" id="monthFilter" aria-label="조회 월">
+      <a class="csvbtn" id="exportCsv" download="freelancer-tax.csv" href="#">CSV 내보내기</a>
+    </div>
+    <div class="net-big">
+      <small>이번 달 실수령액</small>
+      <strong id="sumNet">0원</strong>
+    </div>
+    <div class="stats">
+      <div class="stat"><small>세전 총수입</small><strong id="sumGross">0원</strong></div>
+      <div class="stat"><small>원천징수 세금</small><strong id="sumTax">0원</strong></div>
+      <div class="stat"><small>등록 경비</small><strong id="sumExp">0원</strong></div>
+    </div>
+    <div class="reserve-note" id="reserveNote">
+      모든 수입과 방과후 정산이 3.3%(소득세 3% + 지방소득세 0.3%) 기준으로 계산돼요.
+    </div>
+  </section>
+
+  <div class="main-grid">
+    <section class="card">
+      <div class="tabs">
+        <button class="tab on" id="tabInc">일반 수입</button>
+        <button class="tab" id="tabAfter">방과후 정산</button>
+        <button class="tab" id="tabExp">경비 메모</button>
+      </div>
+
+      <div id="formInc">
+        <div class="field">
+          <label for="grossInp">계약(세전) 금액</label>
+          <input class="inp mono" id="grossInp" type="number" inputmode="numeric" placeholder="1000000" value="1000000">
+          <div class="quick">
+            <button class="qbtn" data-add="100000">+10만</button>
+            <button class="qbtn" data-add="500000">+50만</button>
+            <button class="qbtn" data-add="1000000">+100만</button>
+            <button class="qbtn" id="clearAmt">초기화</button>
+          </div>
+        </div>
+
+        <div class="grid2" style="margin-top:8px">
+          <div class="field">
+            <label for="dateInp">돈 받는 날 (지급일)</label>
+            <input class="inp" id="dateInp" type="date">
+          </div>
+          <div class="field">
+            <label for="memoInp">업체 · 내용</label>
+            <input class="inp" id="memoInp" type="text" placeholder="예: 레슨비">
+          </div>
+        </div>
+
+        <div class="quick" style="margin-top:8px">
+          <button class="qbtn sel" id="rate33">3.3% 고정</button>
+          <button class="qbtn" id="rate22">2027년 2.2% 적용</button>
+        </div>
+
+        <div class="preview" style="margin-top:10px">
+          <div class="left">
+            <span id="prevLabel">예상 실수령액 (3.3% 공제)</span>
+            <b id="prevNet">967,000원</b>
+          </div>
+          <div class="right" id="prevSub">
+            세금 33,000원<br>소득세 3.0% + 지방 0.3%
+          </div>
+        </div>
+
+        <button class="submit" id="saveInc" style="margin-top:10px">수입 기록하기</button>
+      </div>
+
+      <div id="formAfter" style="display:none">
+        <div class="field">
+          <label>정산 방식</label>
+          <div class="tabs" style="grid-template-columns:1fr 1fr;margin-top:2px">
+            <button class="tab on" id="afTypeStudent">인원 × 월 단가(4회)</button>
+            <button class="tab" id="afTypeSession">차시당(회당) 급여</button>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:10px">
+          <label>내 학교 선택 (한 번 저장하면 다음 달엔 인원·차시만!)</label>
+          <div class="quick" id="schoolChips"></div>
+        </div>
+
+        <div class="grid2" style="margin-top:8px">
+          <div class="field">
+            <label for="afSchool">학교 · 반 이름</label>
+            <input class="inp" id="afSchool" type="text" placeholder="예: 한빛초">
+          </div>
+          <div class="field">
+            <label for="afMonth">수업 월 (정산 기준)</label>
+            <input class="inp" id="afMonth" type="month">
+          </div>
+        </div>
+
+        <div class="grid2" style="margin-top:8px">
+          <div class="field" id="afStudentWrap">
+            <label for="afStudents">학생 인원수 (명)</label>
+            <input class="inp mono" id="afStudents" type="number" inputmode="numeric" value="15">
+          </div>
+          <div class="field">
+            <label for="afDays" id="afDaysLbl">이번 달 수업 일수 (회)</label>
+            <input class="inp mono" id="afDays" type="number" inputmode="numeric" value="4">
+          </div>
+        </div>
+
+        <div class="grid2" style="margin-top:8px">
+          <div class="field">
+            <label for="afUnit" id="afUnitLbl">1인 월 단가 (4회 기준)</label>
+            <input class="inp mono" id="afUnit" type="number" inputmode="numeric" value="30432">
+          </div>
+          <div class="field">
+            <label for="afRateInp">이 학교 공제율 (%)</label>
+            <input class="inp mono" id="afRateInp" type="number" inputmode="decimal" step="0.01" value="4.15">
+          </div>
+        </div>
+
+        <div style="margin-top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          <input class="inp" id="afActualNet" type="number" inputmode="numeric" placeholder="실제 입금액 넣으면 공제율 자동계산" style="flex:1;min-width:160px;font-size:13px;padding:8px 10px">
+          <button class="qbtn" id="afCalcRateBtn">공제율 맞추기</button>
+          <button class="qbtn sel" id="afSaveSchoolBtn">이 학교 저장</button>
+        </div>
+
+        <div class="preview" style="margin-top:10px">
+          <div class="left">
+            <span id="afPrevLabel">방과후 실수령액 (4.15% 공제)</span>
+            <b id="afPrevNet">437,540원</b>
+          </div>
+          <div class="right" id="afPrevSub">
+            세전 456,480원<br>공제 18,940원
+          </div>
+        </div>
+
+        <button class="submit" id="saveAfter" style="margin-top:10px">방과후 수입 기록하기</button>
+      </div>
+
+      <div id="formExp" style="display:none">
+        <div class="field">
+          <label for="expAmt">경비 금액</label>
+          <input class="inp mono" id="expAmt" type="number" inputmode="numeric" placeholder="35000">
+        </div>
+        <div class="grid2" style="margin-top:8px">
+          <div class="field">
+            <label for="expDate">사용 날짜</label>
+            <input class="inp" id="expDate" type="date">
+          </div>
+          <div class="field">
+            <label for="expMemo">내용 (교통비·장비 등)</label>
+            <input class="inp" id="expMemo" type="text" placeholder="예: 셔틀콕 구매">
+          </div>
+        </div>
+        <button class="submit" id="saveExp" style="margin-top:12px">경비 저장하기</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <strong style="font-size:14px">이번 달 기록</strong>
+        <span style="font-size:11.5px;color:var(--muted)" id="countLbl">0건</span>
+      </div>
+      <div class="list" id="list"></div>
+    </section>
+  </div>
+</div>
+
+<div class="modal-bg" id="editModal">
+  <div class="modal">
+    <div class="modal-head">
+      <strong id="editTitle">기록 수정</strong>
+      <button class="del" id="editClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="field">
+      <label for="edMemo">내용 · 학교명</label>
+      <input class="inp" id="edMemo" type="text">
+    </div>
+    <div class="grid2">
+      <div class="field">
+        <label for="edDate">날짜</label>
+        <input class="inp" id="edDate" type="date">
+      </div>
+      <div class="field">
+        <label for="edAmt" id="edAmtLbl">세전 금액 (원)</label>
+        <input class="inp mono" id="edAmt" type="number" inputmode="numeric">
+      </div>
+    </div>
+    <div class="field" id="edRateWrap">
+      <label for="edRate">공제율 (%)</label>
+      <input class="inp mono" id="edRate" type="number" inputmode="decimal" step="0.01">
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px">
+      <button class="qbtn" id="editCancel" style="padding:11px;border-radius:11px">취소</button>
+      <button class="submit" id="editSave">수정 저장</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var KEY_INC = 'ft_incomes_v1';
+  var KEY_EXP = 'ft_expenses_v1';
+
+  var grossInp = document.getElementById('grossInp');
+  var dateInp = document.getElementById('dateInp');
+  var memoInp = document.getElementById('memoInp');
+  var expAmt = document.getElementById('expAmt');
+  var expDate = document.getElementById('expDate');
+  var expMemo = document.getElementById('expMemo');
+  var monthFilter = document.getElementById('monthFilter');
+  var toastEl = document.getElementById('toast');
+
+  var use22 = false;
+  var today = new Date();
+  var yyyy = today.getFullYear();
+  var mm = String(today.getMonth() + 1).padStart(2, '0');
+  var dd = String(today.getDate()).padStart(2, '0');
+  var todayStr = yyyy + '-' + mm + '-' + dd;
+
+  dateInp.value = todayStr;
+  expDate.value = todayStr;
+  document.getElementById('afMonth').value = yyyy + '-' + mm;
+  monthFilter.value = yyyy + '-' + mm;
+
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 1600);
+  }
+  function won(n){ return Math.round(n).toLocaleString('ko-KR') + '원'; }
+
+  function loadList(k){
+    try{
+      var raw = localStorage.getItem(k);
+      return raw ? JSON.parse(raw) : [];
+    }catch(e){ return []; }
+  }
+  function saveList(k, arr){
+    try{ localStorage.setItem(k, JSON.stringify(arr)); }catch(e){}
+  }
+
+  function getRate(){
+    return use22 ? 0.022 : 0.033;
+  }
+
+  function updatePreview(){
+    var g = Math.max(0, parseInt(grossInp.value || '0', 10));
+    var r = getRate();
+    var tax = Math.floor(g * r);
+    var net = g - tax;
+    var pct = (r * 100).toFixed(1);
+
+    document.getElementById('ruleBadge').textContent = use22 ? '2.2% 적용' : '3.3% 적용';
+    document.getElementById('prevLabel').textContent = '예상 실수령액 (' + pct + '% 공제)';
+    document.getElementById('prevNet').textContent = won(net);
+    document.getElementById('prevSub').innerHTML =
+      '세금 ' + won(tax) + '<br>' + (r === 0.022 ? '소득세 2.0% + 지방 0.2%' : '소득세 3.0% + 지방 0.3%');
+  }
+
+  function render(){
+    var m = monthFilter.value;
+    var incs = loadList(KEY_INC).filter(function(x){ return !m || (x.date || '').startsWith(m); });
+    var exps = loadList(KEY_EXP).filter(function(x){ return !m || (x.date || '').startsWith(m); });
+
+    var sGross = 0, sTax = 0, sNet = 0, sExp = 0, sReserve = 0;
+    incs.forEach(function(x){
+      sGross += x.gross;
+      sTax += x.tax;
+      sNet += x.net;
+      if(x.rate === 0.022) sReserve += Math.floor(x.gross * 0.011);
+    });
+    exps.forEach(function(x){ sExp += x.amt; });
+
+    document.getElementById('sumNet').textContent = won(sNet);
+    document.getElementById('sumGross').textContent = won(sGross);
+    document.getElementById('sumTax').textContent = won(sTax);
+    document.getElementById('sumExp').textContent = won(sExp);
+
+    var rNote = document.getElementById('reserveNote');
+    if(sReserve > 0){
+      rNote.textContent = '2.2% 적용 수입 기준, 5월 종소세 대비로 약 ' + won(sReserve) + ' 정도 따로 모아두면 안전해요.';
+    } else {
+      rNote.textContent = '모든 수입과 방과후 정산이 3.3%(소득세 3% + 지방소득세 0.3%) 기준으로 계산돼요.';
+    }
+
+    var combined = [];
+    incs.forEach(function(x){ combined.push({ kind:'inc', id:x.id, date:x.date, title:x.memo || '수입', rate:x.rate, gross:x.gross, net:x.net, tax:x.tax }); });
+    exps.forEach(function(x){ combined.push({ kind:'exp', id:x.id, date:x.date, title:x.memo || '경비', amt:x.amt }); });
+    combined.sort(function(a,b){ return (b.date || '').localeCompare(a.date || '') || (b.id - a.id); });
+
+    document.getElementById('countLbl').textContent = combined.length + '건';
+    var listEl = document.getElementById('list');
+    if(combined.length === 0){
+      listEl.innerHTML = '<div class="empty">아직 기록이 없어요.<br>왼쪽에서 금액을 넣고 기록하기를 눌러 보세요.</div>';
+      return;
+    }
+
+    listEl.innerHTML = '';
+    combined.forEach(function(it){
+      var row = document.createElement('div');
+      row.className = 'item';
+      if(it.kind === 'inc'){
+        var pct = ((it.rate || 0.033) * 100).toFixed(1) + '%';
+        row.innerHTML =
+          '<div class="item-main">' +
+            '<div class="item-title"></div>' +
+            '<div class="item-sub"><span>' + it.date + '</span><span class="pill">' + pct + '</span></div>' +
+          '</div>' +
+          '<div class="item-right">' +
+            '<div class="item-amt"><strong>' + won(it.net) + '</strong><small>세전 ' + won(it.gross) + '</small></div>' +
+            '<button class="editbtn" type="button">수정</button>' +
+            '<button class="del" aria-label="삭제">✕</button>' +
+          '</div>';
+      } else {
+        row.innerHTML =
+          '<div class="item-main">' +
+            '<div class="item-title"></div>' +
+            '<div class="item-sub"><span>' + it.date + '</span><span class="pill exp">경비</span></div>' +
+          '</div>' +
+          '<div class="item-right">' +
+            '<div class="item-amt"><strong>-' + won(it.amt) + '</strong><small>필요경비</small></div>' +
+            '<button class="editbtn" type="button">수정</button>' +
+            '<button class="del" aria-label="삭제">✕</button>' +
+          '</div>';
+      }
+      row.querySelector('.item-title').textContent = it.title;
+      row.querySelector('.editbtn').addEventListener('click', function(){ openEdit(it); });
+      row.querySelector('.del').addEventListener('click', function(){
+        if(it.kind === 'inc'){
+          saveList(KEY_INC, loadList(KEY_INC).filter(function(x){ return x.id !== it.id; }));
+        } else {
+          saveList(KEY_EXP, loadList(KEY_EXP).filter(function(x){ return x.id !== it.id; }));
+        }
+        render();
+        toast('삭제했어요');
+      });
+      listEl.appendChild(row);
+    });
+  }
+
+  // Tabs
+  var tabInc = document.getElementById('tabInc');
+  var tabAfter = document.getElementById('tabAfter');
+  var tabExp = document.getElementById('tabExp');
+  function showTab(which){
+    tabInc.classList.toggle('on', which === 'inc');
+    tabAfter.classList.toggle('on', which === 'after');
+    tabExp.classList.toggle('on', which === 'exp');
+    document.getElementById('formInc').style.display = which === 'inc' ? '' : 'none';
+    document.getElementById('formAfter').style.display = which === 'after' ? '' : 'none';
+    document.getElementById('formExp').style.display = which === 'exp' ? '' : 'none';
+  }
+  tabInc.addEventListener('click', function(){ showTab('inc'); });
+  tabAfter.addEventListener('click', function(){ showTab('after'); updateAfter(); });
+  tabExp.addEventListener('click', function(){ showTab('exp'); });
+
+  // After-school calculator (school presets)
+  var KEY_SCHOOLS = 'ft_demo_schools_v1';
+  var defaultSchools = [
+    { name: '샘플초(인원제)', mode: 'student', unit: 30000, rate: 3.63, students: 15, days: 4 },
+    { name: '샘플초(차시제)', mode: 'session', unit: 40000, rate: 3.3, students: 1, days: 8 }
+  ];
+  function loadSchools(){
+    var s = loadList(KEY_SCHOOLS);
+    return (s && s.length > 0) ? s : defaultSchools.slice();
+  }
+  var activeSchool = loadSchools()[0].name;
+  var afMode = 'student'; // student | session
+
+  function setAfMode(mode){
+    afMode = mode === 'session' ? 'session' : 'student';
+    document.getElementById('afTypeStudent').classList.toggle('on', afMode === 'student');
+    document.getElementById('afTypeSession').classList.toggle('on', afMode === 'session');
+    document.getElementById('afStudentWrap').style.display = afMode === 'student' ? '' : 'none';
+    document.getElementById('afDaysLbl').textContent = afMode === 'student' ? '이번 달 수업 일수 (회)' : '이번 달 총 차시 (회)';
+    document.getElementById('afUnitLbl').textContent = afMode === 'student' ? '1인 월 단가 (4회 기준)' : '1차시(회당) 급여 (원)';
+    updateAfter();
+  }
+  document.getElementById('afTypeStudent').addEventListener('click', function(){ setAfMode('student'); });
+  document.getElementById('afTypeSession').addEventListener('click', function(){
+    if(afMode !== 'session'){
+      document.getElementById('afUnit').value = document.getElementById('afUnit').value || '40000';
+      document.getElementById('afDays').value = '8';
+    }
+    setAfMode('session');
+  });
+
+  function selectSchool(s){
+    activeSchool = s.name;
+    document.getElementById('afSchool').value = s.name;
+    document.getElementById('afUnit').value = s.unit;
+    document.getElementById('afRateInp').value = s.rate;
+    document.getElementById('afStudents').value = s.students || 15;
+    document.getElementById('afDays').value = s.days || 4;
+    document.getElementById('afActualNet').value = '';
+    setAfMode(s.mode || 'student');
+    renderSchoolChips();
+  }
+
+  function renderSchoolChips(){
+    var box = document.getElementById('schoolChips');
+    box.innerHTML = '';
+    loadSchools().forEach(function(s){
+      var b = document.createElement('button');
+      b.className = 'qbtn' + (activeSchool === s.name ? ' sel' : '');
+      b.textContent = s.name + ' (' + s.rate + '%)';
+      b.addEventListener('click', function(){ selectSchool(s); });
+      box.appendChild(b);
+    });
+    var addB = document.createElement('button');
+    addB.className = 'qbtn' + (activeSchool === '' ? ' sel' : '');
+    addB.textContent = '+ 새 학교';
+    addB.addEventListener('click', function(){
+      activeSchool = '';
+      document.getElementById('afSchool').value = '';
+      document.getElementById('afUnit').value = afMode === 'session' ? '40000' : '';
+      document.getElementById('afRateInp').value = '3.63';
+      document.getElementById('afActualNet').value = '';
+      renderSchoolChips();
+      updateAfter();
+    });
+    box.appendChild(addB);
+  }
+
+  function calcAfterValues(){
+    var students = Math.max(0, parseFloat(document.getElementById('afStudents').value || '0'));
+    var days = Math.max(0, parseFloat(document.getElementById('afDays').value || '0'));
+    var unit = Math.max(0, parseFloat(document.getElementById('afUnit').value || '0'));
+    var gross = afMode === 'student'
+      ? Math.floor(students * unit * (days / 4))
+      : Math.floor(unit * days);
+    var ratePct = Math.max(0, parseFloat(document.getElementById('afRateInp').value || '0'));
+    var r = ratePct / 100;
+    var tax = Math.floor(gross * r / 10) * 10;
+    var net = gross - tax;
+    var m = document.getElementById('afMonth').value || (yyyy + '-' + mm);
+    return { mode: afMode, students: students, days: days, gross: gross, rate: r, ratePct: ratePct, tax: tax, net: net, date: m + '-01', month: m };
+  }
+
+  function updateAfter(){
+    var v = calcAfterValues();
+    document.getElementById('afPrevLabel').textContent = '방과후 실수령액 (' + v.ratePct + '% 공제)';
+    document.getElementById('afPrevNet').textContent = won(v.net);
+    document.getElementById('afPrevSub').innerHTML = '세전 ' + won(v.gross) + '<br>공제 ' + won(v.tax);
+  }
+
+  document.getElementById('afCalcRateBtn').addEventListener('click', function(){
+    var v = calcAfterValues();
+    var actual = parseFloat(document.getElementById('afActualNet').value || '0');
+    if(!v.gross || !actual || actual <= 0 || actual >= v.gross){
+      toast('세전 금액보다 작은 실제 입금액을 넣어주세요'); return;
+    }
+    var pct = ((v.gross - actual) / v.gross) * 100;
+    document.getElementById('afRateInp').value = pct.toFixed(2);
+    updateAfter();
+    toast('공제율 ' + pct.toFixed(2) + '%로 맞췄어요');
+  });
+
+  document.getElementById('afSaveSchoolBtn').addEventListener('click', function(){
+    var name = document.getElementById('afSchool').value.trim();
+    var unit = parseFloat(document.getElementById('afUnit').value || '0');
+    var rate = parseFloat(document.getElementById('afRateInp').value || '0');
+    var students = parseInt(document.getElementById('afStudents').value || '15', 10);
+    var days = parseInt(document.getElementById('afDays').value || '4', 10);
+    if(!name || !unit){ toast('학교 이름과 1인 단가를 입력해 주세요'); return; }
+    var list = loadSchools().filter(function(x){ return x.name !== name; });
+    list.unshift({ name: name, mode: afMode, unit: unit, rate: rate, students: students, days: days });
+    saveList(KEY_SCHOOLS, list);
+    activeSchool = name;
+    renderSchoolChips();
+    toast(name + ' 설정을 저장했어요');
+  });
+
+  ['afStudents','afDays','afUnit','afRateInp','afMonth'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', updateAfter);
+    document.getElementById(id).addEventListener('change', updateAfter);
+  });
+
+  document.getElementById('saveAfter').addEventListener('click', function(){
+    var v = calcAfterValues();
+    if(v.gross <= 0){ toast('인원수와 단가를 확인해 주세요'); return; }
+    var school = document.getElementById('afSchool').value.trim() || '방과후';
+    var memo = v.mode === 'student'
+      ? school + ' (' + v.students + '명 · ' + v.days + '회)'
+      : school + ' (' + v.days + '차시)';
+    var arr = loadList(KEY_INC);
+    arr.push({ id: Date.now(), date: v.date, memo: memo, gross: v.gross, rate: v.rate, tax: v.tax, net: v.net });
+    saveList(KEY_INC, arr);
+    monthFilter.value = v.month;
+    render();
+    toast('방과후 수입을 기록했어요');
+  });
+
+  selectSchool(loadSchools()[0]);
+
+  // Inputs & quick buttons
+  grossInp.addEventListener('input', updatePreview);
+  dateInp.addEventListener('change', updatePreview);
+
+  document.querySelectorAll('[data-add]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var cur = parseInt(grossInp.value || '0', 10);
+      grossInp.value = String(cur + parseInt(b.dataset.add, 10));
+      updatePreview();
+    });
+  });
+  document.getElementById('clearAmt').addEventListener('click', function(){
+    grossInp.value = ''; updatePreview();
+  });
+  document.getElementById('rate33').addEventListener('click', function(){
+    use22 = false;
+    document.getElementById('rate33').classList.add('sel');
+    document.getElementById('rate22').classList.remove('sel');
+    updatePreview(); updateAfter();
+  });
+  document.getElementById('rate22').addEventListener('click', function(){
+    use22 = true;
+    document.getElementById('rate22').classList.add('sel');
+    document.getElementById('rate33').classList.remove('sel');
+    updatePreview(); updateAfter();
+  });
+
+  document.getElementById('saveInc').addEventListener('click', function(){
+    var g = parseInt(grossInp.value || '0', 10);
+    if(!g || g <= 0){ toast('금액을 입력해 주세요'); return; }
+    var d = dateInp.value || todayStr;
+    var r = getRate(d);
+    var tax = Math.floor(g * r);
+    var net = g - tax;
+    var arr = loadList(KEY_INC);
+    arr.push({ id: Date.now(), date: d, memo: memoInp.value.trim(), gross: g, rate: r, tax: tax, net: net });
+    saveList(KEY_INC, arr);
+    monthFilter.value = d.slice(0, 7);
+    memoInp.value = '';
+    render();
+    toast('수입을 기록했어요');
+  });
+
+  document.getElementById('saveExp').addEventListener('click', function(){
+    var amt = parseInt(expAmt.value || '0', 10);
+    if(!amt || amt <= 0){ toast('경비 금액을 입력해 주세요'); return; }
+    var d = expDate.value || todayStr;
+    var arr = loadList(KEY_EXP);
+    arr.push({ id: Date.now(), date: d, memo: expMemo.value.trim(), amt: amt });
+    saveList(KEY_EXP, arr);
+    monthFilter.value = d.slice(0, 7);
+    expAmt.value = ''; expMemo.value = '';
+    render();
+    toast('경비를 저장했어요');
+  });
+
+  monthFilter.addEventListener('change', render);
+
+  // Edit modal
+  var editing = null;
+  var editModal = document.getElementById('editModal');
+  function openEdit(it){
+    editing = it;
+    document.getElementById('editTitle').textContent = it.kind === 'inc' ? '수입 기록 수정' : '경비 기록 수정';
+    document.getElementById('edMemo').value = it.title || '';
+    document.getElementById('edDate').value = it.date || todayStr;
+    document.getElementById('edAmtLbl').textContent = it.kind === 'inc' ? '세전 금액 (원)' : '경비 금액 (원)';
+    document.getElementById('edAmt').value = it.kind === 'inc' ? it.gross : it.amt;
+    document.getElementById('edRateWrap').style.display = it.kind === 'inc' ? '' : 'none';
+    if(it.kind === 'inc'){
+      document.getElementById('edRate').value = ((it.rate || 0.033) * 100).toFixed(2).replace(/\.?0+$/, '');
+    }
+    editModal.classList.add('open');
+  }
+  function closeEdit(){ editModal.classList.remove('open'); editing = null; }
+  document.getElementById('editClose').addEventListener('click', closeEdit);
+  document.getElementById('editCancel').addEventListener('click', closeEdit);
+  editModal.addEventListener('click', function(e){ if(e.target === editModal) closeEdit(); });
+  document.getElementById('editSave').addEventListener('click', function(){
+    if(!editing) return;
+    var memo = document.getElementById('edMemo').value.trim();
+    var date = document.getElementById('edDate').value || todayStr;
+    var amt = Math.max(0, parseInt(document.getElementById('edAmt').value || '0', 10));
+    if(!amt || amt <= 0){ toast('금액을 입력해 주세요'); return; }
+    if(editing.kind === 'inc'){
+      var ratePct = Math.max(0, parseFloat(document.getElementById('edRate').value || '0'));
+      var r = ratePct / 100;
+      var tax = Math.floor(amt * r / 10) * 10;
+      var net = amt - tax;
+      var incs = loadList(KEY_INC).map(function(x){
+        return x.id === editing.id ? { id: x.id, date: date, memo: memo, gross: amt, rate: r, tax: tax, net: net } : x;
+      });
+      saveList(KEY_INC, incs);
+    } else {
+      var exps = loadList(KEY_EXP).map(function(x){
+        return x.id === editing.id ? { id: x.id, date: date, memo: memo, amt: amt } : x;
+      });
+      saveList(KEY_EXP, exps);
+    }
+    monthFilter.value = date.slice(0, 7);
+    closeEdit();
+    render();
+    toast('수정했어요');
+  });
+
+  // CSV Export
+  document.getElementById('exportCsv').addEventListener('click', function(e){
+    var m = monthFilter.value;
+    var incs = loadList(KEY_INC).filter(function(x){ return !m || (x.date || '').startsWith(m); });
+    var exps = loadList(KEY_EXP).filter(function(x){ return !m || (x.date || '').startsWith(m); });
+    if(incs.length === 0 && exps.length === 0){
+      e.preventDefault(); toast('내보낼 기록이 없어요'); return;
+    }
+    var lines = ['구분,날짜,내용,세전/지출금액,세율,세금,실수령액'];
+    incs.forEach(function(x){
+      lines.push(['수입', x.date, '"' + (x.memo || '수입').replace(/"/g,'""') + '"', x.gross, ((x.rate||0.033)*100).toFixed(1)+'%', x.tax, x.net].join(','));
+    });
+    exps.forEach(function(x){
+      lines.push(['경비', x.date, '"' + (x.memo || '경비').replace(/"/g,'""') + '"', -x.amt, '', '', ''].join(','));
+    });
+    var blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    this.href = URL.createObjectURL(blob);
+    this.download = '프리랜서정산_' + (m || '전체') + '.csv';
+  });
+
+  updatePreview();
+  render();
+})();
+</script>
+</body>
+</html>
