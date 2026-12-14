@@ -652,6 +652,17 @@
       <strong id="editTitle">기록 수정</strong>
       <button class="del" id="editClose" aria-label="닫기">✕</button>
     </div>
+
+    <div class="preview" id="edPreviewBox">
+      <div class="prev-top">
+        <div>
+          <div class="prev-lbl" id="edPrevLbl">수정 후 실수령액</div>
+          <div class="prev-val" id="edPrevNet">0원</div>
+        </div>
+        <div class="prev-sub" id="edPrevSub">공제 0원</div>
+      </div>
+    </div>
+
     <div class="field">
       <label for="edMemo">내용 · 학교명</label>
       <input class="inp" id="edMemo" type="text">
@@ -666,14 +677,40 @@
         <input class="inp" id="edAmt" type="number" inputmode="numeric">
       </div>
     </div>
-    <div class="field" id="edRateWrap">
-      <label for="edRate">공제율 (%)</label>
-      <input class="inp" id="edRate" type="number" inputmode="decimal" step="0.01">
+
+    <div id="edIncExtras" style="display:flex;flex-direction:column;gap:12px">
+      <div class="field">
+        <label for="edRate">공제율 (%)</label>
+        <input class="inp" id="edRate" type="number" inputmode="decimal" step="0.01">
+        <div class="quick" style="margin-top:6px">
+          <button class="qbtn" type="button" id="edRate0">세금 없음 (0%)</button>
+          <button class="qbtn" type="button" id="edRate33">3.3%</button>
+          <button class="qbtn" type="button" id="edRate22">2.2%</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="edActual">실제 입금액으로 공제율 맞추기 (선택)</label>
+        <div style="display:flex;gap:8px">
+          <input class="inp" id="edActual" type="number" inputmode="numeric" placeholder="통장에 들어온 실제 금액" style="flex:1">
+          <button class="qbtn" type="button" id="edCalcRateBtn" style="padding:0 14px">맞추기</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>입금 상태</label>
+        <div class="seg two">
+          <button class="seg-btn on" type="button" id="edPaidYes">입금완료</button>
+          <button class="seg-btn" type="button" id="edPaidNo">입금대기</button>
+        </div>
+      </div>
     </div>
+
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px">
       <button class="qbtn" id="editCancel" style="padding:13px;border-radius:14px">취소</button>
       <button class="submit" id="editSave" style="padding:13px;border-radius:14px">수정 저장</button>
     </div>
+    <button id="editDelBtn" type="button" style="border:0;background:transparent;color:var(--danger);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:6px;text-align:center">이 내역 삭제</button>
   </div>
 </div>
 
@@ -1093,20 +1130,75 @@
 
   // Edit Modal
   var editingId = null;
+  var editingKind = 'inc';
+  var edPaidVal = true;
+
+  function updateEditPreview(){
+    var amt = Math.max(0, parseFloat(document.getElementById('edAmt').value || '0'));
+    if(editingKind === 'exp'){
+      document.getElementById('edPrevLbl').textContent = '수정 후 경비 금액';
+      document.getElementById('edPrevNet').textContent = fmt(amt);
+      document.getElementById('edPrevSub').textContent = '필요경비';
+      return;
+    }
+    var rRaw = document.getElementById('edRate').value.trim();
+    var rPct = rRaw === '' ? 0 : Math.max(0, parseFloat(rRaw));
+    var tax = Math.floor(amt * (rPct / 100) / 10) * 10;
+    var net = amt - tax;
+    document.getElementById('edPrevLbl').textContent = rPct === 0 ? '수정 후 실수령액 (세금 없음)' : ('수정 후 실수령액 (' + rPct + '% 공제)');
+    document.getElementById('edPrevNet').textContent = fmt(net);
+    document.getElementById('edPrevSub').textContent = rPct === 0 ? '전액 실수령' : ('공제 ' + fmt(tax));
+  }
+
+  function setEdPaid(val){
+    edPaidVal = val;
+    document.getElementById('edPaidYes').classList.toggle('on', val);
+    document.getElementById('edPaidNo').classList.toggle('on', !val);
+  }
+
   function openEdit(item){
     editingId = item.id;
+    editingKind = item.kind;
     document.getElementById('editTitle').textContent = item.kind === 'inc' ? '수입·정산 수정' : '경비 수정';
     document.getElementById('edMemo').value = item.memo || '';
     document.getElementById('edDate').value = item.date || todayStr;
     document.getElementById('edAmt').value = item.gross || 0;
     document.getElementById('edAmtLbl').textContent = item.kind === 'inc' ? '세전 금액 (원)' : '경비 금액 (원)';
-    document.getElementById('edRateWrap').style.display = item.kind === 'inc' ? 'flex' : 'none';
-    document.getElementById('edRate').value = item.kind === 'inc' ? ((item.rate || 0.033) * 100).toFixed(2) : '0';
+    document.getElementById('edIncExtras').style.display = item.kind === 'inc' ? 'flex' : 'none';
+    document.getElementById('edActual').value = '';
+    var rateVal = item.kind === 'inc' ? (item.rate !== undefined ? item.rate : 0.033) : 0;
+    document.getElementById('edRate').value = (rateVal * 100).toFixed(2).replace(/\.00$/,'').replace(/(\.\d)0$/,'$1');
+    setEdPaid(item.paid !== false);
+    updateEditPreview();
     document.getElementById('editModal').classList.add('open');
   }
   function closeEdit(){ editingId = null; document.getElementById('editModal').classList.remove('open'); }
   document.getElementById('editClose').addEventListener('click', closeEdit);
   document.getElementById('editCancel').addEventListener('click', closeEdit);
+  document.getElementById('edAmt').addEventListener('input', updateEditPreview);
+  document.getElementById('edRate').addEventListener('input', updateEditPreview);
+  document.getElementById('edRate0').addEventListener('click', function(){ document.getElementById('edRate').value = '0'; updateEditPreview(); });
+  document.getElementById('edRate33').addEventListener('click', function(){ document.getElementById('edRate').value = '3.3'; updateEditPreview(); });
+  document.getElementById('edRate22').addEventListener('click', function(){ document.getElementById('edRate').value = '2.2'; updateEditPreview(); });
+  document.getElementById('edPaidYes').addEventListener('click', function(){ setEdPaid(true); });
+  document.getElementById('edPaidNo').addEventListener('click', function(){ setEdPaid(false); });
+  document.getElementById('edCalcRateBtn').addEventListener('click', function(){
+    var amt = Math.max(0, parseFloat(document.getElementById('edAmt').value || '0'));
+    var act = Math.max(0, parseFloat(document.getElementById('edActual').value || '0'));
+    if(amt <= 0 || act <= 0 || act > amt){ toast('세전 금액과 실제 입금액을 확인해 주세요'); return; }
+    var pct = ((amt - act) / amt * 100).toFixed(2);
+    document.getElementById('edRate').value = pct;
+    updateEditPreview();
+    toast('공제율 ' + pct + '%로 맞췄어요');
+  });
+  document.getElementById('editDelBtn').addEventListener('click', function(){
+    if(editingId === null) return;
+    var arr = loadList(KEY).filter(function(x){ return x.id !== editingId; });
+    saveList(KEY, arr);
+    closeEdit();
+    render();
+    toast('내역을 삭제했어요');
+  });
   document.getElementById('editSave').addEventListener('click', function(){
     if(editingId === null) return;
     var arr = loadList(KEY);
@@ -1119,10 +1211,12 @@
     if(amt <= 0){ toast('금액을 입력해 주세요'); return; }
     item.memo = memo; item.date = date; item.gross = amt;
     if(item.kind === 'inc'){
-      var rPct = Math.max(0, parseFloat(document.getElementById('edRate').value || '3.3'));
+      var rRaw = document.getElementById('edRate').value.trim();
+      var rPct = rRaw === '' ? 3.3 : Math.max(0, parseFloat(rRaw));
       item.rate = rPct / 100;
       item.tax = Math.floor(amt * item.rate / 10) * 10;
       item.net = amt - item.tax;
+      item.paid = edPaidVal;
     }
     saveList(KEY, arr);
     closeEdit();
