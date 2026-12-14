@@ -426,6 +426,13 @@
           </div>
         </div>
 
+        <div class="quick" style="margin-top:8px">
+          <button class="qbtn" type="button" data-rate="0">0% (세금없음)</button>
+          <button class="qbtn" type="button" data-rate="3.3">3.3%</button>
+          <button class="qbtn" type="button" data-rate="3.63">3.63% (산재)</button>
+          <button class="qbtn" type="button" data-rate="4.15">4.15% (고용·산재)</button>
+        </div>
+
         <div style="margin-top:10px;display:flex;gap:6px;align-items:center;flex-wrap:wrap">
           <input class="inp" id="afActualNet" type="number" inputmode="numeric" placeholder="실제 입금액으로 공제율 자동계산" style="flex:1;min-width:160px;font-size:13px;padding:10px 12px">
           <button class="qbtn" id="afCalcRateBtn">공제율 맞추기</button>
@@ -468,6 +475,7 @@
         </div>
 
         <div class="quick" style="margin-top:10px">
+          <button class="qbtn" id="rate0">세금 없음 (0%)</button>
           <button class="qbtn sel" id="rate33">3.3% 고정</button>
           <button class="qbtn" id="rate22">2027년 2.2% 적용</button>
         </div>
@@ -696,17 +704,29 @@
   document.getElementById('tabExp').addEventListener('click', function(){ switchFormTab('exp'); });
 
   // General Income
-  function activeRate(){ return rateOverride === 0.022 ? 0.022 : 0.033; }
+  function activeRate(){
+    if(rateOverride === 0) return 0;
+    return rateOverride === 0.022 ? 0.022 : 0.033;
+  }
   function updatePreview(){
     var gross = Math.max(0, parseFloat(document.getElementById('grossInp').value || '0'));
     var r = activeRate();
     var tax = Math.floor(gross * r / 10) * 10;
     var net = gross - tax;
-    var pct = (r * 100).toFixed(1);
-    document.getElementById('prevLabel').textContent = '예상 실수령액 (' + pct + '% 공제)';
-    document.getElementById('prevNet').textContent = fmt(net);
-    document.getElementById('prevSub').innerHTML = '세금 ' + fmt(tax) + '<br>' + (r === 0.022 ? '소득세 2.0% + 지방 0.2%' : '소득세 3.0% + 지방 0.3%');
-    document.getElementById('ruleBadge').textContent = pct + '% 적용';
+    var pct = (r * 100).toFixed(1).replace(/\.0$/, '');
+
+    if(r === 0){
+      document.getElementById('prevLabel').textContent = '예상 실수령액 (세금 없음)';
+      document.getElementById('prevNet').textContent = fmt(gross);
+      document.getElementById('prevSub').innerHTML = '공제 세금 0원<br>전액 실수령 (100%)';
+      document.getElementById('ruleBadge').textContent = '세금 없음';
+    } else {
+      document.getElementById('prevLabel').textContent = '예상 실수령액 (' + pct + '% 공제)';
+      document.getElementById('prevNet').textContent = fmt(net);
+      document.getElementById('prevSub').innerHTML = '세금 ' + fmt(tax) + '<br>' + (r === 0.022 ? '소득세 2.0% + 지방 0.2%' : '소득세 3.0% + 지방 0.3%');
+      document.getElementById('ruleBadge').textContent = pct + '% 적용';
+    }
+    document.getElementById('rate0').classList.toggle('sel', r === 0);
     document.getElementById('rate33').classList.toggle('sel', r === 0.033);
     document.getElementById('rate22').classList.toggle('sel', r === 0.022);
   }
@@ -720,6 +740,7 @@
   document.getElementById('clearAmt').addEventListener('click', function(){ document.getElementById('grossInp').value = ''; updatePreview(); });
   document.getElementById('grossInp').addEventListener('input', updatePreview);
   document.getElementById('dateInp').addEventListener('change', updatePreview);
+  document.getElementById('rate0').addEventListener('click', function(){ rateOverride = 0; updatePreview(); });
   document.getElementById('rate33').addEventListener('click', function(){ rateOverride = 0.033; updatePreview(); });
   document.getElementById('rate22').addEventListener('click', function(){ rateOverride = 0.022; updatePreview(); });
 
@@ -819,6 +840,12 @@
   }
   ['afStudents','afDays','afUnit','afRateInp'].forEach(function(id){
     document.getElementById(id).addEventListener('input', updateAfter);
+  });
+  document.querySelectorAll('[data-rate]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.getElementById('afRateInp').value = btn.getAttribute('data-rate');
+      updateAfter();
+    });
   });
   document.getElementById('afCalcRateBtn').addEventListener('click', function(){
     var v = calcAfterValues();
@@ -1071,7 +1098,9 @@
     sub.className = 'item-sub';
     sub.textContent = item.kind === 'exp'
       ? (item.date + ' · 경비')
-      : (item.date.slice(0,7) + ' · 공제 ' + (item.rate * 100).toFixed(2).replace(/\.00$/,'').replace(/(\.\d)0$/,'$1') + '%');
+      : (item.rate === 0
+          ? (item.date.slice(0,7) + ' · 세금 없음(0%)')
+          : (item.date.slice(0,7) + ' · 공제 ' + (item.rate * 100).toFixed(2).replace(/\.00$/,'').replace(/(\.\d)0$/,'$1') + '%'));
     main.appendChild(title); main.appendChild(sub);
     leftWrap.appendChild(ico); leftWrap.appendChild(main);
 
