@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14 22:13",
+  "updatedAt": "2026-12-15 08:45",
   "jobs": [
     {
       "id": "j1",
@@ -44,9 +44,9 @@
       "type": "코치·센터",
       "org": "노원구시설관리공단 (월계배드민턴장)",
       "title": "월계배드민턴장 배분강사 공개 모집 (4부 화목반)",
-      "pay": "비율제(배분강사)",
-      "deadline": "2026-12-20",
-      "apply": "노원구시설관리공단 채용공고",
+      "pay": "수익금 배분 (공단 3 : 강사 7) · 4부 화목 19:00~22:00",
+      "deadline": "2026-12-18",
+      "apply": "이메일 접수 (hj04789@nowonsc.kr) · 12/14~12/18",
       "url": "https://www.nowonsc.kr/fmcs/598"
     },
     {
@@ -535,21 +535,6 @@
       "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116295"
     },
     {
-      "id": "j34",
-      "region": "서울",
-      "area": "서울 동대문구",
-      "sports": [
-        "영어"
-      ],
-      "type": "방과후",
-      "org": "장평중학교",
-      "title": "[장평중] 영어과 시간 강사 구인 공고 (12.14.~12.17.)",
-      "pay": "시급 25,000원",
-      "deadline": "2026-12-14",
-      "apply": "서울교육일자리포털",
-      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116355"
-    },
-    {
       "id": "j35",
       "region": "서울",
       "area": "서울 노원구",
@@ -705,21 +690,6 @@
       "deadline": "2026-12-16",
       "apply": "경기도교육청 구인정보",
       "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=67570"
-    },
-    {
-      "id": "j44",
-      "region": "경기",
-      "area": "경기 과천시",
-      "sports": [
-        "방송댄스·피아노"
-      ],
-      "type": "방과후",
-      "org": "문원초등학교",
-      "title": "2027학년도 오케스트라 파트강사 채용 (바이올린·첼로·플루트 등 7명)",
-      "pay": "시급제",
-      "deadline": "2026-12-14",
-      "apply": "경기도교육청 구인정보",
-      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=67810"
     },
     {
       "id": "j45",
@@ -1003,6 +973,73 @@
       "deadline": "2026-12-18",
       "apply": "파주교육지원청 게시판",
       "url": "https://hanbit-m.goepj.kr/goepj/na/ntt/selectNttList.do?bbsId=7163&mi=10760"
+    },
+    {
+      "id": "j61",
+      "region": "경기",
+      "area": "경기 의왕시",
+      "sports": [
+        "배드민턴",
+        "음악줄넘기",
+        "체육·뉴스포츠"
+      ],
+      "type": "방과후",
+      "org": "왕곡초등학교",
+      "title": "2027학년도 방과후·초1~2맞춤형·돌봄교실 개인위탁강사 모집 (배드민턴 등 14부서)",
+      "pay": "배드민턴 회당 7,500원×수강인원 (3~4학년 월 14:20~15:40 / 5~6학년 15:40~17:00)",
+      "deadline": "2026-12-18",
+      "apply": "이메일 접수 (wk2156@korea.kr) · 12/18 10:00까지",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=68767"
+    },
+    {
+      "id": "j62",
+      "region": "경기",
+      "area": "경기 용인시 기흥구",
+      "sports": [
+        "배드민턴",
+        "영어",
+        "기타 방과후"
+      ],
+      "type": "방과후",
+      "org": "신갈초등학교",
+      "title": "2027학년도 방과후 개인위탁 강사 모집 (영어회화·배드민턴·바둑)",
+      "pay": "계약직 · 주 3시간 (학교 기준)",
+      "deadline": "2026-12-16",
+      "apply": "방문 또는 온라인 접수 · 문의 070-5010-1955",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=68763"
+    },
+    {
+      "id": "j63",
+      "region": "기타",
+      "area": "대전 동구",
+      "sports": [
+        "배드민턴",
+        "컴퓨터·코딩"
+      ],
+      "type": "방과후",
+      "org": "대전삼성초등학교",
+      "title": "2027학년도 방과후학교 강사 모집 (배드민턴·컴퓨터)",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-18",
+      "apply": "현장(방문) 접수만 · 12/18 11:00까지",
+      "url": "https://as.dje.go.kr/prog/joPbanc/kr/sub04_01/list.do"
+    },
+    {
+      "id": "j64",
+      "region": "서울",
+      "area": "서울 마포구",
+      "sports": [
+        "체육·뉴스포츠",
+        "농구",
+        "탁구"
+      ],
+      "type": "방과후",
+      "org": "서울마포초등학교",
+      "title": "2027학년도 방과후학교 개인위탁 강사 모집 (14개 강좌 · 농구·탁구 등)",
+      "pay": "시급제 (강좌별 상이)",
+      "deadline": "2026-12-20",
+      "apply": "이메일 접수 (mapo_afterschool@naver.com) · 12/20 09:00까지",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116143"
     }
   ]
 }
