@@ -335,18 +335,94 @@
 
   .view{display:none;flex-direction:column;gap:14px}
   .view.on{display:flex}
+
+  /* Left Menu Button & Drawer */
+  .menu-btn{
+    width:36px;height:36px;border-radius:10px;border:1px solid var(--line);
+    background:var(--card);color:var(--text);display:flex;align-items:center;
+    justify-content:center;cursor:pointer;flex-shrink:0;
+  }
+  .drawer-bg{
+    position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:45;
+    display:none;
+  }
+  .drawer-bg.open{display:block}
+  .drawer{
+    position:fixed;top:0;left:0;bottom:0;width:272px;max-width:82vw;
+    background:var(--card);z-index:46;padding:calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
+    display:flex;flex-direction:column;gap:8px;
+    transform:translateX(-100%);transition:transform .22s ease;
+    box-shadow:8px 0 32px rgba(0,0,0,0.18);
+  }
+  .drawer-bg.open .drawer{transform:translateX(0)}
+  .drawer-head{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:4px 4px 14px;border-bottom:1px solid var(--line);margin-bottom:6px;
+  }
+  .drawer-item{
+    border:0;background:transparent;color:var(--text);text-align:left;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:12px;border-radius:12px;font-family:inherit;font-size:14.5px;font-weight:700;
+    cursor:pointer;
+  }
+  .drawer-item:hover,.drawer-item.on{background:var(--blue-soft);color:var(--blue)}
+  .drawer-item .d-left{display:flex;align-items:center;gap:10px}
+  .drawer-badge{
+    font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;
+    background:var(--blue);color:#fff;
+  }
+  .drawer-div{height:1px;background:var(--line);margin:6px 0}
+
+  /* Jobs View */
+  .filter-lbl{font-size:11.5px;font-weight:700;color:var(--muted);margin:10px 0 6px}
+  .chip-row{
+    display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;min-width:0;
+  }
+  .chip-row::-webkit-scrollbar{display:none}
+  .fchip{
+    flex:0 0 auto;border:1px solid var(--line);background:var(--card-2);color:var(--sub);
+    padding:6px 12px;border-radius:999px;font-family:inherit;font-size:12.5px;font-weight:700;
+    cursor:pointer;white-space:nowrap;
+  }
+  .fchip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .job-card{
+    background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .job-badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .jbadge{
+    font-size:11px;font-weight:700;padding:3px 8px;border-radius:7px;
+    background:var(--card-2);color:var(--sub);
+  }
+  .jbadge.reg{background:var(--blue-soft);color:var(--blue)}
+  .jbadge.dday{background:var(--amber-soft);color:var(--amber)}
+  .jbadge.urgent{background:#fee2e2;color:var(--danger)}
+  .job-org{font-size:12px;font-weight:700;color:var(--muted)}
+  .job-title{font-size:15px;font-weight:800;color:var(--text);line-height:1.4}
+  .job-meta{font-size:12.5px;color:var(--sub);line-height:1.5}
+  .job-link{
+    margin-top:4px;display:inline-flex;align-items:center;justify-content:center;
+    padding:10px 14px;border-radius:12px;background:var(--blue-soft);color:var(--blue);
+    font-size:13px;font-weight:800;text-decoration:none;
+  }
+
 </style>
 </head>
 <body>
 <div class="app">
   <header class="topbar">
-    <div class="brand">
+    <div style="display:flex;align-items:center;gap:10px;min-width:0">
+      <button class="menu-btn" id="menuOpenBtn" type="button" aria-label="전체 메뉴">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="brand">
       <div class="logo-mark" aria-hidden="true">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 12 4-10 4 10 4-12"/><path d="M3 11h18"/></svg>
       </div>
       <div class="brand-txt">
         <h1>프리택스</h1>
       </div>
+    </div>
     </div>
     <div class="top-right">
       <span class="rate-pill" id="ruleBadge">3.3% 적용</span>
@@ -588,6 +664,54 @@
       </div>
     </section>
   </main>
+
+  <!-- VIEW 4: JOBS -->
+  <main class="view" id="viewJobs">
+    <section class="card">
+      <div class="card-head" style="margin-bottom:4px">
+        <h2 class="card-title">강사 · 방과후 채용공고</h2>
+        <span class="card-sub" id="jobsUpdatedSub">2026-12-14 기준</span>
+      </div>
+      <div class="filter-lbl">지역</div>
+      <div class="chip-row" id="jobRegionChips"></div>
+      <div class="filter-lbl">종목 · 분야</div>
+      <div class="chip-row" id="jobSportChips"></div>
+      <div style="margin-top:10px;font-size:12px;font-weight:700;color:var(--muted)" id="jobsCountLbl">총 0건</div>
+    </section>
+    <div id="jobsList" style="display:flex;flex-direction:column;gap:10px"></div>
+  </main>
+</div>
+
+<!-- Left Slide-Out Drawer -->
+<div class="drawer-bg" id="sideDrawerBg">
+  <aside class="drawer" aria-label="전체 메뉴">
+    <div class="drawer-head">
+      <div class="brand">
+        <div class="logo-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 12 4-10 4 10 4-12"/><path d="M3 11h18"/></svg>
+        </div>
+        <div class="brand-txt"><h1>프리택스</h1></div>
+      </div>
+      <button class="del" id="menuCloseBtn" type="button" aria-label="닫기">✕</button>
+    </div>
+    <button class="drawer-item on" data-dview="viewHome">
+      <span class="d-left">홈 · 이번 달 정산</span>
+    </button>
+    <button class="drawer-item" data-dview="viewInput">
+      <span class="d-left">정산하기 · 입력</span>
+    </button>
+    <button class="drawer-item" data-dview="viewReport">
+      <span class="d-left">리포트 · 종소세</span>
+    </button>
+    <div class="drawer-div"></div>
+    <button class="drawer-item" data-dview="viewJobs">
+      <span class="d-left">채용공고</span>
+      <span class="drawer-badge" id="drawerJobCount">10</span>
+    </button>
+    <div style="margin-top:auto;font-size:11.5px;color:var(--muted);line-height:1.5;padding:8px 4px">
+      방과후·체육 강사님을 위한<br>실수령액 트래커 &amp; 공고 모음
+    </div>
+  </aside>
 </div>
 
 <nav class="bottom-nav" aria-label="메인 메뉴">
@@ -760,14 +884,29 @@
 
   // Navigation
   function switchView(viewId){
-    ['viewHome','viewInput','viewReport'].forEach(function(id){
-      document.getElementById(id).classList.toggle('on', id === viewId);
+    ['viewHome','viewInput','viewReport','viewJobs'].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) el.classList.toggle('on', id === viewId);
     });
     document.querySelectorAll('.nav-btn').forEach(function(btn){
       btn.classList.toggle('on', btn.getAttribute('data-view') === viewId);
     });
+    document.querySelectorAll('.drawer-item[data-dview]').forEach(function(btn){
+      btn.classList.toggle('on', btn.getAttribute('data-dview') === viewId);
+    });
+    if(viewId === 'viewJobs'){ renderJobs(); }
     window.scrollTo(0,0);
   }
+  var drawerBg = document.getElementById('sideDrawerBg');
+  document.getElementById('menuOpenBtn').addEventListener('click', function(){ drawerBg.classList.add('open'); });
+  document.getElementById('menuCloseBtn').addEventListener('click', function(){ drawerBg.classList.remove('open'); });
+  drawerBg.addEventListener('click', function(e){ if(e.target === drawerBg) drawerBg.classList.remove('open'); });
+  document.querySelectorAll('.drawer-item[data-dview]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      drawerBg.classList.remove('open');
+      switchView(btn.getAttribute('data-dview'));
+    });
+  });
   document.querySelectorAll('.nav-btn').forEach(function(btn){
     btn.addEventListener('click', function(){ switchView(btn.getAttribute('data-view')); });
   });
@@ -1556,6 +1695,137 @@
   updatePreview();
   updateAfter();
   render();
+
+  // Jobs Board (Region + Sport Filters)
+  var jobsStore = {"updatedAt": "2026-12-14", "jobs": [{"id": "j1", "region": "서울", "area": "서울 노원구", "sports": ["배드민턴"], "type": "방과후", "org": "상명초등학교", "title": "2027학년도 방과후 프로그램 개인위탁 공고 (배드민턴)", "pay": "시급 (부서별 상이)", "deadline": "2026-12-15", "apply": "이메일 접수 (mcoffee23@naver.com)", "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116104"}, {"id": "j2", "region": "서울", "area": "서울 동작구", "sports": ["배드민턴", "축구", "농구", "체육·스포츠"], "type": "방과후", "org": "강현중학교", "title": "2027학년도 학교스포츠클럽 강사 채용 (배드민턴·축구·농구·탁구)", "pay": "시급 · 주당 3시간 (월 5~7교시)", "deadline": "2026-12-16", "apply": "이메일 접수 (kanghyeon@sen.go.kr)", "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115948"}, {"id": "j3", "region": "서울", "area": "서울 송파구", "sports": ["배드민턴"], "type": "코치·센터", "org": "에이원민턴 잠실석촌호수점", "title": "배드민턴 레슨코치 모집 (경력무관 · 프리랜서/계약직)", "pay": "면접 후 결정", "deadline": "2026-12-29", "apply": "사람인 입사지원", "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55442783"}, {"id": "j4", "region": "서울", "area": "서울 양천구", "sports": ["배드민턴"], "type": "코치·센터", "org": "낫소아카데미목동점", "title": "배드민턴 지도자 채용 (경력 1년 이상 · 프리랜서)", "pay": "면접 후 결정", "deadline": "2027-01-04", "apply": "사람인 입사지원", "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55762786"}, {"id": "j5", "region": "서울", "area": "서울 강남구", "sports": ["배드민턴", "축구", "농구", "체육·스포츠"], "type": "코치·센터", "org": "렉슬플라이 (대치동)", "title": "체육지도강사 모집 (배드민턴·농구·탁구·축구 · 프리랜서)", "pay": "월 280~350만원 (협의)", "deadline": "상시채용", "apply": "잡코리아 즉시지원", "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50340163"}, {"id": "j6", "region": "경기", "area": "경기 수원시 영통구", "sports": ["배드민턴", "축구", "체육·스포츠"], "type": "방과후", "org": "태장초등학교", "title": "2027학년도 방과후 프로그램 강사 모집 (배드민턴·축구)", "pay": "4회 기준 28,400~164,000원", "deadline": "2026-12-17", "apply": "경기도교육청 구인정보", "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=68641"}, {"id": "j7", "region": "경기", "area": "경기 수원시 영통구", "sports": ["배드민턴", "농구"], "type": "방과후", "org": "영통초등학교", "title": "2027학년도 방과후 프로그램 강사 모집 (배드민턴·농구)", "pay": "학생 1인당 29,000원 (4회 기준)", "deadline": "2026-12-16", "apply": "이메일 접수 (jinjks2003@korea.kr)", "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=68591"}, {"id": "j8", "region": "충북", "area": "충북 청주시", "sports": ["체육·스포츠"], "type": "방과후", "org": "내수초등학교", "title": "2027학년도 맞춤형·방과후 개인위탁 강사 채용 (체육)", "pay": "공고문 참고", "deadline": "2026-12-18", "apply": "충북교육청 위탁공고 게시판", "url": "https://www.cbe.go.kr/after/na/ntt/selectNttList.do?bbsId=1890&mi=10216"}, {"id": "j9", "region": "충북", "area": "충북 충주시", "sports": ["체육·스포츠"], "type": "방과후", "org": "금가초등학교", "title": "2027학년도 개인위탁 외부강사 공고 (체육)", "pay": "공고문 참고", "deadline": "2026-12-18", "apply": "충북교육청 위탁공고 게시판", "url": "https://www.cbe.go.kr/after/na/ntt/selectNttList.do?bbsId=1890&mi=10216"}, {"id": "j10", "region": "충북", "area": "충북 청주시", "sports": ["기타 방과후"], "type": "방과후", "org": "청주교육대학교부설초", "title": "2027학년도 방과후·맞춤형 프로그램 강사 모집 (종합)", "pay": "공고문 참고", "deadline": "2026-12-18", "apply": "충북교육청 위탁공고 게시판", "url": "https://www.cbe.go.kr/after/na/ntt/selectNttList.do?bbsId=1890&mi=10216"}]};
+  var jobRegion = '전체';
+  var jobSport = '전체';
+  var REGIONS = ['전체', '서울', '경기', '충북', '인천', '기타'];
+  var SPORTS = ['전체', '배드민턴', '축구', '농구', '체육·스포츠', '기타 방과후'];
+
+  function calcDday(deadline){
+    if(!deadline || deadline === '상시채용') return { text: deadline || '상시채용', urgent: false };
+    var d = new Date(deadline + 'T23:59:59');
+    var now = new Date();
+    var diff = Math.ceil((d - now) / (1000 * 60 * 60 * 24));
+    if(diff < 0) return { text: '마감', urgent: false };
+    if(diff === 0) return { text: '오늘 마감', urgent: true };
+    if(diff <= 3) return { text: 'D-' + diff + ' (' + deadline.slice(5) + ')', urgent: true };
+    return { text: deadline.slice(5) + ' 마감', urgent: false };
+  }
+
+  function renderJobFilters(){
+    var rBox = document.getElementById('jobRegionChips');
+    var sBox = document.getElementById('jobSportChips');
+    rBox.innerHTML = '';
+    sBox.innerHTML = '';
+    REGIONS.forEach(function(reg){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'fchip' + (jobRegion === reg ? ' on' : '');
+      b.textContent = reg;
+      b.addEventListener('click', function(){ jobRegion = reg; renderJobs(); });
+      rBox.appendChild(b);
+    });
+    SPORTS.forEach(function(sp){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'fchip' + (jobSport === sp ? ' on' : '');
+      b.textContent = sp;
+      b.addEventListener('click', function(){ jobSport = sp; renderJobs(); });
+      sBox.appendChild(b);
+    });
+  }
+
+  function renderJobs(){
+    renderJobFilters();
+    var listEl = document.getElementById('jobsList');
+    var updEl = document.getElementById('jobsUpdatedSub');
+    var cntEl = document.getElementById('jobsCountLbl');
+    var dBadge = document.getElementById('drawerJobCount');
+    var jobs = (jobsStore && jobsStore.jobs) ? jobsStore.jobs : [];
+    if(updEl && jobsStore.updatedAt) updEl.textContent = jobsStore.updatedAt + ' 기준';
+    if(dBadge) dBadge.textContent = jobs.length;
+
+    var filtered = jobs.filter(function(j){
+      var rOk = (jobRegion === '전체') || (j.region === jobRegion) || (jobRegion === '기타' && ['서울','경기','충북','인천'].indexOf(j.region) === -1);
+      var sOk = (jobSport === '전체') || (j.sports && j.sports.indexOf(jobSport) !== -1);
+      return rOk && sOk;
+    });
+    cntEl.textContent = '총 ' + filtered.length + '건의 공고가 있어요';
+    listEl.innerHTML = '';
+    if(!filtered.length){
+      var empty = document.createElement('div');
+      empty.className = 'card empty';
+      empty.textContent = '선택한 지역·종목에 맞는 공고가 아직 없어요. 다른 조건도 눌러보세요!';
+      listEl.appendChild(empty);
+      return;
+    }
+    filtered.forEach(function(j){
+      var card = document.createElement('div');
+      card.className = 'job-card';
+
+      var badges = document.createElement('div');
+      badges.className = 'job-badges';
+
+      var regB = document.createElement('span');
+      regB.className = 'jbadge reg';
+      regB.textContent = j.area || j.region;
+      badges.appendChild(regB);
+
+      (j.sports || []).slice(0, 3).forEach(function(sp){
+        var spB = document.createElement('span');
+        spB.className = 'jbadge';
+        spB.textContent = sp;
+        badges.appendChild(spB);
+      });
+
+      var dd = calcDday(j.deadline);
+      var dB = document.createElement('span');
+      dB.className = 'jbadge ' + (dd.urgent ? 'urgent' : 'dday');
+      dB.textContent = dd.text;
+      badges.appendChild(dB);
+
+      var org = document.createElement('div');
+      org.className = 'job-org';
+      org.textContent = j.org + ' · ' + (j.type || '채용');
+
+      var title = document.createElement('div');
+      title.className = 'job-title';
+      title.textContent = j.title;
+
+      var meta = document.createElement('div');
+      meta.className = 'job-meta';
+      meta.textContent = (j.pay || '급여 협의') + ' · ' + (j.apply || '상세 참고');
+
+      var link = document.createElement('a');
+      link.className = 'job-link';
+      link.href = j.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = '공고 자세히 보기 →';
+
+      card.appendChild(badges);
+      card.appendChild(org);
+      card.appendChild(title);
+      card.appendChild(meta);
+      card.appendChild(link);
+      listEl.appendChild(card);
+    });
+  }
+
+  if(typeof fetch === 'function' && location.protocol.indexOf('http') === 0){
+    fetch('./jobs.json?t=' + Date.now()).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+      if(d && Array.isArray(d.jobs)){
+        jobsStore = d;
+        var dBadge = document.getElementById('drawerJobCount');
+        if(dBadge) dBadge.textContent = d.jobs.length;
+        if(document.getElementById('viewJobs').classList.contains('on')) renderJobs();
+      }
+    }).catch(function(){});
+  }
+  renderJobs();
+
 })();
 </script>
 </body>
