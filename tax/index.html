@@ -1814,13 +1814,8 @@
       link.rel = 'noopener noreferrer';
       link.style.cursor = 'pointer';
       link.textContent = '공고 자세히 보기 →';
-      link.addEventListener('click', function(e){
-        e.stopPropagation();
-        if(!link.href || link.href === '#') return;
-        try {
-          window.open(link.href, '_blank', 'noopener,noreferrer');
-        } catch(err){}
-      });
+      link.setAttribute('target', '_blank');
+      link.setAttribute('rel', 'noopener noreferrer');
 
       card.appendChild(badges);
       card.appendChild(org);
