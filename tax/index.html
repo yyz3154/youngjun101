@@ -672,6 +672,9 @@
         <h2 class="card-title">강사 · 방과후 채용공고</h2>
         <span class="card-sub" id="jobsUpdatedSub">2026-12-14 기준</span>
       </div>
+      <div style="margin-top:10px">
+        <input class="inp" id="jobSearchInp" type="search" placeholder="학교명, 종목, 지역 검색 (예: 배드민턴, 초등학교)">
+      </div>
       <div class="filter-lbl">지역</div>
       <div class="chip-row" id="jobRegionChips"></div>
       <div class="filter-lbl">종목 · 분야</div>
@@ -1697,11 +1700,11 @@
   render();
 
   // Jobs Board (Region + Sport Filters)
-  var jobsStore = {"updatedAt": "2026-12-14", "jobs": [{"id": "j1", "region": "서울", "area": "서울 노원구", "sports": ["배드민턴"], "type": "방과후", "org": "상명초등학교", "title": "2027학년도 방과후 프로그램 개인위탁 공고 (배드민턴)", "pay": "시급 (부서별 상이)", "deadline": "2026-12-15", "apply": "이메일 접수 (mcoffee23@naver.com)", "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116104"}, {"id": "j2", "region": "서울", "area": "서울 동작구", "sports": ["배드민턴", "축구", "농구", "체육·스포츠"], "type": "방과후", "org": "강현중학교", "title": "2027학년도 학교스포츠클럽 강사 채용 (배드민턴·축구·농구·탁구)", "pay": "시급 · 주당 3시간 (월 5~7교시)", "deadline": "2026-12-16", "apply": "이메일 접수 (kanghyeon@sen.go.kr)", "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115948"}, {"id": "j3", "region": "서울", "area": "서울 송파구", "sports": ["배드민턴"], "type": "코치·센터", "org": "에이원민턴 잠실석촌호수점", "title": "배드민턴 레슨코치 모집 (경력무관 · 프리랜서/계약직)", "pay": "면접 후 결정", "deadline": "2026-12-29", "apply": "사람인 입사지원", "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55442783"}, {"id": "j4", "region": "서울", "area": "서울 양천구", "sports": ["배드민턴"], "type": "코치·센터", "org": "낫소아카데미목동점", "title": "배드민턴 지도자 채용 (경력 1년 이상 · 프리랜서)", "pay": "면접 후 결정", "deadline": "2027-01-04", "apply": "사람인 입사지원", "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55762786"}, {"id": "j5", "region": "서울", "area": "서울 강남구", "sports": ["배드민턴", "축구", "농구", "체육·스포츠"], "type": "코치·센터", "org": "렉슬플라이 (대치동)", "title": "체육지도강사 모집 (배드민턴·농구·탁구·축구 · 프리랜서)", "pay": "월 280~350만원 (협의)", "deadline": "상시채용", "apply": "잡코리아 즉시지원", "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50340163"}, {"id": "j6", "region": "경기", "area": "경기 수원시 영통구", "sports": ["배드민턴", "축구", "체육·스포츠"], "type": "방과후", "org": "태장초등학교", "title": "2027학년도 방과후 프로그램 강사 모집 (배드민턴·축구)", "pay": "4회 기준 28,400~164,000원", "deadline": "2026-12-17", "apply": "경기도교육청 구인정보", "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=68641"}, {"id": "j7", "region": "경기", "area": "경기 수원시 영통구", "sports": ["배드민턴", "농구"], "type": "방과후", "org": "영통초등학교", "title": "2027학년도 방과후 프로그램 강사 모집 (배드민턴·농구)", "pay": "학생 1인당 29,000원 (4회 기준)", "deadline": "2026-12-16", "apply": "이메일 접수 (jinjks2003@korea.kr)", "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=68591"}, {"id": "j8", "region": "충북", "area": "충북 청주시", "sports": ["체육·스포츠"], "type": "방과후", "org": "내수초등학교", "title": "2027학년도 맞춤형·방과후 개인위탁 강사 채용 (체육)", "pay": "공고문 참고", "deadline": "2026-12-18", "apply": "충북교육청 위탁공고 게시판", "url": "https://www.cbe.go.kr/after/na/ntt/selectNttList.do?bbsId=1890&mi=10216"}, {"id": "j9", "region": "충북", "area": "충북 충주시", "sports": ["체육·스포츠"], "type": "방과후", "org": "금가초등학교", "title": "2027학년도 개인위탁 외부강사 공고 (체육)", "pay": "공고문 참고", "deadline": "2026-12-18", "apply": "충북교육청 위탁공고 게시판", "url": "https://www.cbe.go.kr/after/na/ntt/selectNttList.do?bbsId=1890&mi=10216"}, {"id": "j10", "region": "충북", "area": "충북 청주시", "sports": ["기타 방과후"], "type": "방과후", "org": "청주교육대학교부설초", "title": "2027학년도 방과후·맞춤형 프로그램 강사 모집 (종합)", "pay": "공고문 참고", "deadline": "2026-12-18", "apply": "충북교육청 위탁공고 게시판", "url": "https://www.cbe.go.kr/after/na/ntt/selectNttList.do?bbsId=1890&mi=10216"}]};
+  var jobsStore = {"updatedAt": "2026-12-14 22:00", "jobs": [{"id": "j1", "region": "서울", "area": "서울 노원구", "sports": ["배드민턴"], "type": "방과후", "org": "상명초등학교", "title": "2027학년도 방과후 프로그램 개인위탁 공고 (배드민턴)", "pay": "시급 (부서별 상이)", "deadline": "2026-12-15", "apply": "이메일 접수 (mcoffee23@naver.com)", "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116104"}, {"id": "j2", "region": "서울", "area": "서울 동작구", "sports": ["배드민턴", "축구", "농구", "체육·스포츠"], "type": "방과후", "org": "강현중학교", "title": "2027학년도 학교스포츠클럽 강사 채용 (배드민턴·축구·농구·탁구)", "pay": "시급 · 주당 3시간 (월 5~7교시)", "deadline": "2026-12-16", "apply": "이메일 접수 (kanghyeon@sen.go.kr)", "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115948"}, {"id": "j11", "region": "서울", "area": "서울 영등포구", "sports": ["협력강사", "기타 방과후"], "type": "협력강사", "org": "서울신영초등학교", "title": "2027학년도 문화예술 협력강사 채용 (우쿠렐레·모둠북·사물놀이)", "pay": "시간강사 수당 기준", "deadline": "2026-12-21", "apply": "서울남부교육지원청 접수", "url": "https://nbedu.sen.go.kr/FUS/JO/JOL11.do"}, {"id": "j12", "region": "서울", "area": "서울 강남구", "sports": ["협력강사"], "type": "협력강사", "org": "서울언북초등학교", "title": "2026학년도 학생맞춤통합지원 기초학력 협력강사 채용 (초등)", "pay": "시급 25,000원 (주당 14시간 이내)", "deadline": "2026-12-18", "apply": "이메일 접수 (kdoongi123@gmail.com)", "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=114470"}, {"id": "j3", "region": "서울", "area": "서울 송파구", "sports": ["배드민턴"], "type": "코치·센터", "org": "에이원민턴 잠실석촌호수점", "title": "배드민턴 레슨코치 모집 (경력무관 · 프리랜서/계약직)", "pay": "면접 후 결정", "deadline": "2026-12-29", "apply": "사람인 입사지원", "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55442783"}, {"id": "j4", "region": "서울", "area": "서울 양천구", "sports": ["배드민턴"], "type": "코치·센터", "org": "낫소아카데미목동점", "title": "배드민턴 지도자 채용 (경력 1년 이상 · 프리랜서)", "pay": "면접 후 결정", "deadline": "2027-01-04", "apply": "사람인 입사지원", "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55762786"}, {"id": "j5", "region": "서울", "area": "서울 강남구", "sports": ["배드민턴", "축구", "농구", "체육·스포츠"], "type": "코치·센터", "org": "렉슬플라이 (대치동)", "title": "체육지도강사 모집 (배드민턴·농구·탁구·축구 · 프리랜서)", "pay": "월 280~350만원 (협의)", "deadline": "상시채용", "apply": "잡코리아 즉시지원", "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50340163"}, {"id": "j6", "region": "경기", "area": "경기 수원시 영통구", "sports": ["배드민턴", "축구", "체육·스포츠"], "type": "방과후", "org": "태장초등학교", "title": "2027학년도 방과후 프로그램 강사 모집 (배드민턴·축구)", "pay": "4회 기준 28,400~164,000원", "deadline": "2026-12-17", "apply": "경기도교육청 구인정보", "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=68641"}, {"id": "j7", "region": "경기", "area": "경기 수원시 영통구", "sports": ["배드민턴", "농구"], "type": "방과후", "org": "영통초등학교", "title": "2027학년도 방과후 프로그램 강사 모집 (배드민턴·농구)", "pay": "학생 1인당 29,000원 (4회 기준)", "deadline": "2026-12-16", "apply": "이메일 접수 (jinjks2003@korea.kr)", "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=68591"}, {"id": "j13", "region": "경기", "area": "경기 시흥시", "sports": ["협력강사", "체육·스포츠"], "type": "협력강사", "org": "배곧누리초등학교", "title": "2026학년도 특수교육 협력강사 채용 (체육·신체활동 중심)", "pay": "시급 22,000~26,000원 (주 20시간)", "deadline": "2026-12-22", "apply": "이메일 접수 (matoda090@korea.kr)", "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=66230"}, {"id": "j14", "region": "충북", "area": "충북 음성군", "sports": ["협력강사"], "type": "협력강사", "org": "동성초등학교", "title": "2026학년도 특수교육 협력강사 채용 (전공무관 지원가능)", "pay": "시간당 수당 지급", "deadline": "2026-12-21", "apply": "충북교육청 인력풀시스템", "url": "https://after.cbe.go.kr/mpool/na/ntt/selectNttInfo.do?mi=12127&nttSn=1584272"}, {"id": "j8", "region": "충북", "area": "충북 청주시", "sports": ["체육·스포츠"], "type": "방과후", "org": "내수초등학교", "title": "2027학년도 맞춤형·방과후 개인위탁 강사 채용 (체육)", "pay": "공고문 참고", "deadline": "2026-12-18", "apply": "충북교육청 위탁공고 게시판", "url": "https://www.cbe.go.kr/after/na/ntt/selectNttList.do?bbsId=1890&mi=10216"}, {"id": "j9", "region": "충북", "area": "충북 충주시", "sports": ["체육·스포츠"], "type": "방과후", "org": "금가초등학교", "title": "2027학년도 개인위탁 외부강사 공고 (체육)", "pay": "공고문 참고", "deadline": "2026-12-18", "apply": "충북교육청 위탁공고 게시판", "url": "https://www.cbe.go.kr/after/na/ntt/selectNttList.do?bbsId=1890&mi=10216"}, {"id": "j10", "region": "충북", "area": "충북 청주시", "sports": ["기타 방과후"], "type": "방과후", "org": "청주교육대학교부설초", "title": "2027학년도 방과후·맞춤형 프로그램 강사 모집 (종합)", "pay": "공고문 참고", "deadline": "2026-12-18", "apply": "충북교육청 위탁공고 게시판", "url": "https://www.cbe.go.kr/after/na/ntt/selectNttList.do?bbsId=1890&mi=10216"}]};
   var jobRegion = '전체';
   var jobSport = '전체';
   var REGIONS = ['전체', '서울', '경기', '충북', '인천', '기타'];
-  var SPORTS = ['전체', '배드민턴', '축구', '농구', '체육·스포츠', '기타 방과후'];
+  var SPORTS = ['전체', '배드민턴', '축구', '농구', '체육·스포츠', '협력강사', '기타 방과후'];
 
   function calcDday(deadline){
     if(!deadline || deadline === '상시채용') return { text: deadline || '상시채용', urgent: false };
@@ -1747,10 +1750,16 @@
     if(updEl && jobsStore.updatedAt) updEl.textContent = jobsStore.updatedAt + ' 기준';
     if(dBadge) dBadge.textContent = jobs.length;
 
+    var q = (document.getElementById('jobSearchInp') ? document.getElementById('jobSearchInp').value.trim().toLowerCase() : '');
     var filtered = jobs.filter(function(j){
       var rOk = (jobRegion === '전체') || (j.region === jobRegion) || (jobRegion === '기타' && ['서울','경기','충북','인천'].indexOf(j.region) === -1);
-      var sOk = (jobSport === '전체') || (j.sports && j.sports.indexOf(jobSport) !== -1);
-      return rOk && sOk;
+      var sOk = (jobSport === '전체') || (j.sports && j.sports.indexOf(jobSport) !== -1) || (jobSport === '협력강사' && (j.type === '협력강사' || (j.sports && j.sports.indexOf('협력강사') !== -1)));
+      var qOk = true;
+      if(q){
+        var haystack = ((j.title || '') + ' ' + (j.org || '') + ' ' + (j.area || '') + ' ' + (j.sports ? j.sports.join(' ') : '') + ' ' + (j.type || '')).toLowerCase();
+        qOk = haystack.indexOf(q) !== -1;
+      }
+      return rOk && sOk && qOk;
     });
     cntEl.textContent = '총 ' + filtered.length + '건의 공고가 있어요';
     listEl.innerHTML = '';
@@ -1803,7 +1812,15 @@
       link.href = j.url;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
+      link.style.cursor = 'pointer';
       link.textContent = '공고 자세히 보기 →';
+      link.addEventListener('click', function(e){
+        e.stopPropagation();
+        if(!link.href || link.href === '#') return;
+        try {
+          window.open(link.href, '_blank', 'noopener,noreferrer');
+        } catch(err){}
+      });
 
       card.appendChild(badges);
       card.appendChild(org);
@@ -1823,6 +1840,10 @@
         if(document.getElementById('viewJobs').classList.contains('on')) renderJobs();
       }
     }).catch(function(){});
+  }
+  var sinp = document.getElementById('jobSearchInp');
+  if(sinp){
+    sinp.addEventListener('input', function(){ renderJobs(); });
   }
   renderJobs();
 
