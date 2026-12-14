@@ -219,29 +219,13 @@
   }
 
   .quick{display:flex;gap:6px;flex-wrap:wrap}
-  .qchip{
-    display:inline-flex;align-items:center;background:var(--card-2);border:1px solid var(--line);
-    border-radius:999px;padding:2px 4px 2px 10px;gap:2px;transition:all .12s;
-  }
-  .qchip.sel{background:var(--blue-soft);border-color:var(--blue)}
-  .qchip-btn{
-    border:0;background:transparent;font-family:inherit;font-size:12px;font-weight:700;
-    color:var(--sub);cursor:pointer;padding:4px 0;
-  }
-  .qchip.sel .qchip-btn{color:var(--blue)}
-  .qchip-del{
-    border:0;background:transparent;color:var(--muted);cursor:pointer;
-    font-size:11px;padding:4px 6px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  }
-  .qchip-del:active{color:var(--danger)}
-
   .qbtn{
     font-family:inherit;font-size:12px;font-weight:700;
     background:var(--card-2);border:1px solid var(--line);border-radius:999px;
     color:var(--sub);padding:7px 12px;cursor:pointer;
   }
   .qbtn.sel{background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}
-  .qbtn.del-btn{color:var(--danger);border-color:rgba(240,68,82,0.3)}
+  .qbtn.del-btn{color:var(--danger);border-color:rgba(240,68,82,0.3);background:transparent}
 
   .submit{
     width:100%;border:0;border-radius:16px;padding:16px;
@@ -446,7 +430,7 @@
           <input class="inp" id="afActualNet" type="number" inputmode="numeric" placeholder="실제 입금액으로 공제율 자동계산" style="flex:1;min-width:160px;font-size:13px;padding:10px 12px">
           <button class="qbtn" id="afCalcRateBtn">공제율 맞추기</button>
           <button class="qbtn sel" id="afSaveSchoolBtn">이 학교 저장</button>
-          <button class="qbtn del-btn" id="afDelSchoolBtn" style="display:none">학교 삭제</button>
+          <button class="qbtn del-btn" id="afDelSchoolBtn" style="display:none">이 학교 삭제</button>
         </div>
 
         <button class="submit" id="saveAfter" style="margin-top:14px">방과후 수입 기록하기</button>
@@ -564,10 +548,7 @@
   <div class="modal">
     <div class="modal-head">
       <strong id="qsTitle">상월초 빠른 정산</strong>
-      <div style="display:flex;align-items:center;gap:8px">
-        <button id="qsDelBtn" style="border:0;background:transparent;color:var(--danger);font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;padding:4px">학교 삭제</button>
-        <button class="del" id="qsClose" aria-label="닫기">✕</button>
-      </div>
+      <button class="del" id="qsClose" aria-label="닫기">✕</button>
     </div>
     <div class="live-box">
       <div>
@@ -599,6 +580,7 @@
       <input class="inp" id="qsMonth" type="month">
     </div>
     <button class="submit" id="qsSave">이대로 기록하기</button>
+    <button id="qsDelBtn" style="border:0;background:transparent;color:var(--danger);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:6px;text-align:center">이 학교 목록에서 삭제</button>
   </div>
 </div>
 
@@ -786,7 +768,9 @@
     document.getElementById('afStudents').value = s.students || 15;
     document.getElementById('afDays').value = s.days || 4;
     document.getElementById('afActualNet').value = '';
-    document.getElementById('afDelSchoolBtn').style.display = 'inline-block';
+    var delBtn = document.getElementById('afDelSchoolBtn');
+    delBtn.style.display = 'inline-block';
+    delBtn.textContent = s.name + ' 삭제';
     setAfMode(s.mode || 'student');
     renderSchoolChips();
   }
@@ -794,26 +778,11 @@
     var box = document.getElementById('schoolChips');
     box.innerHTML = '';
     loadSchools().forEach(function(s){
-      var chip = document.createElement('div');
-      chip.className = 'qchip' + (activeSchool === s.name ? ' sel' : '');
-
-      var nameBtn = document.createElement('button');
-      nameBtn.className = 'qchip-btn';
-      nameBtn.textContent = s.name + ' (' + s.rate + '%)';
-      nameBtn.addEventListener('click', function(){ selectSchool(s); });
-
-      var delBtn = document.createElement('button');
-      delBtn.className = 'qchip-del';
-      delBtn.textContent = '✕';
-      delBtn.setAttribute('aria-label', s.name + ' 삭제');
-      delBtn.addEventListener('click', function(e){
-        e.stopPropagation();
-        deleteSchool(s.name);
-      });
-
-      chip.appendChild(nameBtn);
-      chip.appendChild(delBtn);
-      box.appendChild(chip);
+      var b = document.createElement('button');
+      b.className = 'qbtn' + (activeSchool === s.name ? ' sel' : '');
+      b.textContent = s.name + ' (' + s.rate + '%)';
+      b.addEventListener('click', function(){ selectSchool(s); });
+      box.appendChild(b);
     });
     var addB = document.createElement('button');
     addB.className = 'qbtn' + (activeSchool === '' ? ' sel' : '');
