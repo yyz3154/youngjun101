@@ -1263,8 +1263,11 @@
     var gross = 0, tax = 0, net = 0, exp = 0, pendingNet = 0;
     items.forEach(function(x){
       if(x.kind === 'inc'){
-        gross += x.gross; tax += x.tax; net += x.net;
-        if(x.paid === false) pendingNet += x.net;
+        if(x.paid === false){
+          pendingNet += x.net;
+        } else {
+          gross += x.gross; tax += x.tax; net += x.net;
+        }
       } else { exp += x.gross; }
     });
 
