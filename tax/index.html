@@ -345,8 +345,11 @@
 
     <section class="card">
       <div class="card-head">
-        <h2 class="card-title">최근 정산 내역</h2>
-        <button class="qbtn" id="goInputBtn">+ 직접 입력</button>
+        <h2 class="card-title"><span id="homeListTitleMonth">11월</span> 정산 내역</h2>
+        <div style="display:flex;align-items:center;gap:6px">
+          <span class="card-sub" id="homeListCount">0건</span>
+          <button class="qbtn" id="goInputBtn">+ 직접 입력</button>
+        </div>
       </div>
       <div class="list" id="homeList"></div>
     </section>
@@ -1137,9 +1140,13 @@
 
     renderDonut(sources, net);
 
+    // Lists (Home full list for selected month + Report full list)
     var homeListEl = document.getElementById('homeList');
     var listEl = document.getElementById('list');
     homeListEl.innerHTML = ''; listEl.innerHTML = '';
+    document.getElementById('homeListTitleMonth').textContent = parseInt(parts[1], 10) + '월';
+    document.getElementById('homeListCount').textContent = items.length + '건';
+
     if(items.length === 0){
       var e1 = document.createElement('div');
       e1.className = 'empty';
@@ -1150,8 +1157,10 @@
       e2.textContent = '이번 달 기록이 없어요.';
       listEl.appendChild(e2);
     } else {
-      items.slice(0, 4).forEach(function(item){ homeListEl.appendChild(makeItemRow(item)); });
-      items.forEach(function(item){ listEl.appendChild(makeItemRow(item)); });
+      items.forEach(function(item){
+        homeListEl.appendChild(makeItemRow(item));
+        listEl.appendChild(makeItemRow(item));
+      });
     }
 
     // 6-Month Chart
