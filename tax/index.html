@@ -1816,18 +1816,6 @@
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       link.textContent = '공고 자세히 보기 →';
-      (function(targetUrl){
-        link.addEventListener('click', function(ev){
-          // Let default <a href target="_blank"> work, but if in in-app webview where popup is blocked, open location or alert
-          try {
-            if(!window.open(targetUrl, '_blank')){
-              location.href = targetUrl;
-            }
-          } catch(e) {
-            location.href = targetUrl;
-          }
-        });
-      })(j.url);
 
       card.appendChild(badges);
       card.appendChild(org);
