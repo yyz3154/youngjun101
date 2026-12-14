@@ -2,6 +2,9 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
+<meta property="og:title" content="방과후 · 프리랜서 세금 트래커">
+<meta property="og:description" content="3.3% / 2.2% 실수령액 계산 & 학교별 방과후 정산 기록장">
+<meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>프리랜서 · 방과후 세금 트래커 (테스트)</title>
 <style>
@@ -313,11 +316,11 @@
         <div class="grid2" style="margin-top:8px">
           <div class="field">
             <label for="afUnit" id="afUnitLbl">1인 월 단가 (4회 기준)</label>
-            <input class="inp mono" id="afUnit" type="number" inputmode="numeric" value="30432">
+            <input class="inp mono" id="afUnit" type="number" inputmode="numeric" value="30000">
           </div>
           <div class="field">
             <label for="afRateInp">이 학교 공제율 (%)</label>
-            <input class="inp mono" id="afRateInp" type="number" inputmode="decimal" step="0.01" value="4.15">
+            <input class="inp mono" id="afRateInp" type="number" inputmode="decimal" step="0.01" value="3.63">
           </div>
         </div>
 
@@ -329,11 +332,11 @@
 
         <div class="preview" style="margin-top:10px">
           <div class="left">
-            <span id="afPrevLabel">방과후 실수령액 (4.15% 공제)</span>
-            <b id="afPrevNet">437,540원</b>
+            <span id="afPrevLabel">방과후 실수령액 (3.63% 공제)</span>
+            <b id="afPrevNet">433,660원</b>
           </div>
           <div class="right" id="afPrevSub">
-            세전 456,480원<br>공제 18,940원
+            세전 450,000원<br>공제 16,340원
           </div>
         </div>
 
