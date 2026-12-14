@@ -841,6 +841,7 @@
     deleteSchool(name);
     document.getElementById('qsModal').classList.remove('open');
   });
+  document.getElementById('afSaveSchoolBtn').addEventListener('click', function(){
     var name = document.getElementById('afSchool').value.trim();
     var unit = Math.max(0, parseFloat(document.getElementById('afUnit').value || '0'));
     var rate = Math.max(0, parseFloat(document.getElementById('afRateInp').value || '0'));
