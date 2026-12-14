@@ -373,7 +373,10 @@
     <section class="card">
       <div class="card-head">
         <h2 class="card-title">내 학교 빠른 정산</h2>
-        <span class="card-sub">터치해서 인원만 조절하세요</span>
+        <div style="display:flex;align-items:center;gap:6px">
+          <span class="card-sub">터치해서 인원만 조절</span>
+          <button class="qbtn" id="clearSamplesBtn" style="display:none;padding:4px 9px;font-size:11.5px">샘플 비우기</button>
+        </div>
       </div>
       <div class="school-scroll" id="quickSchools"></div>
     </section>
@@ -1027,7 +1030,11 @@
   function renderQuickSchools(){
     var box = document.getElementById('quickSchools');
     box.innerHTML = '';
-    loadSchools().forEach(function(s){
+    var schools = loadSchools();
+    var hasSample = schools.some(function(s){ return (s.name || '').indexOf('샘플') === 0; });
+    var clrBtn = document.getElementById('clearSamplesBtn');
+    if(clrBtn) clrBtn.style.display = hasSample ? 'inline-block' : 'none';
+    schools.forEach(function(s){
       var card = document.createElement('div');
       card.className = 'scard';
       var top = document.createElement('div');
@@ -1433,8 +1440,7 @@
 
     if(items.length === 0){
       var e1 = document.createElement('div');
-      e1.className = 'empty';
-      e1.textContent = '위 학교 카드를 누르면 5초 만에 정산돼요!';
+      e1.innerHTML = '<div style="text-align:left;background:var(--card-2);border-radius:14px;padding:14px 16px;font-size:13px;line-height:1.65;color:var(--text)"><div style="font-weight:800;margin-bottom:4px">처음 오셨나요? 1분 시작 가이드</div><div style="color:var(--muted)">1. 위 <b>+ 내 학교 추가</b>로 내 학교·단가를 등록하세요.<br>2. 다음부턴 카드만 눌러 인원수 조절로 5초 정산!<br>3. 개인 레슨이나 세금 0% 수입은 <b>+ 직접 입력</b>을 누르세요.</div></div>';
       homeListEl.appendChild(e1);
     } else {
       items.forEach(function(item){ homeListEl.appendChild(makeItemRow(item)); });
@@ -1501,6 +1507,13 @@
     bLink.download = 'freetax-backup-' + todayStr + '.json';
   }
 
+  document.getElementById('clearSamplesBtn').addEventListener('click', function(){
+    var filtered = loadSchools().filter(function(s){ return (s.name || '').indexOf('샘플') !== 0; });
+    saveList(KEY_SCHOOLS, filtered);
+    renderQuickSchools();
+    renderSchoolChips();
+    toast('샘플 학교를 비웠어요! + 내 학교 추가를 눌러보세요');
+  });
   document.getElementById('repModeMonth').addEventListener('click', function(){
     reportScope = 'month';
     document.getElementById('repModeMonth').classList.add('on');
