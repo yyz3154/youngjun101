@@ -178,16 +178,17 @@
     font-size:12px;color:var(--muted);font-weight:500;
     display:flex;align-items:center;gap:6px;flex-wrap:wrap;
   }
-  .pay-badge{
-    border:1px solid transparent;font-family:inherit;font-size:11px;font-weight:800;
-    padding:3px 9px;border-radius:999px;cursor:pointer;flex-shrink:0;
-    background:var(--teal-soft);color:var(--teal);display:inline-flex;align-items:center;gap:3px;
-    transition:transform .1s;
+  .pay-seg{
+    display:inline-flex;background:var(--card-2);padding:2px;border-radius:999px;gap:2px;
   }
-  .pay-badge:active{transform:scale(0.95)}
-  .pay-badge.wait{
-    background:var(--amber-soft);color:var(--amber);border-color:rgba(245,158,11,0.3);
+  .pay-btn{
+    border:0;font-family:inherit;font-size:11px;font-weight:700;
+    padding:3px 8px;border-radius:999px;cursor:pointer;white-space:nowrap;
+    background:transparent;color:var(--muted);transition:all .15s;
   }
+  .pay-btn:active{transform:scale(0.95)}
+  .pay-btn.on-paid{background:var(--teal-soft);color:var(--teal)}
+  .pay-btn.on-wait{background:var(--amber-soft);color:var(--amber)}
   .item-amt{text-align:right}
   .item-amt strong{display:block;font-size:15px;font-weight:800;color:var(--text)}
   .item-amt small{font-size:11.5px;color:var(--muted);font-weight:500}
@@ -1158,20 +1159,42 @@
     sub.appendChild(subTxt);
     if(item.kind === 'inc'){
       var isPaid = item.paid !== false;
-      var pb = document.createElement('button');
-      pb.className = 'pay-badge' + (isPaid ? '' : ' wait');
-      pb.textContent = isPaid ? '입금완료' : '입금대기';
-      pb.addEventListener('click', function(){
+      var seg = document.createElement('span');
+      seg.className = 'pay-seg';
+
+      var bPaid = document.createElement('button');
+      bPaid.className = 'pay-btn' + (isPaid ? ' on-paid' : '');
+      bPaid.textContent = '입금완료';
+      bPaid.addEventListener('click', function(){
+        if(isPaid) return;
         var arr = loadList(KEY);
         var idx = arr.findIndex(function(x){ return x.id === item.id; });
         if(idx >= 0){
-          arr[idx].paid = !(arr[idx].paid !== false);
+          arr[idx].paid = true;
           saveList(KEY, arr);
           render();
-          toast(arr[idx].paid ? '입금완료로 바꿨어요' : '입금대기로 표시했어요');
+          toast('입금완료로 바꿨어요');
         }
       });
-      sub.appendChild(pb);
+
+      var bWait = document.createElement('button');
+      bWait.className = 'pay-btn' + (!isPaid ? ' on-wait' : '');
+      bWait.textContent = '입금대기';
+      bWait.addEventListener('click', function(){
+        if(!isPaid) return;
+        var arr = loadList(KEY);
+        var idx = arr.findIndex(function(x){ return x.id === item.id; });
+        if(idx >= 0){
+          arr[idx].paid = false;
+          saveList(KEY, arr);
+          render();
+          toast('입금대기로 표시했어요');
+        }
+      });
+
+      seg.appendChild(bPaid);
+      seg.appendChild(bWait);
+      sub.appendChild(seg);
     }
     main.appendChild(title); main.appendChild(sub);
     leftWrap.appendChild(ico); leftWrap.appendChild(main);
