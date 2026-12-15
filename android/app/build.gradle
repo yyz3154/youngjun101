@@ -1,0 +1,89 @@
+plugins {
+    id 'com.android.application'
+}
+
+// 업로드 키스토어는 CI 시크릿(환경변수)에서만 읽는다. 저장소에는 절대 커밋하지 않는다.
+def keystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
+def hasUploadKey = keystorePath != null && !keystorePath.trim().isEmpty() && new File(keystorePath).isFile()
+
+android {
+    namespace 'io.github.yyz3154.freejobs'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'io.github.yyz3154.freejobs'
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+        resourceConfigurations += ['ko', 'en']
+    }
+
+    signingConfigs {
+        if (hasUploadKey) {
+            release {
+                storeFile new File(keystorePath)
+                storeType 'PKCS12'
+                storePassword System.getenv("ANDROID_KEYSTORE_PASS")
+                keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                keyPassword System.getenv("ANDROID_KEY_PASS")
+                enableV1Signing true
+                enableV2Signing true
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            if (hasUploadKey) {
+                signingConfig signingConfigs.release
+            }
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.11.0'
+}
+
+// 웹 앱(tax/)을 그대로 번들링한다. 저장소에 사본을 두지 않아 화면이 바뀌어도 항상 최신이 들어간다.
+def webSourceDir = rootProject.getProjectDir().toPath().getParent().resolve('tax').toFile()
+
+tasks.register('syncWebAssets', Copy) {
+    doFirst {
+        def required = ['index.html', 'jobs.json', 'privacy.html']
+        def missing = required.findAll { !new File(webSourceDir, it).isFile() }
+        if (missing) {
+            throw new GradleException("웹 앱 자산이 없습니다: ${webSourceDir} -> ${missing}")
+        }
+    }
+    from(webSourceDir) {
+        include 'index.html'
+        include 'jobs.json'
+        include 'privacy.html'
+    }
+    into layout.projectDirectory.dir('src/main/assets')
+}
+
+tasks.configureEach { task ->
+    if (task.name == 'preBuild') {
+        task.dependsOn 'syncWebAssets'
+    }
+}

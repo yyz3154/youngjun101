@@ -1,0 +1,13 @@
+# Android 빌드 산출물
+android/build/
+android/app/build/
+android/.gradle/
+android/local.properties
+android/app/src/main/assets/index.html
+android/app/src/main/assets/jobs.json
+android/app/src/main/assets/privacy.html
+
+# 키스토어·비밀값은 절대 커밋하지 않는다
+*.jks
+*.keystore
+keystore_info.txt

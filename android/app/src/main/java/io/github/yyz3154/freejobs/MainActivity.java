@@ -1,0 +1,463 @@
+package io.github.yyz3154.freejobs;
+
+import android.Manifest;
+import android.annotation.SuppressLint;
+import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.ContentValues;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.graphics.Color;
+import android.graphics.Insets;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Environment;
+import android.provider.MediaStore;
+import android.util.Base64;
+import android.util.Log;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.view.WindowManager;
+import android.webkit.GeolocationPermissions;
+import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
+import android.widget.Toast;
+
+import androidx.webkit.WebViewAssetLoader;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+
+/**
+ * 프리잡스(tax/index.html)를 WebView로 감싼 앱.
+ * - 화면은 https://appassets.androidplatform.net/assets/ 로 제공해 fetch/localStorage/geolocation이 정상 동작한다.
+ * - 거리순 정렬을 위한 위치 권한, CSV/백업 파일 저장, 백업 파일 선택을 처리한다.
+ */
+public class MainActivity extends Activity {
+
+    private static final String TAG = "FreeJobs";
+    private static final String START_URL = "https://appassets.androidplatform.net/assets/index.html";
+    private static final int REQ_LOCATION = 4101;
+    private static final int REQ_PICK_FILE = 4102;
+    private static final int BG_COLOR = 0xFFF2F4F6;
+
+    private static final String[] LOCATION_PERMISSIONS = {
+            Manifest.permission.ACCESS_FINE_LOCATION,
+            Manifest.permission.ACCESS_COARSE_LOCATION
+    };
+
+    /** WebView 안의 'CSV 내보내기 / 백업 파일 저장'은 blob: 링크라서 다운로드가 되지 않는다. 클릭을 가로채 네이티브로 저장한다. */
+    private static final String DOWNLOAD_SHIM =
+            "(function(){"
+            + "if(window.__fjDownloadShim) return; window.__fjDownloadShim = 1;"
+            + "function handle(a){"
+            + "  var href = a.getAttribute('href') || '';"
+            + "  if(href.indexOf('blob:') !== 0) return false;"
+            + "  var name = a.getAttribute('download') || '프리잡스.txt';"
+            + "  fetch(href).then(function(r){ return r.blob(); }).then(function(b){"
+            + "    var fr = new FileReader();"
+            + "    fr.onload = function(){"
+            + "      try { FreeJobsAndroid.saveFile(name, b.type || 'application/octet-stream', String(fr.result)); } catch(e){}"
+            + "    };"
+            + "    fr.readAsDataURL(b);"
+            + "  }).catch(function(){});"
+            + "  return true;"
+            + "}"
+            + "document.addEventListener('click', function(e){"
+            + "  var t = e.target;"
+            + "  var a = t && t.closest ? t.closest('a[download]') : null;"
+            + "  if(!a) return;"
+            + "  if(handle(a)){ e.preventDefault(); e.stopPropagation(); }"
+            + "}, true);"
+            + "})();";
+
+    private FrameLayout root;
+    private WebView webView;
+    private WebViewAssetLoader assetLoader;
+    private ValueCallback<Uri[]> pendingFileCallback;
+    private GeolocationPermissions.Callback pendingGeoCallback;
+    private String pendingGeoOrigin;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        root = new FrameLayout(this);
+        root.setBackgroundColor(BG_COLOR);
+        root.setLayoutParams(new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
+        webView = new WebView(this);
+        webView.setBackgroundColor(BG_COLOR);
+        root.addView(webView, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
+        setContentView(root);
+
+        setupWindow();
+        setupWebView();
+
+        if (savedInstanceState != null && webView.restoreState(savedInstanceState) != null) {
+            // 이전 상태 복원됨
+        } else {
+            webView.loadUrl(START_URL);
+        }
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if (webView != null) {
+            webView.saveState(outState);
+        }
+    }
+
+    /** 상태바·내비게이션바 뒤까지 화면을 쓰고(Android 15 edge-to-edge), 시스템 바 높이만큼 안쪽 여백을 준다. */
+    private void setupWindow() {
+        Window window = getWindow();
+        window.setStatusBarColor(Color.TRANSPARENT);
+        window.setNavigationBarColor(Color.TRANSPARENT);
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            window.setDecorFitsSystemWindows(false);
+            WindowInsetsController controller = window.getInsetsController();
+            if (controller != null) {
+                int mask = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                        | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                controller.setSystemBarsAppearance(mask, mask);
+            }
+            root.setOnApplyWindowInsetsListener((v, insets) -> {
+                Insets bars = insets.getInsets(
+                        WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                Insets ime = insets.getInsets(WindowInsets.Type.ime());
+                v.setPadding(bars.left, bars.top, bars.right, Math.max(bars.bottom, ime.bottom));
+                return insets;
+            });
+        } else {
+            window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+            int flags = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+            }
+            window.getDecorView().setSystemUiVisibility(flags);
+        }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            WindowManager.LayoutParams params = window.getAttributes();
+            params.layoutInDisplayCutoutMode =
+                    WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            window.setAttributes(params);
+        }
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    private void setupWebView() {
+        assetLoader = new WebViewAssetLoader.Builder()
+                .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
+                .build();
+
+        WebSettings settings = webView.getSettings();
+        settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true);
+        settings.setDatabaseEnabled(true);
+        settings.setGeolocationEnabled(true);
+        settings.setAllowFileAccess(false);
+        settings.setAllowContentAccess(false);
+        settings.setSupportZoom(false);
+        settings.setBuiltInZoomControls(false);
+        settings.setDisplayZoomControls(false);
+        settings.setTextZoom(100);
+        settings.setJavaScriptCanOpenWindowsAutomatically(false);
+        settings.setMediaPlaybackRequiresUserGesture(true);
+        settings.setCacheMode(WebSettings.LOAD_DEFAULT);
+        settings.setUserAgentString(settings.getUserAgentString() + " FreeJobs/" + BuildConfig.VERSION_NAME);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            settings.setSafeBrowsingEnabled(true);
+        }
+
+        webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        webView.addJavascriptInterface(new AndroidBridge(), "FreeJobsAndroid");
+        webView.setWebViewClient(new AppWebViewClient());
+        webView.setWebChromeClient(new AppChromeClient());
+        webView.setDownloadListener((url, userAgent, contentDisposition, mimetype, contentLength) -> {
+            if (url != null && (url.startsWith("http://") || url.startsWith("https://"))) {
+                openExternally(Uri.parse(url));
+            }
+        });
+    }
+
+    private class AppWebViewClient extends WebViewClient {
+
+        @Override
+        public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+            WebResourceResponse local = assetLoader.shouldInterceptRequest(request.getUrl());
+            if (local != null) {
+                return local;
+            }
+            return super.shouldInterceptRequest(view, request);
+        }
+
+        @Override
+        public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+            Uri url = request.getUrl();
+            if (url == null) {
+                return true;
+            }
+            if ("appassets.androidplatform.net".equals(url.getHost())) {
+                return false;
+            }
+            String scheme = url.getScheme() == null ? "" : url.getScheme().toLowerCase();
+            if ("http".equals(scheme) || "https".equals(scheme)
+                    || "mailto".equals(scheme) || "tel".equals(scheme) || "sms".equals(scheme)) {
+                openExternally(url);
+            }
+            return true;
+        }
+
+        @Override
+        public void onPageFinished(WebView view, String url) {
+            super.onPageFinished(view, url);
+            view.evaluateJavascript(DOWNLOAD_SHIM, null);
+        }
+    }
+
+    private class AppChromeClient extends WebChromeClient {
+
+        @Override
+        public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback callback) {
+            if (hasLocationPermission()) {
+                callback.invoke(origin, true, false);
+                return;
+            }
+            pendingGeoCallback = callback;
+            pendingGeoOrigin = origin;
+            requestPermissions(LOCATION_PERMISSIONS, REQ_LOCATION);
+        }
+
+        @Override
+        public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> filePathCallback,
+                                         FileChooserParams params) {
+            if (pendingFileCallback != null) {
+                pendingFileCallback.onReceiveValue(null);
+                pendingFileCallback = null;
+            }
+            pendingFileCallback = filePathCallback;
+            Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+            intent.addCategory(Intent.CATEGORY_OPENABLE);
+            intent.setType(pickMimeType(params == null ? null : params.getAcceptTypes()));
+            try {
+                startActivityForResult(Intent.createChooser(intent, "백업 파일 선택"), REQ_PICK_FILE);
+            } catch (ActivityNotFoundException e) {
+                pendingFileCallback = null;
+                filePathCallback.onReceiveValue(null);
+                return false;
+            }
+            return true;
+        }
+    }
+
+    private boolean hasLocationPermission() {
+        return checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+                || checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == REQ_LOCATION && pendingGeoCallback != null) {
+            boolean granted = hasLocationPermission();
+            pendingGeoCallback.invoke(pendingGeoOrigin, granted, false);
+            pendingGeoCallback = null;
+            pendingGeoOrigin = null;
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (requestCode == REQ_PICK_FILE) {
+            if (pendingFileCallback == null) {
+                return;
+            }
+            Uri[] result = null;
+            if (resultCode == RESULT_OK && data != null && data.getData() != null) {
+                result = new Uri[]{data.getData()};
+            }
+            pendingFileCallback.onReceiveValue(result);
+            pendingFileCallback = null;
+            return;
+        }
+        super.onActivityResult(requestCode, resultCode, data);
+    }
+
+    private static String pickMimeType(String[] acceptTypes) {
+        if (acceptTypes != null) {
+            for (String raw : acceptTypes) {
+                if (raw == null) {
+                    continue;
+                }
+                for (String part : raw.split(",")) {
+                    String candidate = part.trim();
+                    if (candidate.contains("/")) {
+                        return candidate;
+                    }
+                }
+            }
+        }
+        return "*/*";
+    }
+
+    private void openExternally(Uri uri) {
+        try {
+            Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(intent);
+        } catch (ActivityNotFoundException e) {
+            toastLater("이 링크를 열 수 있는 앱이 없어요");
+        }
+    }
+
+    private void toastLater(final String message) {
+        runOnUiThread(() -> Toast.makeText(MainActivity.this, message, Toast.LENGTH_SHORT).show());
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (webView != null && webView.canGoBack()) {
+            webView.goBack();
+            return;
+        }
+        super.onBackPressed();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (webView != null) {
+            webView.setWebChromeClient(null);
+            webView.setWebViewClient(null);
+            webView.destroy();
+            webView = null;
+        }
+        super.onDestroy();
+    }
+
+    /** JS에서 넘어온 파일(CSV·백업 JSON)을 다운로드 폴더에 저장한다. */
+    public class AndroidBridge {
+
+        @JavascriptInterface
+        public void saveFile(String fileName, String mimeType, String dataUrl) {
+            if (dataUrl == null) {
+                toastLater("파일을 저장하지 못했어요");
+                return;
+            }
+            int comma = dataUrl.indexOf(',');
+            if (comma < 0) {
+                toastLater("파일을 저장하지 못했어요");
+                return;
+            }
+            String head = dataUrl.substring(0, comma);
+            String body = dataUrl.substring(comma + 1);
+            byte[] bytes;
+            try {
+                bytes = head.contains(";base64")
+                        ? Base64.decode(body, Base64.DEFAULT)
+                        : body.getBytes(StandardCharsets.UTF_8);
+            } catch (Exception e) {
+                Log.e(TAG, "decode", e);
+                toastLater("파일을 저장하지 못했어요");
+                return;
+            }
+
+            String name = sanitizeFileName(fileName);
+            String mime = (mimeType == null || mimeType.trim().isEmpty()) ? guessMime(name) : mimeType;
+            try {
+                String where = writeToDownloads(name, mime, bytes);
+                toastLater(where + "에 저장했어요");
+            } catch (Exception e) {
+                Log.e(TAG, "saveFile", e);
+                toastLater("파일을 저장하지 못했어요");
+            }
+        }
+    }
+
+    private static String sanitizeFileName(String raw) {
+        String name = (raw == null) ? "" : raw.trim();
+        name = name.replaceAll("[\\\\/:*?\"<>|\\r\\n\\t]", "_");
+        if (name.isEmpty()) {
+            name = "프리잡스.txt";
+        }
+        if (!name.contains(".")) {
+            name = name + ".txt";
+        }
+        if (name.length() > 120) {
+            int dot = name.lastIndexOf('.');
+            String ext = dot > 0 ? name.substring(dot) : "";
+            name = name.substring(0, Math.max(1, 120 - ext.length())) + ext;
+        }
+        return name;
+    }
+
+    private static String guessMime(String name) {
+        String lower = name.toLowerCase();
+        if (lower.endsWith(".csv")) {
+            return "text/csv";
+        }
+        if (lower.endsWith(".json")) {
+            return "application/json";
+        }
+        if (lower.endsWith(".txt")) {
+            return "text/plain";
+        }
+        return "application/octet-stream";
+    }
+
+    private String writeToDownloads(String name, String mime, byte[] bytes) throws IOException {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            ContentValues values = new ContentValues();
+            values.put(MediaStore.MediaColumns.DISPLAY_NAME, name);
+            values.put(MediaStore.MediaColumns.MIME_TYPE, mime);
+            values.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
+            values.put(MediaStore.MediaColumns.IS_PENDING, 1);
+            Uri target = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
+            if (target == null) {
+                throw new IOException("다운로드 항목을 만들 수 없습니다");
+            }
+            try (OutputStream out = getContentResolver().openOutputStream(target)) {
+                if (out == null) {
+                    throw new IOException("다운로드 스트림을 열 수 없습니다");
+                }
+                out.write(bytes);
+            }
+            ContentValues done = new ContentValues();
+            done.put(MediaStore.MediaColumns.IS_PENDING, 0);
+            getContentResolver().update(target, done, null, null);
+            return "다운로드 폴더";
+        }
+
+        File dir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+        if (dir == null) {
+            dir = getFilesDir();
+        }
+        if (!dir.exists() && !dir.mkdirs()) {
+            throw new IOException("저장 폴더를 만들 수 없습니다");
+        }
+        File outFile = new File(dir, name);
+        try (OutputStream out = new FileOutputStream(outFile)) {
+            out.write(bytes);
+        }
+        return dir.getAbsolutePath();
+    }
+}
