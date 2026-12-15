@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15 08:45",
+  "updatedAt": "2026-12-15 09:52",
   "jobs": [
     {
       "id": "j1",
@@ -1040,6 +1040,359 @@
       "deadline": "2026-12-20",
       "apply": "이메일 접수 (mapo_afterschool@naver.com) · 12/20 09:00까지",
       "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116143"
+    },
+    {
+      "id": "j65",
+      "region": "서울",
+      "area": "서울 은평구",
+      "sports": [
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "서울연천초등학교",
+      "title": "2027학년도 방과후·맞춤형교실 개인위탁 외부강사 채용",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-16",
+      "apply": "서울교육일자리포털 접수",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116313"
+    },
+    {
+      "id": "j66",
+      "region": "서울",
+      "area": "서울 강동구",
+      "sports": [
+        "협력강사",
+        "방송댄스·피아노"
+      ],
+      "type": "협력강사",
+      "org": "서울고일초등학교",
+      "title": "2027학년도 특수교육대상학생 방과후교실 음악강사 공개채용",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-18",
+      "apply": "서울교육일자리포털 접수",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116309"
+    },
+    {
+      "id": "j67",
+      "region": "서울",
+      "area": "서울 노원구",
+      "sports": [
+        "논술·독서"
+      ],
+      "type": "방과후",
+      "org": "시립노원청소년센터",
+      "title": "방과후아카데미 교과학습(국어·논술) 강사 신규 채용",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-22",
+      "apply": "센터 홈페이지 공고 확인",
+      "url": "https://youthcenter.or.kr/109/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=176915621&t=board"
+    },
+    {
+      "id": "j68",
+      "region": "서울",
+      "area": "서울 마포구",
+      "sports": [
+        "방송댄스·피아노"
+      ],
+      "type": "방과후",
+      "org": "서울한서초등학교",
+      "title": "2027학년도 오케스트라 방과후학교 외부강사 채용",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-18",
+      "apply": "서울교육일자리포털 접수",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116219"
+    },
+    {
+      "id": "j69",
+      "region": "서울",
+      "area": "서울 금천구",
+      "sports": [
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "서울두산초등학교",
+      "title": "2027학년도 맞춤형·방과후교실 프로그램 강사 모집",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-16",
+      "apply": "서울교육일자리포털 접수",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116187"
+    },
+    {
+      "id": "j70",
+      "region": "서울",
+      "area": "서울 양천구",
+      "sports": [
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "서울신강초등학교",
+      "title": "2027학년도 맞춤형·방과후교실 개인위탁 외부강사 모집",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-17",
+      "apply": "서울교육일자리포털 접수",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116163"
+    },
+    {
+      "id": "j71",
+      "region": "서울",
+      "area": "서울 중랑구",
+      "sports": [
+        "영어"
+      ],
+      "type": "방과후",
+      "org": "금성학원",
+      "title": "2027학년도 방과후 국제이해교육 영어 강사 채용",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-05",
+      "apply": "서울교육일자리포털 접수",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116214"
+    },
+    {
+      "id": "j72",
+      "region": "서울",
+      "area": "서울 송파구",
+      "sports": [
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "한국육영학교",
+      "title": "2026학년도 돌봄교실 강사 채용 (수시)",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-18",
+      "apply": "서울교육일자리포털 접수",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116028"
+    },
+    {
+      "id": "j73",
+      "region": "서울",
+      "area": "서울 광진구",
+      "sports": [
+        "미술·클레이",
+        "체육·뉴스포츠",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "서울동자초등학교",
+      "title": "돌봄교실 겨울방학·봄방학 특별프로그램 강사 채용 (토탈공예·창의미술·뉴스포츠)",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-16",
+      "apply": "서울교육일자리포털 접수",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116225"
+    },
+    {
+      "id": "j74",
+      "region": "경기",
+      "area": "경기 성남시",
+      "sports": [
+        "음악줄넘기",
+        "미술·클레이"
+      ],
+      "type": "방과후",
+      "org": "태평초등학교",
+      "title": "2027학년도 수익자방과후 강사 모집 재공고 (음악줄넘기·창의미술)",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-16",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goesn.kr/goesn/na/ntt/selectNttInfo.do?mi=23603&bbsId=17872&nttSn=1976175"
+    },
+    {
+      "id": "j75",
+      "region": "경기",
+      "area": "경기 성남시",
+      "sports": [
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "검단초등학교",
+      "title": "2026학년도 방과후·돌봄 프로그램 강사 모집",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-21",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goesn.kr/goesn/na/ntt/selectNttInfo.do?mi=23603&bbsId=17872&nttSn=1976061"
+    },
+    {
+      "id": "j76",
+      "region": "경기",
+      "area": "경기 평택시",
+      "sports": [
+        "보드게임·창의",
+        "미술·클레이",
+        "논술·독서",
+        "컴퓨터·코딩",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "평택초등학교",
+      "title": "2027학년도 초등돌봄교실 특기적성 강사 모집 (전래놀이·창의미술·보드게임·책놀이·컴퓨터)",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-18",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goept.kr/goept/na/ntt/selectNttInfo.do?mi=10118&bbsId=10111&nttSn=2583911"
+    },
+    {
+      "id": "j77",
+      "region": "경기",
+      "area": "경기 하남시",
+      "sports": [
+        "보드게임·창의",
+        "미술·클레이",
+        "논술·독서",
+        "과학·레고·로봇",
+        "영어",
+        "체육·뉴스포츠"
+      ],
+      "type": "방과후",
+      "org": "신평초등학교",
+      "title": "2027학년도 돌봄교실 단체활동 프로그램 강사 모집 (보드게임·클레이미술·독서논술·과학놀이·영어 등)",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-18",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goegh.kr/goegh/na/ntt/selectNttInfo.do?mi=8755&bbsId=5089&nttSn=1239600"
+    },
+    {
+      "id": "j78",
+      "region": "경기",
+      "area": "경기 안성시",
+      "sports": [
+        "축구",
+        "체육·뉴스포츠"
+      ],
+      "type": "방과후",
+      "org": "산평초등학교",
+      "title": "2027학년도 방과후학교 스포츠 프로그램 강사 채용",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-18",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goean.kr/goean/na/ntt/selectNttInfo.do?mi=4565&bbsId=2801&nttSn=1111283"
+    },
+    {
+      "id": "j79",
+      "region": "경기",
+      "area": "경기 평택시",
+      "sports": [
+        "축구",
+        "과학·레고·로봇",
+        "방송댄스·피아노",
+        "컴퓨터·코딩"
+      ],
+      "type": "방과후",
+      "org": "평택도곡초등학교",
+      "title": "2027학년도 방과후학교 강사 모집 (축구·실험&생명과학·방송댄스&요가·컴퓨터&코딩)",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-21",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goept.kr/goept/na/ntt/selectNttInfo.do?mi=10118&bbsId=10111&nttSn=2583838"
+    },
+    {
+      "id": "j80",
+      "region": "경기",
+      "area": "경기 가평군",
+      "sports": [
+        "기타 방과후"
+      ],
+      "type": "방과후",
+      "org": "청평초등학교",
+      "title": "방과후 프로그램 요리교실 외부강사 모집",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-21",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goegp.kr/goegp/na/ntt/selectNttInfo.do?mi=3286&bbsId=2723&nttSn=1252180"
+    },
+    {
+      "id": "j81",
+      "region": "인천",
+      "area": "인천 강화군",
+      "sports": [
+        "보드게임·창의",
+        "방송댄스·피아노"
+      ],
+      "type": "방과후",
+      "org": "삼산초등학교",
+      "title": "[강화] 2027학년도 초등 방과후·돌봄 프로그램 외부강사 모집 (보드게임·피아노)",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-17",
+      "apply": "인천광역시교육청 방과후 게시판 접수",
+      "url": "https://www.ice.go.kr/afterschool/na/ntt/selectNttInfo.do?mi=10571&bbsId=1534&nttSn=3392110"
+    },
+    {
+      "id": "j82",
+      "region": "인천",
+      "area": "인천 부평구",
+      "sports": [
+        "영어",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "한일초등학교",
+      "title": "2027학년도 늘봄학교 프로그램(방과후) 영어 강사 2차 모집",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-17",
+      "apply": "인천광역시교육청 방과후 게시판 접수",
+      "url": "https://www.ice.go.kr/afterschool/na/ntt/selectNttInfo.do?mi=10571&bbsId=1534&nttSn=3392001"
+    },
+    {
+      "id": "j83",
+      "region": "인천",
+      "area": "인천 남동구",
+      "sports": [
+        "미술·클레이",
+        "체육·뉴스포츠",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "인천주원초등학교",
+      "title": "2027학년도 초등돌봄교실 특기적성 강사 채용 (토탈공예·레크레이션)",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-19",
+      "apply": "인천광역시교육청 방과후 게시판 접수",
+      "url": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?mi=10994&bbsId=1981&nttSn=3392124"
+    },
+    {
+      "id": "j84",
+      "region": "인천",
+      "area": "인천 중구",
+      "sports": [
+        "방송댄스·피아노"
+      ],
+      "type": "방과후",
+      "org": "영화초등학교",
+      "title": "2027학년도 방과후학교 프로그램(오케스트라) 운영 강사 모집",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-18",
+      "apply": "인천광역시교육청 방과후 게시판 접수",
+      "url": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?mi=10994&bbsId=1981&nttSn=3390522"
+    },
+    {
+      "id": "j85",
+      "region": "충북",
+      "area": "충북 청주시 청원구",
+      "sports": [
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "율량초등학교",
+      "title": "[율량초] 2027학년도 방과후·돌봄 프로그램 위탁강사 모집",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-16",
+      "apply": "충북교육청 늘봄·위탁공고 게시판 접수",
+      "url": "https://www.cbe.go.kr/after/na/ntt/selectNttInfo.do?mi=14200&bbsId=1999&nttSn=1584030"
+    },
+    {
+      "id": "j86",
+      "region": "충북",
+      "area": "충북 청주시",
+      "sports": [
+        "축구",
+        "컴퓨터·코딩",
+        "체육·뉴스포츠"
+      ],
+      "type": "방과후",
+      "org": "서촌초등학교",
+      "title": "2027학년도 방과후·돌봄 개인위탁 외부강사 선발 (축구·컴퓨터·건강체육)",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-15",
+      "apply": "충북교육청 늘봄·위탁공고 게시판 접수",
+      "url": "https://www.cbe.go.kr/after/na/ntt/selectNttInfo.do?mi=10216&bbsId=1890&nttSn=1583921"
     }
   ]
 }
