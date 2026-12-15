@@ -417,8 +417,37 @@
   .jbadge.reg{background:var(--blue-soft);color:var(--blue)}
   .jbadge.dday{background:var(--amber-soft);color:var(--amber)}
   .jbadge.urgent{background:#fee2e2;color:var(--danger)}
-  .jobs-meta-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
-  #jobsCountLbl{font-size:12px;font-weight:700;color:var(--muted);min-width:0}
+  .jbadge.closed{background:var(--card-2);color:var(--muted)}
+  .job-card.is-closed .job-title{color:var(--sub)}
+  .jobs-meta-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;flex-wrap:nowrap}
+  #jobsCountLbl{font-size:12px;font-weight:700;color:var(--muted);min-width:0;flex:1 1 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .jobs-ctl{display:flex;align-items:center;gap:8px;flex:0 0 auto;min-width:0}
+  .jchk{
+    display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;cursor:pointer;white-space:nowrap;
+    font-size:11.5px;font-weight:800;line-height:1;letter-spacing:-0.2px;color:var(--sub);
+    user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
+    padding:2px 0;
+  }
+  .jchk input{
+    appearance:none;-webkit-appearance:none;margin:0;flex:0 0 auto;width:15px;height:15px;border-radius:5px;
+    border:1.5px solid var(--line);background:var(--card);position:relative;cursor:pointer;
+    transition:background-color .12s ease,border-color .12s ease;
+  }
+  .jchk input:checked{background:var(--blue);border-color:var(--blue)}
+  .jchk input:checked::after{
+    content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;
+    border:solid #fff;border-width:0 1.8px 1.8px 0;transform:rotate(45deg);
+  }
+  .jchk input:focus-visible{box-shadow:0 0 0 2px var(--blue-soft)}
+  .jchk.on{color:var(--blue)}
+  @media (max-width:400px){
+    #jobsCountLbl{font-size:11px}
+    .jchk{font-size:11px;gap:3px}
+    .jchk input{width:14px;height:14px}
+    .jchk input:checked::after{left:3.5px;top:1px}
+    .sort-select{font-size:11px;padding:4px 22px 4px 9px}
+    .jobs-ctl{gap:6px}
+  }
   .sort-box{position:relative;flex:0 0 auto;display:inline-flex;align-items:center}
   .sort-select{
     appearance:none;-webkit-appearance:none;-moz-appearance:none;
@@ -734,13 +763,19 @@
       <div class="chip-row" id="jobSportChips"></div>
       <div class="jobs-meta-row">
         <div id="jobsCountLbl">총 0건의 공고가 있어요</div>
-        <div class="sort-box">
-          <select class="sort-select" id="jobSortSel" aria-label="공고 정렬 기준">
-            <option value="newest">최신순</option>
-            <option value="deadline">마감임박순</option>
-            <option value="distance">거리순</option>
-          </select>
-          <svg class="sort-chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        <div class="jobs-ctl">
+          <label class="jchk" id="jobShowExpiredLbl" for="jobShowExpiredChk">
+            <input type="checkbox" id="jobShowExpiredChk">
+            <span>마감 포함</span>
+          </label>
+          <div class="sort-box">
+            <select class="sort-select" id="jobSortSel" aria-label="공고 정렬 기준">
+              <option value="newest">최신순</option>
+              <option value="deadline">마감임박순</option>
+              <option value="distance">거리순</option>
+            </select>
+            <svg class="sort-chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
         </div>
       </div>
       <div class="dist-panel" id="jobDistPanel" hidden>
@@ -2057,6 +2092,12 @@
     return compareJobsNewest(a, b);
   }
 
+  // 마감일이 지난 공고인지 (마감일을 모르는 상시·수시 공고는 마감되지 않은 것으로 본다)
+  function isJobClosed(j){
+    var t = jobDeadlineTime(j ? j.deadline : null);
+    return t !== null && t < Date.now();
+  }
+
   function renderJobs(){
     renderJobFilters();
     updateJobDistPanel();
@@ -2069,7 +2110,9 @@
     if(dBadge) dBadge.textContent = jobs.length;
 
     var q = (document.getElementById('jobSearchInp') ? document.getElementById('jobSearchInp').value.trim().toLowerCase() : '');
-    var filtered = jobs.filter(function(j){
+    var showExpiredChk = document.getElementById('jobShowExpiredChk');
+    var showExpired = !!(showExpiredChk && showExpiredChk.checked);
+    var matched = jobs.filter(function(j){
       var rOk = (jobRegion === '전체') || (j.region === jobRegion) || (jobRegion === '기타' && ALLREGIONS.indexOf(j.region) === -1);
       var sOk = (jobSports.length === 0) || jobSports.some(function(sp){ return jobMatchesSport(j, sp); });
       var qOk = true;
@@ -2078,6 +2121,12 @@
         qOk = haystack.indexOf(q) !== -1;
       }
       return rOk && sOk && qOk;
+    });
+    // '마감 포함'이 꺼져 있으면 마감이 지난 공고는 숨긴다
+    var hiddenClosed = 0;
+    var filtered = matched.filter(function(j){
+      if(!showExpired && isJobClosed(j)){ hiddenClosed++; return false; }
+      return true;
     });
     var jobSortFn = compareJobsNewest;
     if(jobSortMode === 'distance' && jobOrigin) jobSortFn = compareJobsDistance;
@@ -2088,13 +2137,16 @@
     if(!filtered.length){
       var empty = document.createElement('div');
       empty.className = 'card empty';
-      empty.textContent = '선택한 지역·종목에 맞는 공고가 아직 없어요. 다른 조건도 눌러보세요!';
+      empty.textContent = (hiddenClosed > 0)
+        ? '진행 중인 공고가 없어요. 위의 ‘마감 포함’을 켜면 마감된 공고 ' + hiddenClosed + '건도 볼 수 있어요.'
+        : '선택한 지역·종목에 맞는 공고가 아직 없어요. 다른 조건도 눌러보세요!';
       listEl.appendChild(empty);
       return;
     }
     filtered.forEach(function(j){
+      var jobClosed = isJobClosed(j);
       var card = document.createElement('div');
-      card.className = 'job-card';
+      card.className = 'job-card' + (jobClosed ? ' is-closed' : '');
 
       var badges = document.createElement('div');
       badges.className = 'job-badges';
@@ -2123,8 +2175,8 @@
 
       var dd = calcDday(j.deadline);
       var dB = document.createElement('span');
-      dB.className = 'jbadge ' + (dd.urgent ? 'urgent' : 'dday');
-      dB.textContent = dd.text;
+      dB.className = 'jbadge ' + (jobClosed ? 'closed' : (dd.urgent ? 'urgent' : 'dday'));
+      dB.textContent = jobClosed ? '마감' : dd.text;
       badges.appendChild(dB);
 
       var org = document.createElement('div');
@@ -2171,6 +2223,14 @@
         if(document.getElementById('viewJobs').classList.contains('on')) renderJobs();
       }
     }).catch(function(){});
+  }
+  var jobShowExpiredEl = document.getElementById('jobShowExpiredChk');
+  if(jobShowExpiredEl){
+    jobShowExpiredEl.addEventListener('change', function(){
+      var lbl = document.getElementById('jobShowExpiredLbl');
+      if(lbl) lbl.classList.toggle('on', this.checked);
+      renderJobs();
+    });
   }
   var jobSortSelEl = document.getElementById('jobSortSel');
   if(jobSortSelEl){
