@@ -79,6 +79,7 @@
   }
   .brand-txt h1{font-size:17px;font-weight:800;margin:0;letter-spacing:-0.4px}
   .top-right{display:flex;align-items:center;gap:6px}
+  .top-right.hide{display:none}
   .month-pill{
     font-family:inherit;font-size:13px;font-weight:700;
     background:var(--card);border:1px solid var(--line);border-radius:999px;
@@ -457,7 +458,7 @@
       </div>
     </div>
     </div>
-    <div class="top-right">
+    <div class="top-right hide">
       <span class="rate-pill" id="ruleBadge">3.3% 적용</span>
       <input class="month-pill" type="month" id="monthFilter" aria-label="조회 월">
     </div>
@@ -967,6 +968,8 @@
     document.querySelectorAll('.drawer-item[data-dview]').forEach(function(btn){
       btn.classList.toggle('on', btn.getAttribute('data-dview') === viewId);
     });
+    var hdrRight = document.querySelector('.top-right');
+    if(hdrRight){ hdrRight.classList.toggle('hide', viewId === 'viewJobs'); }
     if(viewId === 'viewJobs'){ renderJobs(); }
     window.scrollTo(0,0);
   }
