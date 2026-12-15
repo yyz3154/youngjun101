@@ -302,6 +302,9 @@
     border-top:1px solid var(--line);
     padding:8px 16px calc(8px + env(safe-area-inset-bottom));
   }
+  .bottom-nav.hide{display:none}
+  body.nav-hidden .app{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+  body.nav-hidden .toast{bottom:calc(28px + env(safe-area-inset-bottom))}
   .bottom-inner{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .nav-btn{
     border:0;background:transparent;color:var(--muted);
@@ -442,7 +445,7 @@
 
 </style>
 </head>
-<body>
+<body class="nav-hidden">
 <div class="app">
   <header class="topbar">
     <div style="display:flex;align-items:center;gap:10px;min-width:0">
@@ -788,7 +791,7 @@
   </aside>
 </div>
 
-<nav class="bottom-nav" aria-label="메인 메뉴">
+<nav class="bottom-nav hide" aria-label="메인 메뉴">
   <div class="bottom-inner">
     <button class="nav-btn" data-view="viewHome">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
@@ -970,6 +973,9 @@
     });
     var hdrRight = document.querySelector('.top-right');
     if(hdrRight){ hdrRight.classList.toggle('hide', viewId === 'viewJobs'); }
+    var bottomNav = document.querySelector('.bottom-nav');
+    if(bottomNav){ bottomNav.classList.toggle('hide', viewId === 'viewJobs'); }
+    document.body.classList.toggle('nav-hidden', viewId === 'viewJobs');
     if(viewId === 'viewJobs'){ renderJobs(); }
     window.scrollTo(0,0);
   }
