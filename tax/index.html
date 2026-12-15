@@ -722,6 +722,7 @@
         <div class="sort-box">
           <select class="sort-select" id="jobSortSel" aria-label="공고 정렬 기준">
             <option value="newest">최신순</option>
+            <option value="deadline">마감임박순</option>
             <option value="distance">거리순</option>
           </select>
           <svg class="sort-chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
@@ -1790,7 +1791,7 @@
   var ALLREGIONS = REGIONS.slice(1);
 
   // 정렬: 최신순(기본) / 거리순
-  var jobSortMode = 'newest';   // 'newest' | 'distance'
+  var jobSortMode = 'newest';   // 'newest' | 'deadline' | 'distance'
   var jobOrigin = null;         // { lat, lng, label, source: 'gps' | 'area' }
   var jobLocState = 'idle';     // idle | asking | denied
   var jobAreaInfo = {};         // area → { lat, lng, n, region }
@@ -1953,6 +1954,52 @@
     return jobOrderNo(b.id) - jobOrderNo(a.id);
   }
 
+  // 마감일 문자열 → 마감 시각(ms). 상시·채용시·빈 값·해석 불가는 null
+  function jobDeadlineTime(raw){
+    var s = String(raw == null ? '' : raw).trim();
+    if(!s) return null;
+    if(/상시|채용시|수시|미정|기한\s*없|무기한/.test(s)) return null;
+    var y, mo, d, hh, mi;
+    var m = s.match(/(\d{4})\s*[-\/.년]\s*(\d{1,2})\s*[-\/.월]\s*(\d{1,2})/);
+    if(m){
+      y = parseInt(m[1], 10); mo = parseInt(m[2], 10); d = parseInt(m[3], 10);
+      var t = s.match(/(\d{1,2})\s*[:시]\s*(\d{1,2})/);
+      if(t && !(mo === parseInt(t[1], 10) && d === parseInt(t[2], 10))){
+        hh = parseInt(t[1], 10); mi = parseInt(t[2], 10);
+      }
+    }else{
+      // 연도가 없는 표기: ~12/18, 12.18, 12월 18일
+      var m2 = s.match(/(\d{1,2})\s*[-\/.월]\s*(\d{1,2})\s*일?/);
+      if(!m2) return null;
+      mo = parseInt(m2[1], 10); d = parseInt(m2[2], 10);
+      if(mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+      var now0 = new Date();
+      y = now0.getFullYear();
+      var probe = new Date(y, mo - 1, d, 23, 59, 59);
+      // 이미 반년 넘게 지난 날짜면 다음 해 마감으로 본다
+      if(probe.getTime() < Date.now() - 1000 * 60 * 60 * 24 * 183) y = y + 1;
+    }
+    if(mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    if(hh == null || hh > 23) hh = 23;
+    if(mi == null || mi > 59) mi = 59;
+    var dt = new Date(y, mo - 1, d, hh, mi, 59, 0);
+    var ts = dt.getTime();
+    return isNaN(ts) ? null : ts;
+  }
+
+  // 마감임박순: 오늘 이후 마감이 임박한 순, 같은 날이면 최신 등록순.
+  // 상시·채용시·해석 불가는 마감일이 있는 공고 뒤로, 이미 지난 마감은 맨 아래로.
+  function compareJobsDeadline(a, b){
+    var now = Date.now();
+    var da = jobDeadlineTime(a.deadline), db = jobDeadlineTime(b.deadline);
+    var ga = (da === null) ? 2 : (da < now ? 3 : 1);
+    var gb = (db === null) ? 2 : (db < now ? 3 : 1);
+    if(ga !== gb) return ga - gb;
+    if(ga === 1 && da !== db) return da - db;      // 마감이 가까운 순
+    if(ga === 3 && da !== db) return db - da;      // 지난 마감은 최근에 끝난 것부터
+    return compareJobsNewest(a, b);
+  }
+
   function renderJobs(){
     renderJobFilters();
     updateJobDistPanel();
@@ -1975,7 +2022,10 @@
       }
       return rOk && sOk && qOk;
     });
-    filtered.sort((jobSortMode === 'distance' && jobOrigin) ? compareJobsDistance : compareJobsNewest);
+    var jobSortFn = compareJobsNewest;
+    if(jobSortMode === 'distance' && jobOrigin) jobSortFn = compareJobsDistance;
+    else if(jobSortMode === 'deadline') jobSortFn = compareJobsDeadline;
+    filtered.sort(jobSortFn);
     cntEl.textContent = '총 ' + filtered.length + '건의 공고가 있어요';
     listEl.innerHTML = '';
     if(!filtered.length){
@@ -2068,7 +2118,7 @@
   var jobSortSelEl = document.getElementById('jobSortSel');
   if(jobSortSelEl){
     jobSortSelEl.addEventListener('change', function(){
-      jobSortMode = (this.value === 'distance') ? 'distance' : 'newest';
+      jobSortMode = (this.value === 'deadline') ? 'deadline' : ((this.value === 'distance') ? 'distance' : 'newest');
       if(jobSortMode === 'distance' && !jobOrigin) requestJobLocation();
       renderJobs();
     });
