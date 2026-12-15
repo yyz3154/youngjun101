@@ -762,7 +762,7 @@
       <div class="filter-lbl">종목 · 분야</div>
       <div class="chip-row" id="jobSportChips"></div>
       <div class="jobs-meta-row">
-        <div id="jobsCountLbl">총 0건의 공고가 있어요</div>
+        <div id="jobsCountLbl">총 0건</div>
         <div class="jobs-ctl">
           <label class="jchk" id="jobShowExpiredLbl" for="jobShowExpiredChk">
             <input type="checkbox" id="jobShowExpiredChk">
@@ -2132,7 +2132,7 @@
     if(jobSortMode === 'distance' && jobOrigin) jobSortFn = compareJobsDistance;
     else if(jobSortMode === 'deadline') jobSortFn = compareJobsDeadline;
     filtered.sort(jobSortFn);
-    cntEl.textContent = '총 ' + filtered.length + '건의 공고가 있어요';
+    cntEl.textContent = '총 ' + filtered.length + '건';
     listEl.innerHTML = '';
     if(!filtered.length){
       var empty = document.createElement('div');
