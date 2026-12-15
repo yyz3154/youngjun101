@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15 09:52",
+  "updatedAt": "2026-12-15 10:55",
   "jobs": [
     {
       "id": "j1",
@@ -1393,6 +1393,1110 @@
       "deadline": "2026-12-15",
       "apply": "충북교육청 늘봄·위탁공고 게시판 접수",
       "url": "https://www.cbe.go.kr/after/na/ntt/selectNttInfo.do?mi=10216&bbsId=1890&nttSn=1583921"
+    },
+    {
+      "id": "j114",
+      "region": "서울",
+      "area": "서울 관악구",
+      "sports": [
+        "체육·뉴스포츠"
+      ],
+      "type": "방과후",
+      "org": "서울정문학교",
+      "title": "서울정문학교 방과후교실 개인위탁 강사 모집",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-15",
+      "apply": "서울교육일자리포털 접수",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116223"
+    },
+    {
+      "id": "j151",
+      "region": "서울",
+      "area": "서울 양천구",
+      "sports": [
+        "체육·뉴스포츠"
+      ],
+      "type": "시간강사",
+      "org": "목운중학교",
+      "title": "목운중학교 시간강사 채용 공고(체육 1명)",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-22",
+      "apply": "서울교육일자리포털 접수",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115830"
+    },
+    {
+      "id": "j92",
+      "region": "서울",
+      "area": "서울 용산구",
+      "sports": [
+        "체육·뉴스포츠"
+      ],
+      "type": "시간강사",
+      "org": "대한예수교장로회청암교회",
+      "title": "사무엘크리스천아카데미 시간강사 초빙(과학, 체육)",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-13",
+      "apply": "고용24 입사지원",
+      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=2612140000533&infoTypeCd=CIN&infoTypeGroup=tb_workinfogubun"
+    },
+    {
+      "id": "j108",
+      "region": "서울",
+      "area": "서울",
+      "sports": [
+        "음악줄넘기"
+      ],
+      "type": "코치·센터",
+      "org": "매치코치 카페 구인글",
+      "title": "줄넘기(파워점핑) 강사 모집 2명 - 월260만+α",
+      "pay": "월 260만원(퇴직금 별도) + α, 나이·경력 무관, 업무시간·경력사항에 따라 협의 가능, 음료·간식 제공",
+      "deadline": "상시채용",
+      "apply": "원문 확인 (매치코치 카페)",
+      "url": "https://cafe.naver.com/f-e/cafes/31395005/articles/6384"
+    },
+    {
+      "id": "j109",
+      "region": "서울",
+      "area": "서울",
+      "sports": [
+        "음악줄넘기"
+      ],
+      "type": "코치·센터",
+      "org": "매치코치 카페 구인글 (서대문)",
+      "title": "[서대문] 줄넘기 선생님 구인 - 타임당 3만원",
+      "pay": "타임당 3만원",
+      "deadline": "상시채용",
+      "apply": "원문 확인 (매치코치 카페)",
+      "url": "https://cafe.naver.com/f-e/cafes/31395005/articles/6379"
+    },
+    {
+      "id": "j127",
+      "region": "서울",
+      "area": "서울",
+      "sports": [
+        "음악줄넘기"
+      ],
+      "type": "코치·센터",
+      "org": "매치코치 카페 구인글",
+      "title": "줄넘기(파워점핑) 사범 모집 2명 - 월260만+α",
+      "pay": "월 260만원(퇴직금 별도)+α, 업무시간·경력사항에 따라 협의 가능, 음료·간식 제공",
+      "deadline": "상시채용",
+      "apply": "원문 확인 (매치코치 카페)",
+      "url": "https://cafe.naver.com/f-e/cafes/31395005/articles/6307"
+    },
+    {
+      "id": "j128",
+      "region": "서울",
+      "area": "서울",
+      "sports": [
+        "음악줄넘기"
+      ],
+      "type": "코치·센터",
+      "org": "매치코치 카페 구인글 (성북구)",
+      "title": "[성북구] 줄넘기 선생님 모집 - 월220~300(협의)",
+      "pay": "월 220~300만원 (협의), 4대보험·퇴직금·이외 수당 별도",
+      "deadline": "상시채용",
+      "apply": "원문 확인 (매치코치 카페)",
+      "url": "https://cafe.naver.com/f-e/cafes/31395005/articles/6306"
+    },
+    {
+      "id": "j144",
+      "region": "서울",
+      "area": "서울 서초구",
+      "sports": [
+        "체육·뉴스포츠"
+      ],
+      "type": "코치·센터",
+      "org": "잇츠스포츠 (서울 서초)",
+      "title": "잇츠스포츠에서 확장 이전과 함께 성장할 지도자 선생님을 구인합니다.",
+      "pay": "공고문 참고",
+      "deadline": "상시채용",
+      "apply": "원문 확인 (매치코치 카페)",
+      "url": "https://cafe.naver.com/f-e/cafes/31395005/articles/6119"
+    },
+    {
+      "id": "j145",
+      "region": "서울",
+      "area": "서울",
+      "sports": [
+        "음악줄넘기",
+        "체육·뉴스포츠"
+      ],
+      "type": "코치·센터",
+      "org": "매치코치 카페 구인글",
+      "title": "줄넘기&인라인 지도자 모집 - 정규직 월250만/알바 가능",
+      "pay": "공고문 참고",
+      "deadline": "상시채용",
+      "apply": "원문 확인 (매치코치 카페)",
+      "url": "https://cafe.naver.com/f-e/cafes/31395005/articles/6133"
+    },
+    {
+      "id": "j87",
+      "region": "서울",
+      "area": "서울",
+      "sports": [
+        "음악줄넘기"
+      ],
+      "type": "코치·센터",
+      "org": "매치코치 카페 구인글",
+      "title": "줄넘기 선생님 모집 - 월220~300(협의)",
+      "pay": "월 220~300만원 (협의), 4대보험·퇴직금·이외 수당 별도 지급",
+      "deadline": "상시채용",
+      "apply": "원문 확인 (매치코치 카페)",
+      "url": "https://cafe.naver.com/f-e/cafes/31395005/articles/6551"
+    },
+    {
+      "id": "j88",
+      "region": "서울",
+      "area": "서울",
+      "sports": [
+        "음악줄넘기"
+      ],
+      "type": "코치·센터",
+      "org": "매치코치 카페 구인글",
+      "title": "줄넘기 강사 모집 - 월260만+@",
+      "pay": "월 260만원(퇴직금 별도)+@, 업무시간·경력사항에 따라 조율·협의, 음료·간식 제공",
+      "deadline": "상시채용",
+      "apply": "원문 확인 (매치코치 카페)",
+      "url": "https://cafe.naver.com/f-e/cafes/31395005/articles/6550"
+    },
+    {
+      "id": "j107",
+      "region": "경기",
+      "area": "경기 고양시",
+      "sports": [
+        "농구",
+        "배드민턴",
+        "음악줄넘기",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "향동숲내초등학교",
+      "title": "방과후·돌봄학교 개인위탁 외부강사 모집(방과후_수익자 및 초1~2맞춤형)",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-15",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68642"
+    },
+    {
+      "id": "j112",
+      "region": "경기",
+      "area": "경기 안양시",
+      "sports": [
+        "방송댄스·피아노",
+        "음악줄넘기"
+      ],
+      "type": "방과후",
+      "org": "삼봉초등학교",
+      "title": "삼봉초 방과후 개인위탁 외부강사 공고문",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-15",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68596"
+    },
+    {
+      "id": "j124",
+      "region": "경기",
+      "area": "경기 부천시",
+      "sports": [
+        "체육·뉴스포츠"
+      ],
+      "type": "시간강사",
+      "org": "송내고등학교",
+      "title": "송내고등학교 시간강사(체육) 구인",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-15",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68464"
+    },
+    {
+      "id": "j126",
+      "region": "경기",
+      "area": "경기 수원시",
+      "sports": [
+        "음악줄넘기",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "청명초등학교",
+      "title": "청명초 돌봄 특기적성 개인위탁 외부강사 모집",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-15",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68458"
+    },
+    {
+      "id": "j134",
+      "region": "경기",
+      "area": "경기 안양시",
+      "sports": [
+        "방송댄스·피아노",
+        "음악줄넘기"
+      ],
+      "type": "방과후",
+      "org": "경기도안양과천교육지원청",
+      "title": "2027 비산초 수익자 방과후 강사",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-15",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68358"
+    },
+    {
+      "id": "j136",
+      "region": "경기",
+      "area": "경기 오산시",
+      "sports": [
+        "방송댄스·피아노",
+        "음악줄넘기"
+      ],
+      "type": "방과후",
+      "org": "양산초등학교",
+      "title": "양산초 수익자방과후 프로그램 개인 위탁 강사",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-15",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68335"
+    },
+    {
+      "id": "j138",
+      "region": "경기",
+      "area": "경기 화성시",
+      "sports": [
+        "배드민턴",
+        "음악줄넘기",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "늘봄초등학교",
+      "title": "늘봄초 방과후 외부강사 모집",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-15",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68315"
+    },
+    {
+      "id": "j139",
+      "region": "경기",
+      "area": "경기 화성시",
+      "sports": [
+        "배드민턴",
+        "음악줄넘기"
+      ],
+      "type": "방과후",
+      "org": "안화초등학교",
+      "title": "2027 안화초등학교 수익자 방과후 프로그램 개인위탁 강사 모집",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-15",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68319"
+    },
+    {
+      "id": "j140",
+      "region": "경기",
+      "area": "경기 이천시",
+      "sports": [
+        "체육·뉴스포츠"
+      ],
+      "type": "코치·센터",
+      "org": "이천시체육회",
+      "title": "2026 이천시체육회 생활체육지도자 12월",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-15",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.icheon.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=72160&mid=0403010000"
+    },
+    {
+      "id": "j102",
+      "region": "경기",
+      "area": "경기 광명시",
+      "sports": [
+        "축구",
+        "배드민턴",
+        "체육·뉴스포츠",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "광일초등학교",
+      "title": "[광일초] 방과후(초1,2 맞춤형 및 수익자 방과후) 개인위탁 외부강사",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-16",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68701"
+    },
+    {
+      "id": "j106",
+      "region": "경기",
+      "area": "경기 용인시",
+      "sports": [
+        "배드민턴",
+        "체육·뉴스포츠",
+        "방송댄스·피아노",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "마성초등학교",
+      "title": "마성초등학교 방과후.돌봄 강사 모집 공고(개인위탁)",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-16",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68660"
+    },
+    {
+      "id": "j113",
+      "region": "경기",
+      "area": "경기 용인시",
+      "sports": [
+        "배드민턴",
+        "음악줄넘기"
+      ],
+      "type": "방과후",
+      "org": "나곡초등학교",
+      "title": "나곡초 방과후학교 개인위탁 외부강사 모집",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-16",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68594"
+    },
+    {
+      "id": "j115",
+      "region": "경기",
+      "area": "경기 수원시",
+      "sports": [
+        "체육·뉴스포츠",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "대선초등학교",
+      "title": "(대선초) 초등돌봄교실 특기적성프로그램 강사 모집",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-16",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68576"
+    },
+    {
+      "id": "j120",
+      "region": "경기",
+      "area": "경기 이천시",
+      "sports": [
+        "음악줄넘기"
+      ],
+      "type": "코치·센터",
+      "org": "이천시보건소",
+      "title": "남부건강생활지원센터 어린이 운동교실 강사 모집",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-16",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.icheon.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=72392&mid=0403010000"
+    },
+    {
+      "id": "j121",
+      "region": "경기",
+      "area": "경기 수원시",
+      "sports": [
+        "배드민턴"
+      ],
+      "type": "방과후",
+      "org": "경기도수원교육지원청",
+      "title": "수익자 방과후 프로그램 개인위탁 강사 모집 공고(세곡초등학교)",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-16",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68503"
+    },
+    {
+      "id": "j122",
+      "region": "경기",
+      "area": "경기 용인시",
+      "sports": [
+        "음악줄넘기",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "서원초등학교",
+      "title": "방과후·초1,2 맞춤형 프로그램 개인위탁 외부강사 공모",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-16",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68482"
+    },
+    {
+      "id": "j129",
+      "region": "경기",
+      "area": "경기 평택시",
+      "sports": [
+        "방송댄스·피아노",
+        "음악줄넘기"
+      ],
+      "type": "방과후",
+      "org": "장당초등학교",
+      "title": "장당초등학교 방과후학교 개인위탁 외부강사 모집",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-16",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68422"
+    },
+    {
+      "id": "j130",
+      "region": "경기",
+      "area": "경기 안산시",
+      "sports": [
+        "체육·뉴스포츠",
+        "방송댄스·피아노",
+        "음악줄넘기",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "안산해양초등학교",
+      "title": "초등 방과후 (맞춤형,수익자 방과후) 프로그램 강사 모집",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-16",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68438"
+    },
+    {
+      "id": "j141",
+      "region": "경기",
+      "area": "경기 가평군",
+      "sports": [
+        "체육·뉴스포츠"
+      ],
+      "type": "코치·센터",
+      "org": "가평군시설관리공단",
+      "title": "체육시설(스포츠사업팀·생활체육팀) 생활체육프로그램 위촉강사 모집",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-16",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.gpfmc.or.kr/board/view.do?muNo=408&postNo=42760&stNo=11&actCd=R"
+    },
+    {
+      "id": "j110",
+      "region": "경기",
+      "area": "경기 안산시",
+      "sports": [
+        "배드민턴",
+        "체육·뉴스포츠",
+        "방송댄스·피아노",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "능길초등학교",
+      "title": "방과후·돌봄 외부강사 모집",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-17",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68597"
+    },
+    {
+      "id": "j111",
+      "region": "경기",
+      "area": "경기 용인시",
+      "sports": [
+        "체육·뉴스포츠",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "신리초등학교",
+      "title": "신리초 선택형 돌봄 특별활동 프로그램 외부강사",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-17",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68586"
+    },
+    {
+      "id": "j117",
+      "region": "경기",
+      "area": "경기 이천시",
+      "sports": [
+        "배드민턴"
+      ],
+      "type": "방과후",
+      "org": "신하초등학교",
+      "title": "신하초등학교 방과후(배드민턴)강사 모집",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-17",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68525"
+    },
+    {
+      "id": "j118",
+      "region": "경기",
+      "area": "경기 이천시",
+      "sports": [
+        "체육·뉴스포츠",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "마장초등학교",
+      "title": "(마장초) 초등돌봄 특기적성 프로그램 강사",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-17",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68535"
+    },
+    {
+      "id": "j142",
+      "region": "경기",
+      "area": "경기 성남시",
+      "sports": [
+        "체육·뉴스포츠"
+      ],
+      "type": "코치·센터",
+      "org": "성남도시개발공사",
+      "title": "금곡공원국민체육센터 외래(시간)강사 공개모집 재",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-17",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.isdc.co.kr/board/default/boardDefaultview.asp?HiddenBbsNo=77&HiddenCode=3132&HiddenState=VIEW"
+    },
+    {
+      "id": "j146",
+      "region": "경기",
+      "area": "경기 안산시",
+      "sports": [
+        "축구",
+        "탁구",
+        "배드민턴"
+      ],
+      "type": "방과후",
+      "org": "중앙중학교",
+      "title": "안산 중앙중학교 스포츠강사(축구, 탁구, 배드민턴)",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-17",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68040"
+    },
+    {
+      "id": "j153",
+      "region": "경기",
+      "area": "경기 수원시",
+      "sports": [
+        "음악줄넘기",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "태장초등학교",
+      "title": "[공고]2027학년도 초등돌봄교실 단체활동 프로그램 강사모집(수원 태장초)",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-17",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68713"
+    },
+    {
+      "id": "j155",
+      "region": "경기",
+      "area": "경기 시흥시",
+      "sports": [
+        "축구",
+        "배드민턴",
+        "음악줄넘기",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "진말초등학교",
+      "title": "2027학년도 진말초 방과후학교(수익자 방과후, 초1~2맞춤형) 개인위탁 외부강사 채용 공고",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-17",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68625"
+    },
+    {
+      "id": "j95",
+      "region": "경기",
+      "area": "경기 안산시",
+      "sports": [
+        "체육·뉴스포츠"
+      ],
+      "type": "시간강사",
+      "org": "본오중학교",
+      "title": "안산 본오중학교 시간강사 채용(체육)",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-17",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68818"
+    },
+    {
+      "id": "j99",
+      "region": "경기",
+      "area": "경기 과천시",
+      "sports": [
+        "체육·뉴스포츠"
+      ],
+      "type": "시간강사",
+      "org": "과천도시공사",
+      "title": "공고 제2026-216호 과천도시공사 여가체육 바레 시간강사(초단시간) 채용 공고(2차)",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-17",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2027&ypEntId=2020000001&entSeq=000006"
+    },
+    {
+      "id": "j101",
+      "region": "경기",
+      "area": "경기 화성시",
+      "sports": [
+        "체육·뉴스포츠",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "장명초등학교",
+      "title": "2027 장명초 초등돌봄교실 개인위탁 외부강사",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-18",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68740"
+    },
+    {
+      "id": "j104",
+      "region": "경기",
+      "area": "경기 안양시",
+      "sports": [
+        "방송댄스·피아노",
+        "음악줄넘기"
+      ],
+      "type": "방과후",
+      "org": "경기도안양과천교육지원청",
+      "title": "명학초 방과후 프로그램 운영 강사",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-18",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68664"
+    },
+    {
+      "id": "j105",
+      "region": "경기",
+      "area": "경기 오산시",
+      "sports": [
+        "음악줄넘기"
+      ],
+      "type": "방과후",
+      "org": "문시초등학교",
+      "title": "문시초등학교 수익자 방과후 강사모집",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-18",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68643"
+    },
+    {
+      "id": "j119",
+      "region": "경기",
+      "area": "경기 가평군",
+      "sports": [
+        "체육·뉴스포츠"
+      ],
+      "type": "코치·센터",
+      "org": "가평군청",
+      "title": "가평군청 직장운동경기부 사이클팀 지도자(코치)",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-18",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.gp.go.kr/portal/selectGosiData.do?key=2392&not_ancmt_mgt_no=57799&not_ancmt_se_code=05"
+    },
+    {
+      "id": "j125",
+      "region": "경기",
+      "area": "경기 광주시",
+      "sports": [
+        "체육·뉴스포츠"
+      ],
+      "type": "시간강사",
+      "org": "경화여자고등학교",
+      "title": "경화여자고등학교 시간강사 채용(체육)_3차",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-18",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68463"
+    },
+    {
+      "id": "j143",
+      "region": "경기",
+      "area": "경기 광명시",
+      "sports": [
+        "체육·뉴스포츠"
+      ],
+      "type": "코치·센터",
+      "org": "광명시보건소",
+      "title": "광명시 철산건강생활지원센터 기간제근로자(체육지도자) 채용계획",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-18",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.gm.go.kr/pt/user/nftcBbs/BD_selectNftcBbsDetail.do?q_nftcBbsCode=1001&q_nftcBbsMgtno=69215&q_currPage=1"
+    },
+    {
+      "id": "j147",
+      "region": "경기",
+      "area": "경기 양주시",
+      "sports": [
+        "탁구",
+        "배드민턴",
+        "체육·뉴스포츠"
+      ],
+      "type": "코치·센터",
+      "org": "양주시장애인체육회",
+      "title": "양주시장애인체육회 장애인생활체육지도자",
+      "pay": "월급 282 만원 ~ 282 만원",
+      "deadline": "2026-12-18",
+      "apply": "고용24 입사지원",
+      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K180152612040013&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet"
+    },
+    {
+      "id": "j154",
+      "region": "경기",
+      "area": "경기 수원시",
+      "sports": [
+        "음악줄넘기",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "수원선일초등학교",
+      "title": "2027학년도 수원선일 초등학교 돌봄교실 특성화활동 강사모집",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-18",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68670"
+    },
+    {
+      "id": "j93",
+      "region": "경기",
+      "area": "경기 화성시",
+      "sports": [
+        "협력강사",
+        "체육·뉴스포츠"
+      ],
+      "type": "협력강사",
+      "org": "양감초등학교",
+      "title": "양감초등학교 예술 ·체육 협력 강사",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-18",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68867"
+    },
+    {
+      "id": "j103",
+      "region": "경기",
+      "area": "경기",
+      "sports": [
+        "축구",
+        "농구",
+        "체육·뉴스포츠",
+        "탁구",
+        "방송댄스·피아노",
+        "음악줄넘기"
+      ],
+      "type": "방과후",
+      "org": "구성중학교",
+      "title": "구성중학교 스포츠강사",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-20",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68686"
+    },
+    {
+      "id": "j100",
+      "region": "경기",
+      "area": "경기 과천시",
+      "sports": [
+        "배드민턴",
+        "체육·뉴스포츠"
+      ],
+      "type": "시간강사",
+      "org": "과천도시공사",
+      "title": "과천시도시공사 여가체육 체육관 피클볼 시간강사(초단시간)채용 공고[공고 제2026-226호]",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-21",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2026&ypEntId=2020000001&entSeq=000065"
+    },
+    {
+      "id": "j123",
+      "region": "경기",
+      "area": "경기 과천시",
+      "sports": [
+        "배드민턴"
+      ],
+      "type": "시간강사",
+      "org": "과천도시공사",
+      "title": "과천시도시공사 여가체육 체육관 주말 배드민턴 시간강사(초단시간)채용 공고[공고 제2026-220호]",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-21",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://job.cleaneye.go.kr/user/ypCareersData.do?empyear=2026&ypEntId=2020000001&entSeq=000060"
+    },
+    {
+      "id": "j135",
+      "region": "경기",
+      "area": "경기 수원시",
+      "sports": [
+        "탁구",
+        "음악줄넘기"
+      ],
+      "type": "방과후",
+      "org": "경기도수원교육지원청",
+      "title": "수원금곡초등학교 수익자 방과후 프로그램 외부강사 모집",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-21",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68341"
+    },
+    {
+      "id": "j89",
+      "region": "경기",
+      "area": "경기 안양시",
+      "sports": [
+        "체육·뉴스포츠",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "안양관악초등학교",
+      "title": "안양관악초등학교 초등돌봄교실 특별프로그램 외부강사",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-21",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68905"
+    },
+    {
+      "id": "j90",
+      "region": "경기",
+      "area": "경기 고양시",
+      "sports": [
+        "체육·뉴스포츠",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "풍산초등학교",
+      "title": "풍산초 돌봄교실 단체활동 지도 강사 선발",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-21",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68901"
+    },
+    {
+      "id": "j91",
+      "region": "경기",
+      "area": "경기 안양시",
+      "sports": [
+        "축구",
+        "농구",
+        "체육·뉴스포츠",
+        "방송댄스·피아노",
+        "음악줄넘기",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "경기도안양과천교육지원청",
+      "title": "2027 안양관악초 방과후 초1~2맞춤형 개인위탁강사 모집",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-21",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68884"
+    },
+    {
+      "id": "j94",
+      "region": "경기",
+      "area": "경기 화성시",
+      "sports": [
+        "음악줄넘기",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "화성화수초등학교",
+      "title": "화성화수초등학교 오후돌봄교실 특별프로그램 지도강사",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-21",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68824"
+    },
+    {
+      "id": "j96",
+      "region": "경기",
+      "area": "경기 수원시",
+      "sports": [
+        "음악줄넘기"
+      ],
+      "type": "방과후",
+      "org": "수원선일초등학교",
+      "title": "수원선일초등학교 수익자 방과후 개인위탁강사 모집",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-21",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68798"
+    },
+    {
+      "id": "j97",
+      "region": "경기",
+      "area": "경기 용인시",
+      "sports": [
+        "축구",
+        "배드민턴",
+        "방송댄스·피아노",
+        "음악줄넘기"
+      ],
+      "type": "방과후",
+      "org": "서룡초등학교",
+      "title": "초등방과후 수익자방과후 프로그램 개인위탁 외부강사",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-21",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68792"
+    },
+    {
+      "id": "j98",
+      "region": "경기",
+      "area": "경기 고양시",
+      "sports": [
+        "체육·뉴스포츠"
+      ],
+      "type": "방과후",
+      "org": "홀트학교",
+      "title": "2027 홀트학교 종일반 프로그램 강사 모집 시행계획",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-21",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68782"
+    },
+    {
+      "id": "j132",
+      "region": "경기",
+      "area": "경기 여주시",
+      "sports": [
+        "배드민턴",
+        "체육·뉴스포츠",
+        "방송댄스·피아노",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "송삼초등학교",
+      "title": "2027 초등돌봄교실 방과후 프로그램 강사 공모",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-22",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=68382"
+    },
+    {
+      "id": "j149",
+      "region": "경기",
+      "area": "경기 안산시",
+      "sports": [
+        "체육·뉴스포츠"
+      ],
+      "type": "코치·센터",
+      "org": "펀앤조이 체육교실 F&J 이벤트",
+      "title": "2027 펀앤조이 체육교실 신입 강사를 모집합니다.",
+      "pay": "월급 250 만원 ~ 250 만원",
+      "deadline": "2026-12-27",
+      "apply": "고용24 입사지원",
+      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=2611270001816&infoTypeCd=CIN&infoTypeGroup=tb_workinfogubun"
+    },
+    {
+      "id": "j137",
+      "region": "경기",
+      "area": "경기",
+      "sports": [
+        "체육·뉴스포츠"
+      ],
+      "type": "코치·센터",
+      "org": "㈜꾸러기",
+      "title": "(주)꾸러기 체육교실 워라벨 2027년 체육교사 모집",
+      "pay": "연봉 3,500 만원 ~ 3,500 만원",
+      "deadline": "2026-12-31",
+      "apply": "고용24 입사지원",
+      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=52036096&infoTypeCd=CJK&infoTypeGroup=tb_workinfogubun"
+    },
+    {
+      "id": "j148",
+      "region": "경기",
+      "area": "경기 김포시",
+      "sports": [
+        "체육·뉴스포츠"
+      ],
+      "type": "방과후",
+      "org": "모담중학교",
+      "title": "스포츠클럽 강사 모집",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-31",
+      "apply": "경기도교육청 구인정보 접수",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?pbancSn=31140"
+    },
+    {
+      "id": "j133",
+      "region": "경기",
+      "area": "경기 수원시",
+      "sports": [
+        "체육·뉴스포츠"
+      ],
+      "type": "코치·센터",
+      "org": "수원성민학교",
+      "title": "대안교육기관 초등 체육교사 채용",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-08",
+      "apply": "고용24 입사지원",
+      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=55794392&infoTypeCd=CSI&infoTypeGroup=tb_workinfogubun"
+    },
+    {
+      "id": "j152",
+      "region": "경기",
+      "area": "경기 남양주시",
+      "sports": [
+        "체육·뉴스포츠"
+      ],
+      "type": "코치·센터",
+      "org": "스누미 주식회사",
+      "title": "학생들의 건강한 성장을 위한 밝은 에너지가 가득한 스포츠 강사님을",
+      "pay": "월급 230 만원 ~ 320 만원",
+      "deadline": "2027-01-22",
+      "apply": "고용24 입사지원",
+      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K180132611230034&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet"
+    },
+    {
+      "id": "j150",
+      "region": "경기",
+      "area": "경기 용인시",
+      "sports": [
+        "탁구",
+        "배드민턴",
+        "체육·뉴스포츠",
+        "방송댄스·피아노"
+      ],
+      "type": "코치·센터",
+      "org": "주식회사힘찬어린이체육교실",
+      "title": "(주)힘찬 스포츠체육강사 모집",
+      "pay": "연봉 3,000 만원 ~ 4,000 만원",
+      "deadline": "2027-01-25",
+      "apply": "고용24 입사지원",
+      "url": "https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?wantedAuthNo=K180022611260029&infoTypeCd=VALIDATION&infoTypeGroup=tb_workinfoworknet"
+    },
+    {
+      "id": "j116",
+      "region": "경기",
+      "area": "경기",
+      "sports": [
+        "축구",
+        "농구",
+        "체육·뉴스포츠",
+        "탁구",
+        "배드민턴"
+      ],
+      "type": "코치·센터",
+      "org": "매치코치 카페 구인글 (경기 남부)",
+      "title": "경기남부권 GK코치님 모십니다",
+      "pay": "공고문 참고",
+      "deadline": "상시채용",
+      "apply": "원문 확인 (매치코치 카페)",
+      "url": "https://cafe.naver.com/f-e/cafes/31395005/articles/6373"
+    },
+    {
+      "id": "j131",
+      "region": "경기",
+      "area": "경기 하남시",
+      "sports": [
+        "음악줄넘기"
+      ],
+      "type": "코치·센터",
+      "org": "매치코치 카페 구인글 (하남)",
+      "title": "[하남] 줄넘기코치 모집 - 월240(수습)/260",
+      "pay": "240만원(수습 1개월) 이후 260만원",
+      "deadline": "상시채용",
+      "apply": "원문 확인 (매치코치 카페)",
+      "url": "https://cafe.naver.com/f-e/cafes/31395005/articles/6303"
     }
   ]
 }
