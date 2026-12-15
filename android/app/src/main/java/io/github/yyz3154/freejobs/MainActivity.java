@@ -36,11 +36,18 @@ import android.widget.Toast;
 
 import androidx.webkit.WebViewAssetLoader;
 
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * 프리잡스(tax/index.html)를 WebView로 감싼 앱.
@@ -51,6 +58,10 @@ public class MainActivity extends Activity {
 
     private static final String TAG = "FreeJobs";
     private static final String START_URL = "https://appassets.androidplatform.net/assets/index.html";
+    /** 채용공고 목록은 앱에 번들된 사본 대신 항상 최신 웹 데이터를 우선 사용한다(실패하면 번들 사본). */
+    private static final String REMOTE_JOBS_URL = "https://yyz3154.github.io/youngjun101/tax/jobs.json";
+    private static final String JOBS_PATH = "/assets/jobs.json";
+    private static final int REMOTE_JOBS_TIMEOUT_MS = 5000;
     private static final int REQ_LOCATION = 4101;
     private static final int REQ_PICK_FILE = 4102;
     private static final int BG_COLOR = 0xFFF2F4F6;
@@ -63,7 +74,7 @@ public class MainActivity extends Activity {
     /** WebView 안의 'CSV 내보내기 / 백업 파일 저장'은 blob: 링크라서 다운로드가 되지 않는다. 클릭을 가로채 네이티브로 저장한다. */
     private static final String DOWNLOAD_SHIM =
             "(function(){"
-            + "if(window.__fjDownloadShim) return; window.__fjDownloadShim = 1;"
+            + "if(window.__fjDownloadShim) return; if(!window.FreeJobsAndroid) return; window.__fjDownloadShim = 1;"
             + "function handle(a){"
             + "  var href = a.getAttribute('href') || '';"
             + "  if(href.indexOf('blob:') !== 0) return false;"
@@ -91,6 +102,8 @@ public class MainActivity extends Activity {
     private ValueCallback<Uri[]> pendingFileCallback;
     private GeolocationPermissions.Callback pendingGeoCallback;
     private String pendingGeoOrigin;
+    private byte[] remoteJobsCache;
+    private long remoteJobsCacheAt;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -204,7 +217,14 @@ public class MainActivity extends Activity {
 
         @Override
         public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
-            WebResourceResponse local = assetLoader.shouldInterceptRequest(request.getUrl());
+            Uri url = request.getUrl();
+            if (url != null && JOBS_PATH.equals(url.getPath())) {
+                byte[] fresh = fetchRemoteJobs();
+                if (fresh != null) {
+                    return jsonResponse(fresh);
+                }
+            }
+            WebResourceResponse local = assetLoader.shouldInterceptRequest(url);
             if (local != null) {
                 return local;
             }
@@ -270,8 +290,68 @@ public class MainActivity extends Activity {
         }
     }
 
-    private boolean hasLocationPermission() {
-        return checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+    /** 최신 채용공고 JSON을 내려받는다. 5분 캐시, 실패하면 null을 돌렸주어 번들 사본을 쓴다. */
+    private byte[] fetchRemoteJobs() {
+        long now = System.currentTimeMillis();
+        if (remoteJobsCache != null && now - remoteJobsCacheAt < 5 * 60 * 1000L) {
+            return remoteJobsCache;
+        }
+        HttpURLConnection connection = null;
+        try {
+            connection = (HttpURLConnection) new URL(REMOTE_JOBS_URL).openConnection();
+            connection.setConnectTimeout(REMOTE_JOBS_TIMEOUT_MS);
+            connection.setReadTimeout(REMOTE_JOBS_TIMEOUT_MS);
+            connection.setRequestProperty("Accept", "application/json");
+            if (connection.getResponseCode() != HttpURLConnection.HTTP_OK) {
+                return null;
+            }
+            ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+            try (InputStream in = connection.getInputStream()) {
+                byte[] chunk = new byte[16 * 1024];
+                int read;
+                while ((read = in.read(chunk)) != -1) {
+                    buffer.write(chunk, 0, read);
+                }
+            }
+            byte[] bytes = buffer.toByteArray();
+            if (!looksLikeJson(bytes)) {
+                return null;
+            }
+            remoteJobsCache = bytes;
+            remoteJobsCacheAt = now;
+            return bytes;
+        } catch (Exception e) {
+            Log.w(TAG, "remote jobs fetch failed: " + e.getMessage());
+            return null;
+        } finally {
+            if (connection != null) {
+                connection.disconnect();
+            }
+        }
+    }
+
+    private static boolean looksLikeJson(byte[] bytes) {
+        for (int i = 0; i < bytes.length && i < 64; i++) {
+            int c = bytes[i] & 0xFF;
+            if (c == ' ' || c == '\n' || c == '\r' || c == '\t' || c == 0xEF || c == 0xBB || c == 0xBF) {
+                continue;
+            }
+            return c == '[' || c == '{';
+        }
+        return false;
+    }
+
+    private static WebResourceResponse jsonResponse(byte[] body) {
+        WebResourceResponse response = new WebResourceResponse(
+                "application/json", "utf-8", new ByteArrayInputStream(body));
+        Map<String, String> headers = new HashMap<>();
+        headers.put("Cache-Control", "no-store");
+        headers.put("Access-Control-Allow-Origin", "*");
+        response.setResponseHeaders(headers);
+        return response;
+    }
+
+    private boolean hasLocationPermission() {        return checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
                 || checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED;
     }
 
