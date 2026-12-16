@@ -2256,11 +2256,8 @@
   function toggleDraftRegionWhole(region){
     var wholeKey = jobRegionKey(region, '*');
     var hadWhole = jobDraftHas(wholeKey);
-    var hadSubs = jobDraftSelected.some(function(k){
-      return jobKeyRegion(k) === region && jobKeySub(k) !== '*';
-    });
     jobDraftDropRegion(region);
-    if(!hadWhole && !hadSubs) jobDraftSelected.push(wholeKey);
+    if(!hadWhole) jobDraftSelected.push(wholeKey);   // 일부만 골라 둔 상태면 그 시·도 전체로, 이미 전체면 해제
     renderRegionSheet();
   }
   // 개별 시·군·구 칩 토글 ('시·도::*' 상태에서 하나를 빼면 나머지를 개별 선택으로 바꾼다)
