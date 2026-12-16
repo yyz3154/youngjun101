@@ -407,6 +407,47 @@
   }
   .fchip.sub{padding:5px 11px;font-size:12px;background:var(--card)}
   .fchip.sub.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  /* 컴팩트 필터 버튼 한 줄 */
+  .filter-bar{display:flex;gap:8px;margin-top:8px;min-width:0}
+  .filter-btn{
+    flex:1 1 0;min-width:0;display:flex;align-items:center;gap:6px;
+    border:1px solid var(--line);background:var(--card-2);color:var(--sub);
+    border-radius:12px;padding:9px 11px;font-family:inherit;font-size:12.5px;font-weight:700;
+    cursor:pointer;
+  }
+  .filter-btn .fb-k{flex:0 0 auto;color:var(--muted);font-weight:700}
+  .filter-btn .fb-v{
+    flex:1 1 auto;min-width:0;text-align:left;color:var(--text);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .filter-btn .fb-chev{flex:0 0 auto;opacity:.55}
+  .filter-btn.on{border-color:var(--blue);background:var(--blue-soft)}
+  .filter-btn.on .fb-k,.filter-btn.on .fb-v,.filter-btn.on .fb-chev{color:var(--blue);opacity:1}
+  /* 선택된 필터 태그 줄 */
+  .sel-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .sel-tags[hidden]{display:none}
+  .sel-tag{
+    display:inline-flex;align-items:center;gap:5px;max-width:100%;
+    border:1px solid var(--blue);background:var(--blue-soft);color:var(--blue);
+    border-radius:999px;padding:5px 10px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;
+  }
+  .sel-tag .x{font-size:10.5px;font-weight:900;opacity:.8}
+  .sel-tag.reset{border-color:var(--line);background:var(--card-2);color:var(--sub);font-weight:700}
+  /* 필터 선택 바텀시트 */
+  .modal.sheet{max-height:88vh;overflow:hidden;padding:16px 16px 14px;gap:10px}
+  .sheet-scroll{overflow-y:auto;min-height:0;flex:1 1 auto;-webkit-overflow-scrolling:touch;padding:2px 2px 4px}
+  .sheet-lbl{font-size:11.5px;font-weight:800;color:var(--muted);margin:10px 0 7px}
+  .sheet-lbl:first-child{margin-top:0}
+  .sheet-note{font-size:11px;color:var(--muted);font-weight:600}
+  .sheet-foot{display:flex;gap:8px;padding-top:2px}
+  .sheet-reset{
+    flex:0 0 auto;border:1px solid var(--line);background:var(--card-2);color:var(--sub);
+    border-radius:12px;padding:12px 16px;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer;
+  }
+  .sheet-apply{
+    flex:1 1 auto;border:0;background:var(--blue);color:#fff;
+    border-radius:12px;padding:12px 16px;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer;
+  }
   #jobSportChips{display:flex;flex-direction:column;gap:8px;padding-bottom:2px}
   .sport-group{min-width:0}
   .sport-group-all{padding-bottom:2px}
@@ -764,20 +805,22 @@
       <div style="margin-top:10px">
         <input class="inp" id="jobSearchInp" type="search" placeholder="학교명, 종목, 지역 검색 (예: 배드민턴, 초등학교)">
       </div>
-      <div class="filter-lbl">지역</div>
-      <div class="chip-row" id="jobRegionChips"></div>
-      <div class="sub-chip-box" id="jobSubRegionBox" hidden>
-        <div class="chip-row" id="jobSubRegionChips"></div>
+      <div class="filter-bar">
+        <button type="button" class="filter-btn" id="jobRegionBtn" aria-haspopup="dialog">
+          <span class="fb-k">지역</span>
+          <span class="fb-v" id="jobRegionBtnVal">전체</span>
+          <svg class="fb-chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <button type="button" class="filter-btn" id="jobSportBtn" aria-haspopup="dialog">
+          <span class="fb-k">종목·분야</span>
+          <span class="fb-v" id="jobSportBtnVal">전체</span>
+          <svg class="fb-chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
       </div>
-      <div class="filter-lbl">종목 · 분야</div>
-      <div class="chip-row" id="jobSportChips"></div>
+      <div class="sel-tags" id="jobSelTags" hidden></div>
       <div class="jobs-meta-row">
         <div id="jobsCountLbl">총 0건</div>
         <div class="jobs-ctl">
-          <label class="jchk" id="jobShowExpiredLbl" for="jobShowExpiredChk">
-            <input type="checkbox" id="jobShowExpiredChk">
-            <span>마감 포함</span>
-          </label>
           <div class="sort-box">
             <select class="sort-select" id="jobSortSel" aria-label="공고 정렬 기준">
               <option value="newest">최신순</option>
@@ -786,6 +829,10 @@
             </select>
             <svg class="sort-chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </div>
+          <label class="jchk" id="jobShowExpiredLbl" for="jobShowExpiredChk">
+            <input type="checkbox" id="jobShowExpiredChk">
+            <span>마감 포함</span>
+          </label>
         </div>
       </div>
       <div class="dist-panel" id="jobDistPanel" hidden>
@@ -802,6 +849,46 @@
   </main>
 </div>
 
+
+<!-- 지역 선택 바텀시트 -->
+<div class="modal-bg" id="jobRegionSheetBg">
+  <div class="modal sheet" role="dialog" aria-modal="true" aria-label="지역 선택">
+    <div class="modal-head">
+      <strong>지역 선택</strong>
+      <button class="close-x" id="jrsCloseBtn" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-scroll">
+      <div class="sheet-lbl">시·도</div>
+      <div class="chip-row" id="jobRegionChips"></div>
+      <div id="jobSubRegionBox" hidden>
+        <div class="sheet-lbl" id="jobSubRegionLbl">시·군·구</div>
+        <div class="sheet-note" style="margin:-2px 0 8px">여러 개를 함께 고를 수 있어요</div>
+        <div class="chip-row" id="jobSubRegionChips"></div>
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <button class="sheet-reset" id="jrsResetBtn" type="button">초기화</button>
+      <button class="sheet-apply" id="jrsApplyBtn" type="button">적용하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 종목·분야 선택 바텀시트 -->
+<div class="modal-bg" id="jobSportSheetBg">
+  <div class="modal sheet" role="dialog" aria-modal="true" aria-label="종목·분야 선택">
+    <div class="modal-head">
+      <strong>종목·분야 선택</strong>
+      <button class="close-x" id="jssCloseBtn" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-scroll">
+      <div class="chip-row" id="jobSportChips"></div>
+    </div>
+    <div class="sheet-foot">
+      <button class="sheet-reset" id="jssResetBtn" type="button">초기화</button>
+      <button class="sheet-apply" id="jssApplyBtn" type="button">적용하기</button>
+    </div>
+  </div>
+</div>
 
 <!-- Job Detail Modal -->
 <div class="modal-bg" id="jobDetailModalBg">
@@ -1850,6 +1937,26 @@
   var jobSports = [];   // 종목 중복 선택: 빈 배열이면 '전체'
   var REGIONS = ['전체','서울','경기','인천','부산','대구','광주','대전','울산','세종','강원','충북','충남','전북','전남','경북','경남','제주'];
   var ALLREGIONS = REGIONS.slice(1);
+  // 17개 시·도의 공식 시·군·구 전체 목록 (가나다순) — 공고 유무와 관계없이 항상 보여준다
+  var SUB_REGIONS = {
+    '서울': ['강남구', '강동구', '강북구', '강서구', '관악구', '광진구', '구로구', '금천구', '노원구', '도봉구', '동대문구', '동작구', '마포구', '서대문구', '서초구', '성동구', '성북구', '송파구', '양천구', '영등포구', '용산구', '은평구', '종로구', '중구', '중랑구'],
+    '부산': ['강서구', '금정구', '기장군', '남구', '동구', '동래구', '부산진구', '북구', '사상구', '사하구', '서구', '수영구', '연제구', '영도구', '중구', '해운대구'],
+    '대구': ['군위군', '남구', '달서구', '달성군', '동구', '북구', '서구', '수성구', '중구'],
+    '인천': ['강화군', '계양구', '남동구', '동구', '미추홀구', '부평구', '서구', '연수구', '옹진군', '중구'],
+    '광주': ['광산구', '남구', '동구', '북구', '서구'],
+    '대전': ['대덕구', '동구', '서구', '유성구', '중구'],
+    '울산': ['남구', '동구', '북구', '울주군', '중구'],
+    '세종': [],   // 세종은 기초자치단체가 없어 세부 지역 없음
+    '경기': ['가평군', '고양시', '과천시', '광명시', '광주시', '구리시', '군포시', '김포시', '남양주시', '동두천시', '부천시', '성남시', '수원시', '시흥시', '안산시', '안성시', '안양시', '양주시', '양평군', '여주시', '연천군', '오산시', '용인시', '의왕시', '의정부시', '이천시', '파주시', '평택시', '포천시', '하남시', '화성시'],
+    '강원': ['강릉시', '고성군', '동해시', '삼척시', '속초시', '양구군', '양양군', '영월군', '원주시', '인제군', '정선군', '철원군', '춘천시', '태백시', '평창군', '홍천군', '화천군', '횡성군'],
+    '충북': ['괴산군', '단양군', '보은군', '영동군', '옥천군', '음성군', '제천시', '증평군', '진천군', '청주시', '충주시'],
+    '충남': ['계룡시', '공주시', '금산군', '논산시', '당진시', '보령시', '부여군', '서산시', '서천군', '아산시', '예산군', '천안시', '청양군', '태안군', '홍성군'],
+    '전북': ['고창군', '군산시', '김제시', '남원시', '무주군', '부안군', '순창군', '완주군', '익산시', '임실군', '장수군', '전주시', '정읍시', '진안군'],
+    '전남': ['강진군', '고흥군', '곡성군', '광양시', '구례군', '나주시', '담양군', '목포시', '무안군', '보성군', '순천시', '신안군', '여수시', '영광군', '영암군', '완도군', '장성군', '장흥군', '진도군', '함평군', '해남군', '화순군'],
+    '경북': ['경산시', '경주시', '고령군', '구미시', '김천시', '문경시', '봉화군', '상주시', '성주군', '안동시', '영덕군', '영양군', '영주시', '영천시', '예천군', '울릉군', '울진군', '의성군', '청도군', '청송군', '칠곡군', '포항시'],
+    '경남': ['거제시', '거창군', '고성군', '김해시', '남해군', '밀양시', '사천시', '산청군', '양산시', '의령군', '진주시', '창녕군', '창원시', '통영시', '하동군', '함안군', '함양군', '합천군'],
+    '제주': ['서귀포시', '제주시']
+  };
 
   // 정렬: 최신순(기본) / 거리순
   var jobSortMode = 'newest';   // 'newest' | 'deadline' | 'distance'
@@ -2002,102 +2109,193 @@
     if(!area || area === reg) return '';
     return area;
   }
-  // 현재 선택한 시·도에 속하는 공고인지
-  function jobInRegion(j){
-    if(jobRegion === '전체') return true;
-    if(jobRegion === '기타') return ALLREGIONS.indexOf(j.region) === -1;
-    return j.region === jobRegion;
+  // 해당 시·도에 속하는 공고인지 (region을 넘기면 그 기준으로 판정)
+  function jobInRegionName(j, region){
+    if(region === '전체') return true;
+    if(region === '기타') return ALLREGIONS.indexOf(j.region) === -1;
+    return j.region === region;
   }
+  // 현재 선택한 시·도에 속하는 공고인지
+  function jobInRegion(j){ return jobInRegionName(j, jobRegion); }
   // 현재 시·도의 세부 지역 목록(가나다순)
-  function jobSubRegionOptions(){
-    if(jobRegion === '전체') return [];
+  // 공식 시·군·구 전체를 먼저 넣고, 공고 데이터에만 있는 세부 지역명은 합집합으로 덧붙인다.
+  function jobSubRegionOptions(regionArg){
+    var region = regionArg || jobRegion;
+    if(region === '전체') return [];
+    var official = SUB_REGIONS[region] || [];
     var seen = {};
     var list = [];
-    var js = (jobsStore && jobsStore.jobs) ? jobsStore.jobs : [];
-    js.forEach(function(j){
-      if(!jobInRegion(j)) return;
-      var name = jobAreaSubName(j);
+    function add(name){
+      name = String(name || '').trim();
       if(!name || seen[name]) return;
       seen[name] = 1;
       list.push(name);
+    }
+    official.forEach(add);
+    var js = (jobsStore && jobsStore.jobs) ? jobsStore.jobs : [];
+    js.forEach(function(j){
+      if(!jobInRegionName(j, region)) return;
+      var name = jobAreaSubName(j);
+      if(!name) return;
+      // '수원시 영통구'·'청주시 청원구'처럼 하위 구까지 적힌 이름은 시·군 칩 하나로 묶는다
+      var head = name.split(' ')[0];
+      add(official.indexOf(head) !== -1 ? head : name);
     });
     list.sort(function(a, b){ return a.localeCompare(b, 'ko'); });
     return list;
   }
 
-  function renderJobFilters(){
-    var rBox = document.getElementById('jobRegionChips');
-    var sBox = document.getElementById('jobSportChips');
-    var subBox = document.getElementById('jobSubRegionBox');
-    var subRow = document.getElementById('jobSubRegionChips');
-    rBox.innerHTML = '';
-    sBox.innerHTML = '';
-    REGIONS.forEach(function(reg){
+  // ---- 필터 UI: 컴팩트 버튼 + 선택 태그 줄 + 바텀시트 ----
+  var jobDraftRegion = '전체';      // 시트에서 임시로 고른 시·도
+  var jobDraftSubRegions = [];      // 시트에서 임시로 고른 시·군·구
+  var jobDraftSports = [];          // 시트에서 임시로 고른 종목
+
+  function jobRegionLabel(){
+    if(jobRegion === '전체') return '전체';
+    if(jobSubRegions.length) return jobRegion + ' ' + jobSubRegions.length + '개';
+    return jobRegion;
+  }
+  function jobSportLabel(){
+    if(!jobSports.length) return '전체';
+    if(jobSports.length === 1) return jobSports[0];
+    return jobSports.length + '개';
+  }
+  // 선택된 필터를 작은 태그 칩으로 (선택 0건이면 줄 자체를 숨긴다)
+  function renderJobSelTags(){
+    var box = document.getElementById('jobSelTags');
+    if(!box) return;
+    box.innerHTML = '';
+    var items = [];
+    if(jobRegion !== '전체'){
+      if(jobSubRegions.length){
+        jobSubRegions.forEach(function(n){
+          items.push({ text: jobRegion + ' · ' + n, remove: function(){
+            jobSubRegions = jobSubRegions.filter(function(x){ return x !== n; });
+            renderJobs();
+          }});
+        });
+      }else{
+        items.push({ text: jobRegion, remove: function(){
+          jobRegion = '전체'; jobSubRegions = [];
+          renderJobs();
+        }});
+      }
+    }
+    jobSports.forEach(function(sp){
+      items.push({ text: sp, remove: function(){
+        jobSports = jobSports.filter(function(x){ return x !== sp; });
+        renderJobs();
+      }});
+    });
+    if(!items.length){ box.hidden = true; return; }
+    box.hidden = false;
+    items.forEach(function(it){
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'fchip' + (jobRegion === reg ? ' on' : '');
+      b.className = 'sel-tag';
+      b.setAttribute('aria-label', it.text + ' 선택 해제');
+      var t = document.createElement('span');
+      t.textContent = it.text;
+      var x = document.createElement('span');
+      x.className = 'x';
+      x.textContent = '✕';
+      b.appendChild(t);
+      b.appendChild(x);
+      b.addEventListener('click', it.remove);
+      box.appendChild(b);
+    });
+    var reset = document.createElement('button');
+    reset.type = 'button';
+    reset.className = 'sel-tag reset';
+    reset.textContent = '초기화';
+    reset.setAttribute('aria-label', '필터 전체 초기화');
+    reset.addEventListener('click', function(){
+      jobRegion = '전체'; jobSubRegions = []; jobSports = [];
+      renderJobs();
+    });
+    box.appendChild(reset);
+  }
+
+  // 지역 시트: 시·도 칩 + 그 시·도의 시·군·구 칩 (중복 선택)
+  function renderRegionSheet(){
+    var rBox = document.getElementById('jobRegionChips');
+    var subBox = document.getElementById('jobSubRegionBox');
+    var subRow = document.getElementById('jobSubRegionChips');
+    var subLbl = document.getElementById('jobSubRegionLbl');
+    if(!rBox) return;
+    rBox.innerHTML = '';
+    REGIONS.forEach(function(reg){
+      var on = (jobDraftRegion === reg);
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'fchip' + (on ? ' on' : '');
       b.textContent = reg;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
       b.addEventListener('click', function(){
-        jobRegion = reg;
-        jobSubRegions = [];   // 시·도를 바꾸면 세부 지역 선택은 초기화
-        renderJobs();
+        if(jobDraftRegion === reg) return;
+        jobDraftRegion = reg;
+        jobDraftSubRegions = [];   // 시·도를 바꾸면 세부 지역 선택은 초기화
+        renderRegionSheet();
       });
       rBox.appendChild(b);
     });
-
-    // 시·도를 고르면 바로 아래에 세부 지역 칩 줄을 펼친다 (중복 선택)
-    if(subBox && subRow){
-      var subOpts = jobSubRegionOptions();
-      // 공고가 바뀌어 사라진 세부 지역 선택은 조용히 정리
-      if(jobSubRegions.length){
-        var stillValid = jobSubRegions.filter(function(n){ return subOpts.indexOf(n) !== -1; });
-        if(stillValid.length !== jobSubRegions.length) jobSubRegions = stillValid;
-      }
-      subRow.innerHTML = '';
-      if(!subOpts.length){
-        subBox.hidden = true;
-      }else{
-        subBox.hidden = false;
-        var allBtn = document.createElement('button');
-        allBtn.type = 'button';
-        allBtn.className = 'fchip sub' + (jobSubRegions.length === 0 ? ' on' : '');
-        allBtn.textContent = '전체';
-        allBtn.addEventListener('click', function(){
-          jobSubRegions = [];
-          renderJobs();
-        });
-        subRow.appendChild(allBtn);
-        subOpts.forEach(function(name){
-          var on = jobSubRegions.indexOf(name) !== -1;
-          var b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'fchip sub' + (on ? ' on' : '');
-          b.textContent = name;
-          b.setAttribute('aria-pressed', on ? 'true' : 'false');
-          b.addEventListener('click', function(){
-            var idx = jobSubRegions.indexOf(name);
-            if(idx === -1) jobSubRegions.push(name); else jobSubRegions.splice(idx, 1);
-            renderJobs();
-          });
-          subRow.appendChild(b);
-        });
-      }
+    if(!subBox || !subRow) return;
+    var opts = jobSubRegionOptions(jobDraftRegion);
+    if(jobDraftSubRegions.length){
+      jobDraftSubRegions = jobDraftSubRegions.filter(function(n){ return opts.indexOf(n) !== -1; });
     }
-    function makeSportChip(sp){
+    subRow.innerHTML = '';
+    if(!opts.length){ subBox.hidden = true; return; }
+    subBox.hidden = false;
+    if(subLbl){
+      subLbl.textContent = jobDraftRegion + ' 시·군·구' +
+        (jobDraftSubRegions.length ? ' · ' + jobDraftSubRegions.length + '개 선택' : '');
+    }
+    var allBtn = document.createElement('button');
+    allBtn.type = 'button';
+    allBtn.className = 'fchip sub' + (jobDraftSubRegions.length === 0 ? ' on' : '');
+    allBtn.textContent = '전체';
+    allBtn.addEventListener('click', function(){
+      jobDraftSubRegions = [];
+      renderRegionSheet();
+    });
+    subRow.appendChild(allBtn);
+    opts.forEach(function(name){
+      var on = jobDraftSubRegions.indexOf(name) !== -1;
       var b = document.createElement('button');
       b.type = 'button';
-      var isOn = (sp === '전체') ? (jobSports.length === 0) : (jobSports.indexOf(sp) !== -1);
+      b.className = 'fchip sub' + (on ? ' on' : '');
+      b.textContent = name;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.addEventListener('click', function(){
+        var idx = jobDraftSubRegions.indexOf(name);
+        if(idx === -1) jobDraftSubRegions.push(name); else jobDraftSubRegions.splice(idx, 1);
+        renderRegionSheet();
+      });
+      subRow.appendChild(b);
+    });
+  }
+
+  // 종목 시트: 4개 그룹 + 전체 칩 (중복 선택)
+  function renderSportSheet(){
+    var sBox = document.getElementById('jobSportChips');
+    if(!sBox) return;
+    sBox.innerHTML = '';
+    function makeSportChip(sp){
+      var isOn = (sp === '전체') ? (jobDraftSports.length === 0) : (jobDraftSports.indexOf(sp) !== -1);
+      var b = document.createElement('button');
+      b.type = 'button';
       b.className = 'fchip' + (isOn ? ' on' : '');
       b.textContent = sp;
       if(sp !== '전체') b.setAttribute('aria-pressed', isOn ? 'true' : 'false');
       b.addEventListener('click', function(){
         if(sp === '전체'){
-          jobSports = [];
-        } else {
-          var idx = jobSports.indexOf(sp);
-          if(idx === -1) jobSports.push(sp); else jobSports.splice(idx, 1);
+          jobDraftSports = [];
+        }else{
+          var idx = jobDraftSports.indexOf(sp);
+          if(idx === -1) jobDraftSports.push(sp); else jobDraftSports.splice(idx, 1);
         }
-        renderJobs();
+        renderSportSheet();
       });
       return b;
     }
@@ -2116,6 +2314,19 @@
       row.appendChild(inner);
       sBox.appendChild(row);
     });
+  }
+
+  // 상단 필터 버튼·태그 줄만 갱신 (renderJobs에서 매번 호출)
+  function renderJobFilters(){
+    var rBtn = document.getElementById('jobRegionBtn');
+    var sBtn = document.getElementById('jobSportBtn');
+    var rVal = document.getElementById('jobRegionBtnVal');
+    var sVal = document.getElementById('jobSportBtnVal');
+    if(rVal) rVal.textContent = jobRegionLabel();
+    if(sVal) sVal.textContent = jobSportLabel();
+    if(rBtn) rBtn.classList.toggle('on', jobRegion !== '전체');
+    if(sBtn) sBtn.classList.toggle('on', jobSports.length > 0);
+    renderJobSelTags();
   }
 
   function jobOrderNo(id){
@@ -2202,7 +2413,11 @@
     var showExpired = !!(showExpiredChk && showExpiredChk.checked);
     var matched = jobs.filter(function(j){
       var rOk = jobInRegion(j);
-      var subOk = (jobSubRegions.length === 0) || (jobSubRegions.indexOf(jobAreaSubName(j)) !== -1);
+      var subName = jobAreaSubName(j);
+      // '수원시'를 골랐을 때 '수원시 영통구' 공고도 함께 잡는다
+      var subOk = (jobSubRegions.length === 0) || jobSubRegions.some(function(sel){
+        return subName === sel || subName.indexOf(sel + ' ') === 0;
+      });
       var sOk = (jobSports.length === 0) || jobSports.some(function(sp){ return jobMatchesSport(j, sp); });
       var qOk = true;
       if(q){
@@ -2378,6 +2593,75 @@
   if(jdmClose){ jdmClose.addEventListener('click', function(){ jdmBg.classList.remove('open'); }); }
   if(jdmBg){ jdmBg.addEventListener('click', function(e){ if(e.target === jdmBg) jdmBg.classList.remove('open'); }); }
 
+  // ---- 필터 바텀시트 열기·적용·초기화 ----
+  function openJobSheet(id){
+    var el = document.getElementById(id);
+    if(el) el.classList.add('open');
+  }
+  function closeJobSheet(id){
+    var el = document.getElementById(id);
+    if(el) el.classList.remove('open');
+  }
+  var jobRegionBtnEl = document.getElementById('jobRegionBtn');
+  if(jobRegionBtnEl){
+    jobRegionBtnEl.addEventListener('click', function(){
+      jobDraftRegion = jobRegion;
+      jobDraftSubRegions = jobSubRegions.slice();
+      renderRegionSheet();
+      openJobSheet('jobRegionSheetBg');
+    });
+  }
+  var jrsCloseEl = document.getElementById('jrsCloseBtn');
+  if(jrsCloseEl) jrsCloseEl.addEventListener('click', function(){ closeJobSheet('jobRegionSheetBg'); });
+  var jrsBgEl = document.getElementById('jobRegionSheetBg');
+  if(jrsBgEl) jrsBgEl.addEventListener('click', function(e){ if(e.target === jrsBgEl) closeJobSheet('jobRegionSheetBg'); });
+  var jrsApplyEl = document.getElementById('jrsApplyBtn');
+  if(jrsApplyEl){
+    jrsApplyEl.addEventListener('click', function(){
+      jobRegion = jobDraftRegion;
+      jobSubRegions = jobDraftSubRegions.slice();
+      closeJobSheet('jobRegionSheetBg');
+      renderJobs();
+    });
+  }
+  var jrsResetEl = document.getElementById('jrsResetBtn');
+  if(jrsResetEl){
+    jrsResetEl.addEventListener('click', function(){
+      jobDraftRegion = '전체'; jobDraftSubRegions = [];
+      jobRegion = '전체'; jobSubRegions = [];
+      closeJobSheet('jobRegionSheetBg');
+      renderJobs();
+    });
+  }
+  var jobSportBtnEl = document.getElementById('jobSportBtn');
+  if(jobSportBtnEl){
+    jobSportBtnEl.addEventListener('click', function(){
+      jobDraftSports = jobSports.slice();
+      renderSportSheet();
+      openJobSheet('jobSportSheetBg');
+    });
+  }
+  var jssCloseEl = document.getElementById('jssCloseBtn');
+  if(jssCloseEl) jssCloseEl.addEventListener('click', function(){ closeJobSheet('jobSportSheetBg'); });
+  var jssBgEl = document.getElementById('jobSportSheetBg');
+  if(jssBgEl) jssBgEl.addEventListener('click', function(e){ if(e.target === jssBgEl) closeJobSheet('jobSportSheetBg'); });
+  var jssApplyEl = document.getElementById('jssApplyBtn');
+  if(jssApplyEl){
+    jssApplyEl.addEventListener('click', function(){
+      jobSports = jobDraftSports.slice();
+      closeJobSheet('jobSportSheetBg');
+      renderJobs();
+    });
+  }
+  var jssResetEl = document.getElementById('jssResetBtn');
+  if(jssResetEl){
+    jssResetEl.addEventListener('click', function(){
+      jobDraftSports = [];
+      jobSports = [];
+      closeJobSheet('jobSportSheetBg');
+      renderJobs();
+    });
+  }
 
   renderJobs();
 
