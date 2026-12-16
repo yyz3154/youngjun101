@@ -2536,7 +2536,7 @@
         var haystack = ((j.title || '') + ' ' + (j.org || '') + ' ' + (j.area || '') + ' ' + (j.sports ? j.sports.join(' ') : '') + ' ' + (j.type || '')).toLowerCase();
         qOk = haystack.indexOf(q) !== -1;
       }
-      return rOk && subOk && sOk && qOk;
+      return rOk && sOk && qOk;
     });
     // '마감 포함'이 꺼져 있으면 마감이 지난 공고는 숨긴다
     var hiddenClosed = 0;
