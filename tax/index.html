@@ -2137,7 +2137,9 @@
   function jobKeySub(key){ return String(key || '').split('::')[1] || '*'; }
   function jobKeyLabel(key){
     var region = jobKeyRegion(key), sub = jobKeySub(key);
-    return sub === '*' ? region + ' 전체' : region + ' · ' + sub;
+    if(sub === '*') return region + ' 전체';
+    if(sub.charAt(0) === '-') return region + ' 전체 · ' + sub.slice(1) + ' 제외';   // 시·도 전체에서 한 지역만 뺀 상태
+    return region + ' · ' + sub;
   }
   // 선택한 지역 중 하나라도 맞으면 노출(OR). 선택이 없으면 지역 전체
   function jobMatchesRegion(j, sels){
@@ -2147,6 +2149,11 @@
       var region = jobKeyRegion(key), sub = jobKeySub(key);
       if(!jobInRegionName(j, region)) return false;
       if(sub === '*') return true;          // 그 시·도 전체
+      if(sub.charAt(0) === '-'){            // 그 시·도 전체에서 한 지역만 제외
+        var ex = sub.slice(1);
+        if(!subName) return true;
+        return !(subName === ex || subName.indexOf(ex + ' ') === 0);
+      }
       if(!subName) return false;
       return subName === sub || subName.indexOf(sub + ' ') === 0;   // '수원시' ↔ '수원시 영통구'
     });
@@ -2252,22 +2259,39 @@
   function jobDraftDropRegion(region){
     jobDraftSelected = jobDraftSelected.filter(function(k){ return jobKeyRegion(k) !== region; });
   }
+  // 이 시·도가 '전체'(전체 또는 전체−제외)로 선택돼 있는지
+  function jobDraftRegionWholeBase(region){
+    return jobDraftSelected.some(function(k){
+      var sub = jobKeySub(k);
+      return jobKeyRegion(k) === region && (sub === '*' || sub.charAt(0) === '-');
+    });
+  }
+  // 그 시·군·구 칩이 켜져 있어야 하는지
+  function jobDraftSubOn(region, name){
+    if(jobDraftHas(jobRegionKey(region, '*'))) return true;
+    if(jobDraftHas(jobRegionKey(region, '-' + name))) return false;
+    return jobDraftHas(jobRegionKey(region, name));
+  }
   // 하단 '<시·도> 전체' 칩: 그 시·도 전체를 선택/해제
   function toggleDraftRegionWhole(region){
-    var wholeKey = jobRegionKey(region, '*');
-    var hadWhole = jobDraftHas(wholeKey);
+    var hasAny = jobDraftSelected.some(function(k){ return jobKeyRegion(k) === region; });
     jobDraftDropRegion(region);
-    if(!hadWhole) jobDraftSelected.push(wholeKey);   // 일부만 골라 둔 상태면 그 시·도 전체로, 이미 전체면 해제
+    if(!hasAny) jobDraftSelected.push(jobRegionKey(region, '*'));   // 일부만 고른 상태면 시·도 전체로, 이미 전체면 해제
     renderRegionSheet();
   }
-  // 개별 시·군·구 칩 토글 ('시·도::*' 상태에서 하나를 빼면 나머지를 개별 선택으로 바꾼다)
+  // 개별 시·군·구 칩 토글
   function toggleDraftSub(region, name){
     var wholeKey = jobRegionKey(region, '*');
+    var exKey = jobRegionKey(region, '-' + name);
     var key = jobRegionKey(region, name);
     if(jobDraftHas(wholeKey)){
-      var opts = jobSubRegionOptions(region);
-      jobDraftDropRegion(region);
-      opts.forEach(function(n){ if(n !== name) jobDraftSelected.push(jobRegionKey(region, n)); });
+      // '서울 전체' 상태에서 한 지역을 빼면 '서울 전체 · 강남구 제외'가 된다
+      jobDraftSelected = jobDraftSelected.filter(function(k){ return k !== wholeKey; });
+      jobDraftSelected.push(exKey);
+    }else if(jobDraftHas(exKey)){
+      // 제외를 되돌리면 다시 그 시·도 전체
+      jobDraftSelected = jobDraftSelected.filter(function(k){ return k !== exKey; });
+      jobDraftSelected.push(wholeKey);
     }else if(jobDraftHas(key)){
       jobDraftSelected = jobDraftSelected.filter(function(k){ return k !== key; });
     }else{
@@ -2357,19 +2381,17 @@
     if(jobDraftRegion === '전체'){ subBox.hidden = true; return; }
     subBox.hidden = false;
     var opts = jobSubRegionOptions(jobDraftRegion);
-    var wholeKey = jobRegionKey(jobDraftRegion, '*');
-    var wholeOn = jobDraftHas(wholeKey);
+    var wholeOn = jobDraftRegionWholeBase(jobDraftRegion);
     var subCount = 0;
-    opts.forEach(function(n){
-      if(wholeOn || jobDraftHas(jobRegionKey(jobDraftRegion, n))) subCount += 1;
-    });
+    opts.forEach(function(n){ if(jobDraftSubOn(jobDraftRegion, n)) subCount += 1; });
     if(subLbl){
       subLbl.textContent = jobDraftRegion + ' 시·군·구' + (subCount ? ' · ' + subCount + '개 선택' : '');
     }
     if(subNote){
-      subNote.textContent = opts.length
-        ? (wholeOn ? jobDraftRegion + ' 전체가 선택돼 있어요' : '여러 개를 함께 고를 수 있어요')
-        : jobDraftRegion + '은(는) 시·군·구가 없어 시·도 전체로 선택돼요';
+      if(!opts.length) subNote.textContent = jobDraftRegion + '은(는) 시·군·구가 없어 시·도 전체로 선택돼요';
+      else if(jobDraftHas(jobRegionKey(jobDraftRegion, '*'))) subNote.textContent = jobDraftRegion + ' 전체가 선택돼 있어요';
+      else if(wholeOn) subNote.textContent = jobDraftRegion + ' 전체에서 ' + (opts.length - subCount) + '개 지역을 뺐어요';
+      else subNote.textContent = '여러 개를 함께 고를 수 있어요';
     }
     var allBtn = document.createElement('button');
     allBtn.type = 'button';
@@ -2379,7 +2401,7 @@
     allBtn.addEventListener('click', function(){ toggleDraftRegionWhole(jobDraftRegion); });
     subRow.appendChild(allBtn);
     opts.forEach(function(name){
-      var on = wholeOn || jobDraftHas(jobRegionKey(jobDraftRegion, name));
+      var on = jobDraftSubOn(jobDraftRegion, name);
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'fchip sub' + (on ? ' on' : '');
