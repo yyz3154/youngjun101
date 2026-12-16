@@ -2270,6 +2270,7 @@
   function jobDraftSubOn(region, name){
     if(jobDraftHas(jobRegionKey(region, '*'))) return true;
     if(jobDraftHas(jobRegionKey(region, '-' + name))) return false;
+    if(jobDraftRegionWholeBase(region)) return true;   // '시·도 전체 − 일부 제외' 상태면 나머지는 켜져 있다
     return jobDraftHas(jobRegionKey(region, name));
   }
   // 하단 '<시·도> 전체' 칩: 그 시·도 전체를 선택/해제
@@ -2288,10 +2289,15 @@
       // '서울 전체' 상태에서 한 지역을 빼면 '서울 전체 · 강남구 제외'가 된다
       jobDraftSelected = jobDraftSelected.filter(function(k){ return k !== wholeKey; });
       jobDraftSelected.push(exKey);
-    }else if(jobDraftHas(exKey)){
-      // 제외를 되돌리면 다시 그 시·도 전체
-      jobDraftSelected = jobDraftSelected.filter(function(k){ return k !== exKey; });
-      jobDraftSelected.push(wholeKey);
+    }else if(jobDraftRegionWholeBase(region)){
+      if(jobDraftHas(exKey)){
+        // 제외를 되돌리면 다시 그 지역 포함
+        jobDraftSelected = jobDraftSelected.filter(function(k){ return k !== exKey; });
+        var stillEx = jobDraftSelected.some(function(k){ return jobKeyRegion(k) === region; });
+        if(!stillEx) jobDraftSelected.push(wholeKey);
+      }else{
+        jobDraftSelected.push(exKey);
+      }
     }else if(jobDraftHas(key)){
       jobDraftSelected = jobDraftSelected.filter(function(k){ return k !== key; });
     }else{
