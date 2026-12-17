@@ -556,16 +556,34 @@
   .job-org{font-size:12px;font-weight:700;color:var(--muted)}
   .job-title{font-size:15px;font-weight:800;color:var(--text);line-height:1.4}
   .job-meta{font-size:12.5px;color:var(--sub);line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .job-link{
-    margin-top:5px;display:flex;align-items:center;justify-content:center;
-    width:100%;box-sizing:border-box;border:0;-webkit-appearance:none;appearance:none;
+  /* 카드 하단 2버튼: [요약 보기] + [원문 바로가기 →] */
+  .job-actions{
+    display:flex;gap:8px;align-items:center;margin-top:5px;min-width:0;
+  }
+  .job-summary-btn{
+    flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+    box-sizing:border-box;border:0;-webkit-appearance:none;appearance:none;
     font-family:inherit;line-height:1.2;
-    padding:10px 14px;border-radius:11px;background:var(--blue);color:#ffffff;
+    padding:11px 14px;border-radius:10px;background:#f2f4f6;color:#333d4b;
+    font-size:13.5px;font-weight:700;white-space:nowrap;text-decoration:none;cursor:pointer;
+    -webkit-tap-highlight-color:rgba(25,31,40,0.12);
+    touch-action:manipulation;user-select:none;
+  }
+  .job-summary-btn:active{transform:scale(0.98);opacity:0.9}
+  .job-link{
+    flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;
+    box-sizing:border-box;border:0;-webkit-appearance:none;appearance:none;
+    font-family:inherit;line-height:1.2;
+    padding:11px 14px;border-radius:10px;background:var(--blue);color:#ffffff;
     font-size:13.5px;font-weight:800;text-decoration:none;cursor:pointer;
     -webkit-tap-highlight-color:rgba(49,130,246,0.3);
     touch-action:manipulation;user-select:none;
   }
   .job-link:active{transform:scale(0.98);opacity:0.9}
+  @media (prefers-color-scheme: dark){
+    .job-summary-btn{background:var(--card-2);color:var(--sub)}
+    .job-summary-btn:active{opacity:0.9}
+  }
 
   /* ── 공고 업데이트 주기 안내 (제목 오른쪽 위) ── */
   .jobs-head{flex-wrap:wrap;align-items:flex-start;row-gap:3px;column-gap:6px}
@@ -635,6 +653,19 @@
     -webkit-tap-highlight-color:transparent;
   }
   .jdm-fav.on{border-color:var(--amber);background:var(--amber-soft);color:var(--amber)}
+
+  /* 공고 상세 — 운영 요일·시간 (요일별로 한 줄, 긴 내용도 잘리지 않게) */
+  .jdm-days{
+    margin:-4px 0 14px;background:var(--bg);padding:10px 12px;border-radius:10px;
+    border-left:3px solid var(--blue-soft);
+  }
+  .jdm-days-lbl{font-size:12px;font-weight:800;color:var(--text);line-height:1.4;margin-bottom:5px}
+  .jdm-days-body{
+    font-size:13px;color:var(--sub);line-height:1.7;
+    white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere;
+  }
+  /* 요일 내용이 길어도 화면 안에서 스크롤되도록 */
+  #jobDetailModal{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;-webkit-overflow-scrolling:touch}
 
   /* 공고 상세 — 원문 열기 버튼 */
   #jdmExtLink{
@@ -1027,6 +1058,10 @@
     <div id="jdmBadges" style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px"></div>
     <div id="jdmTitle" style="font-size:16px;font-weight:800;color:var(--text);line-height:1.4;margin-bottom:8px"></div>
     <div id="jdmMeta" style="font-size:13px;color:var(--sub);line-height:1.6;margin-bottom:14px;background:var(--bg);padding:10px 12px;border-radius:10px"></div>
+    <div id="jdmDays" class="jdm-days" style="display:none">
+      <div class="jdm-days-lbl">운영 요일·시간</div>
+      <div class="jdm-days-body" id="jdmDaysBody"></div>
+    </div>
     <div style="display:flex;flex-direction:column;gap:8px">
       <a id="jdmExtLink" href="#">교육청·공식 원문 열기 ↗</a>
       <div id="jdmUrlLbl" style="font-size:11px;color:var(--muted);margin-top:4px">공고 원문 주소 (길게 눌러 복사):</div>
@@ -1213,7 +1248,7 @@
 <script>
 (function(){
   // 설치형 앱(안드로이드·iOS)의 현재 버전. 스토어에 새 버전을 올릴 때 이 숫자를 올린다.
-  var APP_VERSION = '1.0.3';
+  var APP_VERSION = '1.0.4';
   var KEY = 'ft_demo_records_v1';
   var KEY_SCHOOLS = 'ft_demo_schools_v1';
   var defaultSchools = [
@@ -2665,6 +2700,23 @@
     return t !== null && t < Date.now();
   }
 
+  /** 공고의 운영 요일·시간(job.days)을 줄 단위 배열로. 배열이면 항목마다, 문자열이면 줄바꿈마다 한 줄 */
+  function jobDaysLines(job){
+    if(!job || job.days == null) return [];
+    var v = job.days;
+    var arr = (Object.prototype.toString.call(v) === '[object Array]') ? v : String(v).split(/\r?\n/);
+    var out = [];
+    arr.forEach(function(raw){
+      var line = String(raw == null ? '' : raw).replace(/[ \t]+/g, ' ').trim();
+      if(line) out.push(line);
+    });
+    return out;
+  }
+  /** 검색용 한 줄 문자열 */
+  function jobDaysText(job){
+    return jobDaysLines(job).join(' ');
+  }
+
   /** 공고 원문 주소(http로 시작)가 있는지 */
   function jobHasUrl(job){
     return !!(job && job.url && String(job.url).indexOf('http') === 0);
@@ -2705,7 +2757,7 @@
       var sOk = (jobSports.length === 0) || jobSports.some(function(sp){ return jobMatchesSport(j, sp); });
       var qOk = true;
       if(terms.length){
-        var haystack = ((j.title || '') + ' ' + (j.org || '') + ' ' + (j.area || '') + ' ' + (j.region || '') + ' ' + (j.sports ? j.sports.join(' ') : '') + ' ' + (j.type || '') + ' ' + (j.pay || '') + ' ' + (j.apply || '')).toLowerCase();
+        var haystack = ((j.title || '') + ' ' + (j.org || '') + ' ' + (j.area || '') + ' ' + (j.region || '') + ' ' + (j.sports ? j.sports.join(' ') : '') + ' ' + (j.type || '') + ' ' + (j.pay || '') + ' ' + (j.apply || '') + ' ' + jobDaysText(j)).toLowerCase();
         // 띄어 쓴 검색어는 모두 들어 있어야 찾는다 (예: '서울 배드민턴')
         qOk = terms.every(function(t){ return haystack.indexOf(t) !== -1; });
       }
@@ -2791,12 +2843,30 @@
       meta.className = 'job-meta';
       fillHighlighted(meta, (j.pay || '급여 협의') + ' · ' + (j.apply || '상세 참고'), terms);
 
-      // B안: '공고 자세히 보기 →'는 중간 상세 팝업 없이 공식 원문 사이트로 바로 보낸다.
+      // 카드 하단 2버튼
+      //  · [요약 보기]  : 상세 팝업(지역·급여·접수·마감·원문 주소)을 연다
+      //  · [원문 바로가기 →] : 공식 원문 사이트로 바로 보낸다(주소가 없을 때만 상세 팝업).
       // 앱(WebView·미니앱·인앱 브라우저)은 현재 화면에서, 일반 브라우저는 새 탭에서 연다.
       // 새 창을 막는 미니앱에서도 동작하도록 window.open·location.href 없이 순수 <a href>만 쓴다.
+      var actionRow = document.createElement('div');
+      actionRow.className = 'job-actions';
+
+      var summaryBtn = document.createElement('button');
+      summaryBtn.type = 'button';
+      summaryBtn.className = 'job-summary-btn';
+      summaryBtn.textContent = '요약 보기';
+      summaryBtn.setAttribute('aria-haspopup', 'dialog');
+      summaryBtn.setAttribute('aria-label', '공고 요약 보기');
+      (function(jobItem){
+        summaryBtn.addEventListener('click', function(e){
+          if(e){ e.preventDefault(); e.stopPropagation(); }
+          openJobModal(jobItem);
+        });
+      })(j);
+
       var link = document.createElement('a');
       link.className = 'job-link';
-      link.textContent = '공고 자세히 보기 →';
+      link.textContent = '원문 바로가기 →';
       if(jobHasUrl(j)){
         link.href = String(j.url);
         if(!pjInAppWebView()){
@@ -2815,6 +2885,9 @@
           });
         })(j);
       }
+
+      actionRow.appendChild(summaryBtn);
+      actionRow.appendChild(link);
 
       // 관심공고 별표 (카드 오른쪽 위)
       var isFav = favHas(j.id);
@@ -2837,7 +2910,7 @@
       card.appendChild(org);
       card.appendChild(title);
       card.appendChild(meta);
-      card.appendChild(link);
+      card.appendChild(actionRow);
       listEl.appendChild(card);
     });
   }
@@ -3211,6 +3284,20 @@
       '<strong>접수:</strong> ' + escapeHtml(job.apply || '상세 참고') + '<br>' +
       '<strong>마감일:</strong> ' + escapeHtml(job.deadline || '상시채용') + '<br>' +
       '<strong>게시판 등록일:</strong> ' + escapeHtml(job.posted || '확인 전');
+    // 운영 요일·시간(job.days)은 따로 한 칸으로, 요일별로 한 줄씩 보여 준다.
+    // 과목별 요일·수업 시간이 길어도 잘리지 않도록 pre-line으로 줄바꿈을 살린다.
+    var daysBox = document.getElementById('jdmDays');
+    var daysBody = document.getElementById('jdmDaysBody');
+    if(daysBox && daysBody){
+      var daysLines = jobDaysLines(job);
+      if(daysLines.length){
+        daysBody.textContent = daysLines.join('\n');
+        daysBox.style.display = '';
+      } else {
+        daysBody.textContent = '';
+        daysBox.style.display = 'none';
+      }
+    }
     var bBox = document.getElementById('jdmBadges');
     bBox.innerHTML = '<span class="jbadge reg">' + escapeHtml(job.region) + '</span>' +
       (job.sports ? job.sports.map(function(s){ return '<span class="jbadge">' + escapeHtml(s) + '</span>'; }).join('') : '');
