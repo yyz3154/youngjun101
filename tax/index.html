@@ -602,6 +602,18 @@
   }
   .jdm-fav.on{border-color:var(--amber);background:var(--amber-soft);color:var(--amber)}
 
+  /* 공고 상세 — 원문 열기 버튼 */
+  #jdmExtLink{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    background:var(--blue);color:#fff;
+    font-family:inherit;font-weight:800;font-size:14px;line-height:1.2;
+    border-radius:12px;padding:13px 16px;
+    text-decoration:none;box-shadow:0 6px 18px rgba(49,130,246,0.28);
+    transition:transform .1s, background .15s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #jdmExtLink:active{transform:scale(.985);background:var(--blue-dark)}
+
 </style>
 </head>
 <body class="nav-hidden">
@@ -979,7 +991,7 @@
     <div id="jdmTitle" style="font-size:16px;font-weight:800;color:var(--text);line-height:1.4;margin-bottom:8px"></div>
     <div id="jdmMeta" style="font-size:13px;color:var(--sub);line-height:1.6;margin-bottom:14px;background:var(--bg);padding:10px 12px;border-radius:10px"></div>
     <div style="display:flex;flex-direction:column;gap:8px">
-      <a class="btn-primary" id="jdmExtLink" href="#" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;text-decoration:none;padding:12px;font-size:14px">교육청·공식 원문 열기 ↗</a>
+      <a id="jdmExtLink" href="#" target="_blank" rel="noopener noreferrer">교육청·공식 원문 열기 ↗</a>
       <div id="jdmUrlLbl" style="font-size:11px;color:var(--muted);margin-top:4px">공고 원문 주소 (길게 눌러 복사):</div>
       <input class="inp" id="jdmUrlBox" readonly style="font-size:12px;padding:8px 10px;background:var(--card);color:var(--text);user-select:all;-webkit-user-select:all">
       <div id="jdmNoUrlNote" style="display:none;font-size:12px;color:var(--sub);background:var(--bg);padding:10px 12px;border-radius:10px;line-height:1.55">공식 원문 링크가 없는 공고예요. 위 <b>접수</b>에 적힌 이메일·전화·방문 접수처로 문의하거나 지원해 주세요.</div>
@@ -3072,6 +3084,24 @@
   }
   if(jdmClose){ jdmClose.addEventListener('click', function(){ pjOverlayClose('jobDetailModalBg'); }); }
   if(jdmBg){ jdmBg.addEventListener('click', function(e){ if(e.target === jdmBg) pjOverlayClose('jobDetailModalBg'); }); }
+  /* 원문 열기: 새 창(_blank)이 막히는 환경(미니앱·안드로이드 앱 WebView, 인앱 브라우저)에서도 공고 사이트로 간다 */
+  var extLink = document.getElementById('jdmExtLink');
+  if(extLink){
+    extLink.addEventListener('click', function(e){
+      var url = currentJobUrl;
+      if(!url || String(url).indexOf('http') !== 0){ e.preventDefault(); return; }
+      try { if(extLink.getAttribute('href') !== url) extLink.setAttribute('href', url); } catch(_){}
+      var ua = navigator.userAgent || '';
+      var noNewWindow = /;\s*wv\)/i.test(ua) || /KAKAOTALK|NAVER\(inapp|DaumApps|FB_IAB|FBAN|FBAV|Instagram|Line\//i.test(ua);
+      if(!noNewWindow){
+        var w = null;
+        try { w = window.open(url, '_blank'); } catch(_){ w = null; }
+        if(w && !w.closed){ try { w.opener = null; } catch(_){} e.preventDefault(); return; }
+      }
+      e.preventDefault();
+      try { window.location.href = url; } catch(_){}
+    });
+  }
 
   // ---- 필터 바텀시트 열기·적용·초기화 ----
   function openJobSheet(id){ pjOverlayOpen(id); }
