@@ -1178,12 +1178,12 @@
   var COLORS = ['#3182f6', '#00b87c', '#7c3aed', '#f59e0b', '#ec4899', '#64748b'];
 
   function fmt(n){ return Math.round(n).toLocaleString('ko-KR') + '원'; }
-  function toast(msg){
+  function toast(msg, ms){
     var el = document.getElementById('toast');
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(toast._t);
-    toast._t = setTimeout(function(){ el.classList.remove('show'); }, 1800);
+    toast._t = setTimeout(function(){ el.classList.remove('show'); }, ms || 1800);
   }
   function loadList(k){ try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch(e){ return []; } }
   function saveList(k, arr){ try { localStorage.setItem(k, JSON.stringify(arr)); } catch(e){} }
@@ -2952,6 +2952,10 @@
     window.scrollTo(0, 0);
   }
 
+  // 바닥에 가드 히스토리 1칸: 기본 목록에서 뒤로가기를 눌러도 바로 앱이 꺼지지 않는다
+  var pjExitUntil = 0;
+  try { history.pushState({ pjGuard: 1 }, ''); } catch(e){}
+
   window.addEventListener('popstate', function(){
     if(pjPopIgnore > 0){ pjPopIgnore--; return; }
     if(pjOverlayStack.length){              // 1순위: 열린 팝업·바텀시트 닫기
@@ -2964,6 +2968,15 @@
       pjResetFilters();
       return;
     }
+    // 3순위: 기본 목록 — 두 번 눌러야 종료
+    if(Date.now() < pjExitUntil){
+      pjExitUntil = 0;
+      try { history.back(); } catch(e){}
+      return;
+    }
+    pjExitUntil = Date.now() + 2000;
+    try { history.pushState({ pjGuard: 1 }, ''); } catch(e){}
+    toast('한 번 더 누르면 종료됩니다', 2000);
   });
 
   var sinp = document.getElementById('jobSearchInp');
