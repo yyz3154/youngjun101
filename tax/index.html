@@ -544,6 +544,8 @@
   .job-meta{font-size:12.5px;color:var(--sub);line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .job-link{
     margin-top:5px;display:flex;align-items:center;justify-content:center;
+    width:100%;box-sizing:border-box;border:0;-webkit-appearance:none;appearance:none;
+    font-family:inherit;line-height:1.2;
     padding:10px 14px;border-radius:11px;background:var(--blue);color:#ffffff;
     font-size:13.5px;font-weight:800;text-decoration:none;cursor:pointer;
     -webkit-tap-highlight-color:rgba(49,130,246,0.3);
@@ -2724,16 +2726,16 @@
       meta.className = 'job-meta';
       fillHighlighted(meta, (j.pay || '급여 협의') + ' · ' + (j.apply || '상세 참고'), terms);
 
-      var link = document.createElement('a');
+      // 카드의 '공고 자세히 보기'는 원문으로 나가지 않고 상세 팝업만 연다.
+      // 원문 이동은 팝업 안의 '교육청·공식 원문 열기 ↗'가 맡는다.
+      var link = document.createElement('button');
+      link.type = 'button';
       link.className = 'job-link';
-      link.href = (j.url && String(j.url).indexOf('http') === 0) ? j.url : '#';
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
+      link.setAttribute('aria-haspopup', 'dialog');
       link.textContent = '공고 자세히 보기 →';
       (function(jobItem){
         link.addEventListener('click', function(e){
-          // 원문 링크가 없는 공고는 카드가 페이지를 다시 열지 않도록 막고 상세 팝업만 보여준다
-          if(!(jobItem.url && String(jobItem.url).indexOf('http') === 0)) e.preventDefault();
+          if(e){ e.preventDefault(); e.stopPropagation(); }
           openJobModal(jobItem);
         });
       })(j);
