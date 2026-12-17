@@ -35,7 +35,7 @@ appstoreconnect.apple.com → 나의 앱 → `+` → 신규 앱
 appstoreconnect.apple.com → **사용자 및 액세스** → 통합(Integrations) → **App Store Connect API** → 팀 키 → `+`
 
 - 이름: `freejobs-ci`
-- 액세스: **App Manager**
+- 액세스: **관리자(Admin)** — TestFlight 업로드의 클라우드 배포 서명(`xcodebuild -exportArchive`)은 **Admin 키에서만** 동작합니다. App Manager·Developer 키는 `error: exportArchive Cloud signing permission error` 로 실패합니다(2026-12 확인). 키의 역할은 만든 뒤 바꿀 수 없으니 처음부터 Admin 으로 만듭니다.
 - 생성 후 **`.p8` 파일은 한 번만 내려받을 수 있음** → 안전한 곳에 보관
 - 화면의 **키 ID**, **발급자 ID(Issuer ID)** 를 기록
 
@@ -52,6 +52,8 @@ base64 -i AuthKey_XXXXXXXXXX.p8 | tr -d '\n' > asc_key_base64.txt
 | `ASC_ISSUER_ID` | 발급자 ID (UUID) |
 | `ASC_KEY_P8_BASE64` | `.p8` base64 문자열 |
 | `APPLE_TEAM_ID` | 팀 ID (10자) |
+
+> 등록된 기기가 없는 팀이라 아카이브 단계는 서명 없이(`CODE_SIGNING_ALLOWED=NO`) 돌리고, 배포 인증서·App Store 프로파일은 내보내기 단계에서 클라우드 서명으로 자동 생성합니다. 시크릿 이름이 `ASC_KEY_P_BASE64` 로 등록되어 있어도 워크플로우가 함께 읽습니다.
 
 ## 4. 빌드·업로드
 

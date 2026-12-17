@@ -56,6 +56,8 @@ xcodebuild -project FreeJobs.xcodeproj -scheme FreeJobs \
 | `ASC_KEY_P8_BASE64` | `AuthKey_XXXX.p8` 파일을 base64로 인코딩한 값 |
 | `APPLE_TEAM_ID` | 애플 개발자 팀 ID (10자리) |
 
+> 키의 액세스는 **Admin** 이어야 합니다. 배포 인증서·App Store 프로파일을 클라우드 서명으로 만들기 때문입니다(App Manager 키는 `exportArchive Cloud signing permission error`). 시크릿 이름이 `ASC_KEY_P_BASE64` 여도 워크플로우가 함께 읽습니다.
+
 > 이 저장소는 공개 저장소이므로 `.p8` 키·인증서는 절대 커밋하지 말고 Secrets 에만 넣습니다.
 
 워크플로우 파일은 저장소 루트의 `.github/workflows/ios-build.yml` 에 두면 됩니다. 이 폴더(`freejobs-ios/`)가 저장소 루트가 되면 파일을 그대로 쓰면 되고, 기존 `gh-youngjun101` 저장소 안에 하위 폴더로 들어가면 파일을 저장소 루트로 옮기세요(스크립트가 프로젝트 위치를 자동으로 찾습니다).
