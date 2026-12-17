@@ -340,6 +340,20 @@
   .modal-head{display:flex;align-items:center;justify-content:space-between}
   .modal-head strong{font-size:17px;font-weight:800}
 
+  /* 앱 업데이트 알림 (설치형 앱에서 새 버전이 있을 때만) */
+  .app-update{gap:0;padding:24px 20px 18px}
+  .app-update-title{font-size:19px;font-weight:800;color:var(--text);line-height:1.38;letter-spacing:-0.4px;margin:0 0 8px}
+  .app-update-msg{font-size:14px;font-weight:500;color:var(--sub);line-height:1.62;margin:0 0 20px;word-break:keep-all}
+  .app-update-go{
+    display:flex;align-items:center;justify-content:center;height:52px;border-radius:14px;
+    background:var(--blue);color:#ffffff;font-size:16px;font-weight:800;text-decoration:none;letter-spacing:-0.3px;
+  }
+  .app-update-go:active{background:var(--blue-dark)}
+  .app-update-later{
+    height:44px;margin-top:6px;border:0;border-radius:12px;background:transparent;color:var(--muted);
+    font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;
+  }
+
   .toast{
     position:fixed;left:50%;transform:translateX(-50%) translateY(10px);
     bottom:calc(82px + env(safe-area-inset-bottom));
@@ -1165,8 +1179,20 @@
 
 <div class="toast" id="toast"></div>
 
+<!-- 앱 업데이트 알림 (설치형 앱에서만 뜬다. 웹·미니앱은 항상 최신 화면이라 뜨지 않는다) -->
+<div class="modal-bg" id="appUpdateBg">
+  <div class="modal app-update" role="dialog" aria-modal="true" aria-labelledby="appUpdateTitle">
+    <h3 class="app-update-title" id="appUpdateTitle">🔔 필요한 업데이트가 있어요</h3>
+    <p class="app-update-msg" id="appUpdateMsg">더 편한 기능과 개선 사항이 반영된 새 버전이 나왔어요. 지금 업데이트해 주세요!</p>
+    <a class="app-update-go" id="appUpdateGo" href="https://play.google.com/store/apps/details?id=io.github.yyz3154.freejobs" rel="noopener">업데이트하러 가기</a>
+    <button class="app-update-later" id="appUpdateLater" type="button">나중에</button>
+  </div>
+</div>
+
 <script>
 (function(){
+  // 설치형 앱(안드로이드·iOS)의 현재 버전. 스토어에 새 버전을 올릴 때 이 숫자를 올린다.
+  var APP_VERSION = '1.0.2';
   var KEY = 'ft_demo_records_v1';
   var KEY_SCHOOLS = 'ft_demo_schools_v1';
   var defaultSchools = [
@@ -2766,6 +2792,61 @@
     });
   }
 
+  // ── 앱 업데이트 알림 ────────────────────────────────────────────
+  // 설치형 앱(안드로이드·iOS)에서만, jobs.json의 latestAppVersion보다 지금 앱 버전이 낮으면
+  // 첫 화면에 업데이트 안내를 띄운다. 웹(yyz3154.github.io)과 미니앱은 항상 최신 화면이라 띄우지 않는다.
+  var STORE_ANDROID = 'https://play.google.com/store/apps/details?id=io.github.yyz3154.freejobs';
+  var STORE_IOS = 'https://apps.apple.com/kr/app/id6848578526';
+
+  function appUpdateStore(){
+    var host = (location.hostname || '').toLowerCase();
+    var proto = (location.protocol || '').toLowerCase();
+    var ua = navigator.userAgent || '';
+    var isNative = (proto === 'file:')                    // 안드로이드가 assets를 file://로 열 때
+      || (host === 'appassets.androidplatform.net')       // 안드로이드 앱 (WebViewAssetLoader)
+      || (host === '127.0.0.1' || host === 'localhost')   // iOS 앱 로컬 서버
+      || (ua.indexOf('; wv)') !== -1);                    // 안드로이드 WebView
+    if(!isNative) return '';
+    var isAndroid = ua.indexOf('Android') !== -1 || host === 'appassets.androidplatform.net' || proto === 'file:';
+    return isAndroid ? STORE_ANDROID : STORE_IOS;
+  }
+
+  function appVersionCompare(a, b){
+    var pa = String(a || '0').split('.'), pb = String(b || '0').split('.');
+    for(var i = 0; i < Math.max(pa.length, pb.length); i++){
+      var x = parseInt(pa[i], 10) || 0, y = parseInt(pb[i], 10) || 0;
+      if(x !== y) return x < y ? -1 : 1;
+    }
+    return 0;
+  }
+
+  function checkAppUpdate(data){
+    if(!data) return;
+    var latest = data.latestAppVersion;
+    if(!latest) return;
+    var store = appUpdateStore();
+    if(!store) return;                                   // 웹·미니앱에서는 안내하지 않는다
+    if(appVersionCompare(APP_VERSION, latest) >= 0) return; // 이미 최신
+    var bg = document.getElementById('appUpdateBg');
+    if(!bg) return;
+    var msgEl = document.getElementById('appUpdateMsg');
+    if(msgEl && data.updateMessage) msgEl.textContent = data.updateMessage;
+    var go = document.getElementById('appUpdateGo');
+    if(go) go.setAttribute('href', store);
+    bg.classList.add('open');
+  }
+
+  (function(){
+    var bg = document.getElementById('appUpdateBg');
+    if(!bg) return;
+    function close(){ bg.classList.remove('open'); }
+    var later = document.getElementById('appUpdateLater');
+    if(later) later.addEventListener('click', close);
+    var go = document.getElementById('appUpdateGo');
+    if(go) go.addEventListener('click', close);
+    bg.addEventListener('click', function(e){ if(e.target === bg) close(); });
+  })();
+
   if(typeof fetch === 'function' && location.protocol.indexOf('http') === 0){
     fetch('./jobs.json?t=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
       if(d && Array.isArray(d.jobs)){
@@ -2774,6 +2855,7 @@
         if(dBadge) dBadge.textContent = d.jobs.length;
         buildJobOriginOptions();
         if(document.getElementById('viewJobs').classList.contains('on')) renderJobs();
+        checkAppUpdate(d);
       }
     }).catch(function(){});
   }
