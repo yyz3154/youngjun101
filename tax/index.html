@@ -3002,37 +3002,52 @@
 
   var jdmBg = document.getElementById('jobDetailModalBg');
   var jdmClose = document.getElementById('jdmCloseBtn');
+  var jdmFavBtn = document.getElementById('jdmFavBtn');
   var currentJobUrl = '';
+  var currentJobObj = null;
+  function syncJdmFav(){
+    if(!jdmFavBtn) return;
+    var isFav = currentJobObj ? favHas(currentJobObj.id) : false;
+    jdmFavBtn.className = 'jdm-fav' + (isFav ? ' on' : '');
+    jdmFavBtn.textContent = isFav ? '★ 관심공고' : '☆ 관심공고';
+    jdmFavBtn.setAttribute('aria-pressed', isFav ? 'true' : 'false');
+    jdmFavBtn.setAttribute('aria-label', isFav ? '관심공고에서 빼기' : '관심공고에 담기');
+  }
   function openJobModal(job){
     if(!jdmBg) return;
+    currentJobObj = job;
     currentJobUrl = job.url;
-    document.getElementById('jdmOrg').textContent = job.org + ' · ' + (job.type || '채용');
-    document.getElementById('jdmTitle').textContent = job.title;
-    document.getElementById('jdmMeta').innerHTML = '<strong>지역:</strong> ' + job.area + '<br>' +
-      '<strong>급여:</strong> ' + (job.pay || '공고문 참고') + '<br>' +
-      '<strong>접수:</strong> ' + (job.apply || '상세 참고') + '<br>' +
-      '<strong>마감일:</strong> ' + (job.deadline || '상시채용') + '<br>' +
-      '<strong>게시판 등록일:</strong> ' + (job.posted || '확인 전');
+    var terms = jobSearchTerms();
+    fillHighlighted(document.getElementById('jdmOrg'), job.org + ' · ' + (job.type || '채용'), terms);
+    fillHighlighted(document.getElementById('jdmTitle'), job.title, terms);
+    document.getElementById('jdmMeta').innerHTML = '<strong>지역:</strong> ' + escapeHtml(job.area) + '<br>' +
+      '<strong>급여:</strong> ' + escapeHtml(job.pay || '공고문 참고') + '<br>' +
+      '<strong>접수:</strong> ' + escapeHtml(job.apply || '상세 참고') + '<br>' +
+      '<strong>마감일:</strong> ' + escapeHtml(job.deadline || '상시채용') + '<br>' +
+      '<strong>게시판 등록일:</strong> ' + escapeHtml(job.posted || '확인 전');
     var bBox = document.getElementById('jdmBadges');
-    bBox.innerHTML = '<span class="jbadge reg">' + job.region + '</span>' +
-      (job.sports ? job.sports.map(function(s){ return '<span class="jbadge">' + s + '</span>'; }).join('') : '');
+    bBox.innerHTML = '<span class="jbadge reg">' + escapeHtml(job.region) + '</span>' +
+      (job.sports ? job.sports.map(function(s){ return '<span class="jbadge">' + escapeHtml(s) + '</span>'; }).join('') : '');
     var ext = document.getElementById('jdmExtLink');
     ext.href = job.url;
     var ub = document.getElementById('jdmUrlBox'); if(ub){ ub.value = job.url; }
-    jdmBg.classList.add('open');
+    syncJdmFav();
+    pjOverlayOpen('jobDetailModalBg');
   }
-  if(jdmClose){ jdmClose.addEventListener('click', function(){ jdmBg.classList.remove('open'); }); }
-  if(jdmBg){ jdmBg.addEventListener('click', function(e){ if(e.target === jdmBg) jdmBg.classList.remove('open'); }); }
+  if(jdmFavBtn){
+    jdmFavBtn.addEventListener('click', function(){
+      if(!currentJobObj) return;
+      var added = favToggle(currentJobObj.id);
+      syncJdmFav();
+      toast(added ? '관심공고에 담았어요' : '관심공고에서 뺐어요');
+    });
+  }
+  if(jdmClose){ jdmClose.addEventListener('click', function(){ pjOverlayClose('jobDetailModalBg'); }); }
+  if(jdmBg){ jdmBg.addEventListener('click', function(e){ if(e.target === jdmBg) pjOverlayClose('jobDetailModalBg'); }); }
 
   // ---- 필터 바텀시트 열기·적용·초기화 ----
-  function openJobSheet(id){
-    var el = document.getElementById(id);
-    if(el) el.classList.add('open');
-  }
-  function closeJobSheet(id){
-    var el = document.getElementById(id);
-    if(el) el.classList.remove('open');
-  }
+  function openJobSheet(id){ pjOverlayOpen(id); }
+  function closeJobSheet(id){ pjOverlayClose(id); }
   var jobRegionBtnEl = document.getElementById('jobRegionBtn');
   if(jobRegionBtnEl){
     jobRegionBtnEl.addEventListener('click', function(){
