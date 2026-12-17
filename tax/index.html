@@ -3084,7 +3084,8 @@
   }
   if(jdmClose){ jdmClose.addEventListener('click', function(){ pjOverlayClose('jobDetailModalBg'); }); }
   if(jdmBg){ jdmBg.addEventListener('click', function(e){ if(e.target === jdmBg) pjOverlayClose('jobDetailModalBg'); }); }
-  /* 원문 열기: 새 창이 되는 환경은 새 탭으로, 새 창이 막히는 WebView·미니앱·인앱 브라우저는 앱치의 기본 동작(현재 화면에서 원문으로 이동)에 맡긴다 */
+  /* 원문 열기: 앱치의 기본 동작으로 원문으로 이동한다.
+     새 창이 되는 브라우저에서는 새 탭으로, 새 창이 막히는 WebView·미니앱·인앱 브라우저에서는 target 없이 두어 현재 화면에서 열린다. */
   var extLink = document.getElementById('jdmExtLink');
   if(extLink){
     extLink.addEventListener('click', function(e){
@@ -3093,10 +3094,10 @@
       try { if(extLink.getAttribute('href') !== url) extLink.setAttribute('href', url); } catch(_){}
       var ua = navigator.userAgent || '';
       var inWV = /;\s*wv\)/i.test(ua) || /KAKAOTALK|NAVER\(inapp|DaumApps|FB_IAB|FBAN|FBAV|Instagram|Line\//i.test(ua);
-      if(inWV) return;
-      var w = null;
-      try { w = window.open(url, '_blank'); } catch(_){ w = null; }
-      if(w && !w.closed){ try { w.opener = null; } catch(_){} e.preventDefault(); }
+      try {
+        if(inWV){ extLink.removeAttribute('target'); }
+        else if(extLink.getAttribute('target') !== '_blank'){ extLink.setAttribute('target', '_blank'); extLink.setAttribute('rel', 'noopener noreferrer'); }
+      } catch(_){}
     });
   }
 
