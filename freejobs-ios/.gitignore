@@ -1,0 +1,16 @@
+# XcodeGen 생성물·빌드 산출물
+FreeJobs.xcodeproj/
+build/
+DerivedData/
+*.xcarchive
+*.ipa
+*.dSYM.zip
+
+# 서명 파일은 절대 커밋하지 않는다
+*.p8
+*.p12
+*.mobileprovision
+*.cer
+
+# macOS
+.DS_Store
