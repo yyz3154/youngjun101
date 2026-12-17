@@ -124,6 +124,12 @@ base64 -i AuthKey_XXXXXXXXXX.p8 | tr -d '\n' > asc_key_base64.txt
 
 `docs/APP_REVIEW_NOTES.md` 의 영문 문단을 붙여 넣습니다.
 
+## 6-1. 빌드 환경 (2026-12 확인)
+
+- 러너는 **`macos-26`** (Xcode 26.6 / iOS 26.5 SDK). `macos-15`(Xcode 16, iOS 18.5 SDK)로 올리면 업로드가 `SDK version issue … must be built with the iOS 26 SDK or later` 로 거부됩니다.
+- 빌드·아카이브·IPA 내보내기·업로드를 **한 잡**에서 처리합니다. 잡을 둘로 나누면 두 번째 잡이 macOS 러너 대기열에서 기다리다 취소되는 일이 있습니다(2026-12 실제 발생).
+- 업로드 성공 로그: `UPLOAD SUCCEEDED with no errors` + `Delivery UUID`. TestFlight 처리까지 보통 5~20분.
+
 ## 7. 흔한 반려 사유 대비
 
 | 반려 | 대비 |
