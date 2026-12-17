@@ -2707,8 +2707,14 @@
     var arr = (Object.prototype.toString.call(v) === '[object Array]') ? v : String(v).split(/\r?\n/);
     var out = [];
     arr.forEach(function(raw){
-      var line = String(raw == null ? '' : raw).replace(/[ \t]+/g, ' ').trim();
-      if(line) out.push(line);
+      // 한 줄 안에 ' / ' 나 ' · ' 로 항목이 이어지면 항목마다 한 줄로 나눈다.
+      // (수집 규칙 예: "배드민턴: 화·목 13:50~16:45 / 영어: 월·수 14:00~15:30")
+      String(raw == null ? '' : raw).split(/\r?\n/).forEach(function(seg){
+        seg.split(/\s+[\/·]\s+/).forEach(function(part){
+          var line = String(part == null ? '' : part).replace(/[ \t]+/g, ' ').trim();
+          if(line) out.push(line);
+        });
+      });
     });
     return out;
   }
