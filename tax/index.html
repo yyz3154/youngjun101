@@ -551,6 +551,57 @@
   }
   .job-link:active{transform:scale(0.98);opacity:0.9}
 
+  /* ── 지인 피드백 반영: 검색 버튼 · 검색어 형광펜 · 관심공고 ── */
+  .job-search-row{display:flex;align-items:stretch;gap:6px;margin-top:8px;min-width:0}
+  .job-search-box{position:relative;flex:1 1 auto;min-width:0;display:flex;align-items:center}
+  .job-search-box .inp{padding-left:34px;padding-right:34px;height:100%}
+  .job-search-box .s-ico{position:absolute;left:11px;top:50%;transform:translateY(-50%);display:flex;color:var(--muted);pointer-events:none}
+  .job-search-box input[type="search"]::-webkit-search-cancel-button,
+  .job-search-box input[type="search"]::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+  .job-search-clear{
+    position:absolute;right:8px;top:50%;transform:translateY(-50%);width:21px;height:21px;padding:0;
+    border:0;border-radius:50%;background:var(--line);color:var(--sub);
+    display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;line-height:1;cursor:pointer;
+  }
+  .job-search-clear[hidden]{display:none}
+  .job-search-go{
+    flex:0 0 auto;min-width:54px;border:0;border-radius:14px;background:var(--blue);color:#fff;
+    padding:0 14px;font-family:inherit;font-size:13.5px;font-weight:800;line-height:1;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .job-search-go:active{transform:scale(.97)}
+  mark.jhit{background:#ffe066;color:#3b2a00;border-radius:3px;padding:0 1px;
+    -webkit-box-decoration-break:clone;box-decoration-break:clone}
+  @media (prefers-color-scheme: dark){ mark.jhit{background:rgba(251,191,36,.34);color:#ffe8a3} }
+  .job-card{position:relative}
+  .job-badges{padding-right:32px}
+  .job-fav{
+    position:absolute;top:8px;right:8px;width:30px;height:30px;padding:0;
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--line);border-radius:50%;background:var(--card-2);color:var(--muted);
+    font-size:15px;line-height:1;cursor:pointer;z-index:1;-webkit-tap-highlight-color:transparent;
+  }
+  .job-fav.on{border-color:var(--amber);background:var(--amber-soft);color:var(--amber)}
+  .job-fav:active{transform:scale(.93)}
+  .fav-chip{
+    display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;
+    border:1px solid var(--line);border-radius:999px;background:var(--card-2);color:var(--sub);
+    padding:6px 10px;font-family:inherit;font-size:12px;font-weight:800;line-height:1;cursor:pointer;white-space:nowrap;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .fav-chip .fc-star{font-size:12.5px;line-height:1}
+  .fav-chip .fc-n{font-variant-numeric:tabular-nums}
+  .fav-chip.on{border-color:var(--amber);background:var(--amber-soft);color:var(--amber)}
+  .fav-chip.hide{display:none}
+  @media (max-width:340px){ .fav-chip .fc-txt{display:none} }
+  .jdm-fav{
+    display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;
+    background:var(--card-2);color:var(--sub);padding:6px 11px;
+    font-family:inherit;font-size:12px;font-weight:800;line-height:1;cursor:pointer;white-space:nowrap;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .jdm-fav.on{border-color:var(--amber);background:var(--amber-soft);color:var(--amber)}
+
 </style>
 </head>
 <body class="nav-hidden">
@@ -573,6 +624,9 @@
       <span class="rate-pill" id="ruleBadge">3.3% 적용</span>
       <input class="month-pill" type="month" id="monthFilter" aria-label="조회 월">
     </div>
+    <button class="fav-chip hide" id="jobFavChip" type="button" aria-pressed="false" aria-label="관심공고만 모아보기" title="관심공고만 모아보기">
+      <span class="fc-star" aria-hidden="true">★</span><span class="fc-txt">관심공고</span><span class="fc-n" id="jobFavChipN">0</span>
+    </button>
   </header>
 
   <!-- VIEW 1: HOME -->
@@ -817,8 +871,13 @@
         <h2 class="card-title">강사 · 방과후 채용공고</h2>
         <span class="card-sub" id="jobsUpdatedSub">2026-12-15 18:30 기준</span>
       </div>
-      <div style="margin-top:8px">
-        <input class="inp" id="jobSearchInp" type="search" placeholder="학교명, 종목, 지역 검색 (예: 배드민턴, 초등학교)">
+      <div class="job-search-row">
+        <div class="job-search-box">
+          <span class="s-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
+          <input class="inp" id="jobSearchInp" type="search" enterkeyhint="search" autocomplete="off" placeholder="학교명, 종목, 지역 검색 (예: 배드민턴, 초등학교)">
+          <button class="job-search-clear" id="jobSearchClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+        </div>
+        <button class="job-search-go" id="jobSearchBtn" type="button" aria-label="검색">검색</button>
       </div>
       <div class="filter-bar">
         <button type="button" class="filter-btn" id="jobRegionBtn" aria-haspopup="dialog">
@@ -911,7 +970,10 @@
   <div class="modal" id="jobDetailModal">
     <div class="modal-head">
       <h3 class="modal-title" id="jdmOrg">공고 상세</h3>
-      <button class="close-x" id="jdmCloseBtn" type="button">✕</button>
+      <div style="display:flex;align-items:center;gap:7px;flex:0 0 auto">
+        <button class="jdm-fav" id="jdmFavBtn" type="button" aria-pressed="false">☆ 관심공고</button>
+        <button class="close-x" id="jdmCloseBtn" type="button" aria-label="닫기">✕</button>
+      </div>
     </div>
     <div id="jdmBadges" style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px"></div>
     <div id="jdmTitle" style="font-size:16px;font-weight:800;color:var(--text);line-height:1.4;margin-bottom:8px"></div>
@@ -1143,17 +1205,19 @@
     if(hdrRight){ hdrRight.classList.toggle('hide', viewId === 'viewJobs'); }
     var bottomNav = document.querySelector('.bottom-nav');
     if(bottomNav){ bottomNav.classList.toggle('hide', viewId === 'viewJobs'); }
+    var favChipEl = document.getElementById('jobFavChip');
+    if(favChipEl){ favChipEl.classList.toggle('hide', viewId !== 'viewJobs'); }
     document.body.classList.toggle('nav-hidden', viewId === 'viewJobs');
     if(viewId === 'viewJobs'){ renderJobs(); }
     window.scrollTo(0,0);
   }
   var drawerBg = document.getElementById('sideDrawerBg');
-  document.getElementById('menuOpenBtn').addEventListener('click', function(){ drawerBg.classList.add('open'); });
-  document.getElementById('menuCloseBtn').addEventListener('click', function(){ drawerBg.classList.remove('open'); });
-  drawerBg.addEventListener('click', function(e){ if(e.target === drawerBg) drawerBg.classList.remove('open'); });
+  document.getElementById('menuOpenBtn').addEventListener('click', function(){ pjOverlayOpen('sideDrawerBg'); });
+  document.getElementById('menuCloseBtn').addEventListener('click', function(){ pjOverlayClose('sideDrawerBg'); });
+  drawerBg.addEventListener('click', function(e){ if(e.target === drawerBg) pjOverlayClose('sideDrawerBg'); });
   document.querySelectorAll('.drawer-item[data-dview]').forEach(function(btn){
     btn.addEventListener('click', function(){
-      drawerBg.classList.remove('open');
+      pjOverlayClose('sideDrawerBg');
       switchView(btn.getAttribute('data-dview'));
     });
   });
@@ -2541,6 +2605,8 @@
 
   function renderJobs(){
     renderJobFilters();
+    syncFavChip();
+    pjSyncFilterHistory();
     updateJobDistPanel();
     var listEl = document.getElementById('jobsList');
     var updEl = document.getElementById('jobsUpdatedSub');
@@ -2550,16 +2616,18 @@
     if(updEl && jobsStore.updatedAt) updEl.textContent = jobsStore.updatedAt + ' 기준';
     if(dBadge) dBadge.textContent = jobs.length;
 
-    var q = (document.getElementById('jobSearchInp') ? document.getElementById('jobSearchInp').value.trim().toLowerCase() : '');
+    var terms = jobSearchTerms();
     var showExpiredChk = document.getElementById('jobShowExpiredChk');
     var showExpired = !!(showExpiredChk && showExpiredChk.checked);
     var matched = jobs.filter(function(j){
+      if(favOnly && !favHas(j.id)) return false;
       var rOk = jobMatchesRegion(j, jobSelectedRegions);
       var sOk = (jobSports.length === 0) || jobSports.some(function(sp){ return jobMatchesSport(j, sp); });
       var qOk = true;
-      if(q){
-        var haystack = ((j.title || '') + ' ' + (j.org || '') + ' ' + (j.area || '') + ' ' + (j.sports ? j.sports.join(' ') : '') + ' ' + (j.type || '')).toLowerCase();
-        qOk = haystack.indexOf(q) !== -1;
+      if(terms.length){
+        var haystack = ((j.title || '') + ' ' + (j.org || '') + ' ' + (j.area || '') + ' ' + (j.region || '') + ' ' + (j.sports ? j.sports.join(' ') : '') + ' ' + (j.type || '') + ' ' + (j.pay || '') + ' ' + (j.apply || '')).toLowerCase();
+        // 띄어 쓴 검색어는 모두 들어 있어야 찾는다 (예: '서울 배드민턴')
+        qOk = terms.every(function(t){ return haystack.indexOf(t) !== -1; });
       }
       return rOk && sOk && qOk;
     });
@@ -2573,14 +2641,25 @@
     if(jobSortMode === 'distance' && jobOrigin) jobSortFn = compareJobsDistance;
     else if(jobSortMode === 'deadline') jobSortFn = compareJobsDeadline;
     filtered.sort(jobSortFn);
-    cntEl.textContent = '총 ' + filtered.length + '건';
+    cntEl.textContent = (favOnly ? '★ 관심공고 ' : '총 ') + filtered.length + '건';
     listEl.innerHTML = '';
     if(!filtered.length){
       var empty = document.createElement('div');
       empty.className = 'card empty';
-      empty.textContent = (hiddenClosed > 0)
-        ? '진행 중인 공고가 없어요. 위의 ‘마감 포함’을 켜면 마감된 공고 ' + hiddenClosed + '건도 볼 수 있어요.'
-        : '선택한 지역·종목에 맞는 공고가 아직 없어요. 다른 조건도 눌러보세요!';
+      var emptyMsg;
+      if(favOnly && !favJobs.length){
+        emptyMsg = '아직 담아 둔 관심공고가 없어요. 공고 카드 오른쪽 위 ☆를 누르면 여기에 모아 볼 수 있어요.';
+      } else if(terms.length){
+        emptyMsg = '검색어에 맞는 공고를 찾지 못했어요. 다른 단어로 찾아보거나 지역·종목을 바꿔 보세요.'
+          + (hiddenClosed > 0 ? ' (마감된 공고 ' + hiddenClosed + '건은 위의 ‘마감 포함’을 켜면 보여요)' : '');
+      } else if(hiddenClosed > 0){
+        emptyMsg = '진행 중인 공고가 없어요. 위의 ‘마감 포함’을 켜면 마감된 공고 ' + hiddenClosed + '건도 볼 수 있어요.';
+      } else if(favOnly){
+        emptyMsg = '담아 둔 관심공고 중 지금 조건에 맞는 공고가 없어요. 검색어·필터를 풀어 보세요.';
+      } else {
+        emptyMsg = '선택한 지역·종목에 맞는 공고가 아직 없어요. 다른 조건도 눌러보세요!';
+      }
+      empty.textContent = emptyMsg;
       listEl.appendChild(empty);
       return;
     }
@@ -2604,13 +2683,13 @@
 
       var regB = document.createElement('span');
       regB.className = 'jbadge reg';
-      regB.textContent = j.area || j.region;
+      fillHighlighted(regB, j.area || j.region, terms);
       badges.appendChild(regB);
 
       (j.sports || []).slice(0, 3).forEach(function(sp){
         var spB = document.createElement('span');
         spB.className = 'jbadge';
-        spB.textContent = sp;
+        fillHighlighted(spB, sp, terms);
         badges.appendChild(spB);
       });
 
@@ -2622,15 +2701,15 @@
 
       var org = document.createElement('div');
       org.className = 'job-org';
-      org.textContent = j.org + ' · ' + (j.type || '채용');
+      fillHighlighted(org, j.org + ' · ' + (j.type || '채용'), terms);
 
       var title = document.createElement('div');
       title.className = 'job-title';
-      title.textContent = j.title;
+      fillHighlighted(title, j.title, terms);
 
       var meta = document.createElement('div');
       meta.className = 'job-meta';
-      meta.textContent = (j.pay || '급여 협의') + ' · ' + (j.apply || '상세 참고');
+      fillHighlighted(meta, (j.pay || '급여 협의') + ' · ' + (j.apply || '상세 참고'), terms);
 
       var link = document.createElement('a');
       link.className = 'job-link';
@@ -2645,6 +2724,23 @@
         });
       })(j);
 
+      // 관심공고 별표 (카드 오른쪽 위)
+      var isFav = favHas(j.id);
+      var favBtn = document.createElement('button');
+      favBtn.type = 'button';
+      favBtn.className = 'job-fav' + (isFav ? ' on' : '');
+      favBtn.textContent = isFav ? '★' : '☆';
+      favBtn.setAttribute('aria-pressed', isFav ? 'true' : 'false');
+      favBtn.setAttribute('aria-label', isFav ? '관심공고에서 빼기' : '관심공고에 담기');
+      (function(jobItem){
+        favBtn.addEventListener('click', function(e){
+          if(e){ e.preventDefault(); e.stopPropagation(); }
+          var added = favToggle(jobItem.id);
+          toast(added ? '관심공고에 담았어요' : '관심공고에서 뺐어요');
+        });
+      })(j);
+
+      card.appendChild(favBtn);
       card.appendChild(badges);
       card.appendChild(org);
       card.appendChild(title);
@@ -2655,7 +2751,7 @@
   }
 
   if(typeof fetch === 'function' && location.protocol.indexOf('http') === 0){
-    fetch('./jobs.json?t=' + Date.now()).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+    fetch('./jobs.json?t=' + Date.now(), { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
       if(d && Array.isArray(d.jobs)){
         jobsStore = d;
         var dBadge = document.getElementById('drawerJobCount');
@@ -2701,9 +2797,207 @@
   }
   buildJobOriginOptions();
 
+  // ── 관심공고(즐겨찾기) ─────────────────────────────────────────
+  // localStorage에 id만 담아 두므로 앱을 업데이트해도 그대로 남는다.
+  var FAV_KEY = 'pj_fav_jobs_v1';
+  var favJobs = (function(){
+    try {
+      var raw = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+      if(!Array.isArray(raw)) return [];
+      return raw.filter(function(x){ return typeof x === 'string' || typeof x === 'number'; }).map(String);
+    } catch(e){ return []; }
+  })();
+  var favOnly = false;
+  function favHas(id){ return favJobs.indexOf(String(id)) !== -1; }
+  function favSave(){ try { localStorage.setItem(FAV_KEY, JSON.stringify(favJobs)); } catch(e){} }
+  function syncFavChip(){
+    var chip = document.getElementById('jobFavChip');
+    var n = document.getElementById('jobFavChipN');
+    if(n) n.textContent = favJobs.length;
+    if(chip){
+      chip.classList.toggle('on', favOnly);
+      chip.setAttribute('aria-pressed', favOnly ? 'true' : 'false');
+      chip.title = favOnly ? '관심공고만 보는 중 · 눌러서 전체 공고 보기' : '관심공고만 모아보기';
+    }
+  }
+  function favToggle(id){
+    var k = String(id);
+    var i = favJobs.indexOf(k);
+    var added = (i === -1);
+    if(added) favJobs.push(k); else favJobs.splice(i, 1);
+    favSave();
+    renderJobs();
+    return added;
+  }
+  var favChipBtn = document.getElementById('jobFavChip');
+  if(favChipBtn){
+    favChipBtn.addEventListener('click', function(){
+      favOnly = !favOnly;
+      renderJobs();
+      if(favOnly && !favJobs.length){
+        toast('공고 카드 오른쪽 위 ☆를 눌러 관심공고를 담아 보세요');
+      }
+      window.scrollTo(0, 0);
+    });
+  }
+
+  // ── 검색어 처리 (띄어쓰기 단위 키워드) ──────────────────────────
+  function jobSearchTerms(){
+    var inpEl = document.getElementById('jobSearchInp');
+    var raw = inpEl ? String(inpEl.value || '') : '';
+    return raw.toLowerCase().split(/\s+/).filter(function(t){ return t.length > 0; });
+  }
+  function escapeHtml(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  // 텍스트를 검색어 단위로 나눠 <mark> 형광펜으로 감싼다.
+  // DOM 텍스트 노드로만 넣기 때문에 HTML 삽입(XSS) 위험이 없다.
+  function fillHighlighted(el, text, terms){
+    if(!el) return;
+    el.textContent = '';
+    var src = String(text == null ? '' : text);
+    if(!src) return;
+    if(!terms || !terms.length){ el.textContent = src; return; }
+    var low = src.toLowerCase();
+    var ranges = [];
+    terms.forEach(function(t){
+      var at = low.indexOf(t);
+      while(at !== -1){
+        ranges.push([at, at + t.length]);
+        at = low.indexOf(t, at + t.length);
+      }
+    });
+    if(!ranges.length){ el.textContent = src; return; }
+    ranges.sort(function(a, b){ return a[0] - b[0] || a[1] - b[1]; });
+    var merged = [];
+    ranges.forEach(function(r){
+      var last = merged[merged.length - 1];
+      if(last && r[0] <= last[1]){ if(r[1] > last[1]) last[1] = r[1]; }
+      else merged.push([r[0], r[1]]);
+    });
+    var pos = 0;
+    merged.forEach(function(r){
+      if(r[0] > pos) el.appendChild(document.createTextNode(src.slice(pos, r[0])));
+      var mk = document.createElement('mark');
+      mk.className = 'jhit';
+      mk.textContent = src.slice(r[0], r[1]);
+      el.appendChild(mk);
+      pos = r[1];
+    });
+    if(pos < src.length) el.appendChild(document.createTextNode(src.slice(pos)));
+  }
+
+  // ── 안드로이드 뒤로가기 = 열린 팝업·바텀시트 닫기 ─────────────────
+  // 열 때 history 상태를 하나 쌓고, popstate에서 닫는다.
+  // ✕·배경 탭으로 닫을 때는 history.back()으로 쌓은 상태를 되돌려 중복을 남기지 않는다.
+  var pjOverlayStack = [];
+  var pjPopIgnore = 0;
+  function pjStackIndex(id){
+    for(var i = pjOverlayStack.length - 1; i >= 0; i--){ if(pjOverlayStack[i] === id) return i; }
+    return -1;
+  }
+  function pjOverlayOpen(id){
+    var el = document.getElementById(id);
+    if(!el) return;
+    var wasOpen = el.classList.contains('open');
+    el.classList.add('open');
+    if(wasOpen || pjStackIndex(id) !== -1) return;
+    pjOverlayStack.push(id);
+    try { history.pushState({ pjOverlay: pjOverlayStack.length }, ''); } catch(e){}
+  }
+  function pjOverlayHide(id){
+    var el = document.getElementById(id);
+    if(el) el.classList.remove('open');
+  }
+  function pjOverlayClose(id){
+    var i = pjStackIndex(id);
+    if(i === -1){ pjOverlayHide(id); return; }
+    pjOverlayStack.splice(i, 1);
+    pjOverlayHide(id);
+    if(i === pjOverlayStack.length){        // 스택 맨 위를 닫았을 때만 히스토리를 한 칸 되돌린다
+      pjPopIgnore++;
+      try { history.back(); } catch(e){ pjPopIgnore = Math.max(0, pjPopIgnore - 1); }
+    }
+    pjSyncFilterHistory();                  // 팝업 뒤에 남은 필터 히스토리 정리
+  }
+
+  // 검색어·필터·관심공고가 걸려 있으면 히스토리 1칸을 유지한다 → 뒤로가기 = 전체 목록으로
+  var pjFilterPushed = false;
+  function pjHasActiveFilter(){
+    return jobSearchTerms().length > 0 || jobSelectedRegions.length > 0 || jobSports.length > 0 || favOnly;
+  }
+  function pjSyncFilterHistory(){
+    if(pjOverlayStack.length) return;       // 팝업이 열려 있는 동안은 히스토리를 건드리지 않는다
+    var active = pjHasActiveFilter();
+    if(active && !pjFilterPushed){
+      pjFilterPushed = true;
+      try { history.pushState({ pjFilter: 1 }, ''); } catch(e){}
+    } else if(!active && pjFilterPushed){
+      pjFilterPushed = false;
+      pjPopIgnore++;
+      try { history.back(); } catch(e){ pjPopIgnore = Math.max(0, pjPopIgnore - 1); }
+    }
+  }
+  function pjResetFilters(){
+    var inpEl = document.getElementById('jobSearchInp');
+    if(inpEl) inpEl.value = '';
+    syncSearchClear();
+    jobSelectedRegions = [];
+    jobSports = [];
+    favOnly = false;
+    renderJobs();
+    toast('검색어와 필터를 모두 해제했어요');
+    window.scrollTo(0, 0);
+  }
+
+  window.addEventListener('popstate', function(){
+    if(pjPopIgnore > 0){ pjPopIgnore--; return; }
+    if(pjOverlayStack.length){              // 1순위: 열린 팝업·바텀시트 닫기
+      pjOverlayHide(pjOverlayStack.pop());
+      pjSyncFilterHistory();
+      return;
+    }
+    if(pjFilterPushed){                     // 2순위: 걸린 검색어·필터 해제
+      pjFilterPushed = false;
+      pjResetFilters();
+      return;
+    }
+  });
+
   var sinp = document.getElementById('jobSearchInp');
+  var sClearBtn = document.getElementById('jobSearchClear');
+  function syncSearchClear(){
+    if(sClearBtn) sClearBtn.hidden = !(sinp && sinp.value.length > 0);
+  }
+  syncSearchClear();
   if(sinp){
-    sinp.addEventListener('input', function(){ renderJobs(); });
+    sinp.addEventListener('input', function(){ syncSearchClear(); renderJobs(); });
+    sinp.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.keyCode === 13){
+        e.preventDefault();
+        this.blur();
+        renderJobs();
+      }
+    });
+  }
+  if(sClearBtn){
+    sClearBtn.addEventListener('click', function(){
+      if(!sinp) return;
+      sinp.value = '';
+      syncSearchClear();
+      renderJobs();
+      sinp.focus();
+    });
+  }
+  var sGoBtn = document.getElementById('jobSearchBtn');
+  if(sGoBtn){
+    sGoBtn.addEventListener('click', function(){
+      renderJobs();
+      if(sinp) sinp.blur();            // 버튼을 누르면 키보드를 바로 접는다
+      window.scrollTo(0, 0);
+    });
   }
 
   var jdmBg = document.getElementById('jobDetailModalBg');
