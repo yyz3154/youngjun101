@@ -65,6 +65,15 @@ public class MainActivity extends Activity {
     private static final int REQ_LOCATION = 4101;
     private static final int REQ_PICK_FILE = 4102;
     private static final int BG_COLOR = 0xFFF2F4F6;
+    /** 뒤로가기를 두 번 눌러 종료할 때의 간격 */
+    private static final long BACK_EXIT_WINDOW_MS = 2000;
+    /**
+     * 뒤로가기 판단은 페이지(JS)에 먼저 물어본다.
+     * 'closed' = 열린 팝업·바텀시트·필터를 닫았다 / 'confirm' = 첫 누름(안내만) / 'exit' = 종료.
+     * WebView의 canGoBack()만 보면 pushState로 쌓은 이력을 놓쳐 앱이 바로 꺼질 수 있다.
+     */
+    private static final String BACK_JS =
+            "(function(){try{return (window.__fjNativeBack?window.__fjNativeBack():'unknown');}catch(e){return 'unknown';}})()";
 
     private static final String[] LOCATION_PERMISSIONS = {
             Manifest.permission.ACCESS_FINE_LOCATION,
@@ -104,6 +113,7 @@ public class MainActivity extends Activity {
     private String pendingGeoOrigin;
     private byte[] remoteJobsCache;
     private long remoteJobsCacheAt;
+    private long lastBackAt;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -416,11 +426,56 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (webView != null && webView.canGoBack()) {
+        if (webView == null) {
+            finish();
+            return;
+        }
+        // ① JS에 먼저 물어본다: 열려 있는 팝업·바텀시트·검색어/필터를 닫고, 기본 목록에서만 종료를 판단한다.
+        webView.evaluateJavascript(BACK_JS, value -> handleBackResult(normalizeJsResult(value)));
+    }
+
+    private static String normalizeJsResult(String value) {
+        if (value == null) {
+            return "unknown";
+        }
+        String v = value.trim();
+        if (v.length() >= 2 && v.startsWith("\"") && v.endsWith("\"")) {
+            v = v.substring(1, v.length() - 1);
+        }
+        return v;
+    }
+
+    private void handleBackResult(String result) {
+        if (webView == null) {
+            finish();
+            return;
+        }
+        if ("closed".equals(result)) {
+            // ① 페이지가 팝업·바텀시트·필터를 닫았다 → 앱은 그대로 둔다.
+            return;
+        }
+        if ("exit".equals(result)) {
+            // ③ 두 번째 누름 → 종료
+            finish();
+            return;
+        }
+        if ("confirm".equals(result)) {
+            // ③ 기본 목록 첫 누름 → 안내만
+            Toast.makeText(this, "한 번 더 누르면 종료됩니다", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        // ② 페이지가 아직 준비되지 않았거나 JS가 없을 때의 안전망
+        if (webView.canGoBack()) {
             webView.goBack();
             return;
         }
-        super.onBackPressed();
+        long now = System.currentTimeMillis();
+        if (now - lastBackAt < BACK_EXIT_WINDOW_MS) {
+            finish();
+            return;
+        }
+        lastBackAt = now;
+        Toast.makeText(this, "한 번 더 누르면 종료됩니다", Toast.LENGTH_SHORT).show();
     }
 
     @Override

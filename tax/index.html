@@ -567,6 +567,24 @@
   }
   .job-link:active{transform:scale(0.98);opacity:0.9}
 
+  /* ── 공고 업데이트 주기 안내 (제목 오른쪽 위) ── */
+  .jobs-head{flex-wrap:wrap;align-items:flex-start;row-gap:3px;column-gap:6px}
+  .jobs-head .card-title{white-space:nowrap;flex:0 1 auto;min-width:0}
+  .jobs-update-badge{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:0 0 auto;
+    margin-left:auto;text-align:right;min-width:0}
+  .jub-top{
+    display:inline-flex;align-items:center;gap:5px;padding:3px 7px;border-radius:999px;
+    background:var(--blue-soft);color:var(--blue);font-size:10.5px;font-weight:800;
+    letter-spacing:-0.25px;line-height:1.35;white-space:nowrap;
+  }
+  .jub-dot{width:5px;height:5px;border-radius:50%;background:currentColor;flex:0 0 auto;
+    box-shadow:0 0 0 2px rgba(49,130,246,0.16)}
+  .jub-sub{font-size:10px;font-weight:600;color:var(--muted);line-height:1.35;white-space:nowrap}
+  @media (max-width:359px){
+    .jub-top{font-size:9.5px;padding:3px 6px;letter-spacing:-0.3px}
+    .jub-sub{font-size:9.5px}
+  }
+
   /* ── 지인 피드백 반영: 검색 버튼 · 검색어 형광펜 · 관심공고 ── */
   .job-search-row{display:flex;align-items:stretch;gap:6px;margin-top:8px;min-width:0}
   .job-search-box{position:relative;flex:1 1 auto;min-width:0;display:flex;align-items:center}
@@ -895,9 +913,12 @@
   <!-- VIEW 4: JOBS -->
   <main class="view on" id="viewJobs">
     <section class="card">
-      <div class="card-head" style="margin-bottom:2px">
+      <div class="card-head jobs-head" style="margin-bottom:2px">
         <h2 class="card-title">강사 · 방과후 채용공고</h2>
-        <span class="card-sub" id="jobsUpdatedSub">2026-12-17 19:56 기준</span>
+        <div class="jobs-update-badge" aria-label="매일 08:30, 12:30, 18:30 채용공고 자동 업데이트">
+          <span class="jub-top"><i class="jub-dot" aria-hidden="true"></i>매일 08:30·12:30·18:30</span>
+          <span class="jub-sub">업데이트 · <span id="jobsUpdatedSub">12-17 19:56</span></span>
+        </div>
       </div>
       <div class="job-search-row">
         <div class="job-search-box">
@@ -1192,7 +1213,7 @@
 <script>
 (function(){
   // 설치형 앱(안드로이드·iOS)의 현재 버전. 스토어에 새 버전을 올릴 때 이 숫자를 올린다.
-  var APP_VERSION = '1.0.2';
+  var APP_VERSION = '1.0.3';
   var KEY = 'ft_demo_records_v1';
   var KEY_SCHOOLS = 'ft_demo_schools_v1';
   var defaultSchools = [
@@ -2644,6 +2665,20 @@
     return t !== null && t < Date.now();
   }
 
+  /** 공고 원문 주소(http로 시작)가 있는지 */
+  function jobHasUrl(job){
+    return !!(job && job.url && String(job.url).indexOf('http') === 0);
+  }
+
+  /** 새 창을 막는 인앱 브라우저(안드로이드 WebView·Pickle 미니앱·카톡·줄임표 등)인지 */
+  function pjInAppWebView(){
+    var ua = navigator.userAgent || '';
+    return /;\s*wv\)/i.test(ua)
+      || /KAKAOTALK|NAVER\(inapp|DaumApps|FB_IAB|FBAN|FBAV|Instagram|Line\//i.test(ua)
+      || (location.hostname || '') === 'appassets.androidplatform.net'
+      || (location.protocol || '') === 'file:';
+  }
+
   function renderJobs(){
     renderJobFilters();
     syncFavChip();
@@ -2654,7 +2689,11 @@
     var cntEl = document.getElementById('jobsCountLbl');
     var dBadge = document.getElementById('drawerJobCount');
     var jobs = (jobsStore && jobsStore.jobs) ? jobsStore.jobs : [];
-    if(updEl && jobsStore.updatedAt) updEl.textContent = jobsStore.updatedAt + ' 기준';
+    if(updEl && jobsStore.updatedAt){
+      var updTxt = String(jobsStore.updatedAt);
+      updEl.textContent = updTxt.replace(/^\d{4}-/, '');      // 2026-12-17 19:56 -> 12-17 19:56
+      updEl.title = updTxt + ' 기준';
+    }
     if(dBadge) dBadge.textContent = jobs.length;
 
     var terms = jobSearchTerms();
@@ -2752,19 +2791,30 @@
       meta.className = 'job-meta';
       fillHighlighted(meta, (j.pay || '급여 협의') + ' · ' + (j.apply || '상세 참고'), terms);
 
-      // 카드의 '공고 자세히 보기'는 원문으로 나가지 않고 상세 팝업만 연다.
-      // 원문 이동은 팝업 안의 '교육청·공식 원문 열기 ↗'가 맡는다.
-      var link = document.createElement('button');
-      link.type = 'button';
+      // B안: '공고 자세히 보기 →'는 중간 상세 팝업 없이 공식 원문 사이트로 바로 보낸다.
+      // 앱(WebView·미니앱·인앱 브라우저)은 현재 화면에서, 일반 브라우저는 새 탭에서 연다.
+      // 새 창을 막는 미니앱에서도 동작하도록 window.open·location.href 없이 순수 <a href>만 쓴다.
+      var link = document.createElement('a');
       link.className = 'job-link';
-      link.setAttribute('aria-haspopup', 'dialog');
       link.textContent = '공고 자세히 보기 →';
-      (function(jobItem){
-        link.addEventListener('click', function(e){
-          if(e){ e.preventDefault(); e.stopPropagation(); }
-          openJobModal(jobItem);
-        });
-      })(j);
+      if(jobHasUrl(j)){
+        link.href = String(j.url);
+        if(!pjInAppWebView()){
+          link.setAttribute('target', '_blank');
+          link.setAttribute('rel', 'noopener noreferrer');
+        }
+      } else {
+        // 원문 주소가 없는 공고는 접수 이메일·전화 안내가 있는 상세 팝업으로 보낸다.
+        link.href = '#';
+        link.setAttribute('role', 'button');
+        link.setAttribute('aria-haspopup', 'dialog');
+        (function(jobItem){
+          link.addEventListener('click', function(e){
+            if(e){ e.preventDefault(); e.stopPropagation(); }
+            openJobModal(jobItem);
+          });
+        })(j);
+      }
 
       // 관심공고 별표 (카드 오른쪽 위)
       var isFav = favHas(j.id);
@@ -3077,6 +3127,31 @@
     toast('한 번 더 누르면 종료됩니다', 2000);
   });
 
+  // ── 안드로이드 설치앱의 하드웨어 뒤로가기 (네이티브가 이 함수의 결과를 보고 처리) ──
+  // 'closed' = 팝업·바텀시트·필터를 닫았다 / 'confirm' = 한 번 더 누르면 종료 안내 / 'exit' = 앱 종료
+  // WebView의 canGoBack()이 pushState 이력을 놓쳐도 앱이 바로 꺼지지 않도록 JS가 먼저 판단한다.
+  function pjBackStep(){
+    if(pjOverlayStack.length){                       // 1순위: 열린 팝업·바텀시트 닫기
+      pjOverlayClose(pjOverlayStack[pjOverlayStack.length - 1]);
+      return 'closed';
+    }
+    if(pjFilterPushed){                              // 2순위: 걸린 검색어·필터 해제
+      pjResetFilters();                              // renderJobs가 히스토리 한 칸도 정리한다
+      return 'closed';
+    }
+    if(Date.now() < pjExitUntil){                    // 두 번째 누름 → 종료
+      pjExitUntil = 0;
+      return 'exit';
+    }
+    pjExitUntil = Date.now() + 2000;                 // 3순위: 기본 목록 — 첫 누름은 안내만
+    return 'confirm';
+  }
+  if(!window.__fjNativeBack){
+    window.__fjNativeBack = function(){
+      try { return pjBackStep(); } catch(e){ return 'unknown'; }
+    };
+  }
+
   var sinp = document.getElementById('jobSearchInp');
   var sClearBtn = document.getElementById('jobSearchClear');
   function syncSearchClear(){
@@ -3176,8 +3251,7 @@
       var url = currentJobUrl;
       if(!url || String(url).indexOf('http') !== 0){ e.preventDefault(); return; }
       try { if(extLink.getAttribute('href') !== url) extLink.setAttribute('href', url); } catch(_){}
-      var ua = navigator.userAgent || '';
-      var inWV = /;\s*wv\)/i.test(ua) || /KAKAOTALK|NAVER\(inapp|DaumApps|FB_IAB|FBAN|FBAV|Instagram|Line\//i.test(ua);
+      var inWV = pjInAppWebView();
       try {
         if(inWV){ extLink.removeAttribute('target'); }
         else if(extLink.getAttribute('target') !== '_blank'){ extLink.setAttribute('target', '_blank'); extLink.setAttribute('rel', 'noopener noreferrer'); }
