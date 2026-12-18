@@ -721,6 +721,128 @@
     #jobsPullWrap.done .ptf-pill{color:var(--teal)}
   }
 
+
+  /* ── 내 시간표 (스케줄) ─────────────────────────────────────── */
+  :root{ --purple:#7c3aed; --purple-soft:#f1ebff; }
+  @media (prefers-color-scheme: dark){
+    :root{ --purple:#a78bfa; --purple-soft:#2a2140; }
+  }
+  #viewSchedule{gap:12px}
+  #viewSchedule .card{padding:16px 16px;gap:12px}
+  .sch-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .sch-title-l{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .sch-sub{font-size:12px;color:var(--muted);font-weight:600;margin:0}
+  .sch-seg{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--card-2);padding:3px;border-radius:12px;width:146px;flex:0 0 auto}
+  .sch-seg .seg-btn{padding:8px 4px;font-size:12.5px;border-radius:9px}
+  .sch-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:var(--card-2);border-radius:16px;padding:12px}
+  .sch-stat{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .sch-stat small{font-size:11px;color:var(--muted);font-weight:600}
+  .sch-stat strong{font-size:17px;font-weight:800;color:var(--text);white-space:nowrap;letter-spacing:-0.3px}
+  .sch-stat strong em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--muted);margin-left:2px}
+
+  #schViewDay{display:flex;flex-direction:column;gap:12px}
+  #schViewWeek{display:flex;flex-direction:column;gap:12px}
+  .sch-day-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+  .sch-day-pill{
+    appearance:none;border:1px solid var(--line);background:var(--card);color:var(--sub);
+    font-family:inherit;border-radius:13px;padding:8px 2px;min-height:52px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    cursor:pointer;transition:transform .12s,background .15s,border-color .15s;
+  }
+  .sch-day-pill:active{transform:scale(.96)}
+  .sch-day-pill .d-name{font-size:13px;font-weight:800}
+  .sch-day-pill .d-cnt{font-size:10.5px;font-weight:600;color:var(--muted)}
+  .sch-day-pill.today:not(.on){border-color:var(--blue);color:var(--blue)}
+  .sch-day-pill.today:not(.on) .d-cnt{color:var(--blue)}
+  .sch-day-pill.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .sch-day-pill.on .d-cnt{color:rgba(255,255,255,.88)}
+
+  .sch-addday-btn{padding:8px 12px;font-size:12.5px}
+  .sch-list{display:flex;flex-direction:column;gap:8px}
+  .sch-row{
+    appearance:none;border:0;width:100%;text-align:left;font-family:inherit;color:var(--text);
+    background:var(--card-2);border-radius:14px;padding:12px 12px;min-height:58px;
+    display:flex;align-items:center;gap:10px;cursor:pointer;transition:transform .12s;
+  }
+  .sch-row:active{transform:scale(.985)}
+  .sch-dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+  .sch-row-time{width:88px;flex:0 0 auto;font-size:12px;font-weight:800;color:var(--text);white-space:nowrap;letter-spacing:-0.2px}
+  .sch-row-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .sch-row-name{font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sch-row-memo{font-size:12px;color:var(--muted);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sch-tag{font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:999px;flex:0 0 auto;white-space:nowrap}
+  .sch-dot.c-school{background:var(--blue)}   .sch-tag.c-school{color:var(--blue);background:var(--blue-soft)}
+  .sch-dot.c-lesson{background:var(--teal)}   .sch-tag.c-lesson{color:var(--teal);background:var(--teal-soft)}
+  .sch-dot.c-club{background:var(--amber)}    .sch-tag.c-club{color:var(--amber);background:var(--amber-soft)}
+  .sch-dot.c-health{background:var(--purple)} .sch-tag.c-health{color:var(--purple);background:var(--purple-soft)}
+
+  /* 주간 표 그리드 */
+  .sch-grid-card{padding:12px 10px !important;gap:10px !important}
+  .sch-grid-hint{font-size:11.5px;color:var(--muted);font-weight:600;padding:0 4px;margin:0}
+  .sch-grid-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  .sch-week-grid{display:grid;grid-template-columns:40px repeat(7,minmax(74px,1fr));min-width:576px;position:relative}
+  .sch-wg-head{text-align:center;font-size:12px;font-weight:800;color:var(--sub);padding:2px 0 9px}
+  .sch-wg-head.today{color:var(--blue)}
+  .sch-wg-time{display:flex;flex-direction:column;position:sticky;left:0;z-index:2;background:var(--card)}
+  .sch-wg-hour{height:44px;font-size:10.5px;font-weight:600;color:var(--muted);text-align:right;padding-right:6px;transform:translateY(-5px)}
+  .sch-wg-col{position:relative;height:660px;background:var(--card-2);border-radius:10px;margin:0 2px;overflow:hidden}
+  .sch-slot{height:44px;cursor:pointer}
+  .sch-slot:nth-child(even){background:rgba(128,128,128,.04)}
+  .sch-slot:active{background:var(--blue-soft)}
+  .sch-block{
+    position:absolute;left:2px;right:2px;border:0;border-radius:8px;padding:4px 5px;
+    font-family:inherit;font-size:11px;line-height:1.25;text-align:left;overflow:hidden;
+    cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;z-index:1;
+    transition:transform .12s;
+  }
+  .sch-block:active{transform:scale(.97)}
+  .sch-block-title{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sch-block-time{font-size:9.5px;font-weight:600;opacity:.85;white-space:nowrap}
+  .sch-block.c-school{background:var(--blue-soft);color:var(--blue)}
+  .sch-block.c-lesson{background:var(--teal-soft);color:var(--teal)}
+  .sch-block.c-club{background:var(--amber-soft);color:#a16207}
+  .sch-block.c-health{background:var(--purple-soft);color:var(--purple)}
+  @media (prefers-color-scheme: dark){
+    .sch-block.c-club{color:var(--amber)}
+  }
+
+  /* 하단 + 일정 추가 */
+  .sch-fab-bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;justify-content:center;
+    padding:10px 16px calc(14px + env(safe-area-inset-bottom));
+    background:linear-gradient(to top, var(--bg) 72%, transparent);pointer-events:none;
+  }
+  body.sched-on .sch-fab-bar{display:flex}
+  body.sched-on .app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  body.sched-on .toast{bottom:calc(88px + env(safe-area-inset-bottom))}
+  .sch-fab-inner{width:100%;max-width:688px;display:flex;pointer-events:auto}
+  .sch-fab-btn{padding:15px;border-radius:16px}
+
+  /* 일정 추가·수정 시트 */
+  .sch-sheet{padding:16px 16px 14px;gap:10px}
+  .sch-sheet-body{display:flex;flex-direction:column;gap:12px;overflow-y:auto;min-height:0;flex:1 1 auto;padding:2px 2px 4px}
+  .sch-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .sch-chip{
+    appearance:none;font-family:inherit;font-size:12.5px;font-weight:700;
+    background:var(--card-2);border:1px solid var(--line);border-radius:999px;
+    color:var(--sub);padding:8px 12px;min-height:36px;cursor:pointer;transition:transform .12s;
+  }
+  .sch-chip:active{transform:scale(.96)}
+  .sch-chip.ledger{border-color:rgba(49,130,246,.4);background:var(--blue-soft);color:var(--blue)}
+  .sch-chip.sel{background:var(--blue);border-color:var(--blue);color:#fff}
+  .sch-lbl-note{font-size:11px;font-weight:600;color:var(--muted);margin-left:4px}
+  .sch-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+  .sch-day-chk{
+    appearance:none;border:0;background:var(--card-2);color:var(--muted);
+    font-family:inherit;font-size:13px;font-weight:800;border-radius:11px;min-height:44px;cursor:pointer;
+    transition:transform .12s,background .15s;
+  }
+  .sch-day-chk:active{transform:scale(.95)}
+  .sch-day-chk.on{background:var(--blue);color:#fff}
+  .sch-actions{display:flex;gap:8px;padding-top:2px}
+  .sch-del{flex:0 0 auto;padding:14px 16px;border-radius:14px;font-size:13px;min-height:48px}
+  .sch-del.armed{background:var(--danger);border-color:var(--danger);color:#fff}
+  .sch-save{flex:1 1 auto;padding:14px;border-radius:14px;min-height:48px}
 </style>
 </head>
 <body class="nav-hidden">
@@ -983,6 +1105,47 @@
     </section>
   </main>
 
+  <!-- VIEW: 내 시간표 (스케줄) -->
+  <main class="view" id="viewSchedule">
+    <section class="card">
+      <div class="sch-title-row">
+        <div class="sch-title-l">
+          <h2 class="card-title">내 시간표</h2>
+          <p class="sch-sub">요일별 학교·레슨 시간표</p>
+        </div>
+        <div class="sch-seg" role="tablist" aria-label="시간표 보기 방식">
+          <button class="seg-btn on" id="schTabDay" type="button" role="tab" aria-selected="true">요일별</button>
+          <button class="seg-btn" id="schTabWeek" type="button" role="tab" aria-selected="false">주간 표</button>
+        </div>
+      </div>
+      <div class="sch-summary">
+        <div class="sch-stat"><small>오늘 일정</small><strong id="schStatToday">0<em>건</em></strong></div>
+        <div class="sch-stat"><small>주간 수업</small><strong id="schStatWeek">0<em>건</em></strong></div>
+        <div class="sch-stat"><small>주간 시간</small><strong id="schStatHours">0<em>시간</em></strong></div>
+      </div>
+    </section>
+
+    <div id="schViewDay">
+      <div class="sch-day-strip" id="schDayStrip" role="tablist" aria-label="요일 선택"></div>
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title" id="schDayTitle">오늘 일정</h2>
+          <button class="qbtn sch-addday-btn" id="schAddDayBtn" type="button">+ 이 요일 추가</button>
+        </div>
+        <div class="sch-list" id="schDayList"></div>
+      </section>
+    </div>
+
+    <div id="schViewWeek" style="display:none">
+      <section class="card sch-grid-card">
+        <p class="sch-grid-hint">빈 칸을 누르면 그 요일·시간으로 바로 추가, 일정을 누르면 수정할 수 있어요.</p>
+        <div class="sch-grid-scroll">
+          <div class="sch-week-grid" id="schWeekGrid"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
   <!-- VIEW 4: JOBS -->
   <main class="view on" id="viewJobs">
     <section class="card">
@@ -1132,6 +1295,9 @@
       <span class="d-left">채용공고</span>
       <span class="drawer-badge" id="drawerJobCount">1307</span>
     </button>
+    <button class="drawer-item" data-dview="viewSchedule">
+      <span class="d-left">내 시간표</span>
+    </button>
     <div class="drawer-div"></div>
     <button class="drawer-item" data-dview="viewHome">
       <span class="d-left">홈 · 이번 달 정산</span>
@@ -1275,6 +1441,59 @@
   </div>
 </div>
 
+<!-- 내 시간표: 일정 추가·수정 시트 -->
+<div class="modal-bg" id="schSheetBg">
+  <div class="modal sheet sch-sheet" role="dialog" aria-modal="true" aria-labelledby="schSheetTitle">
+    <div class="modal-head">
+      <strong id="schSheetTitle">일정 추가</strong>
+      <button class="del" id="schSheetClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="sch-sheet-body">
+      <div class="field">
+        <label>자주 쓰는 항목</label>
+        <div class="sch-chips" id="schPresetChips"></div>
+      </div>
+      <div class="field">
+        <label for="schName">일정 이름 <span class="sch-lbl-note">학교 · 레슨 · 모임</span></label>
+        <input class="inp" id="schName" type="text" maxlength="40" placeholder="예: 상월초 방과후">
+      </div>
+      <div class="field">
+        <label>구분</label>
+        <div class="sch-chips" id="schCatChips"></div>
+      </div>
+      <div class="field">
+        <label>요일 <span class="sch-lbl-note">여러 개 선택 가능</span></label>
+        <div class="sch-days" id="schDaysPick"></div>
+      </div>
+      <div class="grid2">
+        <div class="field">
+          <label for="schStart">시작 시간</label>
+          <input class="inp" id="schStart" type="time" value="14:00">
+        </div>
+        <div class="field">
+          <label for="schEnd">종료 시간</label>
+          <input class="inp" id="schEnd" type="time" value="15:30">
+        </div>
+      </div>
+      <div class="field">
+        <label for="schMemo">메모 <span class="sch-lbl-note">교실 · 체육관 · 준비물</span></label>
+        <input class="inp" id="schMemo" type="text" maxlength="80" placeholder="예: 체육관 2층, 라켓 챙기기">
+      </div>
+    </div>
+    <div class="sch-actions">
+      <button class="qbtn del-btn sch-del" id="schDeleteBtn" type="button" style="display:none">삭제</button>
+      <button class="submit sch-save" id="schSaveBtn" type="button">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 내 시간표: 하단 + 일정 추가 버튼 -->
+<div class="sch-fab-bar" id="schFabBar">
+  <div class="sch-fab-inner">
+    <button class="submit sch-fab-btn" id="schAddBtn" type="button">+ 일정 추가</button>
+  </div>
+</div>
+
 <!-- 당겨서 새로고침 인디케이터 (채용공고 화면 상단) -->
 <div id="jobsPullWrap" aria-live="polite" aria-hidden="true">
   <div class="ptf-pill">
@@ -1338,7 +1557,7 @@
 
   // Navigation
   function switchView(viewId){
-    ['viewHome','viewInput','viewReport','viewJobs'].forEach(function(id){
+    ['viewHome','viewInput','viewReport','viewJobs','viewSchedule'].forEach(function(id){
       var el = document.getElementById(id);
       if(el) el.classList.toggle('on', id === viewId);
     });
@@ -1348,14 +1567,18 @@
     document.querySelectorAll('.drawer-item[data-dview]').forEach(function(btn){
       btn.classList.toggle('on', btn.getAttribute('data-dview') === viewId);
     });
+    var isJobs = viewId === 'viewJobs';
+    var isSched = viewId === 'viewSchedule';
     var hdrRight = document.querySelector('.top-right');
-    if(hdrRight){ hdrRight.classList.toggle('hide', viewId === 'viewJobs'); }
+    if(hdrRight){ hdrRight.classList.toggle('hide', isJobs || isSched); }
     var bottomNav = document.querySelector('.bottom-nav');
-    if(bottomNav){ bottomNav.classList.toggle('hide', viewId === 'viewJobs'); }
+    if(bottomNav){ bottomNav.classList.toggle('hide', isJobs || isSched); }
     var favChipEl = document.getElementById('jobFavChip');
-    if(favChipEl){ favChipEl.classList.toggle('hide', viewId !== 'viewJobs'); }
-    document.body.classList.toggle('nav-hidden', viewId === 'viewJobs');
-    if(viewId === 'viewJobs'){ renderJobs(); }
+    if(favChipEl){ favChipEl.classList.toggle('hide', !isJobs); }
+    document.body.classList.toggle('nav-hidden', isJobs || isSched);
+    document.body.classList.toggle('sched-on', isSched);
+    if(isJobs){ renderJobs(); }
+    if(isSched){ renderSchedule(); }
     window.scrollTo(0,0);
   }
   var drawerBg = document.getElementById('sideDrawerBg');
@@ -3649,6 +3872,425 @@
     }, true);
   }
 
+
+  // ── 내 시간표 (스케줄 표) ─────────────────────────────────────
+  // 일정은 항목별 localStorage 키(fj_sched_item_<id>)에 저장한다.
+  var SCH_DAYS = ['월','화','수','목','금','토','일'];
+  var SCH_CATS = {
+    school: { label: '학교 방과후', cls: 'c-school' },
+    lesson: { label: '개인 레슨', cls: 'c-lesson' },
+    club:   { label: '동호회·모임', cls: 'c-club' },
+    health: { label: '운동·기타', cls: 'c-health' }
+  };
+  var SCH_DEFAULT_PRESETS = [
+    { name: '방과후 수업', cat: 'school' },
+    { name: '개인 레슨', cat: 'lesson' },
+    { name: '늘봄·돌봄', cat: 'school' },
+    { name: '동호회·모임', cat: 'club' }
+  ];
+  var SCH_PREFIX = 'fj_sched_item_';
+  var SCH_GRID_START = 8 * 60;     // 08:00
+  var SCH_GRID_END = 23 * 60;      // 23:00
+  var SCH_HOUR_PX = 44;
+
+  function schTodayIdx(){
+    var d = new Date().getDay();   // 0=일 .. 6=토
+    return d === 0 ? 6 : d - 1;   // 월=0 .. 일=6
+  }
+  var schMode = 'day';
+  try { if(sessionStorage.getItem('fj_sched_mode') === 'week') schMode = 'week'; } catch(e){}
+  var schSelectedDay = schTodayIdx();
+  try {
+    var schDayRaw = sessionStorage.getItem('fj_sched_day');
+    if(schDayRaw !== null && schDayRaw !== ''){
+      var schDayN = Number(schDayRaw);
+      if(schDayN >= 0 && schDayN <= 6 && Math.floor(schDayN) === schDayN) schSelectedDay = schDayN;
+    }
+  } catch(e){}
+  var schEditingId = null;
+  var schFormDays = [schSelectedDay];
+  var schFormCat = 'school';
+  var schPresetsCache = [];
+  var schDelArmed = false;
+  var schDelTimer = 0;
+
+  function schToMin(t){
+    if(!t) return 0;
+    var p = String(t).split(':');
+    return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
+  }
+  function schLoadItems(){
+    var list = [];
+    try {
+      for(var i = 0; i < localStorage.length; i++){
+        var k = localStorage.key(i);
+        if(k && k.indexOf(SCH_PREFIX) === 0){
+          try {
+            var v = JSON.parse(localStorage.getItem(k));
+            if(v && v.id && v.name){
+              var days = Array.isArray(v.days) ? v.days.filter(function(d){ return typeof d === 'number' && d >= 0 && d <= 6; }) : [];
+              list.push({
+                id: String(v.id), name: String(v.name),
+                cat: SCH_CATS[v.cat] ? v.cat : 'school',
+                days: days,
+                start: v.start || '14:00', end: v.end || '15:00',
+                memo: v.memo ? String(v.memo) : ''
+              });
+            }
+          } catch(e){}
+        }
+      }
+    } catch(e){}
+    list.sort(function(a, b){
+      return String(a.start).localeCompare(String(b.start)) || a.name.localeCompare(b.name, 'ko');
+    });
+    return list;
+  }
+  function schScrollWeekToToday(){
+    var gridEl = document.getElementById('schWeekGrid');
+    if(!gridEl) return;
+    var sc = gridEl.parentElement;
+    if(!sc || sc.scrollWidth <= sc.clientWidth + 2) return;
+    var colW = (gridEl.scrollWidth - 40) / 7;      // 40px = 시간 열
+    var left = 40 + schTodayIdx() * colW + colW / 2 - sc.clientWidth / 2;
+    sc.scrollLeft = Math.max(0, Math.min(sc.scrollWidth - sc.clientWidth, Math.round(left)));
+  }
+  function schSetMode(m){
+    schMode = (m === 'week') ? 'week' : 'day';
+    try { sessionStorage.setItem('fj_sched_mode', schMode); } catch(e){}
+    var tabD = document.getElementById('schTabDay'), tabW = document.getElementById('schTabWeek');
+    if(tabD){ tabD.classList.toggle('on', schMode === 'day'); tabD.setAttribute('aria-selected', schMode === 'day' ? 'true' : 'false'); }
+    if(tabW){ tabW.classList.toggle('on', schMode === 'week'); tabW.setAttribute('aria-selected', schMode === 'week' ? 'true' : 'false'); }
+    var vd = document.getElementById('schViewDay'), vw = document.getElementById('schViewWeek');
+    if(vd) vd.style.display = schMode === 'day' ? '' : 'none';
+    if(vw) vw.style.display = schMode === 'week' ? '' : 'none';
+    renderSchedule();
+    if(schMode === 'week'){ try { requestAnimationFrame(schScrollWeekToToday); } catch(e){ schScrollWeekToToday(); } }
+  }
+  function schSelectDay(idx){
+    if(idx < 0 || idx > 6) return;
+    schSelectedDay = idx;
+    try { sessionStorage.setItem('fj_sched_day', String(idx)); } catch(e){}
+    renderSchedule();
+  }
+  function renderSchedule(){
+    var items = schLoadItems();
+    var todayIdx = schTodayIdx();
+    var todayCnt = 0, weekCnt = 0, totalMin = 0;
+    items.forEach(function(it){
+      if(it.days.indexOf(todayIdx) !== -1) todayCnt++;
+      weekCnt += it.days.length;
+      var diff = Math.max(0, schToMin(it.end) - schToMin(it.start));
+      totalMin += diff * it.days.length;
+    });
+    var hrs = Math.round((totalMin / 60) * 10) / 10;
+    var eToday = document.getElementById('schStatToday');
+    var eWeek = document.getElementById('schStatWeek');
+    var eHrs = document.getElementById('schStatHours');
+    if(eToday) eToday.innerHTML = todayCnt + '<em>건</em>';
+    if(eWeek) eWeek.innerHTML = weekCnt + '<em>건</em>';
+    if(eHrs) eHrs.innerHTML = hrs + '<em>시간</em>';
+
+    // 요일 선택 스트립
+    var strip = document.getElementById('schDayStrip');
+    if(strip){
+      var sh = '';
+      for(var i = 0; i < 7; i++){
+        var c = 0;
+        for(var j = 0; j < items.length; j++){ if(items[j].days.indexOf(i) !== -1) c++; }
+        var cls = 'sch-day-pill' + (i === schSelectedDay ? ' on' : '') + (i === todayIdx ? ' today' : '');
+        var cntTxt = c ? (c + '건') : (i === todayIdx ? '오늘' : '-');
+        sh += '<button type="button" class="' + cls + '" data-sch-pick="' + i + '" aria-pressed="' + (i === schSelectedDay ? 'true' : 'false') + '">' +
+          '<span class="d-name">' + SCH_DAYS[i] + '</span><span class="d-cnt">' + cntTxt + '</span></button>';
+      }
+      strip.innerHTML = sh;
+    }
+
+    // 선택 요일 일정 목록
+    var titleEl = document.getElementById('schDayTitle');
+    if(titleEl){
+      titleEl.textContent = (schSelectedDay === todayIdx)
+        ? SCH_DAYS[schSelectedDay] + '요일 · 오늘 일정'
+        : SCH_DAYS[schSelectedDay] + '요일 일정';
+    }
+    var dayItems = items.filter(function(it){ return it.days.indexOf(schSelectedDay) !== -1; });
+    var listEl = document.getElementById('schDayList');
+    if(listEl){
+      if(!dayItems.length){
+        listEl.innerHTML = '<div class="empty">등록된 일정이 없어요.<br>아래 <b>+ 일정 추가</b>에서 학교·레슨을 담아보세요.</div>';
+      } else {
+        listEl.innerHTML = dayItems.map(function(it){
+          var cat = SCH_CATS[it.cat] || SCH_CATS.school;
+          return '<button type="button" class="sch-row" data-sch-id="' + escapeHtml(it.id) + '">' +
+            '<span class="sch-dot ' + cat.cls + '"></span>' +
+            '<span class="sch-row-time">' + escapeHtml(it.start) + '–' + escapeHtml(it.end) + '</span>' +
+            '<span class="sch-row-body"><span class="sch-row-name">' + escapeHtml(it.name) + '</span>' +
+            (it.memo ? '<span class="sch-row-memo">' + escapeHtml(it.memo) + '</span>' : '') +
+            '</span>' +
+            '<span class="sch-tag ' + cat.cls + '">' + cat.label + '</span></button>';
+        }).join('');
+      }
+    }
+
+    // 주간 표 (월~일 × 08:00~23:00, 한 시간 44px)
+    var gridEl = document.getElementById('schWeekGrid');
+    if(gridEl){
+      var gh = '<div></div>';
+      for(var d = 0; d < 7; d++){
+        gh += '<div class="sch-wg-head' + (d === todayIdx ? ' today' : '') + '">' + SCH_DAYS[d] + (d === todayIdx ? '·오늘' : '') + '</div>';
+      }
+      gh += '<div class="sch-wg-time">';
+      for(var hh = 0; hh < 15; hh++){
+        gh += '<div class="sch-wg-hour">' + String(8 + hh) + '</div>';
+      }
+      gh += '</div>';
+      for(var d2 = 0; d2 < 7; d2++){
+        gh += '<div class="sch-wg-col" data-sch-colday="' + d2 + '">';
+        for(var h2 = 0; h2 < 15; h2++){
+          gh += '<div class="sch-slot" data-sch-day="' + d2 + '" data-sch-hour="' + (8 + h2) + '"></div>';
+        }
+        items.filter(function(it){ return it.days.indexOf(d2) !== -1; }).forEach(function(it){
+          var cat = SCH_CATS[it.cat] || SCH_CATS.school;
+          var s = Math.min(SCH_GRID_END - 30, Math.max(SCH_GRID_START, schToMin(it.start)));
+          var e = Math.min(SCH_GRID_END, Math.max(s + 30, schToMin(it.end)));
+          var top = ((s - SCH_GRID_START) / 60) * SCH_HOUR_PX;
+          var height = Math.max(24, ((e - s) / 60) * SCH_HOUR_PX - 2);
+          gh += '<button type="button" class="sch-block ' + cat.cls + '" data-sch-id="' + escapeHtml(it.id) + '" style="top:' + top.toFixed(1) + 'px;height:' + height.toFixed(1) + 'px">' +
+            '<span class="sch-block-title">' + escapeHtml(it.name) + '</span>' +
+            '<span class="sch-block-time">' + escapeHtml(it.start) + '–' + escapeHtml(it.end) + '</span></button>';
+        });
+        gh += '</div>';
+      }
+      gridEl.innerHTML = gh;
+    }
+  }
+
+  // 자주 쓰는 항목: 정산 가계부에 사용자가 등록한 학교(localStorage) → 기본 칩 순
+  function schPresetList(){
+    var out = [], seen = {};
+    function add(name, cat, ledger){
+      var n = String(name == null ? '' : name).trim();
+      if(!n) return;
+      var key = n + '|' + cat;
+      if(seen[key]) return;
+      seen[key] = 1;
+      out.push({ name: n, cat: cat, ledger: !!ledger });
+    }
+    var stored = [];
+    try { stored = JSON.parse(localStorage.getItem(KEY_SCHOOLS) || '[]'); } catch(e){ stored = []; }
+    if(Array.isArray(stored)){
+      stored.forEach(function(s){
+        var n = s && s.name ? String(s.name).trim() : '';
+        if(n && n.indexOf('샘플') !== 0) add(n, 'school', true);
+      });
+    }
+    SCH_DEFAULT_PRESETS.forEach(function(p){ add(p.name, p.cat, false); });
+    return out;
+  }
+  function schRenderSheetControls(){
+    schPresetsCache = schPresetList();
+    var pc = document.getElementById('schPresetChips');
+    if(pc){
+      pc.innerHTML = schPresetsCache.map(function(p, idx){
+        return '<button type="button" class="sch-chip' + (p.ledger ? ' ledger' : '') + '" data-sch-preset="' + idx + '">' + escapeHtml(p.name) + '</button>';
+      }).join('');
+    }
+    var cc = document.getElementById('schCatChips');
+    if(cc){
+      cc.innerHTML = Object.keys(SCH_CATS).map(function(k){
+        var on = schFormCat === k;
+        return '<button type="button" class="sch-chip' + (on ? ' sel' : '') + '" data-sch-cat="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + SCH_CATS[k].label + '</button>';
+      }).join('');
+    }
+    var dp = document.getElementById('schDaysPick');
+    if(dp){
+      dp.innerHTML = SCH_DAYS.map(function(d, i){
+        var on = schFormDays.indexOf(i) !== -1;
+        return '<button type="button" class="sch-day-chk' + (on ? ' on' : '') + '" data-sch-formday="' + i + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + d + '</button>';
+      }).join('');
+    }
+  }
+  function schDisarmDelete(){
+    schDelArmed = false;
+    clearTimeout(schDelTimer);
+    var b = document.getElementById('schDeleteBtn');
+    if(b){ b.classList.remove('armed'); b.textContent = '삭제'; }
+  }
+  function schOpenAdd(dayIdx, hour){
+    schEditingId = null;
+    schFormDays = [(typeof dayIdx === 'number' && dayIdx >= 0 && dayIdx <= 6) ? dayIdx : schSelectedDay];
+    schFormCat = 'school';
+    document.getElementById('schSheetTitle').textContent = '일정 추가';
+    document.getElementById('schName').value = '';
+    var st = document.getElementById('schStart'), en = document.getElementById('schEnd');
+    if(typeof hour === 'number'){
+      st.value = String(hour).padStart(2, '0') + ':00';
+      en.value = String(Math.min(23, hour + 1)).padStart(2, '0') + ':00';
+    } else {
+      st.value = '14:00';
+      en.value = '15:30';
+    }
+    document.getElementById('schMemo').value = '';
+    document.getElementById('schDeleteBtn').style.display = 'none';
+    schDisarmDelete();
+    schRenderSheetControls();
+    pjOverlayOpen('schSheetBg');
+  }
+  function schOpenEdit(id){
+    var raw = null;
+    try { raw = localStorage.getItem(SCH_PREFIX + id); } catch(e){}
+    if(!raw) return;
+    var it = null;
+    try { it = JSON.parse(raw); } catch(e){ return; }
+    if(!it) return;
+    schEditingId = String(it.id || id);
+    schFormDays = (Array.isArray(it.days) && it.days.length)
+      ? it.days.filter(function(d){ return typeof d === 'number' && d >= 0 && d <= 6; }).sort(function(a,b){ return a - b; })
+      : [schSelectedDay];
+    if(!schFormDays.length) schFormDays = [schSelectedDay];
+    schFormCat = SCH_CATS[it.cat] ? it.cat : 'school';
+    document.getElementById('schSheetTitle').textContent = '일정 수정';
+    document.getElementById('schName').value = it.name || '';
+    document.getElementById('schStart').value = it.start || '14:00';
+    document.getElementById('schEnd').value = it.end || '15:00';
+    document.getElementById('schMemo').value = it.memo || '';
+    document.getElementById('schDeleteBtn').style.display = '';
+    schDisarmDelete();
+    schRenderSheetControls();
+    pjOverlayOpen('schSheetBg');
+  }
+  function schCloseSheet(){
+    schDisarmDelete();
+    pjOverlayClose('schSheetBg');
+  }
+  function schSaveItem(){
+    var nameEl = document.getElementById('schName');
+    var name = String(nameEl.value || '').trim();
+    if(!name){ toast('일정 이름을 입력해 주세요'); try { nameEl.focus(); } catch(e){} return; }
+    if(!schFormDays.length){ toast('요일을 하나 이상 선택해 주세요'); return; }
+    var start = document.getElementById('schStart').value || '14:00';
+    var end = document.getElementById('schEnd').value || '15:30';
+    if(schToMin(end) <= schToMin(start)){ toast('종료 시간이 시작 시간보다 늦어야 해요'); return; }
+    var memo = String(document.getElementById('schMemo').value || '').trim();
+    var id = schEditingId || ('s' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36));
+    var obj = {
+      id: id, name: name, cat: schFormCat,
+      days: schFormDays.slice().sort(function(a, b){ return a - b; }),
+      start: start, end: end, memo: memo
+    };
+    try { localStorage.setItem(SCH_PREFIX + id, JSON.stringify(obj)); }
+    catch(e){ toast('일정을 저장하지 못했어요'); return; }
+    var wasEdit = !!schEditingId;
+    schCloseSheet();
+    renderSchedule();
+    toast(wasEdit ? '일정을 수정했어요' : '일정을 추가했어요');
+  }
+  function schDeleteClick(){
+    if(!schEditingId) return;
+    var b = document.getElementById('schDeleteBtn');
+    if(!schDelArmed){
+      schDelArmed = true;
+      if(b){ b.classList.add('armed'); b.textContent = '한 번 더 누르면 삭제'; }
+      clearTimeout(schDelTimer);
+      schDelTimer = setTimeout(schDisarmDelete, 3000);
+      return;
+    }
+    var id = schEditingId;
+    try { localStorage.removeItem(SCH_PREFIX + id); } catch(e){}
+    schDisarmDelete();
+    schEditingId = null;
+    schCloseSheet();
+    renderSchedule();
+    toast('일정을 삭제했어요');
+  }
+
+  (function bindSchedule(){
+    var tabD = document.getElementById('schTabDay');
+    var tabW = document.getElementById('schTabWeek');
+    var addBtn = document.getElementById('schAddBtn');
+    var addDayBtn = document.getElementById('schAddDayBtn');
+    var strip = document.getElementById('schDayStrip');
+    var dayList = document.getElementById('schDayList');
+    var weekGrid = document.getElementById('schWeekGrid');
+    var sheetBg = document.getElementById('schSheetBg');
+    var closeBtn = document.getElementById('schSheetClose');
+    var presetBox = document.getElementById('schPresetChips');
+    var catBox = document.getElementById('schCatChips');
+    var daysPick = document.getElementById('schDaysPick');
+    var saveBtn = document.getElementById('schSaveBtn');
+    var delBtn = document.getElementById('schDeleteBtn');
+
+    if(tabD) tabD.addEventListener('click', function(){ schSetMode('day'); });
+    if(tabW) tabW.addEventListener('click', function(){ schSetMode('week'); });
+    if(addBtn) addBtn.addEventListener('click', function(){ schOpenAdd(schSelectedDay); });
+    if(addDayBtn) addDayBtn.addEventListener('click', function(){ schOpenAdd(schSelectedDay); });
+    if(strip) strip.addEventListener('click', function(e){
+      var btn = e.target.closest ? e.target.closest('[data-sch-pick]') : null;
+      if(!btn) return;
+      schSelectDay(Number(btn.getAttribute('data-sch-pick')));
+    });
+    if(dayList) dayList.addEventListener('click', function(e){
+      var row = e.target.closest ? e.target.closest('[data-sch-id]') : null;
+      if(!row) return;
+      schOpenEdit(row.getAttribute('data-sch-id'));
+    });
+    if(weekGrid) weekGrid.addEventListener('click', function(e){
+      var block = e.target.closest ? e.target.closest('.sch-block[data-sch-id]') : null;
+      if(block){
+        schOpenEdit(block.getAttribute('data-sch-id'));
+        return;
+      }
+      var slot = e.target.closest ? e.target.closest('.sch-slot[data-sch-day]') : null;
+      if(!slot) return;
+      schOpenAdd(Number(slot.getAttribute('data-sch-day')), Number(slot.getAttribute('data-sch-hour')));
+    });
+    if(sheetBg) sheetBg.addEventListener('click', function(e){ if(e.target === sheetBg) schCloseSheet(); });
+    if(closeBtn) closeBtn.addEventListener('click', schCloseSheet);
+    if(presetBox) presetBox.addEventListener('click', function(e){
+      var btn = e.target.closest ? e.target.closest('[data-sch-preset]') : null;
+      if(!btn) return;
+      var p = schPresetsCache[Number(btn.getAttribute('data-sch-preset'))];
+      if(!p) return;
+      document.getElementById('schName').value = p.name;
+      schFormCat = p.cat;
+      schRenderSheetControls();
+    });
+    if(catBox) catBox.addEventListener('click', function(e){
+      var btn = e.target.closest ? e.target.closest('[data-sch-cat]') : null;
+      if(!btn) return;
+      var k = btn.getAttribute('data-sch-cat');
+      if(!SCH_CATS[k]) return;
+      schFormCat = k;
+      schRenderSheetControls();
+    });
+    if(daysPick) daysPick.addEventListener('click', function(e){
+      var btn = e.target.closest ? e.target.closest('[data-sch-formday]') : null;
+      if(!btn) return;
+      var i = Number(btn.getAttribute('data-sch-formday'));
+      if(schFormDays.indexOf(i) !== -1){
+        if(schFormDays.length > 1) schFormDays = schFormDays.filter(function(x){ return x !== i; });
+      } else {
+        schFormDays = schFormDays.concat([i]).sort(function(a, b){ return a - b; });
+      }
+      schRenderSheetControls();
+    });
+    if(saveBtn) saveBtn.addEventListener('click', schSaveItem);
+    if(delBtn) delBtn.addEventListener('click', schDeleteClick);
+    var nameInp = document.getElementById('schName');
+    if(nameInp) nameInp.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.keyCode === 13){ e.preventDefault(); schSaveItem(); }
+    });
+    // 초기 상태 반영
+    var td = document.getElementById('schTabDay'), tw = document.getElementById('schTabWeek');
+    if(td) td.classList.toggle('on', schMode === 'day');
+    if(tw) tw.classList.toggle('on', schMode === 'week');
+    var vd = document.getElementById('schViewDay'), vw = document.getElementById('schViewWeek');
+    if(vd) vd.style.display = schMode === 'day' ? '' : 'none';
+    if(vw) vw.style.display = schMode === 'week' ? '' : 'none';
+    if(schMode === 'week'){ try { requestAnimationFrame(schScrollWeekToToday); } catch(e){ schScrollWeekToToday(); } }
+  })();
+
+  renderSchedule();
   renderJobs();
 
 })();
