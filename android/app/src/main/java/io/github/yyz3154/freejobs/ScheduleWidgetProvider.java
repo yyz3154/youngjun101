@@ -9,7 +9,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
-import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.RemoteViews;
@@ -425,11 +424,11 @@ public class ScheduleWidgetProvider extends AppWidgetProvider {
 
         // 테마별 카드 배경·드롭다운·아이콘 색상
         views.setInt(R.id.widgetRoot, "setBackgroundResource", WidgetGridRenderer.cardBgRes(theme));
-        views.setTextViewText(R.id.widgetTimetablePicker, active.name);
+        views.setTextViewText(R.id.widgetTimetableLabel, active.name);
         views.setContentDescription(R.id.widgetTimetablePicker, active.name + " 선택, 시간표 바꾸기");
         views.setInt(R.id.widgetTimetablePicker, "setBackgroundResource",
                 WidgetGridRenderer.dropdownBgRes(theme));
-        views.setTextColor(R.id.widgetTimetablePicker, WidgetGridRenderer.dropdownTextColor(theme));
+        views.setTextColor(R.id.widgetTimetableLabel, WidgetGridRenderer.dropdownTextColor(theme));
         views.setImageViewResource(R.id.widgetSettings, WidgetGridRenderer.settingsIconRes(theme));
         views.setImageViewResource(R.id.widgetRefresh, WidgetGridRenderer.refreshIconRes(theme));
 
@@ -457,27 +456,43 @@ public class ScheduleWidgetProvider extends AppWidgetProvider {
         views.setOnClickPendingIntent(R.id.widgetRefresh, refreshPi);
 
         // 주간 격자 시간표 비트맵
+        // RemoteViews로 넘기는 비트맵은 ARGB_8888 기준 850KB 이하로 강제한다.
+        // (Samsung One UI AppWidgetHost는 큰 비트맵을 TransactionTooLargeException으로 거부해
+        //  '위젯을 추가할 수 없습니다' 오류가 난다)
+        final int MAX_BITMAP_SIDE = 640;
+        final long MAX_BITMAP_BYTES = 850_000L;
         int[] sizeDp = widgetGridSizeDp(context, appWidgetId);
         float density = context.getResources().getDisplayMetrics().density;
         int wPx = Math.max(1, Math.round(sizeDp[0] * density));
         int hPx = Math.max(1, Math.round(sizeDp[1] * density));
         float effDensity = density;
-        // RemoteViews로 보내는 비트맵이 너무 커지지 않게 긴 변을 제한한다.
-        // (Android 8+는 큰 비트맵을 공유 메모리로 전달하지만, 그 이전 기기는 바인더 한도가 작다)
-        int maxSide = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O ? 1400 : 420;
         int longest = Math.max(wPx, hPx);
-        if (longest > maxSide) {
-            float scale = (float) maxSide / (float) longest;
+        if (longest > MAX_BITMAP_SIDE) {
+            float scale = (float) MAX_BITMAP_SIDE / (float) longest;
             wPx = Math.max(1, Math.round(wPx * scale));
             hPx = Math.max(1, Math.round(hPx * scale));
             effDensity = density * scale;
         }
+        long bitmapBytes = (long) wPx * (long) hPx * 4L;
+        if (bitmapBytes > MAX_BITMAP_BYTES) {
+            float scale = (float) Math.sqrt((double) MAX_BITMAP_BYTES / (double) bitmapBytes);
+            wPx = Math.max(1, (int) Math.floor(wPx * scale));
+            hPx = Math.max(1, (int) Math.floor(hPx * scale));
+            effDensity = effDensity * scale;
+        }
         Calendar now = Calendar.getInstance();
         int todayIdx = dayIndex(now);
         String todayLabel = todayBadgeText(now);
-        Bitmap bmp = WidgetGridRenderer.render(active.items, wPx, hPx, effDensity,
-                todayIdx, theme, todayLabel);
-        views.setImageViewBitmap(R.id.widgetGrid, bmp);
+        try {
+            Bitmap bmp = WidgetGridRenderer.render(active.items, wPx, hPx, effDensity,
+                    todayIdx, theme, todayLabel);
+            if (bmp != null) {
+                views.setImageViewBitmap(R.id.widgetGrid, bmp);
+            }
+        } catch (Throwable t) {
+            // 렌더 실패 시에도 헤더·클릭이 살아 있는 유효한 RemoteViews를 그대로 돌려준다.
+            Log.w(TAG, "grid render failed: " + t);
+        }
         views.setContentDescription(R.id.widgetGrid, active.name + " 주간 시간표");
 
         // 격자 영역을 누르면 앱의 '내 시간표' 열기

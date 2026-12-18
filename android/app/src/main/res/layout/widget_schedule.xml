@@ -15,24 +15,38 @@
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
-        <TextView
+        <!-- RemoteViews 호환을 위해 drawableEnd 대신 TextView + ImageView를 LinearLayout에 담는다 -->
+        <LinearLayout
             android:id="@+id/widgetTimetablePicker"
             android:layout_width="wrap_content"
             android:layout_height="34dp"
             android:background="@drawable/widget_dd_plain_bg"
-            android:drawableEnd="@drawable/ic_chevron_down"
-            android:drawablePadding="5dp"
-            android:ellipsize="end"
             android:gravity="center_vertical"
-            android:includeFontPadding="false"
-            android:maxLines="1"
-            android:maxWidth="190dp"
+            android:orientation="horizontal"
             android:paddingStart="8dp"
-            android:paddingEnd="8dp"
-            android:text="시간표 1"
-            android:textColor="@color/widget_text"
-            android:textSize="13sp"
-            android:textStyle="bold" />
+            android:paddingEnd="8dp">
+
+            <TextView
+                android:id="@+id/widgetTimetableLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:maxWidth="165dp"
+                android:text="시간표 1"
+                android:textColor="@color/widget_text"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:id="@+id/widgetTimetableChevron"
+                android:layout_width="12dp"
+                android:layout_height="12dp"
+                android:layout_marginStart="5dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_chevron_down" />
+        </LinearLayout>
 
         <View
             android:layout_width="0dp"
