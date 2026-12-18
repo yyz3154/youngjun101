@@ -3,4 +3,9 @@
     <color name="app_bg">#F2F4F6</color>
     <color name="brand_blue">#3182F6</color>
     <color name="ic_launcher_background">#3182F6</color>
+    <color name="widget_bg">#FFFFFF</color>
+    <color name="widget_text">#191F28</color>
+    <color name="widget_sub">#6B7684</color>
+    <color name="widget_muted">#8B95A1</color>
+    <color name="widget_blue">#3182F6</color>
 </resources>

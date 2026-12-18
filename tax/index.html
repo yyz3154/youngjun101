@@ -779,25 +779,26 @@
   /* 주간 표 그리드 */
   .sch-grid-card{padding:12px 10px !important;gap:10px !important}
   .sch-grid-hint{font-size:11.5px;color:var(--muted);font-weight:600;padding:0 4px;margin:0}
-  .sch-grid-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
-  .sch-week-grid{display:grid;grid-template-columns:40px repeat(7,minmax(74px,1fr));min-width:576px;position:relative}
-  .sch-wg-head{text-align:center;font-size:12px;font-weight:800;color:var(--sub);padding:2px 0 9px}
+  .sch-grid-scroll{overflow-x:visible;padding-bottom:2px}
+  .sch-week-grid{display:grid;grid-template-columns:26px repeat(7,minmax(0,1fr));width:100%;position:relative}
+  .sch-wg-head{position:relative;text-align:center;font-size:11px;font-weight:800;color:var(--sub);padding:2px 0 9px;white-space:nowrap}
+  .sch-wg-head.today::after{content:"";position:absolute;left:50%;bottom:1px;width:3px;height:3px;margin-left:-1.5px;border-radius:50%;background:var(--blue)}
   .sch-wg-head.today{color:var(--blue)}
   .sch-wg-time{display:flex;flex-direction:column;position:sticky;left:0;z-index:2;background:var(--card)}
-  .sch-wg-hour{height:44px;font-size:10.5px;font-weight:600;color:var(--muted);text-align:right;padding-right:6px;transform:translateY(-5px)}
-  .sch-wg-col{position:relative;height:660px;background:var(--card-2);border-radius:10px;margin:0 2px;overflow:hidden}
-  .sch-slot{height:44px;cursor:pointer}
+  .sch-wg-hour{height:34px;font-size:9.5px;font-weight:600;color:var(--muted);text-align:right;padding-right:3px;transform:translateY(-5px)}
+  .sch-wg-col{position:relative;height:578px;background:var(--card-2);border-radius:8px;margin:0 1px;overflow:hidden}
+  .sch-slot{height:34px;cursor:pointer}
   .sch-slot:nth-child(even){background:rgba(128,128,128,.04)}
   .sch-slot:active{background:var(--blue-soft)}
   .sch-block{
-    position:absolute;left:2px;right:2px;border:0;border-radius:8px;padding:4px 5px;
-    font-family:inherit;font-size:11px;line-height:1.25;text-align:left;overflow:hidden;
+    position:absolute;left:1px;right:1px;border:0;border-radius:6px;padding:3px 2px;
+    font-family:inherit;font-size:10px;line-height:1.2;text-align:left;overflow:hidden;
     cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;z-index:1;
     transition:transform .12s;
   }
   .sch-block:active{transform:scale(.97)}
-  .sch-block-title{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .sch-block-time{font-size:9.5px;font-weight:600;opacity:.85;white-space:nowrap}
+  .sch-block-title{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-0.3px}
+  .sch-block-time{font-size:8.5px;font-weight:600;opacity:.85;white-space:nowrap;letter-spacing:-0.2px;overflow:hidden;text-overflow:ellipsis}
   .sch-block.c-school{background:var(--blue-soft);color:var(--blue)}
   .sch-block.c-lesson{background:var(--teal-soft);color:var(--teal)}
   .sch-block.c-club{background:var(--amber-soft);color:#a16207}
@@ -813,7 +814,7 @@
     background:linear-gradient(to top, var(--bg) 72%, transparent);pointer-events:none;
   }
   body.sched-on .sch-fab-bar{display:flex}
-  body.sched-on .app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  body.sched-on .app{padding-bottom:calc(136px + env(safe-area-inset-bottom))}
   body.sched-on .toast{bottom:calc(88px + env(safe-area-inset-bottom))}
   .sch-fab-inner{width:100%;max-width:688px;display:flex;pointer-events:auto}
   .sch-fab-btn{padding:15px;border-radius:16px}
@@ -1517,7 +1518,7 @@
 <script>
 (function(){
   // 설치형 앱(안드로이드·iOS)의 현재 버전. 스토어에 새 버전을 올릴 때 이 숫자를 올린다.
-  var APP_VERSION = '1.0.4';
+  var APP_VERSION = '1.0.5';
   var KEY = 'ft_demo_records_v1';
   var KEY_SCHOOLS = 'ft_demo_schools_v1';
   var defaultSchools = [
@@ -3889,9 +3890,9 @@
     { name: '동호회·모임', cat: 'club' }
   ];
   var SCH_PREFIX = 'fj_sched_item_';
-  var SCH_GRID_START = 8 * 60;     // 08:00
+  var SCH_GRID_START = 6 * 60;     // 06:00 (새벽 레슨 반영)
   var SCH_GRID_END = 23 * 60;      // 23:00
-  var SCH_HOUR_PX = 44;
+  var SCH_HOUR_PX = 34;            // 17시간(06~23시) × 34px = 578px (CSS .sch-wg-col 높이와 일치)
 
   function schTodayIdx(){
     var d = new Date().getDay();   // 0=일 .. 6=토
@@ -3946,13 +3947,22 @@
     });
     return list;
   }
+  // 홈 화면 위젯(안드로이드 설치앱)에 오늘 시간표 데이터를 넘긴다.
+  // 웹·미니앱·iOS에는 window.FreeJobsWidget이 없어서 가드에 걸려 아무 일도 하지 않는다.
+  function schSyncWidget(){
+    try {
+      if(window.FreeJobsWidget && typeof window.FreeJobsWidget.syncSchedule === 'function'){
+        window.FreeJobsWidget.syncSchedule(JSON.stringify(schLoadItems()));
+      }
+    } catch(e){}
+  }
   function schScrollWeekToToday(){
     var gridEl = document.getElementById('schWeekGrid');
     if(!gridEl) return;
     var sc = gridEl.parentElement;
     if(!sc || sc.scrollWidth <= sc.clientWidth + 2) return;
-    var colW = (gridEl.scrollWidth - 40) / 7;      // 40px = 시간 열
-    var left = 40 + schTodayIdx() * colW + colW / 2 - sc.clientWidth / 2;
+    var colW = (gridEl.scrollWidth - 26) / 7;      // 26px = 시간 열 (7일 전체가 화면에 들어와 보통은 스크롤 없음)
+    var left = 26 + schTodayIdx() * colW + colW / 2 - sc.clientWidth / 2;
     sc.scrollLeft = Math.max(0, Math.min(sc.scrollWidth - sc.clientWidth, Math.round(left)));
   }
   function schSetMode(m){
@@ -4037,17 +4047,20 @@
     if(gridEl){
       var gh = '<div></div>';
       for(var d = 0; d < 7; d++){
-        gh += '<div class="sch-wg-head' + (d === todayIdx ? ' today' : '') + '">' + SCH_DAYS[d] + (d === todayIdx ? '·오늘' : '') + '</div>';
+        gh += '<div class="sch-wg-head' + (d === todayIdx ? ' today' : '') + '"' + (d === todayIdx ? ' aria-label="' + SCH_DAYS[d] + '요일(오늘)"' : '') + '>' + SCH_DAYS[d] + '</div>';
       }
+      var schStartHour = SCH_GRID_START / 60;                               // 6 (06:00)
+      var schHourCount = Math.round((SCH_GRID_END - SCH_GRID_START) / 60);  // 17시간 (06~23시)
+      var schColH = schHourCount * SCH_HOUR_PX;                             // 578px
       gh += '<div class="sch-wg-time">';
-      for(var hh = 0; hh < 15; hh++){
-        gh += '<div class="sch-wg-hour">' + String(8 + hh) + '</div>';
+      for(var hh = 0; hh < schHourCount; hh++){
+        gh += '<div class="sch-wg-hour" style="height:' + SCH_HOUR_PX + 'px">' + String(schStartHour + hh) + '</div>';
       }
       gh += '</div>';
       for(var d2 = 0; d2 < 7; d2++){
-        gh += '<div class="sch-wg-col" data-sch-colday="' + d2 + '">';
-        for(var h2 = 0; h2 < 15; h2++){
-          gh += '<div class="sch-slot" data-sch-day="' + d2 + '" data-sch-hour="' + (8 + h2) + '"></div>';
+        gh += '<div class="sch-wg-col" data-sch-colday="' + d2 + '" style="height:' + schColH + 'px">';
+        for(var h2 = 0; h2 < schHourCount; h2++){
+          gh += '<div class="sch-slot" data-sch-day="' + d2 + '" data-sch-hour="' + (schStartHour + h2) + '" style="height:' + SCH_HOUR_PX + 'px"></div>';
         }
         items.filter(function(it){ return it.days.indexOf(d2) !== -1; }).forEach(function(it){
           var cat = SCH_CATS[it.cat] || SCH_CATS.school;
@@ -4183,6 +4196,7 @@
     var wasEdit = !!schEditingId;
     schCloseSheet();
     renderSchedule();
+    schSyncWidget();
     toast(wasEdit ? '일정을 수정했어요' : '일정을 추가했어요');
   }
   function schDeleteClick(){
@@ -4201,6 +4215,7 @@
     schEditingId = null;
     schCloseSheet();
     renderSchedule();
+    schSyncWidget();
     toast('일정을 삭제했어요');
   }
 
@@ -4291,6 +4306,8 @@
   })();
 
   renderSchedule();
+  schSyncWidget();
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) schSyncWidget(); });
   renderJobs();
 
 })();

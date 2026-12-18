@@ -142,6 +142,13 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        // 앱을 다시 열면 날짜(요일)가 바뀌었을 수 있으니 홈 화면 시간표 위젯을 최신 상태로 다시 그린다.
+        ScheduleWidgetProvider.refreshAll(this);
+    }
+
+    @Override
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
         if (webView != null) {
@@ -214,6 +221,7 @@ public class MainActivity extends Activity {
 
         webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
         webView.addJavascriptInterface(new AndroidBridge(), "FreeJobsAndroid");
+        webView.addJavascriptInterface(new WidgetBridge(), "FreeJobsWidget");
         webView.setWebViewClient(new AppWebViewClient());
         webView.setWebChromeClient(new AppChromeClient());
         webView.setDownloadListener((url, userAgent, contentDisposition, mimetype, contentLength) -> {
@@ -487,6 +495,19 @@ public class MainActivity extends Activity {
             webView = null;
         }
         super.onDestroy();
+    }
+
+    /** 웹(assets/index.html)의 시간표가 바뀔 때마다 FreeJobsWidget.syncSchedule(JSON)으로 들어온다. */
+    public class WidgetBridge {
+
+        @JavascriptInterface
+        public void syncSchedule(final String json) {
+            if (json == null) {
+                return;
+            }
+            ScheduleWidgetProvider.saveSchedule(MainActivity.this, json);
+            runOnUiThread(() -> ScheduleWidgetProvider.refreshAll(MainActivity.this));
+        }
     }
 
     /** JS에서 넘어온 파일(CSV·백업 JSON)을 다운로드 폴더에 저장한다. */

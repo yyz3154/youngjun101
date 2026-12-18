@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">프리잡스</string>
+    <string name="widget_name">프리잡스 오늘 시간표</string>
+    <string name="widget_description">오늘 요일의 시간표를 홈 화면에서 바로 확인해요</string>
 </resources>
