@@ -6,9 +6,9 @@
     android:background="@drawable/widget_card_bg"
     android:orientation="vertical"
     android:paddingStart="14dp"
-    android:paddingTop="12dp"
-    android:paddingEnd="10dp"
-    android:paddingBottom="10dp">
+    android:paddingTop="10dp"
+    android:paddingEnd="8dp"
+    android:paddingBottom="8dp">
 
     <!-- 헤더: 오늘(요일) 시간표 + 건수 + 새로고침 -->
     <LinearLayout
@@ -27,7 +27,7 @@
             android:maxLines="1"
             android:text="오늘(월) 시간표"
             android:textColor="@color/widget_text"
-            android:textSize="14sp"
+            android:textSize="13.5sp"
             android:textStyle="bold" />
 
         <TextView
@@ -39,15 +39,15 @@
             android:maxLines="1"
             android:text="0건"
             android:textColor="@color/widget_blue"
-            android:textSize="12sp"
+            android:textSize="11.5sp"
             android:textStyle="bold" />
 
         <ImageView
             android:id="@+id/widgetRefresh"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
             android:contentDescription="새로고침"
-            android:padding="7dp"
+            android:padding="6dp"
             android:src="@drawable/ic_widget_refresh" />
     </LinearLayout>
 
@@ -56,18 +56,18 @@
         android:id="@+id/widgetEmpty"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="6dp"
         android:includeFontPadding="false"
         android:text="오늘은 등록된 일정이 없어요"
         android:textColor="@color/widget_sub"
-        android:textSize="13sp" />
+        android:textSize="12.5sp" />
 
     <!-- 오늘 일정: 시간순 최대 4건 -->
     <LinearLayout
         android:id="@+id/widget_row_1"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="7dp"
+        android:layout_marginTop="4dp"
         android:orientation="vertical"
         android:visibility="gone">
 
@@ -79,7 +79,7 @@
             android:includeFontPadding="false"
             android:maxLines="1"
             android:textColor="@color/widget_text"
-            android:textSize="13sp" />
+            android:textSize="12.5sp" />
 
         <TextView
             android:id="@+id/widget_memo_1"
@@ -90,7 +90,7 @@
             android:includeFontPadding="false"
             android:maxLines="1"
             android:textColor="@color/widget_muted"
-            android:textSize="11sp"
+            android:textSize="10.5sp"
             android:visibility="gone" />
     </LinearLayout>
 
@@ -98,7 +98,7 @@
         android:id="@+id/widget_row_2"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="5dp"
+        android:layout_marginTop="3dp"
         android:orientation="vertical"
         android:visibility="gone">
 
@@ -110,7 +110,7 @@
             android:includeFontPadding="false"
             android:maxLines="1"
             android:textColor="@color/widget_text"
-            android:textSize="13sp" />
+            android:textSize="12.5sp" />
 
         <TextView
             android:id="@+id/widget_memo_2"
@@ -121,7 +121,7 @@
             android:includeFontPadding="false"
             android:maxLines="1"
             android:textColor="@color/widget_muted"
-            android:textSize="11sp"
+            android:textSize="10.5sp"
             android:visibility="gone" />
     </LinearLayout>
 
@@ -129,7 +129,7 @@
         android:id="@+id/widget_row_3"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="5dp"
+        android:layout_marginTop="3dp"
         android:orientation="vertical"
         android:visibility="gone">
 
@@ -141,7 +141,7 @@
             android:includeFontPadding="false"
             android:maxLines="1"
             android:textColor="@color/widget_text"
-            android:textSize="13sp" />
+            android:textSize="12.5sp" />
 
         <TextView
             android:id="@+id/widget_memo_3"
@@ -152,7 +152,7 @@
             android:includeFontPadding="false"
             android:maxLines="1"
             android:textColor="@color/widget_muted"
-            android:textSize="11sp"
+            android:textSize="10.5sp"
             android:visibility="gone" />
     </LinearLayout>
 
@@ -160,7 +160,7 @@
         android:id="@+id/widget_row_4"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="5dp"
+        android:layout_marginTop="3dp"
         android:orientation="vertical"
         android:visibility="gone">
 
@@ -172,7 +172,7 @@
             android:includeFontPadding="false"
             android:maxLines="1"
             android:textColor="@color/widget_text"
-            android:textSize="13sp" />
+            android:textSize="12.5sp" />
 
         <TextView
             android:id="@+id/widget_memo_4"
@@ -183,7 +183,7 @@
             android:includeFontPadding="false"
             android:maxLines="1"
             android:textColor="@color/widget_muted"
-            android:textSize="11sp"
+            android:textSize="10.5sp"
             android:visibility="gone" />
     </LinearLayout>
 
