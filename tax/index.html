@@ -679,6 +679,48 @@
   }
   #jdmExtLink:active{transform:scale(.985);background:var(--blue-dark)}
 
+
+  /* ── 당겨서 새로고침 (채용공고 화면) ── */
+  #jobsPullWrap{
+    position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top, 0px) - 48px);
+    z-index:35;display:flex;justify-content:center;
+    padding:0 16px;pointer-events:none;
+    opacity:0;transform:translateY(0);
+    transition:transform .19s ease, opacity .16s ease;
+    will-change:transform,opacity;
+  }
+  #jobsPullWrap.visible{opacity:1}
+  .ptf-pill{
+    display:inline-flex;align-items:center;gap:8px;max-width:100%;
+    background:var(--card);color:var(--sub);
+    border:1px solid var(--line);border-radius:999px;
+    padding:8px 14px 8px 10px;
+    box-shadow:0 6px 20px rgba(0,27,55,0.12);
+    font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-0.2px;
+    line-height:1.2;white-space:nowrap;
+  }
+  .ptf-spin{
+    width:16px;height:16px;flex:0 0 auto;border-radius:50%;
+    border:2px solid rgba(49,130,246,0.26);border-top-color:var(--blue);
+    display:inline-block;box-sizing:border-box;position:relative;
+  }
+  #jobsPullWrap.ready .ptf-pill,
+  #jobsPullWrap.loading .ptf-pill{color:var(--blue);border-color:var(--blue);background:var(--blue-soft)}
+  #jobsPullWrap.loading .ptf-spin{animation:ptfSpin .7s linear infinite}
+  #jobsPullWrap.done .ptf-pill{color:#0a7a52;border-color:transparent;background:var(--teal-soft)}
+  #jobsPullWrap.done .ptf-spin{border-color:var(--teal);background:var(--teal)}
+  #jobsPullWrap.done .ptf-spin::after{
+    content:"";position:absolute;left:4px;top:1.5px;width:4px;height:7px;
+    border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);
+  }
+  #jobsPullWrap.fail .ptf-pill{color:var(--sub)}
+  #jobsPullWrap.fail .ptf-spin{border-color:var(--line);border-top-color:var(--muted)}
+  @keyframes ptfSpin{to{transform:rotate(360deg)}}
+  @media (prefers-color-scheme: dark){
+    .ptf-pill{box-shadow:0 6px 20px rgba(0,0,0,0.45)}
+    #jobsPullWrap.done .ptf-pill{color:var(--teal)}
+  }
+
 </style>
 </head>
 <body class="nav-hidden">
@@ -1230,6 +1272,14 @@
       <button class="submit" id="editSave" style="padding:13px;border-radius:14px">수정 저장</button>
     </div>
     <button id="editDelBtn" type="button" style="border:0;background:transparent;color:var(--danger);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:6px;text-align:center">이 내역 삭제</button>
+  </div>
+</div>
+
+<!-- 당겨서 새로고침 인디케이터 (채용공고 화면 상단) -->
+<div id="jobsPullWrap" aria-live="polite" aria-hidden="true">
+  <div class="ptf-pill">
+    <span class="ptf-spin" id="jobsPullSpin" aria-hidden="true"></span>
+    <span class="ptf-txt" id="jobsPullTxt">당겨서 최신 공고 불러오기</span>
   </div>
 </div>
 
@@ -3413,6 +3463,190 @@
       closeJobSheet('jobSportSheetBg');
       renderJobs();
     });
+  }
+
+  // ── 당겨서 새로고침 (채용공고 화면) ──────────────────────────────
+  // 스크롤이 맨 위(window.scrollY <= 2)이고 열린 팝업·바텀시트가 없을 때
+  // 화면을 아래로 당기면 jobs.json을 캐시 없이 다시 받아 공고 목록을 갱신한다.
+  // 미니앱·로컬 파일처럼 jobs.json을 받을 수 없는 환경에서는 에러 없이 인디케이터만 닫는다.
+  var ptfWrap = document.getElementById('jobsPullWrap');
+  var ptfTxt = document.getElementById('jobsPullTxt');
+  var ptfSpin = document.getElementById('jobsPullSpin');
+  var PTF_THRESHOLD = 64;   // 이만큼(px) 당기면 놓았을 때 새로고침
+  var PTF_MAX = 96;         // 인디케이터가 내려오는 최대 거리
+  var PTF_RESIST = 0.5;     // 손가락 이동 거리의 절반만 따라 내려온다
+  var ptfTracking = false, ptfPulling = false, ptfLoading = false;
+  var ptfStartX = 0, ptfStartY = 0, ptfDist = 0, ptfHideTimer = 0;
+  var ptfSwallowClick = false, ptfSwallowTimer = 0;
+
+  function ptfSetText(t){ if(ptfTxt) ptfTxt.textContent = t; }
+  function ptfSetClass(c){
+    if(!ptfWrap) return;
+    ptfWrap.classList.remove('ready', 'loading', 'done', 'fail');
+    if(c) ptfWrap.classList.add(c);
+  }
+  function ptfVisible(on){
+    if(!ptfWrap) return;
+    ptfWrap.classList.toggle('visible', !!on);
+    ptfWrap.setAttribute('aria-hidden', on ? 'false' : 'true');
+  }
+  function ptfSetY(y){
+    if(!ptfWrap) return;
+    ptfWrap.style.transform = 'translateY(' + Math.max(0, Math.min(PTF_MAX, y)) + 'px)';
+    if(ptfSpin && !ptfWrap.classList.contains('loading') &&
+       !ptfWrap.classList.contains('done') && !ptfWrap.classList.contains('fail')){
+      ptfSpin.style.transform = 'rotate(' + Math.round(Math.min(1, y / PTF_THRESHOLD) * 280) + 'deg)';
+    }
+  }
+  function ptfReset(){
+    if(!ptfWrap) return;
+    clearTimeout(ptfHideTimer);
+    ptfWrap.style.transition = '';
+    ptfWrap.style.transform = '';
+    if(ptfSpin) ptfSpin.style.transform = '';
+    ptfSetClass('');
+    ptfVisible(false);
+    ptfLoading = false; ptfPulling = false; ptfTracking = false; ptfDist = 0;
+  }
+  // 이 화면은 html·body에 overflow-x:hidden이 걸려 있어 실제 스크롤이 body에서 일어난다.
+  // window.scrollY와 함께 body·documentElement의 scrollTop도 확인해 맨 위인지 판단한다.
+  function ptfScrollTop(){
+    return Math.max(window.scrollY || 0, window.pageYOffset || 0,
+      document.documentElement.scrollTop || 0, document.body.scrollTop || 0);
+  }
+  function ptfBlocked(){
+    var v = document.getElementById('viewJobs');
+    if(!v || !v.classList.contains('on')) return true;
+    if(ptfScrollTop() > 2) return true;
+    if(document.querySelector('.modal-bg.open, .drawer-bg.open')) return true;
+    if(pjOverlayStack.length) return true;
+    return false;
+  }
+  function ptfRefresh(){
+    if(ptfLoading) return;
+    ptfLoading = true; ptfPulling = false; ptfTracking = false;
+    if(ptfWrap){
+      ptfWrap.style.transition = '';
+      clearTimeout(ptfHideTimer);
+      ptfSetClass('loading');
+      ptfSetText('최신 공고 불러오는 중...');
+      ptfVisible(true);
+      if(ptfSpin) ptfSpin.style.transform = '';
+      ptfSetY(PTF_THRESHOLD);
+    }
+    function finish(ok){
+      if(!ptfWrap){ ptfLoading = false; return; }
+      ptfSetClass(ok ? 'done' : 'fail');
+      ptfSetText(ok ? '최신 공고로 업데이트됐어요' : '지금은 새 공고를 불러올 수 없어요');
+      if(ptfSpin) ptfSpin.style.transform = '';
+      ptfSetY(PTF_THRESHOLD);
+      ptfHideTimer = setTimeout(function(){
+        ptfWrap.style.transition = '';
+        ptfWrap.style.transform = '';
+        ptfVisible(false);
+        ptfSetClass('');
+        ptfLoading = false;
+      }, ok ? 1100 : 1500);
+    }
+    // 미니앱·로컬 파일 등 fetch로 jobs.json을 받을 수 없는 환경
+    if(typeof fetch !== 'function' || location.protocol.indexOf('http') !== 0){ finish(false); return; }
+    var settled = false;
+    function once(ok){ if(settled) return; settled = true; finish(ok); }
+    var timer = setTimeout(function(){ once(false); }, 7000);
+    fetch('./jobs.json?t=' + Date.now(), { cache: 'no-store' }).then(function(r){
+      if(!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    }).then(function(d){
+      clearTimeout(timer);
+      if(!d || !Array.isArray(d.jobs)) throw new Error('invalid jobs payload');
+      jobsStore = d;
+      var dBadge = document.getElementById('drawerJobCount');
+      if(dBadge) dBadge.textContent = d.jobs.length;
+      buildJobOriginOptions();
+      renderJobs();                    // jobsUpdatedSub 시각·건수·목록을 다시 그린다
+      checkAppUpdate(d);
+      once(true);
+    }).catch(function(){
+      clearTimeout(timer);
+      // 실패해도 보고 있던 목록은 그대로 두고 인디케이터만 닫는다.
+      if(document.getElementById('viewJobs').classList.contains('on')) renderJobs();
+      once(false);
+    });
+  }
+  function ptfOnStart(e){
+    if(!e.touches || e.touches.length !== 1){
+      if(ptfTracking && ptfPulling && !ptfLoading) ptfReset();
+      ptfTracking = false;
+      return;
+    }
+    if(ptfLoading) return;
+    ptfSwallowClick = false;
+    clearTimeout(ptfSwallowTimer);
+    if(ptfBlocked()) return;
+    ptfTracking = true; ptfPulling = false; ptfDist = 0;
+    ptfStartX = e.touches[0].clientX;
+    ptfStartY = e.touches[0].clientY;
+  }
+  function ptfOnMove(e){
+    if(!ptfTracking || ptfLoading) return;
+    if(!e.touches || e.touches.length !== 1){ ptfTracking = false; return; }
+    if(ptfScrollTop() > 2){
+      ptfTracking = false;
+      if(ptfPulling) ptfReset();
+      return;
+    }
+    var t = e.touches[0];
+    var dx = t.clientX - ptfStartX;
+    var dy = t.clientY - ptfStartY;
+    if(!ptfPulling){
+      if(dy <= 0){ if(dy < -6 || Math.abs(dx) > 10) ptfTracking = false; return; }
+      if(Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 10){ ptfTracking = false; return; }
+      if(dy < 8) return;
+      // 아래로 당기는 제스처가 확실해진 순간부터 페이지 스크롤 대신 인디케이터를 움직인다
+      ptfPulling = true;
+      ptfSwallowClick = true;
+      ptfSetText('당겨서 최신 공고 불러오기');
+      ptfSetClass('');
+      ptfVisible(true);
+    }
+    if(e.cancelable) e.preventDefault();
+    ptfDist = Math.min(PTF_MAX, (dy - 8) * PTF_RESIST);
+    if(ptfWrap) ptfWrap.style.transition = 'none';
+    ptfSetY(ptfDist);
+    if(ptfDist >= PTF_THRESHOLD){
+      ptfSetClass('ready');
+      ptfSetText('놓으면 새로고침');
+    } else {
+      ptfSetClass('');
+      ptfSetText('당겨서 최신 공고 불러오기');
+    }
+  }
+  function ptfOnEnd(){
+    if(ptfSwallowClick){
+      clearTimeout(ptfSwallowTimer);
+      ptfSwallowTimer = setTimeout(function(){ ptfSwallowClick = false; }, 450);
+    }
+    if(!ptfTracking || ptfLoading){ ptfTracking = false; return; }
+    ptfTracking = false;
+    if(!ptfPulling) return;
+    if(ptfDist >= PTF_THRESHOLD){
+      ptfRefresh();
+    } else {
+      ptfReset();
+    }
+  }
+  if(ptfWrap){
+    document.addEventListener('touchstart', ptfOnStart, { passive: true });
+    document.addEventListener('touchmove', ptfOnMove, { passive: false });
+    document.addEventListener('touchend', ptfOnEnd, { passive: true });
+    document.addEventListener('touchcancel', ptfOnEnd, { passive: true });
+    // 당기다 놓은 손가락이 카드 클릭으로 이어지지 않게 한 번만 막는다
+    document.addEventListener('click', function(e){
+      if(!ptfSwallowClick) return;
+      ptfSwallowClick = false;
+      e.preventDefault();
+      e.stopPropagation();
+    }, true);
   }
 
   renderJobs();
