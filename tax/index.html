@@ -1450,7 +1450,7 @@
       <button class="del" id="schSheetClose" type="button" aria-label="닫기">✕</button>
     </div>
     <div class="sch-sheet-body">
-      <div class="field">
+      <div class="field" id="schPresetField" style="display:none">
         <label>자주 쓰는 항목</label>
         <div class="sch-chips" id="schPresetChips"></div>
       </div>
@@ -3883,12 +3883,6 @@
     club:   { label: '동호회·모임', cls: 'c-club' },
     health: { label: '운동·기타', cls: 'c-health' }
   };
-  var SCH_DEFAULT_PRESETS = [
-    { name: '방과후 수업', cat: 'school' },
-    { name: '개인 레슨', cat: 'lesson' },
-    { name: '늘봄·돌봄', cat: 'school' },
-    { name: '동호회·모임', cat: 'club' }
-  ];
   var SCH_PREFIX = 'fj_sched_item_';
   var SCH_GRID_START = 6 * 60;     // 06:00 (새벽 레슨 반영)
   var SCH_GRID_END = 23 * 60;      // 23:00
@@ -3935,7 +3929,8 @@
                 cat: SCH_CATS[v.cat] ? v.cat : 'school',
                 days: days,
                 start: v.start || '14:00', end: v.end || '15:00',
-                memo: v.memo ? String(v.memo) : ''
+                memo: v.memo ? String(v.memo) : '',
+                updatedAt: Number(v.updatedAt) || 0
               });
             }
           } catch(e){}
@@ -4078,31 +4073,66 @@
     }
   }
 
-  // 자주 쓰는 항목: 정산 가계부에 사용자가 등록한 학교(localStorage) → 기본 칩 순
+  // 자주 쓰는 항목: (1) 정산 가계부에 직접 등록한 학교 + (2) 내 시간표에 직접 저장한 일정 이름
+  // 두 출처만 이름 기준으로 중복 제거해 모으고, 빈도 → 최신순으로 정렬한다. 기본 칩은 없다.
   function schPresetList(){
-    var out = [], seen = {};
-    function add(name, cat, ledger){
-      var n = String(name == null ? '' : name).trim();
+    var entries = [], byName = {}, seq = 0;
+    function put(name, cat, source, stamp, rank){
+      var n = String(name == null ? '' : name).trim().replace(/\s+/g, ' ');
       if(!n) return;
-      var key = n + '|' + cat;
-      if(seen[key]) return;
-      seen[key] = 1;
-      out.push({ name: n, cat: cat, ledger: !!ledger });
+      var key = n.toLowerCase();
+      var e = byName[key];
+      if(!e){
+        e = { name: n, cat: SCH_CATS[cat] ? cat : 'school', ledger: false, fromSched: false, freq: 0, last: 0, rank: 0, seq: seq++ };
+        byName[key] = e;
+        entries.push(e);
+      }
+      if(source === 'ledger'){
+        e.ledger = true;
+        if(!e.fromSched) e.cat = 'school';
+      } else {
+        e.fromSched = true;
+        e.cat = SCH_CATS[cat] ? cat : 'school';
+      }
+      e.freq += 1;
+      if(stamp > e.last) e.last = stamp;
+      if(rank > e.rank) e.rank = rank;
     }
+    // 1) 정산 가계부에 사용자가 직접 등록한 학교 (샘플 제외, 최근 등록이 배열 앞)
     var stored = [];
     try { stored = JSON.parse(localStorage.getItem(KEY_SCHOOLS) || '[]'); } catch(e){ stored = []; }
     if(Array.isArray(stored)){
-      stored.forEach(function(s){
+      var total = stored.length;
+      stored.forEach(function(s, i){
         var n = s && s.name ? String(s.name).trim() : '';
-        if(n && n.indexOf('샘플') !== 0) add(n, 'school', true);
+        if(!n || n.indexOf('샘플') === 0) return;
+        put(n, 'school', 'ledger', 0, total - i);
       });
     }
-    SCH_DEFAULT_PRESETS.forEach(function(p){ add(p.name, p.cat, false); });
-    return out;
+    // 2) 내 시간표(fj_sched_item_*)에 사용자가 직접 추가·저장한 일정 이름 (많이 쓴 순 → 최근 순)
+    schLoadItems().forEach(function(it){
+      var stamp = Number(it.updatedAt) || 0;
+      if(!stamp){
+        var m = /^s([0-9a-z]+)$/i.exec(it.id);
+        if(m && m[1].length >= 8){
+          var ts = parseInt(m[1].slice(0, 8), 36);
+          if(isFinite(ts)) stamp = ts;
+        }
+      }
+      put(it.name, it.cat, 'sched', stamp, 0);
+    });
+    entries.sort(function(a, b){
+      return (b.freq - a.freq) || (b.last - a.last) || (b.rank - a.rank) || (a.seq - b.seq);
+    });
+    return entries.map(function(e){
+      return { name: e.name, cat: e.cat, ledger: !!e.ledger };
+    });
   }
   function schRenderSheetControls(){
     schPresetsCache = schPresetList();
+    var pf = document.getElementById('schPresetField');
     var pc = document.getElementById('schPresetChips');
+    if(pf) pf.style.display = schPresetsCache.length ? '' : 'none';
     if(pc){
       pc.innerHTML = schPresetsCache.map(function(p, idx){
         return '<button type="button" class="sch-chip' + (p.ledger ? ' ledger' : '') + '" data-sch-preset="' + idx + '">' + escapeHtml(p.name) + '</button>';
@@ -4189,7 +4219,8 @@
     var obj = {
       id: id, name: name, cat: schFormCat,
       days: schFormDays.slice().sort(function(a, b){ return a - b; }),
-      start: start, end: end, memo: memo
+      start: start, end: end, memo: memo,
+      updatedAt: Date.now()
     };
     try { localStorage.setItem(SCH_PREFIX + id, JSON.stringify(obj)); }
     catch(e){ toast('일정을 저장하지 못했어요'); return; }
