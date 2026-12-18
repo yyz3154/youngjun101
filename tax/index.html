@@ -739,6 +739,26 @@
   .sch-stat small{font-size:11px;color:var(--muted);font-weight:600}
   .sch-stat strong{font-size:17px;font-weight:800;color:var(--text);white-space:nowrap;letter-spacing:-0.3px}
   .sch-stat strong em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--muted);margin-left:2px}
+  /* 시간표 1·2·3 탭 (360px 한 줄에 3개 + 이름 변경 연필) */
+  .sch-tbl-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  .sch-tbl-tab{display:flex;align-items:center;min-width:0;overflow:hidden;border-radius:12px;background:var(--card-2);border:1px solid var(--line)}
+  .sch-tbl-tab.on{background:var(--blue);border-color:var(--blue)}
+  .sch-tbl-pick{
+    appearance:none;border:0;background:transparent;font-family:inherit;color:var(--sub);
+    font-size:11.5px;font-weight:800;flex:1 1 auto;min-width:0;min-height:38px;
+    padding:8px 0 8px 5px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+    letter-spacing:-0.3px;transition:transform .12s;
+  }
+  .sch-tbl-pick:active{transform:scale(.97)}
+  .sch-tbl-name{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sch-tbl-tab.on .sch-tbl-pick{color:#fff}
+  .sch-tbl-pen{
+    appearance:none;border:0;background:transparent;color:var(--muted);
+    flex:0 0 auto;width:22px;min-height:38px;padding:0;margin-right:2px;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .12s;
+  }
+  .sch-tbl-pen:active{transform:scale(.9)}
+  .sch-tbl-tab.on .sch-tbl-pen{color:rgba(255,255,255,.92)}
 
   #schViewDay{display:flex;flex-direction:column;gap:12px}
   #schViewWeek{display:flex;flex-direction:column;gap:12px}
@@ -1119,6 +1139,7 @@
           <button class="seg-btn" id="schTabWeek" type="button" role="tab" aria-selected="false">주간 표</button>
         </div>
       </div>
+      <div class="sch-tbl-tabs" id="schTblTabs" role="tablist" aria-label="시간표 선택"></div>
       <div class="sch-summary">
         <div class="sch-stat"><small>오늘 일정</small><strong id="schStatToday">0<em>건</em></strong></div>
         <div class="sch-stat"><small>주간 수업</small><strong id="schStatWeek">0<em>건</em></strong></div>
@@ -1484,6 +1505,26 @@
     <div class="sch-actions">
       <button class="qbtn del-btn sch-del" id="schDeleteBtn" type="button" style="display:none">삭제</button>
       <button class="submit sch-save" id="schSaveBtn" type="button">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 내 시간표: 이름 변경 시트 -->
+<div class="modal-bg" id="schTblRenameBg">
+  <div class="modal sheet sch-sheet" role="dialog" aria-modal="true" aria-labelledby="schTblRenameTitle">
+    <div class="modal-head">
+      <strong id="schTblRenameTitle">시간표 이름 바꾸기</strong>
+      <button class="del" id="schTblRenameClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="sch-sheet-body">
+      <div class="field">
+        <label for="schTblNameInput">시간표 이름 <span class="sch-lbl-note">최대 14자</span></label>
+        <input class="inp" id="schTblNameInput" type="text" maxlength="14" placeholder="예: 방학 시간표" autocomplete="off">
+      </div>
+    </div>
+    <div class="sch-actions">
+      <button class="qbtn" id="schTblRenameCancel" type="button" style="flex:0 0 auto;padding:14px 16px;border-radius:14px;font-size:13px;min-height:48px">취소</button>
+      <button class="submit sch-save" id="schTblRenameSave" type="button">저장</button>
     </div>
   </div>
 </div>
@@ -3884,6 +3925,19 @@
     health: { label: '운동·기타', cls: 'c-health' }
   };
   var SCH_PREFIX = 'fj_sched_item_';
+  var SCH_TBL_COUNT = 3;
+  var SCH_TBL_ACTIVE_KEY = 'fj_sched_active_tbl';
+  var SCH_TBL_NAME_PREFIX = 'fj_sched_tbl_name_';
+  function schTblId(v){
+    var n = parseInt(v, 10);
+    return (n >= 1 && n <= SCH_TBL_COUNT) ? n : 0;
+  }
+  function schNormTbl(v){
+    var n = schTblId(v);
+    return n || 1;
+  }
+  var schActiveTbl = 1;
+  try { schActiveTbl = schNormTbl(localStorage.getItem(SCH_TBL_ACTIVE_KEY)); } catch(e){}
   var SCH_GRID_START = 6 * 60;     // 06:00 (새벽 레슨 반영)
   var SCH_GRID_END = 23 * 60;      // 23:00
   var SCH_HOUR_PX = 34;            // 17시간(06~23시) × 34px = 578px (CSS .sch-wg-col 높이와 일치)
@@ -3914,7 +3968,41 @@
     var p = String(t).split(':');
     return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
   }
-  function schLoadItems(){
+  function schTblDefaultName(id){ return '시간표 ' + id; }
+  function schTblName(id){
+    var idn = schNormTbl(id), raw = '';
+    try { raw = localStorage.getItem(SCH_TBL_NAME_PREFIX + idn) || ''; } catch(e){}
+    raw = String(raw).trim().replace(/\s+/g, ' ');
+    return raw || schTblDefaultName(idn);
+  }
+  // 기존 단일 시간표(fj_sched_item_*, tbl 없음)는 첫 로드에 자동으로 '시간표 1'로 이관한다.
+  var schLegacyMigrated = false;
+  function schMigrateLegacy(){
+    if(schLegacyMigrated) return;
+    schLegacyMigrated = true;
+    try {
+      var keys = [];
+      for(var i = 0; i < localStorage.length; i++){
+        var k = localStorage.key(i);
+        if(k && k.indexOf(SCH_PREFIX) === 0) keys.push(k);
+      }
+      for(var j = 0; j < keys.length; j++){
+        try {
+          var raw = localStorage.getItem(keys[j]);
+          if(!raw) continue;
+          var v = JSON.parse(raw);
+          if(!v || typeof v !== 'object') continue;
+          if(!schTblId(v.tbl)){
+            v.tbl = 1;
+            localStorage.setItem(keys[j], JSON.stringify(v));
+          }
+        } catch(e){}
+      }
+    } catch(e){}
+  }
+  function schLoadItems(tbl){
+    schMigrateLegacy();
+    var want = schNormTbl(typeof tbl === 'undefined' ? schActiveTbl : tbl);
     var list = [];
     try {
       for(var i = 0; i < localStorage.length; i++){
@@ -3923,6 +4011,8 @@
           try {
             var v = JSON.parse(localStorage.getItem(k));
             if(v && v.id && v.name){
+              var itemTbl = schNormTbl(v.tbl);
+              if(itemTbl !== want) continue;
               var days = Array.isArray(v.days) ? v.days.filter(function(d){ return typeof d === 'number' && d >= 0 && d <= 6; }) : [];
               list.push({
                 id: String(v.id), name: String(v.name),
@@ -3930,7 +4020,8 @@
                 days: days,
                 start: v.start || '14:00', end: v.end || '15:00',
                 memo: v.memo ? String(v.memo) : '',
-                updatedAt: Number(v.updatedAt) || 0
+                updatedAt: Number(v.updatedAt) || 0,
+                tbl: itemTbl
               });
             }
           } catch(e){}
@@ -3946,8 +4037,19 @@
   // 웹·미니앱·iOS에는 window.FreeJobsWidget이 없어서 가드에 걸려 아무 일도 하지 않는다.
   function schSyncWidget(){
     try {
-      if(window.FreeJobsWidget && typeof window.FreeJobsWidget.syncSchedule === 'function'){
-        window.FreeJobsWidget.syncSchedule(JSON.stringify(schLoadItems()));
+      var FW = window.FreeJobsWidget;
+      if(!FW) return;
+      // 하위 호환: 기존 위젯 브리지는 현재 활성 시간표의 오늘 일정 배열만 받는다.
+      if(typeof FW.syncSchedule === 'function'){
+        FW.syncSchedule(JSON.stringify(schLoadItems(schActiveTbl)));
+      }
+      // 주간 시간표 위젯용: 3개 시간표 전체(활성 ID·이름·일정)를 함께 넘긴다.
+      if(typeof FW.syncAllSchedules === 'function'){
+        var all = [];
+        for(var ti = 1; ti <= SCH_TBL_COUNT; ti++){
+          all.push({ id: String(ti), name: schTblName(ti), items: schLoadItems(ti) });
+        }
+        FW.syncAllSchedules(JSON.stringify({ activeId: String(schActiveTbl), timetables: all }));
       }
     } catch(e){}
   }
@@ -3978,7 +4080,64 @@
     try { sessionStorage.setItem('fj_sched_day', String(idx)); } catch(e){}
     renderSchedule();
   }
+  function schSetTbl(id){
+    var n = schTblId(id);
+    if(!n) return;
+    if(n === schActiveTbl){ renderSchedule(); return; }
+    schActiveTbl = n;
+    try { localStorage.setItem(SCH_TBL_ACTIVE_KEY, String(n)); } catch(e){}
+    renderSchedule();
+    schSyncWidget();
+  }
+  var schRenamingTbl = 0;
+  function schOpenRename(id){
+    var n = schTblId(id);
+    if(!n) return;
+    schRenamingTbl = n;
+    var inp = document.getElementById('schTblNameInput');
+    if(inp) inp.value = schTblName(n);
+    var ttl = document.getElementById('schTblRenameTitle');
+    if(ttl) ttl.textContent = schTblName(n) + ' 이름 바꾸기';
+    pjOverlayOpen('schTblRenameBg');
+    try { setTimeout(function(){ if(inp){ inp.focus(); try { inp.select(); } catch(e){} } }, 60); } catch(e){}
+  }
+  function schCloseRename(){
+    schRenamingTbl = 0;
+    pjOverlayClose('schTblRenameBg');
+  }
+  function schSaveRename(){
+    if(!schRenamingTbl) return;
+    var inp = document.getElementById('schTblNameInput');
+    var name = String((inp && inp.value) || '').trim().replace(/\s+/g, ' ');
+    if(!name){ toast('시간표 이름을 입력해 주세요'); try { if(inp) inp.focus(); } catch(e){} return; }
+    if(name.length > 14) name = name.slice(0, 14);
+    var id = schRenamingTbl;
+    try {
+      if(name === schTblDefaultName(id)) localStorage.removeItem(SCH_TBL_NAME_PREFIX + id);
+      else localStorage.setItem(SCH_TBL_NAME_PREFIX + id, name);
+    } catch(e){ toast('이름을 저장하지 못했어요'); return; }
+    schRenamingTbl = 0;
+    pjOverlayClose('schTblRenameBg');
+    renderSchedule();
+    schSyncWidget();
+    toast('시간표 이름을 바꿨어요');
+  }
   function renderSchedule(){
+    schMigrateLegacy();
+    var tabsEl = document.getElementById('schTblTabs');
+    if(tabsEl){
+      var th = '';
+      for(var ti = 1; ti <= SCH_TBL_COUNT; ti++){
+        var ton = (ti === schActiveTbl);
+        var tnm = escapeHtml(schTblName(ti));
+        th += '<div class="sch-tbl-tab' + (ton ? ' on' : '') + '" data-sch-tbl="' + ti + '">' +
+          '<button type="button" class="sch-tbl-pick" role="tab" aria-selected="' + (ton ? 'true' : 'false') + '" data-sch-tbl-pick="' + ti + '" title="' + tnm + '">' +
+          '<span class="sch-tbl-name">' + tnm + '</span></button>' +
+          '<button type="button" class="sch-tbl-pen" data-sch-tbl-rename="' + ti + '" aria-label="' + tnm + ' 이름 바꾸기" title="이름 바꾸기">' +
+          '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button></div>';
+      }
+      tabsEl.innerHTML = th;
+    }
     var items = schLoadItems();
     var todayIdx = schTodayIdx();
     var todayCnt = 0, weekCnt = 0, totalMin = 0;
@@ -4220,7 +4379,8 @@
       id: id, name: name, cat: schFormCat,
       days: schFormDays.slice().sort(function(a, b){ return a - b; }),
       start: start, end: end, memo: memo,
-      updatedAt: Date.now()
+      updatedAt: Date.now(),
+      tbl: schActiveTbl
     };
     try { localStorage.setItem(SCH_PREFIX + id, JSON.stringify(obj)); }
     catch(e){ toast('일정을 저장하지 못했어요'); return; }
@@ -4251,6 +4411,12 @@
   }
 
   (function bindSchedule(){
+    var tblTabs = document.getElementById('schTblTabs');
+    var renameBg = document.getElementById('schTblRenameBg');
+    var renameClose = document.getElementById('schTblRenameClose');
+    var renameCancel = document.getElementById('schTblRenameCancel');
+    var renameSave = document.getElementById('schTblRenameSave');
+    var renameInp = document.getElementById('schTblNameInput');
     var tabD = document.getElementById('schTabDay');
     var tabW = document.getElementById('schTabWeek');
     var addBtn = document.getElementById('schAddBtn');
@@ -4266,6 +4432,20 @@
     var saveBtn = document.getElementById('schSaveBtn');
     var delBtn = document.getElementById('schDeleteBtn');
 
+    if(tblTabs) tblTabs.addEventListener('click', function(e){
+      var pen = e.target.closest ? e.target.closest('[data-sch-tbl-rename]') : null;
+      if(pen){ e.preventDefault(); e.stopPropagation(); schOpenRename(pen.getAttribute('data-sch-tbl-rename')); return; }
+      var pick = e.target.closest ? e.target.closest('[data-sch-tbl-pick]') : null;
+      if(pick){ schSetTbl(pick.getAttribute('data-sch-tbl-pick')); return; }
+    });
+    if(renameBg) renameBg.addEventListener('click', function(e){ if(e.target === renameBg) schCloseRename(); });
+    if(renameClose) renameClose.addEventListener('click', schCloseRename);
+    if(renameCancel) renameCancel.addEventListener('click', schCloseRename);
+    if(renameSave) renameSave.addEventListener('click', schSaveRename);
+    if(renameInp) renameInp.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.keyCode === 13){ e.preventDefault(); schSaveRename(); }
+      else if(e.key === 'Escape' || e.keyCode === 27){ e.preventDefault(); schCloseRename(); }
+    });
     if(tabD) tabD.addEventListener('click', function(){ schSetMode('day'); });
     if(tabW) tabW.addEventListener('click', function(){ schSetMode('week'); });
     if(addBtn) addBtn.addEventListener('click', function(){ schOpenAdd(schSelectedDay); });
