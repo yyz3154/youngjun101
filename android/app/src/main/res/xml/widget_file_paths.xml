@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- 위젯 격자 고해상도 PNG: cacheDir/widget_grid/ -->
+    <cache-path name="widget_grid" path="widget_grid/" />
+</paths>

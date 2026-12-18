@@ -8,20 +8,29 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.graphics.Bitmap;
+import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.RemoteViews;
 
+import androidx.core.content.FileProvider;
+
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.io.File;
+import java.io.FileOutputStream;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 
 /**
  * 홈 화면 위젯 '프리잡스 주간 시간표'.
@@ -94,6 +103,16 @@ public class ScheduleWidgetProvider extends AppWidgetProvider {
         AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         if (am != null) {
             am.cancel(midnightIntent(context));
+        }
+    }
+
+    @Override
+    public void onDeleted(Context context, int[] appWidgetIds) {
+        super.onDeleted(context, appWidgetIds);
+        if (appWidgetIds != null) {
+            for (int id : appWidgetIds) {
+                cleanupOldGridPngs(context, id, null);
+            }
         }
     }
 
@@ -455,30 +474,23 @@ public class ScheduleWidgetProvider extends AppWidgetProvider {
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         views.setOnClickPendingIntent(R.id.widgetRefresh, refreshPi);
 
-        // 주간 격자 시간표 비트맵
-        // RemoteViews로 넘기는 비트맵은 ARGB_8888 기준 850KB 이하로 강제한다.
-        // (Samsung One UI AppWidgetHost는 큰 비트맵을 TransactionTooLargeException으로 거부해
-        //  '위젯을 추가할 수 없습니다' 오류가 난다)
-        final int MAX_BITMAP_SIDE = 640;
-        final long MAX_BITMAP_BYTES = 850_000L;
+        // 주간 격자 시간표 비트맵 (v11 1.0.10)
+        // v10까지는 RemoteViews 비트맵 850KB(Binder TransactionTooLarge) 상한 때문에
+        // 격자를 640px·400×530px 수준으로 축소해 그려서 홈 화면에서 흐릿했다.
+        // 이제는 기기 density 그대로의 풀해상도 PNG를 캐시 폴더에 저장하고 FileProvider URI로 넘긴다.
+        // (메모리 안전 상한 MAX_FILE_BITMAP_SIDE만 둔다 — 850KB Binder 축소 없음)
+        final int MAX_FILE_BITMAP_SIDE = 1600;
         int[] sizeDp = widgetGridSizeDp(context, appWidgetId);
         float density = context.getResources().getDisplayMetrics().density;
         int wPx = Math.max(1, Math.round(sizeDp[0] * density));
         int hPx = Math.max(1, Math.round(sizeDp[1] * density));
         float effDensity = density;
         int longest = Math.max(wPx, hPx);
-        if (longest > MAX_BITMAP_SIDE) {
-            float scale = (float) MAX_BITMAP_SIDE / (float) longest;
+        if (longest > MAX_FILE_BITMAP_SIDE) {
+            float scale = (float) MAX_FILE_BITMAP_SIDE / (float) longest;
             wPx = Math.max(1, Math.round(wPx * scale));
             hPx = Math.max(1, Math.round(hPx * scale));
             effDensity = density * scale;
-        }
-        long bitmapBytes = (long) wPx * (long) hPx * 4L;
-        if (bitmapBytes > MAX_BITMAP_BYTES) {
-            float scale = (float) Math.sqrt((double) MAX_BITMAP_BYTES / (double) bitmapBytes);
-            wPx = Math.max(1, (int) Math.floor(wPx * scale));
-            hPx = Math.max(1, (int) Math.floor(hPx * scale));
-            effDensity = effDensity * scale;
         }
         Calendar now = Calendar.getInstance();
         int todayIdx = dayIndex(now);
@@ -487,7 +499,22 @@ public class ScheduleWidgetProvider extends AppWidgetProvider {
             Bitmap bmp = WidgetGridRenderer.render(active.items, wPx, hPx, effDensity,
                     todayIdx, theme, todayLabel);
             if (bmp != null) {
-                views.setImageViewBitmap(R.id.widgetGrid, bmp);
+                boolean delivered = false;
+                try {
+                    // 매번 새 파일명(grid_<id>_<ts>.png)이라 런처가 옛 URI 캐시를 재사용하지 않는다.
+                    File outFile = saveGridPng(context, appWidgetId, bmp);
+                    Uri uri = FileProvider.getUriForFile(context,
+                            context.getPackageName() + ".widgetfileprovider", outFile);
+                    grantUriToLaunchers(context, uri);
+                    views.setImageViewUri(R.id.widgetGrid, uri);
+                    delivered = true;
+                } catch (Throwable t) {
+                    Log.w(TAG, "FileProvider grid delivery failed, fallback bitmap: " + t);
+                }
+                if (!delivered) {
+                    // 파일 저장·FileProvider URI 생성 실패 시: 850KB 이하로 줄인 비트맵으로 안전하게 표시
+                    setFallbackBitmap(views, bmp);
+                }
             }
         } catch (Throwable t) {
             // 렌더 실패 시에도 헤더·클릭이 살아 있는 유효한 RemoteViews를 그대로 돌려준다.
@@ -504,6 +531,126 @@ public class ScheduleWidgetProvider extends AppWidgetProvider {
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         views.setOnClickPendingIntent(R.id.widgetGrid, openPi);
         return views;
+    }
+
+    /**
+     * 격자 PNG를 cacheDir/widget_grid/grid_<appWidgetId>_<ts>.png 로 저장한다.
+     * 매번 새 이름을 써서 One UI Home 등 런처의 같은 URI 캐시가 옛 시간표를 보여 주지 않게 하고,
+     * 같은 위젯의 이전 grid_<id>_*.png 파일들은 지워 캐시가 쌓이지 않게 한다.
+     */
+    private static File saveGridPng(Context context, int appWidgetId, Bitmap bmp) throws Exception {
+        File dir = new File(context.getCacheDir(), "widget_grid");
+        if (!dir.exists() && !dir.mkdirs()) {
+            throw new IllegalStateException("widget_grid cache dir create failed");
+        }
+        long ts = System.currentTimeMillis();
+        File out = new File(dir, "grid_" + appWidgetId + "_" + ts + ".png");
+        while (out.exists()) {
+            ts++;
+            out = new File(dir, "grid_" + appWidgetId + "_" + ts + ".png");
+        }
+        FileOutputStream fos = null;
+        boolean ok = false;
+        try {
+            fos = new FileOutputStream(out);
+            ok = bmp.compress(Bitmap.CompressFormat.PNG, 100, fos);
+            fos.flush();
+        } finally {
+            if (fos != null) {
+                try {
+                    fos.close();
+                } catch (Exception ignored) {
+                    // 닫기 실패는 무시
+                }
+            }
+            if (!ok && out.exists()) {
+                //noinspection ResultOfMethodCallIgnored
+                out.delete();
+            }
+        }
+        if (!ok) {
+            throw new IllegalStateException("PNG compress failed");
+        }
+        cleanupOldGridPngs(context, appWidgetId, out.getName());
+        return out;
+    }
+
+    /** 같은 위젯의 이전 grid_<id>_*.png 파일 중 keepName을 뺀 나머지를 지운다. */
+    private static void cleanupOldGridPngs(Context context, int appWidgetId, String keepName) {
+        try {
+            File dir = new File(context.getCacheDir(), "widget_grid");
+            File[] files = dir.listFiles();
+            if (files == null) {
+                return;
+            }
+            String prefix = "grid_" + appWidgetId + "_";
+            for (File f : files) {
+                if (f == null || !f.isFile()) {
+                    continue;
+                }
+                String n = f.getName();
+                if (keepName != null && n.equals(keepName)) {
+                    continue;
+                }
+                if (n.startsWith(prefix) && n.endsWith(".png")) {
+                    //noinspection ResultOfMethodCallIgnored
+                    f.delete();
+                }
+            }
+        } catch (Exception e) {
+            Log.w(TAG, "cleanupOldGridPngs failed: " + e.getMessage());
+        }
+    }
+
+    /** 모든 홈 런처 + 삼성 런처 + 시스템UI에 격자 PNG URI 읽기 권한을 부여한다. */
+    private static void grantUriToLaunchers(Context context, Uri uri) {
+        Set<String> packages = new LinkedHashSet<>();
+        try {
+            Intent home = new Intent(Intent.ACTION_MAIN);
+            home.addCategory(Intent.CATEGORY_HOME);
+            List<ResolveInfo> launchers = context.getPackageManager()
+                    .queryIntentActivities(home, 0);
+            if (launchers != null) {
+                for (ResolveInfo ri : launchers) {
+                    if (ri != null && ri.activityInfo != null
+                            && ri.activityInfo.packageName != null
+                            && !ri.activityInfo.packageName.isEmpty()) {
+                        packages.add(ri.activityInfo.packageName);
+                    }
+                }
+            }
+        } catch (Exception e) {
+            Log.w(TAG, "launcher query failed: " + e.getMessage());
+        }
+        packages.add("com.sec.android.app.launcher");
+        packages.add("com.android.systemui");
+        for (String pkg : packages) {
+            try {
+                context.grantUriPermission(pkg, uri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            } catch (Exception e) {
+                Log.w(TAG, "grantUriPermission failed for " + pkg + ": " + e.getMessage());
+            }
+        }
+    }
+
+    /** FileProvider 전달 실패 시 안전한 fallback: ARGB_8888 850KB 이하로 줄여 setImageViewBitmap. */
+    private static void setFallbackBitmap(RemoteViews views, Bitmap bmp) {
+        try {
+            final long MAX_BITMAP_BYTES = 850_000L;
+            int w = bmp.getWidth();
+            int h = bmp.getHeight();
+            long bytes = (long) w * (long) h * 4L;
+            Bitmap out = bmp;
+            if (bytes > MAX_BITMAP_BYTES) {
+                float scale = (float) Math.sqrt((double) MAX_BITMAP_BYTES / (double) bytes);
+                int nw = Math.max(1, (int) Math.floor(w * scale));
+                int nh = Math.max(1, (int) Math.floor(h * scale));
+                out = Bitmap.createScaledBitmap(bmp, nw, nh, true);
+            }
+            views.setImageViewBitmap(R.id.widgetGrid, out);
+        } catch (Throwable t) {
+            Log.w(TAG, "fallback bitmap failed: " + t);
+        }
     }
 
     /** 오늘 날짜 뱃지 문구: 예) 12.18 금 */
