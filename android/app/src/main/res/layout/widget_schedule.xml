@@ -7,75 +7,53 @@
     android:orientation="vertical"
     android:padding="8dp">
 
-    <!-- 상단 바: 시간표 1·2·3 탭 + 새로고침 -->
+    <!-- 상단 바: 왼쪽 '시간표 1 ⌄' 드롭다운, 오른쪽 설정(⚙)·새로고침(↻) -->
     <LinearLayout
         android:id="@+id/widgetHeader"
         android:layout_width="match_parent"
-        android:layout_height="32dp"
+        android:layout_height="36dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
         <TextView
-            android:id="@+id/widgetTab1"
-            android:layout_width="0dp"
-            android:layout_height="28dp"
-            android:layout_marginEnd="4dp"
-            android:layout_weight="1"
-            android:background="@drawable/widget_tab_active_bg"
+            android:id="@+id/widgetTimetablePicker"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:background="@drawable/widget_dd_plain_bg"
+            android:drawableEnd="@drawable/ic_chevron_down"
+            android:drawablePadding="5dp"
             android:ellipsize="end"
-            android:gravity="center"
+            android:gravity="center_vertical"
             android:includeFontPadding="false"
             android:maxLines="1"
-            android:paddingStart="4dp"
-            android:paddingEnd="4dp"
+            android:maxWidth="190dp"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
             android:text="시간표 1"
-            android:textColor="@color/widget_tab_active_text"
-            android:textSize="11.5sp"
+            android:textColor="@color/widget_text"
+            android:textSize="13sp"
             android:textStyle="bold" />
 
-        <TextView
-            android:id="@+id/widgetTab2"
+        <View
             android:layout_width="0dp"
-            android:layout_height="28dp"
-            android:layout_marginEnd="4dp"
-            android:layout_weight="1"
-            android:background="@drawable/widget_tab_bg"
-            android:ellipsize="end"
-            android:gravity="center"
-            android:includeFontPadding="false"
-            android:maxLines="1"
-            android:paddingStart="4dp"
-            android:paddingEnd="4dp"
-            android:text="시간표 2"
-            android:textColor="@color/widget_tab_text"
-            android:textSize="11.5sp"
-            android:textStyle="bold" />
+            android:layout_height="1dp"
+            android:layout_weight="1" />
 
-        <TextView
-            android:id="@+id/widgetTab3"
-            android:layout_width="0dp"
-            android:layout_height="28dp"
-            android:layout_marginEnd="2dp"
-            android:layout_weight="1"
-            android:background="@drawable/widget_tab_bg"
-            android:ellipsize="end"
-            android:gravity="center"
-            android:includeFontPadding="false"
-            android:maxLines="1"
-            android:paddingStart="4dp"
-            android:paddingEnd="4dp"
-            android:text="시간표 3"
-            android:textColor="@color/widget_tab_text"
-            android:textSize="11.5sp"
-            android:textStyle="bold" />
+        <ImageView
+            android:id="@+id/widgetSettings"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:contentDescription="시간표 설정"
+            android:padding="7dp"
+            android:src="@drawable/ic_widget_settings_white" />
 
         <ImageView
             android:id="@+id/widgetRefresh"
-            android:layout_width="28dp"
-            android:layout_height="28dp"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
             android:contentDescription="새로고침"
-            android:padding="6dp"
-            android:src="@drawable/ic_widget_refresh" />
+            android:padding="7dp"
+            android:src="@drawable/ic_widget_refresh_white" />
     </LinearLayout>
 
     <!-- 주간 격자 시간표 (ScheduleWidgetProvider가 Canvas로 그린 비트맵) -->
@@ -83,7 +61,7 @@
         android:id="@+id/widgetGrid"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="4dp"
         android:layout_weight="1"
         android:contentDescription="주간 시간표"
         android:scaleType="fitXY" />

@@ -33,7 +33,15 @@
             </intent-filter>
         </activity>
 
-        <!-- 홈 화면 위젯: 프리잡스 오늘 시간표 -->
+        <!-- 홈 화면 위젯 상단 '시간표 1 ⌄' 드롭다운: 가벼운 딤 다이얼로그 -->
+        <activity
+            android:name=".WidgetPickerActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|density|uiMode"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:theme="@style/WidgetPickerTheme" />
+
+        <!-- 홈 화면 위젯: 프리잡스 주간 시간표 -->
         <receiver
             android:name=".ScheduleWidgetProvider"
             android:exported="true"

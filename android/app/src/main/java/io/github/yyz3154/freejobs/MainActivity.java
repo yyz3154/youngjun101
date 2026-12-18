@@ -61,10 +61,18 @@ public class MainActivity extends Activity {
     /** 홈 화면 위젯에서 앱을 열 때 어느 화면을 보여 줄지 지정하는 Intent extra */
     static final String EXTRA_OPEN_VIEW = "open_view";
     static final String OPEN_VIEW_SCHEDULE = "schedule";
+    static final String OPEN_VIEW_SCHEDULE_SETTINGS = "schedule_settings";
     /** 앱의 '내 시간표' 화면을 여는 JS: 서랍의 '내 시간표' 메뉴와 같은 동작을 실행한다. */
     private static final String OPEN_SCHEDULE_JS =
             "(function(){try{var b=document.querySelector('.drawer-item[data-dview=\"viewSchedule\"]');"
             + "if(b){b.click();return 'ok';}return 'missing';}catch(e){return 'err';}})()";
+    /** 앱의 '내 시간표' + 위젯 테마 설정 시트를 바로 여는 JS (위젯 ⚙️ 버튼). */
+    private static final String OPEN_SCHEDULE_SETTINGS_JS =
+            "(function(){try{"
+            + "if(typeof window.__fjOpenScheduleSettings==='function'){window.__fjOpenScheduleSettings();return 'ok';}"
+            + "var b=document.querySelector('.drawer-item[data-dview=\"viewSchedule\"]');if(b)b.click();"
+            + "var g=document.getElementById('schSettingsBtn');if(g){g.click();return 'fallback';}return 'missing';"
+            + "}catch(e){return 'err';}})()";
     /** 채용공고 목록은 앱에 번들된 사본 대신 항상 최신 웹 데이터를 우선 사용한다(실패하면 번들 사본). */
     private static final String REMOTE_JOBS_URL = "https://yyz3154.github.io/youngjun101/tax/jobs.json";
     private static final String JOBS_PATH = "/assets/jobs.json";
@@ -123,6 +131,7 @@ public class MainActivity extends Activity {
     private long lastBackAt;
     private boolean pageLoaded;
     private boolean pendingOpenSchedule;
+    private boolean pendingOpenScheduleSettings;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -142,7 +151,8 @@ public class MainActivity extends Activity {
 
         setupWindow();
         setupWebView();
-        pendingOpenSchedule = wantsOpenSchedule(getIntent());
+        pendingOpenScheduleSettings = wantsOpenScheduleSettings(getIntent());
+        pendingOpenSchedule = !pendingOpenScheduleSettings && wantsOpenSchedule(getIntent());
 
         if (savedInstanceState != null && webView.restoreState(savedInstanceState) != null) {
             // 이전 상태 복원됨
@@ -162,8 +172,15 @@ public class MainActivity extends Activity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
-        if (wantsOpenSchedule(intent)) {
+        if (wantsOpenScheduleSettings(intent)) {
+            pendingOpenScheduleSettings = true;
+            pendingOpenSchedule = false;
+            if (pageLoaded) {
+                openScheduleSettingsView();
+            }
+        } else if (wantsOpenSchedule(intent)) {
             pendingOpenSchedule = true;
+            pendingOpenScheduleSettings = false;
             if (pageLoaded) {
                 openScheduleView();
             }
@@ -175,11 +192,26 @@ public class MainActivity extends Activity {
                 && OPEN_VIEW_SCHEDULE.equals(intent.getStringExtra(EXTRA_OPEN_VIEW));
     }
 
+    private static boolean wantsOpenScheduleSettings(Intent intent) {
+        return intent != null
+                && OPEN_VIEW_SCHEDULE_SETTINGS.equals(intent.getStringExtra(EXTRA_OPEN_VIEW));
+    }
+
     /** 홈 화면 위젯의 격자를 눌러 앱이 열리면 '내 시간표'로 이동한다. */
     private void openScheduleView() {
         pendingOpenSchedule = false;
+        pendingOpenScheduleSettings = false;
         if (webView != null) {
             webView.evaluateJavascript(OPEN_SCHEDULE_JS, null);
+        }
+    }
+
+    /** 홈 화면 위젯의 ⚙️를 눌러 앱이 열리면 '내 시간표'의 위젯 테마 설정 시트를 바로 연다. */
+    private void openScheduleSettingsView() {
+        pendingOpenSchedule = false;
+        pendingOpenScheduleSettings = false;
+        if (webView != null) {
+            webView.evaluateJavascript(OPEN_SCHEDULE_SETTINGS_JS, null);
         }
     }
 
@@ -306,7 +338,9 @@ public class MainActivity extends Activity {
             super.onPageFinished(view, url);
             view.evaluateJavascript(DOWNLOAD_SHIM, null);
             pageLoaded = true;
-            if (pendingOpenSchedule) {
+            if (pendingOpenScheduleSettings) {
+                openScheduleSettingsView();
+            } else if (pendingOpenSchedule) {
                 openScheduleView();
             }
         }

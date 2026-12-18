@@ -732,7 +732,14 @@
   .sch-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
   .sch-title-l{display:flex;flex-direction:column;gap:3px;min-width:0}
   .sch-sub{font-size:12px;color:var(--muted);font-weight:600;margin:0}
-  .sch-seg{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--card-2);padding:3px;border-radius:12px;width:146px;flex:0 0 auto}
+  .sch-head-actions{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+  .sch-gear-btn{
+    appearance:none;border:1px solid var(--line);background:var(--card-2);color:var(--sub);
+    width:40px;height:40px;border-radius:12px;padding:0;display:flex;align-items:center;justify-content:center;
+    cursor:pointer;flex:0 0 auto;transition:transform .12s,background .15s,border-color .15s;
+  }
+  .sch-gear-btn:active{transform:scale(.93);background:var(--blue-soft);border-color:rgba(49,130,246,.35);color:var(--blue)}
+  .sch-seg{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--card-2);padding:3px;border-radius:12px;width:136px;flex:0 0 auto}
   .sch-seg .seg-btn{padding:8px 4px;font-size:12.5px;border-radius:9px}
   .sch-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:var(--card-2);border-radius:16px;padding:12px}
   .sch-stat{display:flex;flex-direction:column;gap:3px;min-width:0}
@@ -851,6 +858,64 @@
   .sch-chip:active{transform:scale(.96)}
   .sch-chip.ledger{border-color:rgba(49,130,246,.4);background:var(--blue-soft);color:var(--blue)}
   .sch-chip.sel{background:var(--blue);border-color:var(--blue);color:#fff}
+  .sch-colors{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .sch-color-dot{
+    appearance:none;width:34px;height:34px;padding:0;border-radius:50%;border:2px solid transparent;
+    flex:0 0 auto;position:relative;cursor:pointer;box-shadow:inset 0 0 0 2px var(--card);
+    transition:transform .12s,box-shadow .15s;
+  }
+  .sch-color-dot:active{transform:scale(.92)}
+  .sch-color-dot.sel{border-color:var(--text);box-shadow:inset 0 0 0 3px var(--card)}
+  .sch-color-dot.sel::after{
+    content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    color:var(--sch-chk,#fff);font-size:15px;font-weight:900;text-shadow:0 1px 2px rgba(0,0,0,.28);
+  }
+  .sch-color-auto{
+    appearance:none;font-family:inherit;font-size:12px;font-weight:800;color:var(--sub);
+    background:var(--card);border:1.5px solid var(--line);border-radius:999px;
+    height:34px;padding:0 13px;cursor:pointer;flex:0 0 auto;transition:transform .12s;
+  }
+  .sch-color-auto:active{transform:scale(.95)}
+  .sch-color-auto.sel{border-color:var(--blue);color:var(--blue);background:var(--blue-soft)}
+  .sch-settings-sheet{padding-bottom:18px}
+  .sch-theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .sch-theme-opt{
+    appearance:none;position:relative;display:flex;flex-direction:column;gap:7px;min-width:0;
+    border:1.5px solid var(--line);background:var(--card-2);border-radius:16px;padding:8px;
+    text-align:left;font-family:inherit;cursor:pointer;transition:transform .12s,border-color .15s,box-shadow .15s;
+  }
+  .sch-theme-opt:active{transform:scale(.98)}
+  .sch-theme-opt.sel{border-color:var(--blue);background:var(--card);box-shadow:0 0 0 3px rgba(49,130,246,.13)}
+  .sch-theme-meta{display:flex;flex-direction:column;gap:2px;min-width:0;padding:0 2px 1px}
+  .sch-theme-meta strong{font-size:12.5px;font-weight:800;color:var(--text);letter-spacing:-.25px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sch-theme-meta small{font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+  .sch-theme-chk{
+    display:inline-flex;width:16px;height:16px;margin-right:4px;vertical-align:-2px;border-radius:50%;background:var(--blue);color:#fff;
+    font-size:10px;font-weight:900;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(49,130,246,.3);
+  }
+  .sch-theme-note{font-size:11.5px;font-weight:600;color:var(--muted);margin:2px 2px 0;line-height:1.4}
+  /* 테마 미리보기 스와치 */
+  .sch-sw{height:76px;padding:5px;border-radius:12px;background:var(--sw-wall);border:1px solid var(--sw-border);overflow:hidden}
+  .sw-card{
+    position:relative;width:100%;height:100%;border-radius:8px;overflow:hidden;
+    background-color:var(--sw-card);border:1px solid var(--sw-border);
+    background-image:
+      repeating-linear-gradient(to bottom, transparent 0 10px, var(--sw-line) 10px 11px),
+      repeating-linear-gradient(to right, transparent 0 calc((100% - 11px)/7 - 1px), var(--sw-line) calc((100% - 11px)/7 - 1px) calc((100% - 11px)/7));
+    background-position:11px 20px,11px 20px;background-size:calc(100% - 11px) calc(100% - 20px),calc(100% - 11px) calc(100% - 20px);background-repeat:no-repeat;
+  }
+  .sw-title{position:absolute;left:6px;top:4px;font-size:7.5px;font-weight:800;color:var(--sw-text);letter-spacing:-.2px;z-index:2}
+  .sw-badge{position:absolute;right:4px;top:3px;height:12px;padding:0 4px;border-radius:6px;background:var(--sw-badge);color:#fff;font-size:6.5px;font-weight:800;display:flex;align-items:center;z-index:2;white-space:nowrap}
+  .sw-col{position:absolute;top:20px;bottom:0;left:calc(11px + (100% - 11px)/7*4);width:calc((100% - 11px)/7);background:var(--sw-today);z-index:1}
+  .sw-b{position:absolute;border-radius:3px;z-index:2}
+  .sw-b.b1{left:calc(11px + (100% - 11px)/7*1 + 2px);top:28px;width:calc((100% - 11px)/7 - 4px);height:19px;background:var(--sw-b1)}
+  .sw-b.b2{left:calc(11px + (100% - 11px)/7*2 + 2px);top:38px;width:calc((100% - 11px)/7 - 4px);height:22px;background:var(--sw-b2)}
+  .sw-b.b3{left:calc(11px + (100% - 11px)/7*4 + 2px);top:34px;width:calc((100% - 11px)/7 - 4px);height:25px;background:var(--sw-b3)}
+  .sch-sw.sw-white{--sw-wall:#EEF2F7;--sw-card:#FFFFFF;--sw-line:#F1F3F5;--sw-today:#F8FAFF;--sw-text:#191F28;--sw-badge:#3182F6;--sw-b1:#5B9BD5;--sw-b2:#94CF49;--sw-b3:#4AC6B7;--sw-border:rgba(15,23,42,.08)}
+  .sch-sw.sw-toss{--sw-wall:#EAF2FD;--sw-card:#FFFFFF;--sw-line:#EEF1F5;--sw-today:#F2F8FF;--sw-text:#191F28;--sw-badge:#3182F6;--sw-b1:#2CB8CC;--sw-b2:#FF8578;--sw-b3:#7C6BF2;--sw-border:rgba(15,23,42,.08)}
+  .sch-sw.sw-glass{--sw-wall:linear-gradient(135deg,#6F8CF7,#9B8EF2 52%,#F2A7B9);--sw-card:rgba(255,255,255,.82);--sw-line:rgba(30,45,80,.12);--sw-today:rgba(255,255,255,.48);--sw-text:#1B2333;--sw-badge:#2E6BFF;--sw-b1:#1FA9C9;--sw-b2:#8BC34A;--sw-b3:#FF8A65;--sw-border:rgba(255,255,255,.72)}
+  .sch-sw.sw-dark{--sw-wall:#0E1016;--sw-card:#181A20;--sw-line:#262933;--sw-today:#1E2636;--sw-text:#F2F4F6;--sw-badge:#3182F6;--sw-b1:#2CB8CC;--sw-b2:#94CF49;--sw-b3:#8B7CF6;--sw-border:#2C303B}
+  .sch-sw.sw-warm{--sw-wall:#EFE8DA;--sw-card:#FAF6EE;--sw-line:#EDE6D8;--sw-today:#F3EBDC;--sw-text:#4A4036;--sw-badge:#C46A3A;--sw-b1:#5B9BD5;--sw-b2:#94CF49;--sw-b3:#E07A5F;--sw-border:#E6DDCE}
   .sch-lbl-note{font-size:11px;font-weight:600;color:var(--muted);margin-left:4px}
   .sch-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
   .sch-day-chk{
@@ -1134,9 +1199,14 @@
           <h2 class="card-title">내 시간표</h2>
           <p class="sch-sub">요일별 학교·레슨 시간표</p>
         </div>
-        <div class="sch-seg" role="tablist" aria-label="시간표 보기 방식">
-          <button class="seg-btn on" id="schTabDay" type="button" role="tab" aria-selected="true">요일별</button>
-          <button class="seg-btn" id="schTabWeek" type="button" role="tab" aria-selected="false">주간 표</button>
+        <div class="sch-head-actions">
+          <button class="sch-gear-btn" id="schSettingsBtn" type="button" aria-label="시간표 설정" title="시간표 설정">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          </button>
+          <div class="sch-seg" role="tablist" aria-label="시간표 보기 방식">
+            <button class="seg-btn on" id="schTabDay" type="button" role="tab" aria-selected="true">요일별</button>
+            <button class="seg-btn" id="schTabWeek" type="button" role="tab" aria-selected="false">주간 표</button>
+          </div>
         </div>
       </div>
       <div class="sch-tbl-tabs" id="schTblTabs" role="tablist" aria-label="시간표 선택"></div>
@@ -1484,6 +1554,10 @@
         <div class="sch-chips" id="schCatChips"></div>
       </div>
       <div class="field">
+        <label>색상 <span class="sch-lbl-note">비워 두면 구분 색상 자동</span></label>
+        <div class="sch-colors" id="schColorPick" role="group" aria-label="일정 색상"></div>
+      </div>
+      <div class="field">
         <label>요일 <span class="sch-lbl-note">여러 개 선택 가능</span></label>
         <div class="sch-days" id="schDaysPick"></div>
       </div>
@@ -1529,6 +1603,23 @@
   </div>
 </div>
 
+<!-- 내 시간표: 위젯 테마 설정 시트 -->
+<div class="modal-bg" id="schSettingsBg">
+  <div class="modal sheet sch-sheet sch-settings-sheet" role="dialog" aria-modal="true" aria-labelledby="schSettingsTitle">
+    <div class="modal-head">
+      <strong id="schSettingsTitle">시간표 설정</strong>
+      <button class="del" id="schSettingsClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="sch-sheet-body">
+      <div class="field">
+        <label>홈 화면 위젯 테마 <span class="sch-lbl-note">5가지 테마</span></label>
+        <div class="sch-theme-grid" id="schThemeGrid" role="radiogroup" aria-label="위젯 테마"></div>
+        <p class="sch-theme-note">테마를 고르면 홈 화면 시간표 위젯에 바로 반영돼요.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- 내 시간표: 하단 + 일정 추가 버튼 -->
 <div class="sch-fab-bar" id="schFabBar">
   <div class="sch-fab-inner">
@@ -1559,7 +1650,7 @@
 <script>
 (function(){
   // 설치형 앱(안드로이드·iOS)의 현재 버전. 스토어에 새 버전을 올릴 때 이 숫자를 올린다.
-  var APP_VERSION = '1.0.6';
+  var APP_VERSION = '1.0.7';
   var KEY = 'ft_demo_records_v1';
   var KEY_SCHOOLS = 'ft_demo_schools_v1';
   var defaultSchools = [
@@ -3925,6 +4016,66 @@
     health: { label: '운동·기타', cls: 'c-health' }
   };
   var SCH_PREFIX = 'fj_sched_item_';
+  var SCH_COLOR_PALETTE = [
+    { hex: '#4AC6B7', name: '민트' },
+    { hex: '#94CF49', name: '라임' },
+    { hex: '#5B9BD5', name: '스카이' },
+    { hex: '#5B93F7', name: '토스블루' },
+    { hex: '#FF8578', name: '코랄' },
+    { hex: '#7D84F5', name: '인디고' },
+    { hex: '#F59E0B', name: '앰버' },
+    { hex: '#A855F7', name: '퍼플' }
+  ];
+  var SCH_WIDGET_THEME_KEY = 'fj_sched_widget_theme';
+  var SCH_WIDGET_THEMES = [
+    { key: 'white', name: '화이트 미니멀', desc: '순백 배경 · 오늘 날짜 파란 뱃지' },
+    { key: 'toss',  name: '토스 모던 블루', desc: '연회색 알약 칩 · 블루 포인트' },
+    { key: 'glass', name: '반투명 글래스', desc: '배경 비치는 화이트 반투명 카드' },
+    { key: 'dark',  name: '다크 모드', desc: '차콜 카드 · 은은한 격자선' },
+    { key: 'warm',  name: '웜 베이지', desc: '따뜻한 크림 카드 · 테라코타 포인트' }
+  ];
+  function schNormHexColor(v){
+    var s = String(v == null ? '' : v).trim();
+    if(/^#[0-9a-fA-F]{6}$/.test(s)) return s.toUpperCase();
+    return '';
+  }
+  function schHexRgb(hex){
+    var h = schNormHexColor(hex);
+    if(!h) return null;
+    return [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
+  }
+  function schHexRgba(hex, a){
+    var c = schHexRgb(hex);
+    if(!c) return '';
+    return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')';
+  }
+  function schTextOn(hex){
+    var c = schHexRgb(hex);
+    if(!c) return '#fff';
+    var lum = (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255;
+    return lum > 0.62 ? '#1A202C' : '#FFFFFF';
+  }
+  function schIsLightHex(hex){
+    var c = schHexRgb(hex);
+    if(!c) return false;
+    return (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255 > 0.62;
+  }
+  function schNormWidgetTheme(v){
+    var s = String(v == null ? '' : v).trim();
+    for(var i = 0; i < SCH_WIDGET_THEMES.length; i++){
+      if(SCH_WIDGET_THEMES[i].key === s) return s;
+    }
+    return 'white';
+  }
+  function schThemeByKey(k){
+    k = schNormWidgetTheme(k);
+    for(var i = 0; i < SCH_WIDGET_THEMES.length; i++){
+      if(SCH_WIDGET_THEMES[i].key === k) return SCH_WIDGET_THEMES[i];
+    }
+    return SCH_WIDGET_THEMES[0];
+  }
+  var schWidgetTheme = 'white';
+  try { schWidgetTheme = schNormWidgetTheme(localStorage.getItem(SCH_WIDGET_THEME_KEY)); } catch(e){}
   var SCH_TBL_COUNT = 3;
   var SCH_TBL_ACTIVE_KEY = 'fj_sched_active_tbl';
   var SCH_TBL_NAME_PREFIX = 'fj_sched_tbl_name_';
@@ -3959,6 +4110,7 @@
   var schEditingId = null;
   var schFormDays = [schSelectedDay];
   var schFormCat = 'school';
+  var schFormColor = '';
   var schPresetsCache = [];
   var schDelArmed = false;
   var schDelTimer = 0;
@@ -4020,6 +4172,7 @@
                 days: days,
                 start: v.start || '14:00', end: v.end || '15:00',
                 memo: v.memo ? String(v.memo) : '',
+                color: schNormHexColor(v.color),
                 updatedAt: Number(v.updatedAt) || 0,
                 tbl: itemTbl
               });
@@ -4049,7 +4202,7 @@
         for(var ti = 1; ti <= SCH_TBL_COUNT; ti++){
           all.push({ id: String(ti), name: schTblName(ti), items: schLoadItems(ti) });
         }
-        FW.syncAllSchedules(JSON.stringify({ activeId: String(schActiveTbl), timetables: all }));
+        FW.syncAllSchedules(JSON.stringify({ activeId: String(schActiveTbl), timetables: all, theme: schWidgetTheme || 'white' }));
       }
     } catch(e){}
   }
@@ -4185,8 +4338,11 @@
       } else {
         listEl.innerHTML = dayItems.map(function(it){
           var cat = SCH_CATS[it.cat] || SCH_CATS.school;
-          return '<button type="button" class="sch-row" data-sch-id="' + escapeHtml(it.id) + '">' +
-            '<span class="sch-dot ' + cat.cls + '"></span>' +
+          var itemColor = schNormHexColor(it.color);
+          var rowStyle = itemColor ? ' style="background:' + schHexRgba(itemColor, .11) + ';box-shadow:inset 3px 0 0 ' + itemColor + '"' : '';
+          var dotStyle = itemColor ? ' style="background:' + itemColor + '"' : '';
+          return '<button type="button" class="sch-row" data-sch-id="' + escapeHtml(it.id) + '"' + rowStyle + '>' +
+            '<span class="sch-dot ' + (itemColor ? '' : cat.cls) + '"' + dotStyle + '></span>' +
             '<span class="sch-row-time">' + escapeHtml(it.start) + '–' + escapeHtml(it.end) + '</span>' +
             '<span class="sch-row-body"><span class="sch-row-name">' + escapeHtml(it.name) + '</span>' +
             (it.memo ? '<span class="sch-row-memo">' + escapeHtml(it.memo) + '</span>' : '') +
@@ -4222,7 +4378,11 @@
           var e = Math.min(SCH_GRID_END, Math.max(s + 30, schToMin(it.end)));
           var top = ((s - SCH_GRID_START) / 60) * SCH_HOUR_PX;
           var height = Math.max(24, ((e - s) / 60) * SCH_HOUR_PX - 2);
-          gh += '<button type="button" class="sch-block ' + cat.cls + '" data-sch-id="' + escapeHtml(it.id) + '" style="top:' + top.toFixed(1) + 'px;height:' + height.toFixed(1) + 'px">' +
+          var itemColor = schNormHexColor(it.color);
+          var blockCls = 'sch-block' + (itemColor ? '' : ' ' + cat.cls);
+          var blockStyle = 'top:' + top.toFixed(1) + 'px;height:' + height.toFixed(1) + 'px' +
+            (itemColor ? ';background:' + itemColor + ';color:' + schTextOn(itemColor) : '');
+          gh += '<button type="button" class="' + blockCls + '" data-sch-id="' + escapeHtml(it.id) + '" style="' + blockStyle + '">' +
             '<span class="sch-block-title">' + escapeHtml(it.name) + '</span>' +
             '<span class="sch-block-time">' + escapeHtml(it.start) + '–' + escapeHtml(it.end) + '</span></button>';
         });
@@ -4311,6 +4471,16 @@
         return '<button type="button" class="sch-day-chk' + (on ? ' on' : '') + '" data-sch-formday="' + i + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + d + '</button>';
       }).join('');
     }
+    var cp = document.getElementById('schColorPick');
+    if(cp){
+      cp.innerHTML = SCH_COLOR_PALETTE.map(function(c){
+        var on = schFormColor === c.hex;
+        return '<button type="button" class="sch-color-dot' + (on ? ' sel' : '') + '" data-sch-color="' + c.hex + '"' +
+          ' aria-label="' + c.name + ' 색상" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + c.name + '"' +
+          ' style="background:' + c.hex + ';--sch-chk:' + (schIsLightHex(c.hex) ? '#1A202C' : '#FFFFFF') + '"></button>';
+      }).join('') +
+        '<button type="button" class="sch-color-auto' + (!schFormColor ? ' sel' : '') + '" data-sch-color-auto="1" aria-pressed="' + (!schFormColor ? 'true' : 'false') + '">자동</button>';
+    }
   }
   function schDisarmDelete(){
     schDelArmed = false;
@@ -4322,6 +4492,7 @@
     schEditingId = null;
     schFormDays = [(typeof dayIdx === 'number' && dayIdx >= 0 && dayIdx <= 6) ? dayIdx : schSelectedDay];
     schFormCat = 'school';
+    schFormColor = '';
     document.getElementById('schSheetTitle').textContent = '일정 추가';
     document.getElementById('schName').value = '';
     var st = document.getElementById('schStart'), en = document.getElementById('schEnd');
@@ -4351,6 +4522,7 @@
       : [schSelectedDay];
     if(!schFormDays.length) schFormDays = [schSelectedDay];
     schFormCat = SCH_CATS[it.cat] ? it.cat : 'school';
+    schFormColor = schNormHexColor(it.color);
     document.getElementById('schSheetTitle').textContent = '일정 수정';
     document.getElementById('schName').value = it.name || '';
     document.getElementById('schStart').value = it.start || '14:00';
@@ -4379,6 +4551,7 @@
       id: id, name: name, cat: schFormCat,
       days: schFormDays.slice().sort(function(a, b){ return a - b; }),
       start: start, end: end, memo: memo,
+      color: schFormColor || '',
       updatedAt: Date.now(),
       tbl: schActiveTbl
     };
@@ -4410,6 +4583,53 @@
     toast('일정을 삭제했어요');
   }
 
+  function schThemeSwatchHtml(t){
+    return '<div class="sch-sw sw-' + t.key + '" aria-hidden="true"><div class="sw-card">' +
+      '<span class="sw-title">시간표 1</span>' +
+      (t.key === 'glass' ? '' : '<span class="sw-badge">12.18 금</span>') +
+      '<span class="sw-col"></span>' +
+      '<span class="sw-b b1"></span><span class="sw-b b2"></span><span class="sw-b b3"></span>' +
+      '</div></div>';
+  }
+  function schRenderThemeOptions(){
+    var grid = document.getElementById('schThemeGrid');
+    if(!grid) return;
+    grid.innerHTML = SCH_WIDGET_THEMES.map(function(t){
+      var on = schWidgetTheme === t.key;
+      return '<button type="button" class="sch-theme-opt' + (on ? ' sel' : '') + '" data-sch-theme="' + t.key + '"' +
+        ' role="radio" aria-checked="' + (on ? 'true' : 'false') + '">' +
+        schThemeSwatchHtml(t) +
+        '<span class="sch-theme-meta"><strong>' + (on ? '<span class="sch-theme-chk" aria-hidden="true">✓</span>' : '') + escapeHtml(t.name) + '</strong><small>' + escapeHtml(t.desc) + '</small></span>' +
+        '</button>';
+    }).join('');
+  }
+  function schOpenSettings(){
+    schRenderThemeOptions();
+    pjOverlayOpen('schSettingsBg');
+  }
+  function schCloseSettings(){
+    pjOverlayClose('schSettingsBg');
+  }
+  function schSetWidgetTheme(key){
+    var k = schNormWidgetTheme(key);
+    if(schWidgetTheme === k){ schRenderThemeOptions(); return; }
+    schWidgetTheme = k;
+    try { localStorage.setItem(SCH_WIDGET_THEME_KEY, k); }
+    catch(e){ toast('테마를 저장하지 못했어요'); return; }
+    schRenderThemeOptions();
+    schSyncWidget();
+    var t = schThemeByKey(k);
+    toast(t.name + ' 테마로 바꿨어요');
+  }
+  // 안드로이드 위젯의 ⚙️ 버튼으로 앱을 열면 시간표 설정 시트를 바로 연다.
+  window.__fjOpenScheduleSettings = function(){
+    try {
+      switchView('viewSchedule');
+      schOpenSettings();
+      return true;
+    } catch(e){ return false; }
+  };
+
   (function bindSchedule(){
     var tblTabs = document.getElementById('schTblTabs');
     var renameBg = document.getElementById('schTblRenameBg');
@@ -4431,6 +4651,11 @@
     var daysPick = document.getElementById('schDaysPick');
     var saveBtn = document.getElementById('schSaveBtn');
     var delBtn = document.getElementById('schDeleteBtn');
+    var colorBox = document.getElementById('schColorPick');
+    var settingsBtn = document.getElementById('schSettingsBtn');
+    var settingsBg = document.getElementById('schSettingsBg');
+    var settingsClose = document.getElementById('schSettingsClose');
+    var themeGrid = document.getElementById('schThemeGrid');
 
     if(tblTabs) tblTabs.addEventListener('click', function(e){
       var pen = e.target.closest ? e.target.closest('[data-sch-tbl-rename]') : null;
@@ -4489,6 +4714,18 @@
       schFormCat = k;
       schRenderSheetControls();
     });
+    if(colorBox) colorBox.addEventListener('click', function(e){
+      var autoBtn = e.target.closest ? e.target.closest('[data-sch-color-auto]') : null;
+      if(autoBtn){
+        schFormColor = '';
+        schRenderSheetControls();
+        return;
+      }
+      var dot = e.target.closest ? e.target.closest('[data-sch-color]') : null;
+      if(!dot) return;
+      schFormColor = schNormHexColor(dot.getAttribute('data-sch-color'));
+      schRenderSheetControls();
+    });
     if(daysPick) daysPick.addEventListener('click', function(e){
       var btn = e.target.closest ? e.target.closest('[data-sch-formday]') : null;
       if(!btn) return;
@@ -4502,6 +4739,14 @@
     });
     if(saveBtn) saveBtn.addEventListener('click', schSaveItem);
     if(delBtn) delBtn.addEventListener('click', schDeleteClick);
+    if(settingsBtn) settingsBtn.addEventListener('click', schOpenSettings);
+    if(settingsClose) settingsClose.addEventListener('click', schCloseSettings);
+    if(settingsBg) settingsBg.addEventListener('click', function(e){ if(e.target === settingsBg) schCloseSettings(); });
+    if(themeGrid) themeGrid.addEventListener('click', function(e){
+      var opt = e.target.closest ? e.target.closest('[data-sch-theme]') : null;
+      if(!opt) return;
+      schSetWidgetTheme(opt.getAttribute('data-sch-theme'));
+    });
     var nameInp = document.getElementById('schName');
     if(nameInp) nameInp.addEventListener('keydown', function(e){
       if(e.key === 'Enter' || e.keyCode === 13){ e.preventDefault(); schSaveItem(); }

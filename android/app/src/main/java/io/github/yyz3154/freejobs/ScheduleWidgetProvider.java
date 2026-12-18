@@ -28,9 +28,10 @@ import java.util.Locale;
  * 홈 화면 위젯 '프리잡스 주간 시간표'.
  *
  * - 웹(assets/index.html)의 window.FreeJobsWidget.syncAllSchedules(JSON)이 넘겨 준
- *   3개 시간표 전체({activeId, timetables:[{id,name,items:[...]}]})를 SharedPreferences에 저장하고,
- *   상단 탭(시간표 1·2·3)과 주간 격자 시간표(Canvas → Bitmap)로 그린다.
- * - 상단 탭을 누르면 PendingIntent 브로드캐스트로 activeId를 바꾸고 위젯을 즉시 다시 그린다.
+ *   3개 시간표 전체({activeId, timetables:[{id,name,items:[...]}], theme})를 SharedPreferences에 저장하고,
+ *   상단 '시간표 1 ⌄' 드롭다운(WidgetPickerActivity)과 주간 격자 시간표(Canvas → Bitmap)로 그린다.
+ * - 드롭다운에서 시간표를 고르면 activeId를 바꾸고 위젯을 즉시 다시 그린다.
+ * - 오른쪽 ⚙️는 '내 시간표'의 위젯 테마 설정 시트를 바로 열고, ↻는 새로고침한다.
  * - 격자 영역을 누르면 프리잡스 앱의 '내 시간표'가 열린다.
  * - 자정이 지나면 오늘 요일 강조가 바뀌므로 다음 자정에 알람을 걸어 자동으로 갱신한다.
  * - 기존 syncSchedule(JSON)(활성 시간표 배열)도 하위 호환으로 유지한다.
@@ -44,6 +45,7 @@ public class ScheduleWidgetProvider extends AppWidgetProvider {
     static final String KEY_TIMETABLES = "timetables_json";   // 3개 시간표 전체
     static final String KEY_ACTIVE_ID = "active_id";          // 위젯에 보여 줄 시간표 id
     static final String KEY_WEB_ACTIVE_ID = "web_active_id";  // 마지막으로 웹이 보낸 활성 id
+    static final String KEY_THEME = "widget_theme";           // white / toss / glass / dark / warm
 
     static final String ACTION_REFRESH = "io.github.yyz3154.freejobs.action.WIDGET_REFRESH";
     static final String ACTION_MIDNIGHT = "io.github.yyz3154.freejobs.action.WIDGET_MIDNIGHT";
@@ -51,10 +53,9 @@ public class ScheduleWidgetProvider extends AppWidgetProvider {
     static final String EXTRA_TAB = "tab_id";
 
     private static final String[] KO_DAYS = {"월", "화", "수", "목", "금", "토", "일"};
-    private static final int[] TAB_VIEW_IDS = {R.id.widgetTab1, R.id.widgetTab2, R.id.widgetTab3};
 
-    /** 위젯 레이아웃에서 격자 비트맵이 차지하지 않는 세로 여백(dp): 위아래 패딩 16 + 헤더 32 + 간격 6 */
-    private static final int WIDGET_CHROME_HEIGHT_DP = 16 + 32 + 6;
+    /** 위젯 레이아웃에서 격자 비트맵이 차지하지 않는 세로 여백(dp): 위아래 패딩 16 + 헤더 36 + 간격 4 */
+    private static final int WIDGET_CHROME_HEIGHT_DP = 16 + 36 + 4;
     private static final int WIDGET_CHROME_WIDTH_DP = 16;
 
     @Override
@@ -145,13 +146,14 @@ public class ScheduleWidgetProvider extends AppWidgetProvider {
 
     /**
      * 웹의 syncAllSchedules(JSON)이 넘긴 3개 시간표 전체를 저장한다.
-     * JSON: {activeId:"1", timetables:[{id:"1", name:"시간표 1", items:[...]}, ...]}
+     * JSON: {activeId:"1", timetables:[{id:"1", name:"시간표 1", items:[...]}, ...], theme:"white"}
      */
     static void saveAllSchedules(Context context, String json) {
         if (json == null) {
             return;
         }
         String activeId;
+        String theme;
         try {
             JSONObject root = new JSONObject(json);
             if (root.optJSONArray("timetables") == null) {
@@ -159,6 +161,7 @@ public class ScheduleWidgetProvider extends AppWidgetProvider {
                 return;
             }
             activeId = root.optString("activeId", "").trim();
+            theme = root.optString("theme", "").trim();
         } catch (Exception e) {
             Log.w(TAG, "saveAllSchedules invalid json: " + e.getMessage());
             return;
@@ -166,6 +169,9 @@ public class ScheduleWidgetProvider extends AppWidgetProvider {
         SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         SharedPreferences.Editor ed = prefs.edit();
         ed.putString(KEY_TIMETABLES, json);
+        if (!theme.isEmpty()) {
+            ed.putString(KEY_THEME, WidgetGridRenderer.normalizeTheme(theme));
+        }
         String prevWebActive = prefs.getString(KEY_WEB_ACTIVE_ID, null);
         String curActive = prefs.getString(KEY_ACTIVE_ID, null);
         boolean webChangedActive = prevWebActive == null || !prevWebActive.equals(activeId);
@@ -194,6 +200,7 @@ public class ScheduleWidgetProvider extends AppWidgetProvider {
         String start = "";
         String end = "";
         String memo = "";
+        String color = "";
         boolean[] days = new boolean[7];
     }
 
@@ -205,6 +212,7 @@ public class ScheduleWidgetProvider extends AppWidgetProvider {
 
     static class WidgetData {
         String activeId = "1";
+        String theme = WidgetGridRenderer.THEME_WHITE;
         List<Timetable> timetables = new ArrayList<>();
 
         Timetable active() {
@@ -225,11 +233,16 @@ public class ScheduleWidgetProvider extends AppWidgetProvider {
     static WidgetData loadData(Context context) {
         SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         WidgetData data = new WidgetData();
+        data.theme = WidgetGridRenderer.normalizeTheme(prefs.getString(KEY_THEME, null));
         String tj = prefs.getString(KEY_TIMETABLES, null);
         if (tj != null && !tj.trim().isEmpty()) {
             try {
                 JSONObject root = new JSONObject(tj);
                 data.activeId = root.optString("activeId", "1").trim();
+                String rootTheme = root.optString("theme", "").trim();
+                if (!rootTheme.isEmpty()) {
+                    data.theme = WidgetGridRenderer.normalizeTheme(rootTheme);
+                }
                 JSONArray arr = root.optJSONArray("timetables");
                 if (arr != null) {
                     for (int i = 0; i < arr.length(); i++) {
@@ -347,6 +360,7 @@ public class ScheduleWidgetProvider extends AppWidgetProvider {
                 it.end = normalizeTime(addMinutes(it.start, 60), "15:00");
             }
             it.memo = o.optString("memo", "").trim();
+            it.color = o.optString("color", "").trim();
             JSONArray d = o.optJSONArray("days");
             if (d != null) {
                 for (int j = 0; j < d.length(); j++) {
@@ -407,26 +421,33 @@ public class ScheduleWidgetProvider extends AppWidgetProvider {
         RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_schedule);
         WidgetData data = loadData(context);
         Timetable active = data.active();
+        String theme = WidgetGridRenderer.normalizeTheme(data.theme);
 
-        // 상단 시간표 1·2·3 탭
-        for (int i = 0; i < 3 && i < data.timetables.size(); i++) {
-            Timetable t = data.timetables.get(i);
-            int viewId = TAB_VIEW_IDS[i];
-            boolean on = t.id.equals(active.id);
-            views.setTextViewText(viewId, t.name);
-            views.setContentDescription(viewId, t.name + (on ? " 선택됨" : " 선택"));
-            views.setInt(viewId, "setBackgroundResource",
-                    on ? R.drawable.widget_tab_active_bg : R.drawable.widget_tab_bg);
-            views.setTextColor(viewId,
-                    context.getColor(on ? R.color.widget_tab_active_text : R.color.widget_tab_text));
+        // 테마별 카드 배경·드롭다운·아이콘 색상
+        views.setInt(R.id.widgetRoot, "setBackgroundResource", WidgetGridRenderer.cardBgRes(theme));
+        views.setTextViewText(R.id.widgetTimetablePicker, active.name);
+        views.setContentDescription(R.id.widgetTimetablePicker, active.name + " 선택, 시간표 바꾸기");
+        views.setInt(R.id.widgetTimetablePicker, "setBackgroundResource",
+                WidgetGridRenderer.dropdownBgRes(theme));
+        views.setTextColor(R.id.widgetTimetablePicker, WidgetGridRenderer.dropdownTextColor(theme));
+        views.setImageViewResource(R.id.widgetSettings, WidgetGridRenderer.settingsIconRes(theme));
+        views.setImageViewResource(R.id.widgetRefresh, WidgetGridRenderer.refreshIconRes(theme));
 
-            Intent tabIntent = new Intent(context, ScheduleWidgetProvider.class);
-            tabIntent.setAction(ACTION_TAB);
-            tabIntent.putExtra(EXTRA_TAB, t.id);
-            PendingIntent tabPi = PendingIntent.getBroadcast(context, 20 + i, tabIntent,
-                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-            views.setOnClickPendingIntent(viewId, tabPi);
-        }
+        // 왼쪽 위 '시간표 1 ⌄' 드롭다운 → 경량 선택 다이얼로그
+        Intent picker = new Intent(context, WidgetPickerActivity.class);
+        picker.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        PendingIntent pickerPi = PendingIntent.getActivity(context, 4, picker,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        views.setOnClickPendingIntent(R.id.widgetTimetablePicker, pickerPi);
+
+        // 오른쪽 위 ⚙️ → 앱의 '내 시간표' + 위젯 설정 시트
+        Intent settings = new Intent(context, MainActivity.class);
+        settings.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP
+                | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        settings.putExtra(MainActivity.EXTRA_OPEN_VIEW, MainActivity.OPEN_VIEW_SCHEDULE_SETTINGS);
+        PendingIntent settingsPi = PendingIntent.getActivity(context, 3, settings,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        views.setOnClickPendingIntent(R.id.widgetSettings, settingsPi);
 
         // 새로고침(↻)
         Intent refresh = new Intent(context, ScheduleWidgetProvider.class);
@@ -451,8 +472,11 @@ public class ScheduleWidgetProvider extends AppWidgetProvider {
             hPx = Math.max(1, Math.round(hPx * scale));
             effDensity = density * scale;
         }
-        int todayIdx = dayIndex(Calendar.getInstance());
-        Bitmap bmp = WidgetGridRenderer.render(active.items, wPx, hPx, effDensity, todayIdx);
+        Calendar now = Calendar.getInstance();
+        int todayIdx = dayIndex(now);
+        String todayLabel = todayBadgeText(now);
+        Bitmap bmp = WidgetGridRenderer.render(active.items, wPx, hPx, effDensity,
+                todayIdx, theme, todayLabel);
         views.setImageViewBitmap(R.id.widgetGrid, bmp);
         views.setContentDescription(R.id.widgetGrid, active.name + " 주간 시간표");
 
@@ -465,6 +489,14 @@ public class ScheduleWidgetProvider extends AppWidgetProvider {
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         views.setOnClickPendingIntent(R.id.widgetGrid, openPi);
         return views;
+    }
+
+    /** 오늘 날짜 뱃지 문구: 예) 12.18 금 */
+    static String todayBadgeText(Calendar cal) {
+        int month = cal.get(Calendar.MONTH) + 1;
+        int day = cal.get(Calendar.DAY_OF_MONTH);
+        int idx = dayIndex(cal);
+        return month + "." + day + " " + KO_DAYS[idx];
     }
 
     /** 위젯 크기(dp)에서 격자 ImageView가 차지할 크기(dp)를 구한다. */

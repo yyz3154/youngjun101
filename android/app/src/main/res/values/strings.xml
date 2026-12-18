@@ -2,5 +2,5 @@
 <resources>
     <string name="app_name">프리잡스</string>
     <string name="widget_name">프리잡스 주간 시간표</string>
-    <string name="widget_description">주간 격자 시간표 — 상단에서 시간표 1·2·3 전환</string>
+    <string name="widget_description">주간 격자 시간표 — 상단 드롭다운에서 시간표 1·2·3 전환</string>
 </resources>
