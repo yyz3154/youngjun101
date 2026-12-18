@@ -8,8 +8,10 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.os.Build;
+import android.os.Bundle;
 import android.util.Log;
-import android.view.View;
 import android.widget.RemoteViews;
 
 import org.json.JSONArray;
@@ -23,46 +25,61 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * 홈 화면 위젯 '프리잡스 오늘 시간표'.
+ * 홈 화면 위젯 '프리잡스 주간 시간표'.
  *
- * - 웹(assets/index.html)의 window.FreeJobsWidget.syncSchedule(JSON)이 넘겨 준 시간표
- *   (localStorage fj_sched_item_* 를 모은 것과 같은 형식: {id,name,cat,days[월=0..일=6],start,end,memo})
- *   를 SharedPreferences에 저장하고, 오늘 요일 일정을 시간순으로 최대 4건 보여 준다.
- * - 위젯을 누르면 프리잡스 앱이 열리고, 새로고침(↻)을 누르면 오늘 요일 기준으로 다시 그린다.
- * - 자정이 지나면 요일이 바뀌므로 다음 자정에 알람을 걸어 자동으로 갱신한다.
+ * - 웹(assets/index.html)의 window.FreeJobsWidget.syncAllSchedules(JSON)이 넘겨 준
+ *   3개 시간표 전체({activeId, timetables:[{id,name,items:[...]}]})를 SharedPreferences에 저장하고,
+ *   상단 탭(시간표 1·2·3)과 주간 격자 시간표(Canvas → Bitmap)로 그린다.
+ * - 상단 탭을 누르면 PendingIntent 브로드캐스트로 activeId를 바꾸고 위젯을 즉시 다시 그린다.
+ * - 격자 영역을 누르면 프리잡스 앱의 '내 시간표'가 열린다.
+ * - 자정이 지나면 오늘 요일 강조가 바뀌므로 다음 자정에 알람을 걸어 자동으로 갱신한다.
+ * - 기존 syncSchedule(JSON)(활성 시간표 배열)도 하위 호환으로 유지한다.
  */
 public class ScheduleWidgetProvider extends AppWidgetProvider {
 
     private static final String TAG = "ScheduleWidget";
 
     static final String PREFS = "freejobs_widget";
-    static final String KEY_SCHEDULE = "schedule_json";
+    static final String KEY_SCHEDULE = "schedule_json";       // 하위 호환: 활성 시간표 일정 배열
+    static final String KEY_TIMETABLES = "timetables_json";   // 3개 시간표 전체
+    static final String KEY_ACTIVE_ID = "active_id";          // 위젯에 보여 줄 시간표 id
+    static final String KEY_WEB_ACTIVE_ID = "web_active_id";  // 마지막으로 웹이 보낸 활성 id
 
     static final String ACTION_REFRESH = "io.github.yyz3154.freejobs.action.WIDGET_REFRESH";
     static final String ACTION_MIDNIGHT = "io.github.yyz3154.freejobs.action.WIDGET_MIDNIGHT";
+    static final String ACTION_TAB = "io.github.yyz3154.freejobs.action.WIDGET_TAB";
+    static final String EXTRA_TAB = "tab_id";
 
     private static final String[] KO_DAYS = {"월", "화", "수", "목", "금", "토", "일"};
-    private static final int MAX_ROWS = 4; // 4×2 기본 크기에 맞춘 최대 표시 건수 (건수는 헤더에 전체 표시)
+    private static final int[] TAB_VIEW_IDS = {R.id.widgetTab1, R.id.widgetTab2, R.id.widgetTab3};
 
-    private static final int[] ROW_ID = {
-            R.id.widget_row_1, R.id.widget_row_2, R.id.widget_row_3, R.id.widget_row_4
-    };
-    private static final int[] MAIN_ID = {
-            R.id.widget_main_1, R.id.widget_main_2, R.id.widget_main_3, R.id.widget_main_4
-    };
-    private static final int[] MEMO_ID = {
-            R.id.widget_memo_1, R.id.widget_memo_2, R.id.widget_memo_3, R.id.widget_memo_4
-    };
+    /** 위젯 레이아웃에서 격자 비트맵이 차지하지 않는 세로 여백(dp): 위아래 패딩 16 + 헤더 32 + 간격 6 */
+    private static final int WIDGET_CHROME_HEIGHT_DP = 16 + 32 + 6;
+    private static final int WIDGET_CHROME_WIDTH_DP = 16;
 
     @Override
     public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
         if (appWidgetIds != null) {
-            RemoteViews views = buildViews(context);
             for (int id : appWidgetIds) {
-                appWidgetManager.updateAppWidget(id, views);
+                try {
+                    appWidgetManager.updateAppWidget(id, buildViews(context, id));
+                } catch (Exception e) {
+                    Log.w(TAG, "onUpdate failed: " + e.getMessage());
+                }
             }
         }
         scheduleMidnight(context);
+    }
+
+    @Override
+    public void onAppWidgetOptionsChanged(Context context, AppWidgetManager appWidgetManager,
+                                          int appWidgetId, Bundle newOptions) {
+        super.onAppWidgetOptionsChanged(context, appWidgetManager, appWidgetId, newOptions);
+        try {
+            appWidgetManager.updateAppWidget(appWidgetId, buildViews(context, appWidgetId));
+        } catch (Exception e) {
+            Log.w(TAG, "optionsChanged failed: " + e.getMessage());
+        }
     }
 
     @Override
@@ -82,22 +99,29 @@ public class ScheduleWidgetProvider extends AppWidgetProvider {
 
     @Override
     public void onReceive(Context context, Intent intent) {
-        super.onReceive(context, intent);
         String action = intent != null ? intent.getAction() : null;
+        if (ACTION_TAB.equals(action)) {
+            String tab = intent.getStringExtra(EXTRA_TAB);
+            if (tab != null && !tab.trim().isEmpty()) {
+                setActiveId(context, tab.trim());
+                refreshAll(context);
+            }
+            return;
+        }
+        super.onReceive(context, intent);
         if (ACTION_REFRESH.equals(action) || ACTION_MIDNIGHT.equals(action)) {
             refreshAll(context);
         }
     }
 
-    /** 저장된 시간표로 모든 홈 화면 위젯을 지금 요일 기준으로 다시 그리고 다음 자정 알람도 다시 건다. */
+    /** 저장된 시간표로 모든 홈 화면 위젯을 다시 그리고 다음 자정 알람도 다시 건다. */
     public static void refreshAll(Context context) {
         try {
             AppWidgetManager manager = AppWidgetManager.getInstance(context);
             int[] ids = manager.getAppWidgetIds(new ComponentName(context, ScheduleWidgetProvider.class));
             if (ids != null && ids.length > 0) {
-                RemoteViews views = buildViews(context);
                 for (int id : ids) {
-                    manager.updateAppWidget(id, views);
+                    manager.updateAppWidget(id, buildViews(context, id));
                 }
                 scheduleMidnight(context);
             }
@@ -106,7 +130,9 @@ public class ScheduleWidgetProvider extends AppWidgetProvider {
         }
     }
 
-    /** 웹의 syncSchedule(JSON)이 넘긴 시간표 JSON을 저장한다. */
+    // ── 저장소 ─────────────────────────────────────────────────────
+
+    /** 하위 호환: 웹의 syncSchedule(JSON)이 넘긴 활성 시간표 일정 배열을 저장한다. */
     static void saveSchedule(Context context, String json) {
         SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         prefs.edit().putString(KEY_SCHEDULE, json == null ? "[]" : json).apply();
@@ -117,61 +143,78 @@ public class ScheduleWidgetProvider extends AppWidgetProvider {
         return prefs.getString(KEY_SCHEDULE, "[]");
     }
 
-    // ── 위젯 화면 그리기 ────────────────────────────────────────────
-
-    static RemoteViews buildViews(Context context) {
-        RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_schedule);
-
-        Calendar cal = Calendar.getInstance();
-        int todayIdx = dayIndex(cal); // 월=0 .. 일=6
-        List<Item> today = todaysItems(context, todayIdx);
-
-        views.setTextViewText(R.id.widgetTitle, "오늘(" + KO_DAYS[todayIdx] + ") 시간표");
-        views.setTextViewText(R.id.widgetCount, today.size() + "건");
-
-        // 위젯 전체를 누르면 프리잡스 앱 열기
-        Intent open = new Intent(context, MainActivity.class);
-        open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP
-                | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-        PendingIntent openPi = PendingIntent.getActivity(context, 0, open,
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        views.setOnClickPendingIntent(R.id.widgetRoot, openPi);
-
-        // 새로고침(↻): 오늘 요일 기준으로 다시 그리기
-        Intent refresh = new Intent(context, ScheduleWidgetProvider.class);
-        refresh.setAction(ACTION_REFRESH);
-        PendingIntent refreshPi = PendingIntent.getBroadcast(context, 1, refresh,
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        views.setOnClickPendingIntent(R.id.widgetRefresh, refreshPi);
-
-        views.setViewVisibility(R.id.widgetEmpty, today.isEmpty() ? View.VISIBLE : View.GONE);
-
-        for (int i = 0; i < MAX_ROWS; i++) {
-            if (i < today.size()) {
-                Item it = today.get(i);
-                views.setViewVisibility(ROW_ID[i], View.VISIBLE);
-                views.setTextViewText(MAIN_ID[i], it.start + "–" + it.end + " · " + it.name);
-                if (it.memo != null && !it.memo.isEmpty()) {
-                    views.setViewVisibility(MEMO_ID[i], View.VISIBLE);
-                    views.setTextViewText(MEMO_ID[i], it.memo);
-                } else {
-                    views.setViewVisibility(MEMO_ID[i], View.GONE);
-                }
-            } else {
-                views.setViewVisibility(ROW_ID[i], View.GONE);
-            }
+    /**
+     * 웹의 syncAllSchedules(JSON)이 넘긴 3개 시간표 전체를 저장한다.
+     * JSON: {activeId:"1", timetables:[{id:"1", name:"시간표 1", items:[...]}, ...]}
+     */
+    static void saveAllSchedules(Context context, String json) {
+        if (json == null) {
+            return;
         }
-        return views;
+        String activeId;
+        try {
+            JSONObject root = new JSONObject(json);
+            if (root.optJSONArray("timetables") == null) {
+                Log.w(TAG, "saveAllSchedules: timetables 없음");
+                return;
+            }
+            activeId = root.optString("activeId", "").trim();
+        } catch (Exception e) {
+            Log.w(TAG, "saveAllSchedules invalid json: " + e.getMessage());
+            return;
+        }
+        SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        SharedPreferences.Editor ed = prefs.edit();
+        ed.putString(KEY_TIMETABLES, json);
+        String prevWebActive = prefs.getString(KEY_WEB_ACTIVE_ID, null);
+        String curActive = prefs.getString(KEY_ACTIVE_ID, null);
+        boolean webChangedActive = prevWebActive == null || !prevWebActive.equals(activeId);
+        // 웹에서 활성 탭을 바꾼 경우에만 위젯의 활성 탭을 따라 바꾼다.
+        // 위젯 상단에서 사용자가 고른 탭은 웹의 활성 탭이 그대로인 동안 유지한다.
+        if (!activeId.isEmpty() && (curActive == null || webChangedActive)) {
+            ed.putString(KEY_ACTIVE_ID, activeId);
+        }
+        if (!activeId.isEmpty()) {
+            ed.putString(KEY_WEB_ACTIVE_ID, activeId);
+        }
+        ed.apply();
+    }
+
+    static void setActiveId(Context context, String id) {
+        SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        prefs.edit().putString(KEY_ACTIVE_ID, id).apply();
     }
 
     // ── 시간표 데이터 ──────────────────────────────────────────────
 
     static class Item {
+        String id = "";
         String name = "";
+        String cat = "school";
         String start = "";
         String end = "";
         String memo = "";
         boolean[] days = new boolean[7];
+    }
+
+    static class Timetable {
+        String id = "1";
+        String name = "시간표 1";
+        List<Item> items = new ArrayList<>();
+    }
+
+    static class WidgetData {
+        String activeId = "1";
+        List<Timetable> timetables = new ArrayList<>();
+
+        Timetable active() {
+            for (Timetable t : timetables) {
+                if (t.id.equals(activeId)) {
+                    return t;
+                }
+            }
+            return timetables.isEmpty() ? new Timetable() : timetables.get(0);
+        }
     }
 
     /** java.util.Calendar 요일(일=1..토=7) → 웹 시간표 인덱스(월=0..일=6). */
@@ -179,8 +222,85 @@ public class ScheduleWidgetProvider extends AppWidgetProvider {
         return (cal.get(Calendar.DAY_OF_WEEK) + 5) % 7;
     }
 
+    static WidgetData loadData(Context context) {
+        SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        WidgetData data = new WidgetData();
+        String tj = prefs.getString(KEY_TIMETABLES, null);
+        if (tj != null && !tj.trim().isEmpty()) {
+            try {
+                JSONObject root = new JSONObject(tj);
+                data.activeId = root.optString("activeId", "1").trim();
+                JSONArray arr = root.optJSONArray("timetables");
+                if (arr != null) {
+                    for (int i = 0; i < arr.length(); i++) {
+                        JSONObject o = arr.optJSONObject(i);
+                        if (o == null) {
+                            continue;
+                        }
+                        Timetable t = new Timetable();
+                        t.id = o.optString("id", String.valueOf(i + 1)).trim();
+                        if (t.id.isEmpty()) {
+                            t.id = String.valueOf(i + 1);
+                        }
+                        String nm = o.optString("name", "").trim();
+                        t.name = nm.isEmpty() ? ("시간표 " + t.id) : nm;
+                        t.items = parseItems(o.optJSONArray("items"));
+                        data.timetables.add(t);
+                    }
+                }
+            } catch (Exception e) {
+                Log.w(TAG, "loadData parse failed: " + e.getMessage());
+                data.timetables.clear();
+            }
+        }
+        if (data.timetables.isEmpty()) {
+            Timetable t = new Timetable();
+            t.id = "1";
+            t.name = "시간표 1";
+            t.items = parseItems(loadSchedule(context));
+            data.timetables.add(t);
+        }
+
+        // 1·2·3 세 슬롯을 항상 채운다(없는 슬롯은 빈 기본 시간표).
+        List<Timetable> fixed = new ArrayList<>();
+        for (int id = 1; id <= 3; id++) {
+            String sid = String.valueOf(id);
+            Timetable found = null;
+            for (Timetable t : data.timetables) {
+                if (sid.equals(t.id)) {
+                    found = t;
+                    break;
+                }
+            }
+            if (found == null) {
+                found = new Timetable();
+                found.id = sid;
+                found.name = "시간표 " + sid;
+            }
+            fixed.add(found);
+        }
+        data.timetables = fixed;
+
+        String storedActive = prefs.getString(KEY_ACTIVE_ID, null);
+        if (storedActive != null && !storedActive.trim().isEmpty()) {
+            data.activeId = storedActive.trim();
+        }
+        boolean exists = false;
+        for (Timetable t : data.timetables) {
+            if (t.id.equals(data.activeId)) {
+                exists = true;
+                break;
+            }
+        }
+        if (!exists) {
+            data.activeId = data.timetables.get(0).id;
+        }
+        return data;
+    }
+
+    /** 하위 호환용: 활성 시간표에서 오늘 요일 일정만 골라 낸다. */
     static List<Item> todaysItems(Context context, int todayIdx) {
-        List<Item> all = parseItems(loadSchedule(context));
+        List<Item> all = loadData(context).active().items;
         List<Item> today = new ArrayList<>();
         for (Item it : all) {
             if (todayIdx >= 0 && todayIdx < 7 && it.days[todayIdx]) {
@@ -191,39 +311,52 @@ public class ScheduleWidgetProvider extends AppWidgetProvider {
     }
 
     static List<Item> parseItems(String json) {
-        List<Item> out = new ArrayList<>();
         if (json == null || json.trim().isEmpty()) {
-            return out;
+            return new ArrayList<>();
         }
         try {
-            JSONArray arr = new JSONArray(json);
-            for (int i = 0; i < arr.length(); i++) {
-                JSONObject o = arr.optJSONObject(i);
-                if (o == null) {
-                    continue;
-                }
-                Item it = new Item();
-                it.name = o.optString("name", "").trim();
-                if (it.name.isEmpty()) {
-                    continue;
-                }
-                it.start = normalizeTime(o.optString("start", ""), "14:00");
-                it.end = normalizeTime(o.optString("end", ""), "15:00");
-                it.memo = o.optString("memo", "").trim();
-                JSONArray d = o.optJSONArray("days");
-                if (d != null) {
-                    for (int j = 0; j < d.length(); j++) {
-                        int di = d.optInt(j, -1);
-                        if (di >= 0 && di <= 6) {
-                            it.days[di] = true;
-                        }
-                    }
-                }
-                out.add(it);
-            }
+            return parseItems(new JSONArray(json));
         } catch (Exception e) {
             Log.w(TAG, "parseItems failed: " + e.getMessage());
             return new ArrayList<>();
+        }
+    }
+
+    static List<Item> parseItems(JSONArray arr) {
+        List<Item> out = new ArrayList<>();
+        if (arr == null) {
+            return out;
+        }
+        for (int i = 0; i < arr.length(); i++) {
+            JSONObject o = arr.optJSONObject(i);
+            if (o == null) {
+                continue;
+            }
+            Item it = new Item();
+            it.id = o.optString("id", "").trim();
+            it.name = o.optString("name", "").trim();
+            if (it.name.isEmpty()) {
+                continue;
+            }
+            String cat = o.optString("cat", "school").trim();
+            it.cat = ("lesson".equals(cat) || "club".equals(cat) || "health".equals(cat))
+                    ? cat : "school";
+            it.start = normalizeTime(o.optString("start", ""), "14:00");
+            it.end = normalizeTime(o.optString("end", ""), "15:00");
+            if (toMinutes(it.end) <= toMinutes(it.start)) {
+                it.end = normalizeTime(addMinutes(it.start, 60), "15:00");
+            }
+            it.memo = o.optString("memo", "").trim();
+            JSONArray d = o.optJSONArray("days");
+            if (d != null) {
+                for (int j = 0; j < d.length(); j++) {
+                    int di = d.optInt(j, -1);
+                    if (di >= 0 && di <= 6) {
+                        it.days[di] = true;
+                    }
+                }
+            }
+            out.add(it);
         }
         Collections.sort(out, new Comparator<Item>() {
             @Override
@@ -252,6 +385,117 @@ public class ScheduleWidgetProvider extends AppWidgetProvider {
         return fallback;
     }
 
+    static int toMinutes(String time) {
+        String s = normalizeTime(time, "00:00");
+        try {
+            int h = Integer.parseInt(s.substring(0, 2));
+            int m = Integer.parseInt(s.substring(3, 5));
+            return h * 60 + m;
+        } catch (Exception e) {
+            return 0;
+        }
+    }
+
+    private static String addMinutes(String hhmm, int add) {
+        int total = Math.max(0, Math.min(23 * 60 + 59, toMinutes(hhmm) + add));
+        return String.format(Locale.US, "%02d:%02d", total / 60, total % 60);
+    }
+
+    // ── 위젯 화면 그리기 ────────────────────────────────────────────
+
+    static RemoteViews buildViews(Context context, int appWidgetId) {
+        RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_schedule);
+        WidgetData data = loadData(context);
+        Timetable active = data.active();
+
+        // 상단 시간표 1·2·3 탭
+        for (int i = 0; i < 3 && i < data.timetables.size(); i++) {
+            Timetable t = data.timetables.get(i);
+            int viewId = TAB_VIEW_IDS[i];
+            boolean on = t.id.equals(active.id);
+            views.setTextViewText(viewId, t.name);
+            views.setContentDescription(viewId, t.name + (on ? " 선택됨" : " 선택"));
+            views.setInt(viewId, "setBackgroundResource",
+                    on ? R.drawable.widget_tab_active_bg : R.drawable.widget_tab_bg);
+            views.setTextColor(viewId,
+                    context.getColor(on ? R.color.widget_tab_active_text : R.color.widget_tab_text));
+
+            Intent tabIntent = new Intent(context, ScheduleWidgetProvider.class);
+            tabIntent.setAction(ACTION_TAB);
+            tabIntent.putExtra(EXTRA_TAB, t.id);
+            PendingIntent tabPi = PendingIntent.getBroadcast(context, 20 + i, tabIntent,
+                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+            views.setOnClickPendingIntent(viewId, tabPi);
+        }
+
+        // 새로고침(↻)
+        Intent refresh = new Intent(context, ScheduleWidgetProvider.class);
+        refresh.setAction(ACTION_REFRESH);
+        PendingIntent refreshPi = PendingIntent.getBroadcast(context, 1, refresh,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        views.setOnClickPendingIntent(R.id.widgetRefresh, refreshPi);
+
+        // 주간 격자 시간표 비트맵
+        int[] sizeDp = widgetGridSizeDp(context, appWidgetId);
+        float density = context.getResources().getDisplayMetrics().density;
+        int wPx = Math.max(1, Math.round(sizeDp[0] * density));
+        int hPx = Math.max(1, Math.round(sizeDp[1] * density));
+        float effDensity = density;
+        // RemoteViews로 보내는 비트맵이 너무 커지지 않게 긴 변을 제한한다.
+        // (Android 8+는 큰 비트맵을 공유 메모리로 전달하지만, 그 이전 기기는 바인더 한도가 작다)
+        int maxSide = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O ? 1400 : 420;
+        int longest = Math.max(wPx, hPx);
+        if (longest > maxSide) {
+            float scale = (float) maxSide / (float) longest;
+            wPx = Math.max(1, Math.round(wPx * scale));
+            hPx = Math.max(1, Math.round(hPx * scale));
+            effDensity = density * scale;
+        }
+        int todayIdx = dayIndex(Calendar.getInstance());
+        Bitmap bmp = WidgetGridRenderer.render(active.items, wPx, hPx, effDensity, todayIdx);
+        views.setImageViewBitmap(R.id.widgetGrid, bmp);
+        views.setContentDescription(R.id.widgetGrid, active.name + " 주간 시간표");
+
+        // 격자 영역을 누르면 앱의 '내 시간표' 열기
+        Intent open = new Intent(context, MainActivity.class);
+        open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP
+                | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        open.putExtra(MainActivity.EXTRA_OPEN_VIEW, MainActivity.OPEN_VIEW_SCHEDULE);
+        PendingIntent openPi = PendingIntent.getActivity(context, 0, open,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        views.setOnClickPendingIntent(R.id.widgetGrid, openPi);
+        return views;
+    }
+
+    /** 위젯 크기(dp)에서 격자 ImageView가 차지할 크기(dp)를 구한다. */
+    static int[] widgetGridSizeDp(Context context, int appWidgetId) {
+        int wDp = 0;
+        int hDp = 0;
+        try {
+            AppWidgetManager manager = AppWidgetManager.getInstance(context);
+            Bundle opts = manager.getAppWidgetOptions(appWidgetId);
+            if (opts != null) {
+                int minW = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0);
+                int minH = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0);
+                int maxW = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, 0);
+                int maxH = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0);
+                wDp = minW > 0 ? minW : maxW;
+                hDp = minH > 0 ? minH : maxH;
+            }
+        } catch (Exception e) {
+            Log.w(TAG, "widgetGridSizeDp failed: " + e.getMessage());
+        }
+        if (wDp <= 0) {
+            wDp = 320;
+        }
+        if (hDp <= 0) {
+            hDp = 300;
+        }
+        int gridW = Math.max(80, wDp - WIDGET_CHROME_WIDTH_DP);
+        int gridH = Math.max(80, hDp - WIDGET_CHROME_HEIGHT_DP);
+        return new int[]{gridW, gridH};
+    }
+
     // ── 자정 갱신 알람 ─────────────────────────────────────────────
 
     private static PendingIntent midnightIntent(Context context) {
@@ -261,7 +505,7 @@ public class ScheduleWidgetProvider extends AppWidgetProvider {
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
-    /** 다음 자정(00:00:05)에 요일이 바뀐 것을 반영하도록 알람을 건다. */
+    /** 다음 자정(00:00:05)에 오늘 요일 강조가 바뀌도록 알람을 건다. */
     static void scheduleMidnight(Context context) {
         try {
             AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);

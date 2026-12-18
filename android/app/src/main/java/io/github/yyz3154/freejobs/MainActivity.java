@@ -58,6 +58,13 @@ public class MainActivity extends Activity {
 
     private static final String TAG = "FreeJobs";
     private static final String START_URL = "https://appassets.androidplatform.net/assets/index.html";
+    /** 홈 화면 위젯에서 앱을 열 때 어느 화면을 보여 줄지 지정하는 Intent extra */
+    static final String EXTRA_OPEN_VIEW = "open_view";
+    static final String OPEN_VIEW_SCHEDULE = "schedule";
+    /** 앱의 '내 시간표' 화면을 여는 JS: 서랍의 '내 시간표' 메뉴와 같은 동작을 실행한다. */
+    private static final String OPEN_SCHEDULE_JS =
+            "(function(){try{var b=document.querySelector('.drawer-item[data-dview=\"viewSchedule\"]');"
+            + "if(b){b.click();return 'ok';}return 'missing';}catch(e){return 'err';}})()";
     /** 채용공고 목록은 앱에 번들된 사본 대신 항상 최신 웹 데이터를 우선 사용한다(실패하면 번들 사본). */
     private static final String REMOTE_JOBS_URL = "https://yyz3154.github.io/youngjun101/tax/jobs.json";
     private static final String JOBS_PATH = "/assets/jobs.json";
@@ -114,6 +121,8 @@ public class MainActivity extends Activity {
     private byte[] remoteJobsCache;
     private long remoteJobsCacheAt;
     private long lastBackAt;
+    private boolean pageLoaded;
+    private boolean pendingOpenSchedule;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -133,6 +142,7 @@ public class MainActivity extends Activity {
 
         setupWindow();
         setupWebView();
+        pendingOpenSchedule = wantsOpenSchedule(getIntent());
 
         if (savedInstanceState != null && webView.restoreState(savedInstanceState) != null) {
             // 이전 상태 복원됨
@@ -146,6 +156,31 @@ public class MainActivity extends Activity {
         super.onResume();
         // 앱을 다시 열면 날짜(요일)가 바뀌었을 수 있으니 홈 화면 시간표 위젯을 최신 상태로 다시 그린다.
         ScheduleWidgetProvider.refreshAll(this);
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        if (wantsOpenSchedule(intent)) {
+            pendingOpenSchedule = true;
+            if (pageLoaded) {
+                openScheduleView();
+            }
+        }
+    }
+
+    private static boolean wantsOpenSchedule(Intent intent) {
+        return intent != null
+                && OPEN_VIEW_SCHEDULE.equals(intent.getStringExtra(EXTRA_OPEN_VIEW));
+    }
+
+    /** 홈 화면 위젯의 격자를 눌러 앱이 열리면 '내 시간표'로 이동한다. */
+    private void openScheduleView() {
+        pendingOpenSchedule = false;
+        if (webView != null) {
+            webView.evaluateJavascript(OPEN_SCHEDULE_JS, null);
+        }
     }
 
     @Override
@@ -270,6 +305,10 @@ public class MainActivity extends Activity {
         public void onPageFinished(WebView view, String url) {
             super.onPageFinished(view, url);
             view.evaluateJavascript(DOWNLOAD_SHIM, null);
+            pageLoaded = true;
+            if (pendingOpenSchedule) {
+                openScheduleView();
+            }
         }
     }
 
@@ -506,6 +545,16 @@ public class MainActivity extends Activity {
                 return;
             }
             ScheduleWidgetProvider.saveSchedule(MainActivity.this, json);
+            runOnUiThread(() -> ScheduleWidgetProvider.refreshAll(MainActivity.this));
+        }
+
+        /** 3개 시간표 전체({activeId, timetables:[{id,name,items}]})를 저장하고 위젯을 바로 다시 그린다. */
+        @JavascriptInterface
+        public void syncAllSchedules(final String json) {
+            if (json == null) {
+                return;
+            }
+            ScheduleWidgetProvider.saveAllSchedules(MainActivity.this, json);
             runOnUiThread(() -> ScheduleWidgetProvider.refreshAll(MainActivity.this));
         }
     }
