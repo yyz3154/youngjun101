@@ -1,8 +1,3177 @@
 {
-  "updatedAt": "2026-12-18 23:40",
+  "updatedAt": "2026-12-19 00:06",
   "latestAppVersion": "1.0.5",
   "updateMessage": "공고 바로 열기와 뒤로가기 개선, 하루 3회 업데이트 안내가 반영되었어요.",
   "jobs": [
+    {
+      "id": "j1891",
+      "region": "서울",
+      "area": "서울 성동구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "미타유치원",
+      "title": "동계 1급 정교사 자격연수 대체교사 모집",
+      "pay": "일급",
+      "deadline": "2026-12-31 23:59",
+      "apply": "이메일 접수 (mita2006@hanmail.net) · 문의 010-2914-4454",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=81567",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.5635,
+      "lng": 127.0365
+    },
+    {
+      "id": "j1890",
+      "region": "서울",
+      "area": "서울 송파구",
+      "sports": [
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "서울솔가람유치원",
+      "title": "(서울솔가람유)2026학년도 아침돌봄인력 채용 공고",
+      "pay": "시급제 일 12,570원",
+      "deadline": "2027-02-02 16:40",
+      "apply": "이메일 접수 (queen@sen.go.kr) · 문의 02-401-0781",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=84190",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.47801,
+      "lng": 127.14097
+    },
+    {
+      "id": "j1889",
+      "region": "서울",
+      "area": "서울 노원구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울동천학교",
+      "title": "특수학교(서울동천학교) 시간강사 채용 공고",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-31 12:00",
+      "apply": "이메일 접수 (shin12136@sen.go.kr) · 문의 02-974-9576",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=87313",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.64445,
+      "lng": 127.07337
+    },
+    {
+      "id": "j1888",
+      "region": "서울",
+      "area": "서울 강남구",
+      "sports": [
+        "협력강사"
+      ],
+      "type": "협력강사",
+      "org": "서울대현초등학교",
+      "title": "(대현초)기초학력 협력강사 모집 공고",
+      "pay": "시간당 25,000원",
+      "deadline": "2027-03-04 16:00",
+      "apply": "이메일 접수 (iris30@sen.go.kr) · 문의 02-553-6922",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=92882",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.5036,
+      "lng": 127.06385
+    },
+    {
+      "id": "j1887",
+      "region": "서울",
+      "area": "서울 양천구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "원일유치원",
+      "title": "원일유치원 방과후과정반 교사 모집",
+      "pay": "시간당 12,570원",
+      "deadline": "2050-01-01 00:01",
+      "apply": "이메일 접수 (wplee6519@sen.go.kr) · 문의 02-2646-4265",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=93575",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.5171,
+      "lng": 126.8663
+    },
+    {
+      "id": "j1886",
+      "region": "서울",
+      "area": "서울 송파구",
+      "sports": [
+        "기타 방과후"
+      ],
+      "type": "방과후",
+      "org": "서울거여초등학교",
+      "title": "2026학년도 서울거여초등학교 특수교육대상학생 단기보조인력 모집",
+      "pay": "시급 12,570",
+      "deadline": "2026-12-31 00:00",
+      "apply": "이메일 접수 (link991031@sen.go.kr) · 문의 02-2160-5484",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=94388",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.5048,
+      "lng": 127.14094
+    },
+    {
+      "id": "j1885",
+      "region": "서울",
+      "area": "서울 용산구",
+      "sports": [
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "서울한남초등학교",
+      "title": "[한남초]2026학년도 방과후.맞춤형교실 [특수교육대상학생포함] 지원인력 채용공고",
+      "pay": "시급 12,570",
+      "deadline": "2027-02-26 00:00",
+      "apply": "이메일 접수 (bbmom0701@sen.go.kr) · 문의 02-749-2371",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=94535",
+      "posted": "2026-12-18",
+      "days": "월~금 12:30~16:30",
+      "lat": 37.5392,
+      "lng": 127.00518
+    },
+    {
+      "id": "j1884",
+      "region": "서울",
+      "area": "서울 은평구",
+      "sports": [
+        "미술·클레이",
+        "보드게임·창의",
+        "체육·뉴스포츠",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "서울응암초등학교",
+      "title": "[서울응암초] 2026학년도 초등돌봄교실 겨울방학 오전 특별 프로그램 강사 모집 공고",
+      "pay": "시급 40000",
+      "deadline": "2026-12-21 14:00",
+      "apply": "이메일 접수 (02jjim@sen.go.kr) · 문의 070-5168-0574",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=105514",
+      "posted": "2026-12-18",
+      "days": "월~금 09:00~12:00 (협의 후 확정, 1일 3차시)",
+      "lat": 37.58838,
+      "lng": 126.92151
+    },
+    {
+      "id": "j1883",
+      "region": "서울",
+      "area": "서울 양천구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "신남중학교",
+      "title": "(신남중)특수 시간강사 채용 재공고",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-31 10:00",
+      "apply": "이메일 접수 (yam0809@sen.go.kr) · 문의 02-2602-7353",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=105865",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.52053,
+      "lng": 126.8479
+    },
+    {
+      "id": "j1882",
+      "region": "서울",
+      "area": "서울 구로구",
+      "sports": [
+        "과학·레고·로봇",
+        "미술·클레이",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "성베드로학교",
+      "title": "성베드로학교(서울) 시간강사 구인",
+      "pay": "시급 25,000",
+      "deadline": "2026-12-24 00:00",
+      "apply": "전화접수 · 문의 02-2612-6413",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=108813",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.4952,
+      "lng": 126.8877
+    },
+    {
+      "id": "j1881",
+      "region": "서울",
+      "area": "서울 강남구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "봉은중학교",
+      "title": "(봉은중)2026학년도 2학기 보건 대체(시간)강사 채용 공고",
+      "pay": "시급",
+      "deadline": "2027-01-08 00:00",
+      "apply": "이메일 접수 () · 문의 02-547-5628",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=110792",
+      "posted": "2026-12-18",
+      "days": "화·목 14:30~16:20",
+      "lat": 37.519,
+      "lng": 127.06284
+    },
+    {
+      "id": "j1880",
+      "region": "서울",
+      "area": "서울 동대문구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "해성여자고등학교",
+      "title": "2026학년도 해성여자고등학교 강사(특수) 채용 공고",
+      "pay": "시간당 30,000원",
+      "deadline": "2026-12-31 16:00",
+      "apply": "이메일 접수 (yhjeon78@sen.go.kr) · 문의 02-2244-5318",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=110901",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.58081,
+      "lng": 127.05696
+    },
+    {
+      "id": "j1879",
+      "region": "서울",
+      "area": "서울 강남구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울일원초등학교병설유치원",
+      "title": "겨울방학 방과후과정 대체 강사 채용 공고",
+      "pay": "일급제 12,570원",
+      "deadline": "2026-12-31 18:00",
+      "apply": "이메일 접수 (82goruf@sen.go.kr) · 문의 02-2135-9399",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=112348",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.48944,
+      "lng": 127.0764
+    },
+    {
+      "id": "j1878",
+      "region": "서울",
+      "area": "서울 은평구",
+      "sports": [
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "서울수색초등학교병설유치원",
+      "title": "2026학년도 서울수색초등학교병설유치원 겨울방학 중 오전돌봄인력 구인",
+      "pay": "시급 12570 2026서울생활임금",
+      "deadline": "2026-12-20 00:00",
+      "apply": "이메일 접수 (junseokteacher@gmail.com) · 문의 02-376-6752",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=112433",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.58501,
+      "lng": 126.89554
+    },
+    {
+      "id": "j1877",
+      "region": "서울",
+      "area": "서울 강남구",
+      "sports": [
+        "맞춤형·늘봄"
+      ],
+      "type": "시간강사",
+      "org": "서울율현초등학교병설유치원",
+      "title": "2026학년도 겨울 및 학년말 방학 중 에듀케어 강사 채용 공고",
+      "pay": "일급 62,850원",
+      "deadline": "2026-12-21 23:59",
+      "apply": "이메일 접수 (pagano99@sen.go.kr) · 문의 02-3413-8877",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=112619",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.47457,
+      "lng": 127.10828
+    },
+    {
+      "id": "j1876",
+      "region": "서울",
+      "area": "서울 강남구",
+      "sports": [
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "서울언주초등학교병설유치원",
+      "title": "(언주병유)유치원 방과후과정 보조인력 채용 공고",
+      "pay": "시급 12,570",
+      "deadline": "2026-12-28 00:00",
+      "apply": "이메일 접수 (sje-yasisi@sen.go.kr) · 문의 02-3462-5280",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=112651",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.48691,
+      "lng": 127.03727
+    },
+    {
+      "id": "j1875",
+      "region": "서울",
+      "area": "서울 강동구",
+      "sports": [
+        "맞춤형·늘봄"
+      ],
+      "type": "시간강사",
+      "org": "서울신암초등학교병설유치원",
+      "title": "(신암병유-암사역) 학년말 방학 에듀케어 강사 채용 공고",
+      "pay": "시급",
+      "deadline": "2026-12-23 14:01",
+      "apply": "이메일 접수 (jjang2008@sen.go.kr) · 문의 02-426-9989",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=112679",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.54921,
+      "lng": 127.12433
+    },
+    {
+      "id": "j1874",
+      "region": "서울",
+      "area": "서울 강서구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울개화초등학교병설유치원",
+      "title": "2026학년도 겨울방학 및 학년말 방학 중 에듀케어 대체강사 채용 공고",
+      "pay": "시급 12,570원",
+      "deadline": "2026-12-19 00:00",
+      "apply": "이메일 접수 (6765god@naver.com) · 문의 02-2661-0493",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=112869",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.57364,
+      "lng": 126.80453
+    },
+    {
+      "id": "j1873",
+      "region": "서울",
+      "area": "서울 광진구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울양남초등학교병설유치원",
+      "title": "유치원 에듀케어강사 방학 중 오전 대체 근무자",
+      "pay": "시급 12,760원",
+      "deadline": "2026-12-21 00:00",
+      "apply": "이메일 접수 (yangnamkd@sen.go.kr) · 문의 02-6222-0587",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=113019",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.53074,
+      "lng": 127.08976
+    },
+    {
+      "id": "j1872",
+      "region": "서울",
+      "area": "서울 강북구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울정인학교",
+      "title": "서울정인학교 시간강사 구합니다. (상시)",
+      "pay": "시급 25000",
+      "deadline": "2027-01-08 00:00",
+      "apply": "전화접수 · 문의 02-983-4321",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=113177",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.63079,
+      "lng": 127.01198
+    },
+    {
+      "id": "j1871",
+      "region": "서울",
+      "area": "서울 강서구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울공항초등학교병설유치원",
+      "title": "2026년 겨울 및 학년말 방학 대체 강사 채용공고",
+      "pay": "시급 12,570 원",
+      "deadline": "2026-12-21 00:00",
+      "apply": "이메일 접수 (konghangkd@sen.go.kr) · 문의 02-2661-4560",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=113610",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.56297,
+      "lng": 126.8216
+    },
+    {
+      "id": "j1870",
+      "region": "서울",
+      "area": "서울 강남구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울개원초등학교병설유치원",
+      "title": "서울개원초등학교병설유치원 방과후 과정 에듀케어 대체강사 채용(8시간)",
+      "pay": "시급 12570",
+      "deadline": "2026-12-24 10:00",
+      "apply": "이메일 접수 (kimhee510@sen.go.kr) · 문의 02-2138-1949",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=113668",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.48135,
+      "lng": 127.05902
+    },
+    {
+      "id": "j1869",
+      "region": "서울",
+      "area": "서울 강남구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울개원초등학교병설유치원",
+      "title": "[개원병유]2026 겨울방학 방과후 과정 대체강사 채용 공고(5시간)",
+      "pay": "시급 12570",
+      "deadline": "2026-12-24 10:00",
+      "apply": "이메일 접수 (kimhee510@sen.go.kr) · 문의 02-2138-1949",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=113670",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.48135,
+      "lng": 127.05902
+    },
+    {
+      "id": "j1868",
+      "region": "서울",
+      "area": "서울 서대문구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "서울특별시서부교육지원청",
+      "title": "2026학년도 서부특수교육지원센터 기간제교원 2차 채용공고",
+      "pay": "월급",
+      "deadline": "2026-12-31 23:59",
+      "apply": "이메일 접수 (sok8099@sen.go.kr) · 문의 02-390-5523",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=113729",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.57907,
+      "lng": 126.93679
+    },
+    {
+      "id": "j1867",
+      "region": "서울",
+      "area": "서울 강남구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울세명유치원",
+      "title": "(서울세명유)2026학년도 겨울방학 중 방과후과정 대체강사 채용 공고",
+      "pay": "시급 12,570원",
+      "deadline": "2026-12-31 00:02",
+      "apply": "이메일 접수 (mona91@sen.go.kr) · 문의 070-8823-7324",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=113805",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.5177,
+      "lng": 127.0473
+    },
+    {
+      "id": "j1866",
+      "region": "서울",
+      "area": "서울 마포구",
+      "sports": [
+        "한자·한국사",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "학력인정 일성여자고등학교(2년제)",
+      "title": "학력인정 일성여자중고등학교 역사 기간제교사 채용 공고",
+      "pay": "월급",
+      "deadline": "2027-02-26 17:00",
+      "apply": "이메일 접수 (sanghueon777@gmail.com) · 문의 02-715-7081",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=113951",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.56657,
+      "lng": 126.90153
+    },
+    {
+      "id": "j1865",
+      "region": "서울",
+      "area": "서울 마포구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울소의초등학교병설유치원",
+      "title": "(소의초등학교병설유치원)2026학년도 겨울, 학기말방학 중 방과후 과정 대체강사 채용 공고",
+      "pay": "일급제 생활임금 시급12,570원",
+      "deadline": "2026-12-21 00:00",
+      "apply": "이메일 접수 (jyj8638@sen.go.kr) · 문의 010-5094-8638",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=114095",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.56657,
+      "lng": 126.90153
+    },
+    {
+      "id": "j1864",
+      "region": "서울",
+      "area": "서울 마포구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "마포대진유치원",
+      "title": "(마포대진유) 출산휴가 및 육아휴직으로 인한 대체교사 모십니다.",
+      "pay": "시급",
+      "deadline": "2027-02-28 00:00",
+      "apply": "이메일 접수 (mpdaejin2007@naver.com) · 문의 02-334-0162",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=114182",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.56182,
+      "lng": 126.91931
+    },
+    {
+      "id": "j1863",
+      "region": "서울",
+      "area": "서울 노원구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울계상초등학교병설유치원",
+      "title": "(계상초병유)일일 에듀케어 대체강사",
+      "pay": "시급 12570",
+      "deadline": "2026-12-23 00:00",
+      "apply": "서울교육일자리포털 지원서 양식 제출 · 문의 010-3318-1913",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=114214",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.654,
+      "lng": 127.0567
+    },
+    {
+      "id": "j1862",
+      "region": "서울",
+      "area": "서울 강남구",
+      "sports": [
+        "맞춤형·늘봄"
+      ],
+      "type": "시간강사",
+      "org": "서울개현초등학교병설유치원",
+      "title": "(서울개현초등학교병설유)2026 겨울방학 에듀케어 강사(오전)채용 공고",
+      "pay": "시급 12,570원",
+      "deadline": "2026-12-22 23:59",
+      "apply": "이메일 접수 (gaehyeonyu@sen.go.kr) · 문의 02-2138-2045",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=114276",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.48098,
+      "lng": 127.06169
+    },
+    {
+      "id": "j1861",
+      "region": "서울",
+      "area": "서울 동작구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울삼일초등학교",
+      "title": "(삼일초) 특수 학급 시간강사를 모십니다.",
+      "pay": "시급 25000원",
+      "deadline": "2026-12-28 00:00",
+      "apply": "전화접수 · 문의 02-3477-9473",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=114523",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.48839,
+      "lng": 126.97506
+    },
+    {
+      "id": "j1860",
+      "region": "서울",
+      "area": "서울 도봉구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "정의유치원",
+      "title": "정의유치원 2026 동계 1정 자격연수 단기대체강사 모집 공고",
+      "pay": "일급 100,560",
+      "deadline": "2026-12-21 00:00",
+      "apply": "이메일 접수 (jeongeuikg@naver.com) · 문의 02-992-5108",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=114630",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.65273,
+      "lng": 127.03281
+    },
+    {
+      "id": "j1859",
+      "region": "서울",
+      "area": "서울 송파구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "서울솔방울유치원",
+      "title": "(서울솔방울유치원)교육공무직원(유치원에듀케어강사) 결원(출산휴가) 대체 기간제근로자 채용 공고",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-21 23:59",
+      "apply": "이메일 접수 (herin0621@sen.go.kr) · 문의 02-6481-6020",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=114777",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.5145,
+      "lng": 127.1058
+    },
+    {
+      "id": "j1858",
+      "region": "서울",
+      "area": "서울 관악구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울청룡초등학교병설유치원",
+      "title": "(청룡병유)겨울방학 중 방과후 과정 에듀케어 대체 강사 채용 공고",
+      "pay": "시간당12,570원",
+      "deadline": "2026-12-19 00:00",
+      "apply": "이메일 접수 (jijo4812@sen.go.kr) · 문의 02-871-2429",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=114782",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.47628,
+      "lng": 126.95122
+    },
+    {
+      "id": "j1857",
+      "region": "서울",
+      "area": "서울 마포구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울한서초등학교병설유치원",
+      "title": "(서울한서초병유)방과후과정 26년 겨울방학 오전 대체강사 채용 공고",
+      "pay": "시급 12,570원",
+      "deadline": "2026-12-25 00:00",
+      "apply": "이메일 접수 (hanseokd@sen.go.kr) · 문의 02-717-0954",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=114865",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.55346,
+      "lng": 126.94952
+    },
+    {
+      "id": "j1856",
+      "region": "서울",
+      "area": "서울 서초구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울나래학교",
+      "title": "2026. 서울나래학교 시간제 특수에듀케어강사 겨울방학 아침돌봄 채용 공고",
+      "pay": "시급 12,570원",
+      "deadline": "2026-12-31 00:00",
+      "apply": "이메일 접수 (bananacyr@sen.go.kr) · 문의 070-4103-9368",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=114892",
+      "posted": "2026-12-18",
+      "days": "월~금 08:00~11:00 (주중 1일 2시간 30분, 주 15시간 미만)",
+      "lat": 37.46357,
+      "lng": 127.05171
+    },
+    {
+      "id": "j1855",
+      "region": "서울",
+      "area": "서울 강서구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울등촌초등학교병설유치원",
+      "title": "등촌초병설유치원 겨울방학 방과후과정 오전돌봄 강사, 대체강사 채용 공고",
+      "pay": "시간당 12,570원",
+      "deadline": "2026-12-21 00:00",
+      "apply": "이메일 접수 (sjdrum@sen.go.kr) · 문의 02-2647-9280",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=114893",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.54759,
+      "lng": 126.85828
+    },
+    {
+      "id": "j1854",
+      "region": "서울",
+      "area": "서울 관악구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울청림유치원",
+      "title": "(서울청림유)2026학년도 겨울방학 방과후과정(에듀케어) 대체강사 채용 재공고",
+      "pay": "시급 12,570",
+      "deadline": "2027-03-01 11:00",
+      "apply": "이메일 접수 (crim8807@sen.go.kr) · 문의 02-875-0533",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115099",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.4782,
+      "lng": 126.9518
+    },
+    {
+      "id": "j1853",
+      "region": "서울",
+      "area": "서울 성동구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울옥수초등학교병설유치원",
+      "title": "(옥수병유) 2026 유치원 겨울방학 및 학년말방학 중 에듀케어 대체강사 채용",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-31 00:00",
+      "apply": "이메일 접수 (oksukd@sen.go.kr) · 문의 02-2299-4115",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115107",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.54664,
+      "lng": 127.02148
+    },
+    {
+      "id": "j1852",
+      "region": "서울",
+      "area": "서울 강남구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울개현초등학교병설유치원",
+      "title": "(서울개현초등학교병설유)2026 겨울방학 중 에듀케어강사(연차대체) 채용 공고",
+      "pay": "시급 12,570원",
+      "deadline": "2027-02-27 23:59",
+      "apply": "이메일 접수 (kimjh2736@sen.go.kr) · 문의 02-2138-2045",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115230",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.48098,
+      "lng": 127.06169
+    },
+    {
+      "id": "j1851",
+      "region": "서울",
+      "area": "서울 관악구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울은천초등학교병설유치원",
+      "title": "(은천병유) 학년말 방학 중 에듀케어 대체 강사 채용 공고",
+      "pay": "시급 12,570",
+      "deadline": "2026-12-25 00:00",
+      "apply": "이메일 접수 (cvbn0812@daum.net) · 문의 02-883-6431",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115248",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.48677,
+      "lng": 126.94286
+    },
+    {
+      "id": "j1850",
+      "region": "서울",
+      "area": "서울 종로구",
+      "sports": [
+        "기타 방과후"
+      ],
+      "type": "방과후",
+      "org": "상명사대부속유치원",
+      "title": "2027학년도 상명사대부속유치원 정규직 담임교사 채용",
+      "pay": "월급",
+      "deadline": "2026-12-30 00:00",
+      "apply": "이메일 접수 (smuk@hanmail.net) · 문의 02-396-1602",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115357",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.58069,
+      "lng": 126.9828
+    },
+    {
+      "id": "j1849",
+      "region": "서울",
+      "area": "서울 구로구",
+      "sports": [
+        "맞춤형·늘봄"
+      ],
+      "type": "시간강사",
+      "org": "서울세곡초등학교병설유치원",
+      "title": "(세곡병유)2026학년도 겨울 및 학년말방학 오후에듀케어 강사 채용 공고",
+      "pay": "시급 12570",
+      "deadline": "2027-02-27 00:00",
+      "apply": "이메일 접수 (segok2014@sen.go.kr) · 문의 02-2060-2686",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115366",
+      "posted": "2026-12-18",
+      "days": "09:00~14:00 (일 5시간, 토요일·공휴일 제외)",
+      "lat": 37.50477,
+      "lng": 126.84915
+    },
+    {
+      "id": "j1848",
+      "region": "서울",
+      "area": "서울 중구",
+      "sports": [
+        "기타 방과후"
+      ],
+      "type": "방과후",
+      "org": "숭의여자대학교부설유치원",
+      "title": "숭의여자대학교부설유치원 정교사 채용",
+      "pay": "월급 유치원 규정에 따름",
+      "deadline": "2026-12-30 16:00",
+      "apply": "이메일 접수 (sekinder@naver.com) · 문의 02-3708-9078",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115387",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.55455,
+      "lng": 126.97078
+    },
+    {
+      "id": "j1847",
+      "region": "서울",
+      "area": "서울 구로구",
+      "sports": [
+        "맞춤형·늘봄"
+      ],
+      "type": "시간강사",
+      "org": "서울세곡초등학교병설유치원",
+      "title": "(세곡초병유)2026학년도 겨울 및 학년말방학 오후에듀케어 강사 채용공고",
+      "pay": "시급 12570",
+      "deadline": "2027-02-28 00:00",
+      "apply": "이메일 접수 (segok2014@sen.go.kr) · 문의 02-2060-2686",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115403",
+      "posted": "2026-12-18",
+      "days": "09:00~14:00 (일 5시간, 토요일·공휴일 제외)",
+      "lat": 37.50477,
+      "lng": 126.84915
+    },
+    {
+      "id": "j1846",
+      "region": "서울",
+      "area": "서울 성동구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울사근초등학교병설유치원",
+      "title": "(사근병유)방학 중 유치원 에듀케어 대체강사 채용 공고(2차)",
+      "pay": "시급 12570",
+      "deadline": "2027-02-28 17:00",
+      "apply": "이메일 접수 (tngus@sen.go.kr) · 문의 02-2296-9546",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115408",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.56292,
+      "lng": 127.04766
+    },
+    {
+      "id": "j1845",
+      "region": "서울",
+      "area": "서울 강남구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울도곡초등학교병설유치원",
+      "title": "(도곡병유) 겨울방학 중 에듀케어 대체 강사 채용",
+      "pay": "시급 12,570원",
+      "deadline": "2026-12-31 00:00",
+      "apply": "이메일 접수 (dogokkd@sen.go.kr) · 문의 02-2052-1006",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115426",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.49907,
+      "lng": 127.05467
+    },
+    {
+      "id": "j1844",
+      "region": "서울",
+      "area": "서울 성북구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "성신유치원",
+      "title": "2027학년도 성신유치원 기간제 교사 채용 공고",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-22 14:00",
+      "apply": "이메일 접수 (32sungshink@daum.net) · 문의 02-920-7384",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115528",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.59,
+      "lng": 127.0165
+    },
+    {
+      "id": "j1843",
+      "region": "서울",
+      "area": "서울 영등포구",
+      "sports": [
+        "기타 방과후"
+      ],
+      "type": "방과후",
+      "org": "살레시오성미유치원",
+      "title": "2027학년도 살레시오성미유치원 정교사 채용 공고",
+      "pay": "월급",
+      "deadline": "2026-12-31 23:59",
+      "apply": "이메일 접수 (salesiosungmi@naver.com) · 문의 02-849-7306",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115662",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.5262,
+      "lng": 126.8959
+    },
+    {
+      "id": "j1842",
+      "region": "서울",
+      "area": "서울 서대문구",
+      "sports": [
+        "기타 방과후"
+      ],
+      "type": "방과후",
+      "org": "한양제일유치원",
+      "title": "2027학년도 한양제일유치원 교육과정반 정교사 채용 공고",
+      "pay": "월급",
+      "deadline": "2027-01-22 00:00",
+      "apply": "이메일 접수 (piaojena@hanmail.net) · 문의 010-3441-0336",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115664",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.58329,
+      "lng": 126.94723
+    },
+    {
+      "id": "j1841",
+      "region": "서울",
+      "area": "서울 서대문구",
+      "sports": [
+        "영어",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "명지초등학교",
+      "title": "2027 명지초 방과후학교 영어강사 채용 공고",
+      "pay": "월급 1,800,000원",
+      "deadline": "2026-12-22 12:00",
+      "apply": "이메일 접수 (sydney97@sen.go.kr) · 문의 02-372-2871",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115704",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.58329,
+      "lng": 126.92845
+    },
+    {
+      "id": "j1840",
+      "region": "서울",
+      "area": "서울 강남구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울역삼초등학교병설유치원",
+      "title": "서울역삼초등학교병설유치원 에듀케어 대체강사 및 연가 대체강사 채용 공고",
+      "pay": "시간당 12,570원",
+      "deadline": "2026-12-21 12:00",
+      "apply": "이메일 접수 (chmj79@sen.go.kr) · 문의 010-9502-7990",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115708",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.4928,
+      "lng": 127.0328
+    },
+    {
+      "id": "j1839",
+      "region": "서울",
+      "area": "서울 용산구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울한남초등학교병설유치원",
+      "title": "[6호선 한강진역]겨울방학 단기 대체강사 채용공고",
+      "pay": "시급 12570",
+      "deadline": "2026-12-30 00:00",
+      "apply": "이메일 접수 (simji@sen.go.kr) · 문의 02-749-2393",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115727",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.5392,
+      "lng": 127.00518
+    },
+    {
+      "id": "j1838",
+      "region": "서울",
+      "area": "서울 성북구",
+      "sports": [
+        "한자·한국사",
+        "과학·레고·로봇",
+        "미술·클레이",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "계성고등학교",
+      "title": "계성고 2027학년도 기간제 교사 채용 공고(윤리,역사,물리,생명과학,미술,특수)",
+      "pay": "월급",
+      "deadline": "2026-12-21 23:59",
+      "apply": "이메일 접수 (gyeseonghs@sen.go.kr) · 문의 02-728-6100",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115770",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.60752,
+      "lng": 127.02037
+    },
+    {
+      "id": "j1837",
+      "region": "서울",
+      "area": "서울 강북구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울송천초등학교병설유치원",
+      "title": "(송천병유)방과후과정(에듀케어) 연가대체강사 채용 공고",
+      "pay": "시급 12,570",
+      "deadline": "2026-12-31 23:59",
+      "apply": "이메일 접수 (sc2018@sen.go.kr) · 문의 02-0982-3334",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115772",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.61572,
+      "lng": 127.0236
+    },
+    {
+      "id": "j1836",
+      "region": "서울",
+      "area": "서울 양천구",
+      "sports": [
+        "논술·독서",
+        "주산·수학",
+        "한자·한국사",
+        "미술·클레이",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "진명여자고등학교",
+      "title": "2027학년도 진명여자고등학교 기간제교사 채용 공고",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-21 16:00",
+      "apply": "이메일 접수 (gudwns0201@sen.go.kr) · 문의 02-2643-1711",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115785",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.52389,
+      "lng": 126.86606
+    },
+    {
+      "id": "j1835",
+      "region": "서울",
+      "area": "서울 영등포구",
+      "sports": [
+        "기타 방과후"
+      ],
+      "type": "방과후",
+      "org": "돈보스꼬유치원",
+      "title": "2027학년도 돈보스꼬유치원 정교사 채용 공고",
+      "pay": "월급",
+      "deadline": "2027-01-01 00:00",
+      "apply": "이메일 접수 (donbosco11@hanmail.net) · 문의 02-833-9041",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115815",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.5262,
+      "lng": 126.8959
+    },
+    {
+      "id": "j1834",
+      "region": "서울",
+      "area": "서울 강남구",
+      "sports": [
+        "기타 방과후"
+      ],
+      "type": "방과후",
+      "org": "개포중학교",
+      "title": "2026학년도 특수학급 보조인력 자원봉사자 위촉 공고(개포중학교)",
+      "pay": "시간당 12,570원",
+      "deadline": "2026-12-31 00:00",
+      "apply": "이메일 접수 (branda94@sen.go.kr) · 문의 070-4878-2568",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115840",
+      "posted": "2026-12-18",
+      "days": "월·수·금 8:30~15:00 / 8:30~15:55",
+      "lat": 37.48034,
+      "lng": 127.0623
+    },
+    {
+      "id": "j1833",
+      "region": "서울",
+      "area": "서울 금천구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "동일유치원",
+      "title": "2027학년도 동일유치원 기간제 방과후과정 교사 모집 공고",
+      "pay": "월급",
+      "deadline": "2027-01-07 10:00",
+      "apply": "이메일 접수 (ysunny03@sen.go.kr) · 문의 02-892-6478",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115848",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.4519,
+      "lng": 126.9158
+    },
+    {
+      "id": "j1832",
+      "region": "서울",
+      "area": "서울 금천구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "동일중학교",
+      "title": "2027학년도 동일유치원 방과후과정 교사 채용 공고",
+      "pay": "월급",
+      "deadline": "2027-01-07 10:00",
+      "apply": "이메일 접수 (ysunny03@sen.go.kr) · 문의 02-892-6478",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115931",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.45231,
+      "lng": 126.91694
+    },
+    {
+      "id": "j1831",
+      "region": "서울",
+      "area": "서울 성북구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "대광초등학교",
+      "title": "(대광초) 2027학년도 기간제 담임교사 채용공고",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-22 00:00",
+      "apply": "이메일 접수 (younhie1@sen.go.kr) · 문의 02-6237-6601",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=115988",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.59,
+      "lng": 127.0165
+    },
+    {
+      "id": "j1830",
+      "region": "서울",
+      "area": "서울 서대문구",
+      "sports": [
+        "체육·뉴스포츠",
+        "악기·오케스트라",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "명지초등학교",
+      "title": "2027학년도 명지초등학교 교과강사(음악, 체육) 채용 공고",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-24 12:00",
+      "apply": "이메일 접수 (blackbean@sen.go.kr) · 문의 02-372-2872",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116038",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.58329,
+      "lng": 126.92845
+    },
+    {
+      "id": "j1829",
+      "region": "서울",
+      "area": "서울 은평구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "진관고등학교",
+      "title": "진관고등학교 시간강사(특수) 채용 공고",
+      "pay": "강사료: 시간당 30,000원",
+      "deadline": "2026-12-18 23:59",
+      "apply": "이메일 접수 (teacher97@jingwan.sen.hs.kr) · 문의 070-7610-3209",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116070",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.64327,
+      "lng": 126.92442
+    },
+    {
+      "id": "j1828",
+      "region": "서울",
+      "area": "서울 성동구",
+      "sports": [
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "옥수예일유치원",
+      "title": "2027학년도 교사 채용(교육과정 교사, 방과후과정 교사)",
+      "pay": "공고문 참고",
+      "deadline": "2027-02-26 00:00",
+      "apply": "이메일 접수 (yale0432@naver.com) · 문의 02-2297-0432",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116086",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.5635,
+      "lng": 127.0365
+    },
+    {
+      "id": "j1827",
+      "region": "서울",
+      "area": "서울 강남구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "서울정애학교",
+      "title": "2027학년도 서울정애학교 기간제교원(초등특수·중등특수·보건) 채용 공고-수업실연 양식추가",
+      "pay": "월급",
+      "deadline": "2026-12-21 12:00",
+      "apply": "이메일 접수 (joy1@sen.go.kr) · 문의 02-540-7974",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116087",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.51435,
+      "lng": 127.05437
+    },
+    {
+      "id": "j1826",
+      "region": "서울",
+      "area": "서울 도봉구",
+      "sports": [
+        "악기·오케스트라",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "서울창동초등학교",
+      "title": "2027학년도 초등돌봄교실 단체활동 강사",
+      "pay": "시급 40,000원",
+      "deadline": "2026-12-20 12:00",
+      "apply": "이메일 접수 (ddd3402@sen.go.kr) · 문의 02-998-4761",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116118",
+      "posted": "2026-12-18",
+      "days": "음악놀이: 월 13:00~15:00 / 세계문화체험: 화 14:00~16:00",
+      "lat": 37.65503,
+      "lng": 127.04474
+    },
+    {
+      "id": "j1825",
+      "region": "서울",
+      "area": "서울",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "청원유치원",
+      "title": "2027학년도 청원유치원 기간제교원(방과후과정) 채용공고",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-21 23:59",
+      "apply": "서울교육일자리포털 접수",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116150",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.56668,
+      "lng": 126.97829
+    },
+    {
+      "id": "j1824",
+      "region": "서울",
+      "area": "서울 강동구",
+      "sports": [
+        "영어",
+        "논술·독서",
+        "과학·레고·로봇",
+        "미술·클레이",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "한영외국어고등학교",
+      "title": "2027학년도 한영외국어고등학교 계약제교원 채용공고(국어1, 영어3, 과학2, 지리1, 일반사회2, 미술1, 지리강사1, 원어민(독1,중1))",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-20 16:00",
+      "apply": "이메일 접수 (mail@hyfl.hs.kr) · 문의 02-6954-1703",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116207",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.54709,
+      "lng": 127.15622
+    },
+    {
+      "id": "j1823",
+      "region": "서울",
+      "area": "서울 강동구",
+      "sports": [
+        "논술·독서",
+        "과학·레고·로봇",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "상일중학교",
+      "title": "(상일중) 기간제교원 채용 공고(국어, 보건, 도덕, 과학, 한문(중국어복수전공자))",
+      "pay": "월급",
+      "deadline": "2026-12-23 12:00",
+      "apply": "이메일 접수 (silviajin98@sen.go.kr) · 문의 02-428-0735",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116211",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.53,
+      "lng": 127.1237
+    },
+    {
+      "id": "j1822",
+      "region": "서울",
+      "area": "서울 중랑구",
+      "sports": [
+        "영어",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "금성학원",
+      "title": "2027 Native English Instructor Recruitment Notice/2027학년도 방과후 국제이해교육 원어민 강사 채용",
+      "pay": "시급 42000 주휴수당 포함, 세부 사항 계약 시 안내",
+      "deadline": "2027-01-05 00:00",
+      "apply": "이메일 접수 (bbysun@naver.com) · 문의 02-3421-0500",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116215",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.6063,
+      "lng": 127.093
+    },
+    {
+      "id": "j1821",
+      "region": "서울",
+      "area": "서울 양천구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "한가람고등학교",
+      "title": "2027학년도 한가람고등학교 기간제 교사(윤리) 채용 공고",
+      "pay": "월급",
+      "deadline": "2026-12-27 23:59",
+      "apply": "이메일 접수 (crazymoon9@sen.go.kr) · 문의 070-4911-5001",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116218",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.5374,
+      "lng": 126.88405
+    },
+    {
+      "id": "j1820",
+      "region": "서울",
+      "area": "서울 강동구",
+      "sports": [
+        "맞춤형·늘봄"
+      ],
+      "type": "시간강사",
+      "org": "서울신암초등학교병설유치원",
+      "title": "(신암병유-암사역) 겨울방학 에듀케어 자원봉사자 모집",
+      "pay": "일급",
+      "deadline": "2026-12-22 00:00",
+      "apply": "이메일 접수 (jjang2008@sen.go.kr) · 문의 02-426-9979",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116221",
+      "posted": "2026-12-18",
+      "days": "월~금 14:10~17:00",
+      "lat": 37.54921,
+      "lng": 127.12433
+    },
+    {
+      "id": "j1819",
+      "region": "서울",
+      "area": "서울 은평구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울은명초등학교병설유치원",
+      "title": "(은평구 은명병설유치원 방과후과정)에듀케어 휴가대체강사 1명 (27년 1월 7일~15일: 7일간 근무)",
+      "pay": "시급 12,570원 26년 생활임급",
+      "deadline": "2026-12-20 23:50",
+      "apply": "이메일 접수 (myrara@sen.go.kr) · 문의 02-359-9510",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116232",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.59348,
+      "lng": 126.92221
+    },
+    {
+      "id": "j1818",
+      "region": "서울",
+      "area": "서울 양천구",
+      "sports": [
+        "영어",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "한가람고등학교",
+      "title": "2027학년도 한가람고등학교 기간제 교사(영어) 채용 공고",
+      "pay": "월급",
+      "deadline": "2026-12-27 23:59",
+      "apply": "이메일 접수 (crazymoon9@sen.go.kr) · 문의 070-4911-5001",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116239",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.5374,
+      "lng": 126.88405
+    },
+    {
+      "id": "j1817",
+      "region": "서울",
+      "area": "서울 양천구",
+      "sports": [
+        "과학·레고·로봇",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "한가람고등학교",
+      "title": "2027학년도 한가람고등학교 기간제 교사(생명과학) 채용 공고",
+      "pay": "월급",
+      "deadline": "2026-12-27 23:59",
+      "apply": "이메일 접수 (crazymoon9@sen.go.kr) · 문의 070-4911-5001",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116240",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.5374,
+      "lng": 126.88405
+    },
+    {
+      "id": "j1816",
+      "region": "서울",
+      "area": "서울 구로구",
+      "sports": [
+        "기타 방과후"
+      ],
+      "type": "방과후",
+      "org": "동정성모유치원",
+      "title": "사립유치원 담임교사",
+      "pay": "월급",
+      "deadline": "2026-12-23 00:18",
+      "apply": "이메일 접수 (djsungmo7@naver.com) · 문의 02-2684-3624",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116260",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.4952,
+      "lng": 126.8877
+    },
+    {
+      "id": "j1815",
+      "region": "서울",
+      "area": "서울 은평구",
+      "sports": [
+        "한자·한국사",
+        "미술·클레이",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "예일디자인고등학교",
+      "title": "2027학년도 학교법인 예일학원(예일디자인고) 기간제교사 채용 재공고(역사)",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-21 10:00",
+      "apply": "이메일 접수 (yale03@sen.go.kr) · 문의 02-380-0975",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116265",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.60945,
+      "lng": 126.91582
+    },
+    {
+      "id": "j1814",
+      "region": "서울",
+      "area": "서울 종로구",
+      "sports": [
+        "악기·오케스트라"
+      ],
+      "type": "시간강사",
+      "org": "서울대학교사범대학부설초등학교",
+      "title": "서울사대부초 마칭밴드 지도강사 모집",
+      "pay": "시급",
+      "deadline": "2026-12-21 16:00",
+      "apply": "이메일 접수 (kwon2939@snu.ac.kr) · 문의 02-768-1505",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116277",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.58069,
+      "lng": 126.9828
+    },
+    {
+      "id": "j1813",
+      "region": "서울",
+      "area": "서울 구로구",
+      "sports": [
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "서울하늘숲유치원",
+      "title": "(서울하늘숲유치원) 아침돌봄 지원 인력 채용 공고문",
+      "pay": "시급 12,570",
+      "deadline": "2026-12-31 11:00",
+      "apply": "이메일 접수 (sky2625@sen.go.kr) · 문의 02-2625-8003",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116296",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.48506,
+      "lng": 126.84307
+    },
+    {
+      "id": "j1812",
+      "region": "서울",
+      "area": "서울 관악구",
+      "sports": [
+        "논술·독서",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "서울여자상업고등학교",
+      "title": "[제2027-02호]2027학년도 서울여자상업고등학교 한시적교과운영 기간제교사 채용 공고",
+      "pay": "월급",
+      "deadline": "2026-12-20 23:59",
+      "apply": "이메일 접수 (park75@sys.hs.kr) · 문의 02-2135-5190",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116300",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.47269,
+      "lng": 126.95047
+    },
+    {
+      "id": "j1811",
+      "region": "서울",
+      "area": "서울 강남구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울도곡초등학교병설유치원",
+      "title": "(도곡병유)겨울방학 중 에듀케어 대체 강사",
+      "pay": "시급 12,570원",
+      "deadline": "2026-12-31 12:31",
+      "apply": "이메일 접수 (dogokkd@sen.go.kr) · 문의 02-2052-1006",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116305",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.49907,
+      "lng": 127.05467
+    },
+    {
+      "id": "j1810",
+      "region": "서울",
+      "area": "서울 강남구",
+      "sports": [
+        "논술·독서",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "휘문고등학교",
+      "title": "2027학년도 휘문고등학교 시간강사 채용 공고(중국어)",
+      "pay": "시급 35,000",
+      "deadline": "2026-12-20 23:59",
+      "apply": "이메일 접수 (kwonchan87@sen.go.kr) · 문의 02-500-9605",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116327",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.50522,
+      "lng": 127.06144
+    },
+    {
+      "id": "j1809",
+      "region": "서울",
+      "area": "서울 강남구",
+      "sports": [
+        "논술·독서",
+        "주산·수학",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "휘문고등학교",
+      "title": "2027학년도 휘문고등학교 기간제교원 채용 공고(국어,수학)",
+      "pay": "월급",
+      "deadline": "2026-12-20 23:59",
+      "apply": "이메일 접수 (kwonchan87@sen.go.kr) · 문의 02-500-9605",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116329",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.50522,
+      "lng": 127.06144
+    },
+    {
+      "id": "j1808",
+      "region": "서울",
+      "area": "서울 노원구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "화랑초등학교",
+      "title": "2027학년도 기간제 교원 채용 계획",
+      "pay": "공고문 참고",
+      "deadline": "2027-12-23 00:00",
+      "apply": "이메일 접수 (hwaranges@sen.go.kr) · 문의 02-972-2261",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116335",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.654,
+      "lng": 127.0567
+    },
+    {
+      "id": "j1807",
+      "region": "서울",
+      "area": "서울 중랑구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "은성유치원",
+      "title": "영양교사 모집합니다.",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-15 00:00",
+      "apply": "이메일 접수 (yangkd1004@hanmail.net) · 문의 02-2208-6601",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116341",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.6063,
+      "lng": 127.093
+    },
+    {
+      "id": "j1806",
+      "region": "서울",
+      "area": "서울 구로구",
+      "sports": [
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "서울세곡초등학교",
+      "title": "(세곡초)2027학년도 방과후,맞춤형교실 개인위탁 외부강사 채용 공고",
+      "pay": "시급",
+      "deadline": "2026-12-21 10:00",
+      "apply": "이메일 접수 (haen0201@sen.go.kr) · 문의 02-2613-5275",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116366",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.50477,
+      "lng": 126.84915
+    },
+    {
+      "id": "j1805",
+      "region": "서울",
+      "area": "서울 노원구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "예진유치원",
+      "title": "1정연수 대체교사 채용",
+      "pay": "일급제 100,560원",
+      "deadline": "2027-01-04 00:00",
+      "apply": "이메일 접수 (yejinkinder@naver.com) · 문의 02-973-9898",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116367",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.62744,
+      "lng": 127.0686
+    },
+    {
+      "id": "j1804",
+      "region": "서울",
+      "area": "서울 영등포구",
+      "sports": [
+        "악기·오케스트라",
+        "기간제·시간강사",
+        "협력강사"
+      ],
+      "type": "협력강사",
+      "org": "서울신영초등학교",
+      "title": "(신영초) 2027학년도 문화예술 협력강사 채용 공고문(3-4학년 우쿠렐레, 5-6학년 모둠북, 사물놀이 동아리)",
+      "pay": "시급 30,000",
+      "deadline": "2026-12-21 13:00",
+      "apply": "이메일 접수 (kdh0106@sen.go.kr) · 문의 02-843-2964",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116368",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.50039,
+      "lng": 126.89595
+    },
+    {
+      "id": "j1803",
+      "region": "서울",
+      "area": "서울 강남구",
+      "sports": [
+        "축구",
+        "농구",
+        "탁구",
+        "방송댄스·피아노",
+        "악기·오케스트라",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "수도전기공업고등학교",
+      "title": "2027학년도 수도전기공업고등학교 동아리(기타, 농구, 방송, 밴드, 보디빌딩, 탁구, 테니스, 힙합댄스, 또래상담, 여자축구) 외부강사 채용",
+      "pay": "시급",
+      "deadline": "2026-12-20 12:00",
+      "apply": "이메일 접수 (sudosars@sen.go.kr) · 문의 02-524-9836",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116370",
+      "posted": "2026-12-18",
+      "days": "금 13:00~15:00",
+      "lat": 37.48587,
+      "lng": 127.06397
+    },
+    {
+      "id": "j1802",
+      "region": "서울",
+      "area": "서울 강동구",
+      "sports": [
+        "주산·수학",
+        "과학·레고·로봇",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "동북고등학교",
+      "title": "2027 동북고등학교 기간제 교사(수학, 일반사회, 생명과학, 과학(물리,화학,생명과학,지구과학 가능)채용 공고",
+      "pay": "월급",
+      "deadline": "2026-12-20 12:00",
+      "apply": "이메일 접수 () · 문의 02-482-2860",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116371",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.51971,
+      "lng": 127.14124
+    },
+    {
+      "id": "j1801",
+      "region": "서울",
+      "area": "서울 성북구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울석관초등학교병설유치원",
+      "title": "(석관병유)2026학년도 겨울방학 방과후과정 대체강사(8시간) 3차 채용 공고",
+      "pay": "시간당 12,570원",
+      "deadline": "2026-12-22 23:59",
+      "apply": "이메일 접수 (seokgwankd@sen.go.kr) · 문의 010-2679-0435",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116374",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.59,
+      "lng": 127.0165
+    },
+    {
+      "id": "j1800",
+      "region": "서울",
+      "area": "서울 종로구",
+      "sports": [
+        "영어",
+        "논술·독서",
+        "주산·수학",
+        "과학·레고·로봇",
+        "미술·클레이",
+        "방송댄스·피아노",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "서울예술고등학교",
+      "title": "2027학년도 서울예술고등학교 기간제교원 채용 공고(수학,영어,국어,종교,무용,사회,과학,미술)",
+      "pay": "월급",
+      "deadline": "2026-12-23 13:00",
+      "apply": "이메일 접수 (gman2000@sen.go.kr) · 문의 02-2287-0473",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116375",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.60544,
+      "lng": 126.96907
+    },
+    {
+      "id": "j1799",
+      "region": "서울",
+      "area": "서울 서초구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울원명초등학교병설유치원",
+      "title": "서울원명초등학교병설유치원 겨울방학 에듀케어(방과후과정) 대체강사 채용",
+      "pay": "시급 12,570*근무시간*근무일수",
+      "deadline": "2026-12-31 00:00",
+      "apply": "이메일 접수 (aizim75@sen.go.kr) · 문의 02-593-4490",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116392",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.50045,
+      "lng": 127.01678
+    },
+    {
+      "id": "j1798",
+      "region": "서울",
+      "area": "서울 양천구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울영도초등학교병설유치원",
+      "title": "에듀케어 연차 대체 강사 채용 공고",
+      "pay": "시급 12,570원*근무시간*근무일",
+      "deadline": "2026-12-19 00:00",
+      "apply": "이메일 접수 (youngdokd@sen.go.kr) · 문의 02-2643-5978",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116394",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.53597,
+      "lng": 126.87158
+    },
+    {
+      "id": "j1797",
+      "region": "서울",
+      "area": "서울 강북구",
+      "sports": [
+        "기타 방과후"
+      ],
+      "type": "방과후",
+      "org": "서울우이유치원",
+      "title": "2027 교육과정반 지원 자원봉사자 위촉",
+      "pay": "월급 600000",
+      "deadline": "2026-12-19 13:00",
+      "apply": "이메일 접수 (uikd8522@sen.go.kr) · 문의 02-994-8522",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116395",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.6395,
+      "lng": 127.0255
+    },
+    {
+      "id": "j1796",
+      "region": "서울",
+      "area": "서울 광진구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "선화유치원",
+      "title": "2027학년도 선화유치원 기간제(교육과정)교사 채용",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-30 00:00",
+      "apply": "이메일 접수 (youri6202@naver.com) · 문의 02-2204-1052",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116396",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.54899,
+      "lng": 127.08648
+    },
+    {
+      "id": "j1795",
+      "region": "서울",
+      "area": "서울 노원구",
+      "sports": [
+        "논술·독서",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "염광중학교",
+      "title": "APIS(Asia Pacific International School) 아시아퍼시픽국제외국인학교",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-31 00:00",
+      "apply": "이메일 접수 (apisjob@apis.org) · 문의 070-7435-5112",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116403",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.62993,
+      "lng": 127.05045
+    },
+    {
+      "id": "j1794",
+      "region": "서울",
+      "area": "서울 양천구",
+      "sports": [
+        "체육·뉴스포츠",
+        "과학·레고·로봇",
+        "미술·클레이",
+        "악기·오케스트라",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "대일관광고등학교",
+      "title": "2027학년도 대일관광고등학교 기간제교원 채용 공고",
+      "pay": "월급",
+      "deadline": "2026-12-22 16:00",
+      "apply": "이메일 접수 (alreadyhyun@sen.go.kr) · 문의 02-6112-1757",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116405",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.51108,
+      "lng": 126.83526
+    },
+    {
+      "id": "j1793",
+      "region": "서울",
+      "area": "서울 성동구",
+      "sports": [
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "서울무학초등학교병설유치원",
+      "title": "서울무학초등학교병설유치원 2027학년도 아침돌봄 인력 채용 공고",
+      "pay": "시급 12760원",
+      "deadline": "2026-12-18 23:59",
+      "apply": "이메일 접수 (muhakkd@sen.go.kr) · 문의 02-2290-3206",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116406",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.56295,
+      "lng": 127.0296
+    },
+    {
+      "id": "j1792",
+      "region": "서울",
+      "area": "서울 종로구",
+      "sports": [
+        "논술·독서",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "동성고등학교",
+      "title": "2027학년도 동성고등학교 기간제교사 채용공고(보건,종교,사서,국어)",
+      "pay": "월급 공무원보수규정에 따라 지급",
+      "deadline": "2026-12-22 16:00",
+      "apply": "이메일 접수 (dshs@sen.go.kr) · 문의 02-3671-9100",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116410",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.58507,
+      "lng": 127.00308
+    },
+    {
+      "id": "j1791",
+      "region": "서울",
+      "area": "서울 중구",
+      "sports": [
+        "영어",
+        "주산·수학",
+        "한자·한국사",
+        "과학·레고·로봇",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "한양과학기술고등학교",
+      "title": "2027학년도 한양과학기술고등학교 기간제교원 채용 공고(영어, 수학, 역사, 사서, 기계, 자동차)",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-20 15:00",
+      "apply": "이메일 접수 (bjh9211@sen.go.kr) · 문의 02-6027-4703",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116411",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.55455,
+      "lng": 126.97078
+    },
+    {
+      "id": "j1790",
+      "region": "서울",
+      "area": "서울 은평구",
+      "sports": [
+        "맞춤형·늘봄"
+      ],
+      "type": "시간강사",
+      "org": "서울서신초등학교병설유치원",
+      "title": "2026학년도 겨울방학 중 방과후과정 보조 인력 채용 공고",
+      "pay": "시급 12,570원",
+      "deadline": "2026-12-18 23:59",
+      "apply": "이메일 접수 () · 문의 02-380-0093",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116412",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.59231,
+      "lng": 126.90742
+    },
+    {
+      "id": "j1789",
+      "region": "서울",
+      "area": "서울 강서구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "대유유치원",
+      "title": "2027학년도 담임교사채용 공고",
+      "pay": "월급 국가호봉",
+      "deadline": "2026-12-31 17:00",
+      "apply": "이메일 접수 (usyang@daum.net) · 문의 02-2644-0393",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116417",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.53401,
+      "lng": 126.86161
+    },
+    {
+      "id": "j1788",
+      "region": "서울",
+      "area": "서울 강서구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "대유유치원",
+      "title": "2027학년도 방과후과정 교사 채용 공고",
+      "pay": "월급 교육공무직 기준",
+      "deadline": "2026-12-31 17:00",
+      "apply": "이메일 접수 (usyang@daum.net) · 문의 02-2644-0393",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116422",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.53401,
+      "lng": 126.86161
+    },
+    {
+      "id": "j1787",
+      "region": "서울",
+      "area": "서울 송파구",
+      "sports": [
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "서울세륜초등학교병설유치원",
+      "title": "2027학년도 유치원 방과후과정 자원봉사자모집(위촉) 공고",
+      "pay": "월급 700000",
+      "deadline": "2026-12-20 00:00",
+      "apply": "이메일 접수 (seryunkd@se.go.kr) · 문의 02-403-4170",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116426",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.51857,
+      "lng": 127.13371
+    },
+    {
+      "id": "j1786",
+      "region": "서울",
+      "area": "서울 강남구",
+      "sports": [
+        "영어",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "신구중학교",
+      "title": "영어과 원어민 보조교사 채용",
+      "pay": "월급",
+      "deadline": "2026-12-21 12:00",
+      "apply": "이메일 접수 (sgt52@shingu.sen.ms.kr) · 문의 02-548-5039",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116428",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.52699,
+      "lng": 127.03222
+    },
+    {
+      "id": "j1785",
+      "region": "서울",
+      "area": "서울 노원구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "우리유치원",
+      "title": "우리유치원 2026 동계 1정 자격연수 단기대체교사 모집 공고",
+      "pay": "일급 100,560",
+      "deadline": "2026-12-24 23:59",
+      "apply": "이메일 접수 (woori281@naver.com) · 문의 02-951-8383",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116431",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 36.01893,
+      "lng": 129.34294
+    },
+    {
+      "id": "j1784",
+      "region": "서울",
+      "area": "서울 마포구",
+      "sports": [
+        "영어",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "상암고등학교",
+      "title": "2027학년도 상암고등학교 영어회화전문강사 채용 공고",
+      "pay": "월급",
+      "deadline": "2026-12-21 16:00",
+      "apply": "이메일 접수 (alohasoo@sen.go.kr) · 문의 070-4789-6816",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116432",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.58158,
+      "lng": 126.88374
+    },
+    {
+      "id": "j1783",
+      "region": "서울",
+      "area": "서울 은평구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "숭실고등학교",
+      "title": "2027학년도 숭실고등학교 계약제교원 채용(1차) 재공고",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-21 12:00",
+      "apply": "이메일 접수 (seobstance@sen.go.kr) · 문의 070-4802-8393",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116440",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.59338,
+      "lng": 126.9038
+    },
+    {
+      "id": "j1782",
+      "region": "서울",
+      "area": "서울 강남구",
+      "sports": [
+        "체육·뉴스포츠",
+        "주산·수학",
+        "악기·오케스트라",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "현대고등학교",
+      "title": "[현대고등학교] 2027학년도 기간제교원 채용 공고",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-22 08:00",
+      "apply": "이메일 접수 (hyundaihs@sen.go.kr) · 문의 02-546-6321",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116444",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.52518,
+      "lng": 127.02263
+    },
+    {
+      "id": "j1781",
+      "region": "서울",
+      "area": "서울 강서구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "화원중학교",
+      "title": "(화원중) 영양교사 기간제교원 채용 공고(채용시까지)",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-31 00:00",
+      "apply": "이메일 접수 (bhmlove1004@sen.go.kr) · 문의 02-811-2000",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116450",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.53661,
+      "lng": 126.84253
+    },
+    {
+      "id": "j1780",
+      "region": "서울",
+      "area": "서울 동작구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "서울삼성학교",
+      "title": "(서울삼성학교)2025학년도 특수에듀케어강사(출산휴가 대체/방과후·돌봄) 채용 공고",
+      "pay": "월급",
+      "deadline": "2026-12-19 17:00",
+      "apply": "이메일 접수 (kwg157@sen.go.kr) · 문의 02-6428-3766",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116455",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.49916,
+      "lng": 126.94615
+    },
+    {
+      "id": "j1779",
+      "region": "서울",
+      "area": "서울 강남구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울개포유치원",
+      "title": "(개포유) 겨울방학 중 에듀케어 대체강사(오전돌봄) 채용",
+      "pay": "시급 12,570원",
+      "deadline": "2026-12-29 00:00",
+      "apply": "이메일 접수 (lovetoph@sen.go.kr) · 문의 02-445-0051",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116457",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.48631,
+      "lng": 127.06933
+    },
+    {
+      "id": "j1778",
+      "region": "서울",
+      "area": "서울 성북구",
+      "sports": [
+        "기타 방과후"
+      ],
+      "type": "방과후",
+      "org": "성신유치원",
+      "title": "2027학년도 성신유치원 교육과정 학급 부담임 교사 채용 공고",
+      "pay": "월급 1,656,000원",
+      "deadline": "2027-02-16 00:00",
+      "apply": "이메일 접수 (wjdwldus1002@gmail.com) · 문의 02-920-7384",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116459",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.59,
+      "lng": 127.0165
+    },
+    {
+      "id": "j1777",
+      "region": "서울",
+      "area": "서울 성북구",
+      "sports": [
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "성신유치원",
+      "title": "2027학년도 성신유치원 방과후 과정 학급 부담임 교사 채용 공고",
+      "pay": "시급 10,700원",
+      "deadline": "2027-02-26 00:04",
+      "apply": "이메일 접수 (32sungshink@daum.net) · 문의 02-920-7384",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116460",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.59,
+      "lng": 127.0165
+    },
+    {
+      "id": "j1776",
+      "region": "서울",
+      "area": "서울 은평구",
+      "sports": [
+        "체육·뉴스포츠"
+      ],
+      "type": "방과후",
+      "org": "충암고등학교",
+      "title": "충암고등학교 야구부 지도자(야수코치) 채용공고",
+      "pay": "협의",
+      "deadline": "2026-12-21 23:59",
+      "apply": "이메일 접수 (milky11@sen.go.kr) · 문의 070-5008-5762",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116462",
+      "posted": "2026-12-18",
+      "days": "월~금 13:00~21:00 / 토 09:00~14:30 (휴게시간 포함)",
+      "lat": 37.58484,
+      "lng": 126.92112
+    },
+    {
+      "id": "j1775",
+      "region": "서울",
+      "area": "서울 광진구",
+      "sports": [
+        "악기·오케스트라",
+        "미술·클레이",
+        "보드게임·창의",
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울양진초등학교",
+      "title": "2027학년도 방과후돌봄 외부강사 채용 공고",
+      "pay": "시급",
+      "deadline": "2026-12-28 10:00",
+      "apply": "이메일 접수 (csm6341@sen.go.kr) · 문의 02-6212-7116",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116463",
+      "posted": "2026-12-18",
+      "days": "맞춤형(전통놀이·놀이교실·상상공작·창의미술): 수·금 12:50~14:40 / 특수학급 방과후 음악놀이: 수 12:45~13:45, 13:45~14:45",
+      "lat": 37.54431,
+      "lng": 127.09833
+    },
+    {
+      "id": "j1774",
+      "region": "서울",
+      "area": "서울 강남구",
+      "sports": [
+        "영어",
+        "주산·수학",
+        "한자·한국사",
+        "과학·레고·로봇",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "숙명여자고등학교",
+      "title": "(숙명여고)2027학년도 기간제교사(수학2명,영어1명,역사1명,윤리1명,지리1명,생명1명,화학2명) 채용",
+      "pay": "월급",
+      "deadline": "2026-12-21 23:59",
+      "apply": "이메일 접수 (sm1906@sen.go.kr) · 문의 02-6252-9209",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116468",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.49078,
+      "lng": 127.05212
+    },
+    {
+      "id": "j1773",
+      "region": "서울",
+      "area": "서울 은평구",
+      "sports": [
+        "미술·클레이",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "예일디자인고등학교",
+      "title": "2027학년도 학교법인 예일학원(예일디자인고) 기간제교사 채용 재공고(시각디자인)",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-21 10:00",
+      "apply": "이메일 접수 (yale03@sen.go.kr) · 문의 02-380-0975",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116469",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.60945,
+      "lng": 126.91582
+    },
+    {
+      "id": "j1772",
+      "region": "서울",
+      "area": "서울 마포구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울성서초등학교병설유치원",
+      "title": "(성서병유) 서울성서초등학교병설유치원 겨울방학 중 에듀케어 대체강사 채용 공고",
+      "pay": "시간당 12,570원",
+      "deadline": "2026-12-23 20:00",
+      "apply": "이메일 접수 (seongseokd@sen.go.kr) · 문의 02-3143-7640",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116470",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.56045,
+      "lng": 126.91142
+    },
+    {
+      "id": "j1771",
+      "region": "서울",
+      "area": "서울 송파구",
+      "sports": [
+        "체육·뉴스포츠",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "정신여자고등학교",
+      "title": "2027학년도 기간제교사 채용 공고(체육,지리,윤리)",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-21 09:00",
+      "apply": "이메일 접수 (chungshin@sen.go.kr) · 문의 02-423-2775",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116473",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.50884,
+      "lng": 127.07238
+    },
+    {
+      "id": "j1770",
+      "region": "서울",
+      "area": "서울 양천구",
+      "sports": [
+        "체육·뉴스포츠"
+      ],
+      "type": "방과후",
+      "org": "서울신강초등학교",
+      "title": "신강초 학교운동부(배구부) 보조코치 채용 공고",
+      "pay": "월급 250만원+@",
+      "deadline": "2026-12-21 12:00",
+      "apply": "이메일 접수 (happyrony@sen.go.kr) · 문의 02-6098-1441",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116476",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.52592,
+      "lng": 126.84167
+    },
+    {
+      "id": "j1769",
+      "region": "서울",
+      "area": "서울 노원구",
+      "sports": [
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "서울여자대학교부속유치원",
+      "title": "2027학년도 서울여자대학교부속유치원 교육과정 + 방과후과정 부교사 채용 공고",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-05 00:00",
+      "apply": "이메일 접수 (swu-kindergarten@swu.ac.kr) · 문의 02-970-5353",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116487",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.654,
+      "lng": 127.0567
+    },
+    {
+      "id": "j1768",
+      "region": "서울",
+      "area": "서울 송파구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "서울영풍초등학교병설유치원",
+      "title": "(영풍병유) 2027학년도 기간제교사 채용",
+      "pay": "월급",
+      "deadline": "2026-12-19 16:00",
+      "apply": "이메일 접수 (youngpungkd@sen.go.kr) · 문의 02-407-9747",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116490",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.49597,
+      "lng": 127.14295
+    },
+    {
+      "id": "j1767",
+      "region": "서울",
+      "area": "서울 강남구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "서울율현초등학교병설유치원",
+      "title": "2027학년도 기간제교원(유치원 특수교사) 채용 공고",
+      "pay": "월급",
+      "deadline": "2026-12-20 23:59",
+      "apply": "이메일 접수 (pagano99@sen.go.kr) · 문의 02-3413-8877",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116496",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.47457,
+      "lng": 127.10828
+    },
+    {
+      "id": "j1766",
+      "region": "서울",
+      "area": "서울 강북구",
+      "sports": [
+        "방송댄스·피아노",
+        "악기·오케스트라",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "한빛맹학교",
+      "title": "2027학년도 한빛맹학교 기간제교원 채용 재공고",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-21 10:00",
+      "apply": "이메일 접수 (sksk2019@sen.go.kr) · 문의 02-987-2023",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116498",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.6395,
+      "lng": 127.0255
+    },
+    {
+      "id": "j1765",
+      "region": "서울",
+      "area": "서울 도봉구",
+      "sports": [
+        "영어",
+        "논술·독서",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "한신초등학교",
+      "title": "2027학년도 한신초등학교 국제이해교육(중국어) 전문 원어민 강사 모집",
+      "pay": "월급 215만원",
+      "deadline": "2027-01-12 00:00",
+      "apply": "이메일 접수 (cloud9nine@sen.go.kr) · 문의 02-901-7500",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116503",
+      "posted": "2026-12-18",
+      "days": "월~금 08:30~16:30 (주 24시간 이내 수업)",
+      "lat": 37.6686,
+      "lng": 127.0466
+    },
+    {
+      "id": "j1764",
+      "region": "서울",
+      "area": "서울 서대문구",
+      "sports": [
+        "농구"
+      ],
+      "type": "방과후",
+      "org": "명지고등학교",
+      "title": "[명지고등학교] 2026학년도 학교운동부지도자 농구 전임코치 신규 채용 공고",
+      "pay": "월급",
+      "deadline": "2026-12-21 12:00",
+      "apply": "이메일 접수 (ysheujin@sen.go.kr) · 문의 02-303-9222",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116504",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.58431,
+      "lng": 126.92746
+    },
+    {
+      "id": "j1763",
+      "region": "서울",
+      "area": "서울 강남구",
+      "sports": [
+        "악기·오케스트라",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "숙명여자중학교",
+      "title": "(숙명여중) 2027학년도 음악 기간제 교사 채용 공고",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-21 00:00",
+      "apply": "이메일 접수 (choregi@sen.go.kr) · 문의 02-3462-0642",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116511",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.5177,
+      "lng": 127.0473
+    },
+    {
+      "id": "j1762",
+      "region": "서울",
+      "area": "서울 강남구",
+      "sports": [
+        "과학·레고·로봇",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "숙명여자중학교",
+      "title": "(숙명여중) 2027학년도 과학 기간제 교사 채용 공고",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-21 00:00",
+      "apply": "이메일 접수 (misty040@sen.go.kr) · 문의 02-3462-0642",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116512",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.5177,
+      "lng": 127.0473
+    },
+    {
+      "id": "j1761",
+      "region": "서울",
+      "area": "서울 노원구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "화랑초등학교",
+      "title": "2027학년도 보건교사(기간제) 채용 계획",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-22 13:00",
+      "apply": "이메일 접수 (hwaranges@sen.go.kr) · 문의 02-972-2261",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116529",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.654,
+      "lng": 127.0567
+    },
+    {
+      "id": "j1760",
+      "region": "서울",
+      "area": "서울 노원구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "화랑초등학교",
+      "title": "보건교사(기간제) 채용 공고",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-22 13:00",
+      "apply": "이메일 접수 (hwaranges@sen.go.kr) · 문의 02-972-2261",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116530",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.654,
+      "lng": 127.0567
+    },
+    {
+      "id": "j1759",
+      "region": "서울",
+      "area": "서울 강서구",
+      "sports": [
+        "논술·독서",
+        "영어",
+        "주산·수학",
+        "과학·레고·로봇",
+        "한자·한국사",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "한서고등학교",
+      "title": "한서고등학교 2027학년도 신규 기간제교사 채용 공고(국어,영어,수학,물리,화학,윤리,지리,일본어,정보,보건)",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-31 16:00",
+      "apply": "이메일 접수 (phs0130@sen.go.kr) · 문의 02-2662-0022",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116549",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.57447,
+      "lng": 126.80839
+    },
+    {
+      "id": "j1758",
+      "region": "서울",
+      "area": "서울 서대문구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "서울북성유치원",
+      "title": "(북성유)교육공무직원(특수에듀케어강사) 대체 기간제근로자 채용 공고",
+      "pay": "월급 2,344,500원",
+      "deadline": "2026-12-22 14:00",
+      "apply": "이메일 접수 (buksung2065@sen.go.kr) · 문의 02-365-2064",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116552",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.57907,
+      "lng": 126.93679
+    },
+    {
+      "id": "j1757",
+      "region": "서울",
+      "area": "서울 송파구",
+      "sports": [
+        "체육·뉴스포츠"
+      ],
+      "type": "방과후",
+      "org": "서울체육고등학교",
+      "title": "서울체육고등학교 학교운동부(레슬링부) 여자 자유형 지도자 채용 공고",
+      "pay": "월급",
+      "deadline": "2026-12-24 00:00",
+      "apply": "방문 접수 · 문의 02-2140-9801",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116557",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.52172,
+      "lng": 127.1306
+    },
+    {
+      "id": "j1756",
+      "region": "서울",
+      "area": "서울 송파구",
+      "sports": [
+        "한자·한국사",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "서울체육고등학교",
+      "title": "27학년도 계약직(한국사) 기간제 교원 공개 채용",
+      "pay": "월급",
+      "deadline": "2026-12-21 10:00",
+      "apply": "이메일 접수 (cprh7132@sen.go.kr) · 문의 02-2140-9801",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116559",
+      "posted": "2026-12-18",
+      "days": "월 13:00~14:00 / 화 13:30~14:30",
+      "lat": 37.52172,
+      "lng": 127.1306
+    },
+    {
+      "id": "j1755",
+      "region": "서울",
+      "area": "서울 송파구",
+      "sports": [
+        "체육·뉴스포츠",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "서울체육고등학교",
+      "title": "2026~27학년도 계약직(체육) 기간제 교원 공개 채용",
+      "pay": "월급",
+      "deadline": "2026-12-21 10:00",
+      "apply": "이메일 접수 (cprh7132@sen.go.kr) · 문의 02-2140-9801",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116561",
+      "posted": "2026-12-18",
+      "days": "월 13:00~14:00 / 화 13:30~14:30",
+      "lat": 37.52172,
+      "lng": 127.1306
+    },
+    {
+      "id": "j1754",
+      "region": "서울",
+      "area": "서울 송파구",
+      "sports": [
+        "체육·뉴스포츠",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울체육고등학교",
+      "title": "27학년도 계약직(체육) 시간강사 교원 공개 채용",
+      "pay": "월급",
+      "deadline": "2026-12-21 10:00",
+      "apply": "이메일 접수 (cprh7132@sen.go.kr) · 문의 02-2140-9801",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116562",
+      "posted": "2026-12-18",
+      "days": "월 13:00~14:00 / 화 13:30~14:30",
+      "lat": 37.52172,
+      "lng": 127.1306
+    },
+    {
+      "id": "j1753",
+      "region": "서울",
+      "area": "서울 강남구",
+      "sports": [
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "서울율현초등학교병설유치원",
+      "title": "2026학년도 서울율현초등학교병설유치원 겨울방학 중 특수교육대상유아 오후 지원인력 채용(주14시간)",
+      "pay": "시급 12,570",
+      "deadline": "2026-12-21 10:00",
+      "apply": "이메일 접수 (sekyoung@sen.go.kr) · 문의 070-5008-8555",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116580",
+      "posted": "2026-12-18",
+      "days": "월·수·목·금 13:00~16:00, 13:00~15:00",
+      "lat": 37.47457,
+      "lng": 127.10828
+    },
+    {
+      "id": "j1752",
+      "region": "서울",
+      "area": "서울 마포구",
+      "sports": [
+        "영어",
+        "논술·독서",
+        "주산·수학",
+        "한자·한국사",
+        "미술·클레이",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "서울디자인고등학교",
+      "title": "2027학년도 서울디자인고등학교 신규 기간제 교사 채용(1차)(공고문 참조)",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-21 11:00",
+      "apply": "구글폼 · 문의 070-8662-6034",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116589",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.54692,
+      "lng": 126.94795
+    },
+    {
+      "id": "j1751",
+      "region": "서울",
+      "area": "서울 양천구",
+      "sports": [
+        "기타 방과후"
+      ],
+      "type": "방과후",
+      "org": "서울양화초등학교병설유치원",
+      "title": "2027학년도 서울양화초등학교병설유치원 교육과정 지원 자원봉사자 위촉",
+      "pay": "활동비 지급: 일 36,000원",
+      "deadline": "2027-01-17 00:00",
+      "apply": "이메일 접수 (yanghwakd@sen.go.kr) · 문의 02-2646-1090",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116596",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.54353,
+      "lng": 126.87462
+    },
+    {
+      "id": "j1750",
+      "region": "서울",
+      "area": "서울 서초구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울청계숲유치원",
+      "title": "(서울청계숲유치원) 에듀케어 대체강사 구인(5일간)",
+      "pay": "시급 12,570",
+      "deadline": "2026-12-31 00:00",
+      "apply": "이메일 접수 (sj30634@sen.go.kr) · 문의 02-575-7566",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116598",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.44776,
+      "lng": 127.05772
+    },
+    {
+      "id": "j1749",
+      "region": "서울",
+      "area": "서울 은평구",
+      "sports": [
+        "미술·클레이",
+        "논술·독서",
+        "악기·오케스트라",
+        "과학·레고·로봇",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "서울증산초등학교",
+      "title": "2027학년도 서울증산초 맞춤형교실 개인위탁 외부강사 모집공고",
+      "pay": "시급",
+      "deadline": "2026-12-23 11:00",
+      "apply": "이메일 접수 (kksacc@sen.go.kr) · 문의 02-6367-4234",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116604",
+      "posted": "2026-12-18",
+      "days": "미술놀이: 월 12:50~14:50 / 토탈공예: 화·목 13:40~15:40 / 책놀이: 수 13:40~15:40 / 토탈공예: 화 13:40~15:40 / 음악놀이: 수 13:40~15:40 / 과학놀이: 목 13:40~15:40 / 창의음악: 화 13:40~15:40 / 교시: 월·화·수·목·금 10:00~12:00",
+      "lat": 37.58252,
+      "lng": 126.90447
+    },
+    {
+      "id": "j1748",
+      "region": "서울",
+      "area": "서울 은평구",
+      "sports": [
+        "과학·레고·로봇",
+        "주산·수학",
+        "농구",
+        "요리·제과",
+        "미술·클레이",
+        "악기·오케스트라",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "서울증산초등학교",
+      "title": "2027학년도 서울증산초 방과후교실, 특수방과후교실 개인위탁 외부강사 모집공고",
+      "pay": "시급",
+      "deadline": "2026-12-23 11:00",
+      "apply": "이메일 접수 (kksacc@sen.go.kr) · 문의 02-6367-4234",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116605",
+      "posted": "2026-12-18",
+      "days": "로봇파워: 월 13:00~14:20 / 생명실험과학: 월 13:00~14:20 / 주산암산: 월 13:00~14:20 / 농구: 화 14:40~16:00 / 쿠키&미니어쳐: 화 13:50~15:10 / 종이공예: 수 13:50~15:10 / 우쿨렐레&기타: 수 13:50~15:10 / 토탈공예: 금 13:00~14:20 / 미술: 금 13:00~14:20 / (신설) 사고력수학: 금 13:0",
+      "lat": 37.58252,
+      "lng": 126.90447
+    },
+    {
+      "id": "j1747",
+      "region": "서울",
+      "area": "서울 광진구",
+      "sports": [
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "서울용곡초등학교",
+      "title": "2026학년도 겨울방학 오후돌봄교실 봉사자 채용 공고",
+      "pay": "시급",
+      "deadline": "2026-12-23 17:00",
+      "apply": "이메일 접수 (ruha99@sen.go.kr) · 문의 070-5216-8128",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116615",
+      "posted": "2026-12-18",
+      "days": "월~금 13:10~16:00",
+      "lat": 37.56688,
+      "lng": 127.08861
+    },
+    {
+      "id": "j1746",
+      "region": "서울",
+      "area": "서울 강동구",
+      "sports": [
+        "체육·뉴스포츠",
+        "영어",
+        "논술·독서",
+        "주산·수학",
+        "과학·레고·로봇",
+        "악기·오케스트라",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "한영고등학교",
+      "title": "한영고등학교 기간제교사 채용 공고 (보건, 특수, 전문상담, 국어, 영어, 수학, 일반사회, 생명과학, 독일어, 체육, 음악, 정보, 일본어)",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-20 16:00",
+      "apply": "이메일 접수 (swgang@sen.go.kr) · 문의 02-6954-1602",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116624",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.54903,
+      "lng": 127.15824
+    },
+    {
+      "id": "j1745",
+      "region": "서울",
+      "area": "서울 강동구",
+      "sports": [
+        "체육·뉴스포츠"
+      ],
+      "type": "방과후",
+      "org": "배재중학교",
+      "title": "2026학년도 학교운동부 전임지도자[럭비부] 채용 공고",
+      "pay": "월급",
+      "deadline": "2026-12-23 16:00",
+      "apply": "이메일 접수 (jkjang@sen.go.kr) · 문의 02-441-9155",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116631",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.5557,
+      "lng": 127.14995
+    },
+    {
+      "id": "j1744",
+      "region": "서울",
+      "area": "서울 강동구",
+      "sports": [
+        "악기·오케스트라",
+        "미술·클레이",
+        "체육·뉴스포츠",
+        "요리·제과",
+        "컴퓨터·코딩",
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "한국구화학교",
+      "title": "2026학년도 교육실무사(늘봄) 기간제근로자 채용 공고",
+      "pay": "교육청 인건비 지급 기준에 따른 월급제",
+      "deadline": "2026-12-22 12:00",
+      "apply": "이메일 접수 (sehee0620@sen.go.kr) · 문의 02-428-0873",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116642",
+      "posted": "2026-12-18",
+      "days": "요리·AI&코딩·악기연주: 수 14:00~14:40, 14:50~16:00 / 제과제빵: 화 14:00~14:40, 14:50~16:00 / 신체표현: 수 13:10~13:50, 14:00~14:40, 14:50~15:30 / 음악치료: 월 14:00~14:40, 14:50~16:00",
+      "lat": 37.53,
+      "lng": 127.1237
+    },
+    {
+      "id": "j1743",
+      "region": "서울",
+      "area": "서울 강동구",
+      "sports": [
+        "맞춤형·늘봄",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "서울성내초등학교",
+      "title": "기간제근로자(시간제 돌봄전담사) 채용공고",
+      "pay": "월급",
+      "deadline": "2026-12-22 16:00",
+      "apply": "이메일 접수 (01053845554@hanmail.net) · 문의 070-4361-8146",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116646",
+      "posted": "2026-12-18",
+      "days": "화~금 12:30~18:30 / 월 13:00~19:00 (휴게 30분 포함, 주 5일 30시간)",
+      "lat": 37.53147,
+      "lng": 127.12239
+    },
+    {
+      "id": "j1742",
+      "region": "서울",
+      "area": "서울 강남구",
+      "sports": [
+        "기타 방과후"
+      ],
+      "type": "시간강사",
+      "org": "서울정애학교",
+      "title": "2026학년도 서울정애학교 겨울방학 방과후교실 보조강사 채용 공고",
+      "pay": "시급 12,570",
+      "deadline": "2026-12-23 23:59",
+      "apply": "이메일 접수 (dfact0730@sen.go.kr) · 문의 070-4398-5440",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116676",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.51435,
+      "lng": 127.05437
+    },
+    {
+      "id": "j1741",
+      "region": "서울",
+      "area": "서울 강남구",
+      "sports": [
+        "악기·오케스트라",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "서울정애학교",
+      "title": "2026학년도 서울정애학교 겨울방학 맞춤형교실 프로그램 강사 채용 공고(음악)",
+      "pay": "시급 45000",
+      "deadline": "2026-12-23 23:59",
+      "apply": "이메일 접수 (dfact0730@sen.go.kr) · 문의 070-4398-5440",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116678",
+      "posted": "2026-12-18",
+      "days": "화 12:30~14:30",
+      "lat": 37.51435,
+      "lng": 127.05437
+    },
+    {
+      "id": "j1740",
+      "region": "서울",
+      "area": "서울 마포구",
+      "sports": [
+        "배드민턴",
+        "체육·뉴스포츠",
+        "영어",
+        "논술·독서",
+        "주산·수학",
+        "한자·한국사",
+        "과학·레고·로봇",
+        "컴퓨터·코딩",
+        "미술·클레이",
+        "방송댄스·피아노",
+        "보드게임·창의",
+        "요리·제과",
+        "바둑·체스",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "서울창천초등학교",
+      "title": "(창천초)2027학년도 방과후.맞춤형 교실 개인위탁 강사 채용 공고",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-24 09:00",
+      "apply": "이메일 접수 (hhy57574@sen.go.kr) · 문의 02-6021-0861",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116688",
+      "posted": "2026-12-18",
+      "days": "배드민턴·생명과학·컴퓨터&코딩: 화 13:50~15:10, 15:20~16:40 / 영어교실: 월·수 13:50~15:10, 15:20~16:40 / 토탈공예·체스바둑: 수 13:50~15:10, 15:20~16:40 / 로봇파워·창의수학·방송댄스: 금 13:50~15:10, 15:20~16:40 / 요리교실: 월 13:50~15:10, 15:20~16:40 / 맞춤형(월·수·금 13:00~",
+      "lat": 37.55522,
+      "lng": 126.93956
+    },
+    {
+      "id": "j1739",
+      "region": "서울",
+      "area": "서울 용산구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "충신유치원",
+      "title": "2027학년도 기간제 교원 채용",
+      "pay": "월급",
+      "deadline": "2026-12-24 16:00",
+      "apply": "이메일 접수 (choongshin9191@daum.net) · 문의 02-793-4266",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116689",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.52094,
+      "lng": 126.97307
+    },
+    {
+      "id": "j1738",
+      "region": "서울",
+      "area": "서울 강동구",
+      "sports": [
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "서울명덕초등학교",
+      "title": "서울명덕초등학교 돌봄교실 방학 중 돌봄 봉사자 모집 공고",
+      "pay": "일급",
+      "deadline": "2026-12-23 15:00",
+      "apply": "이메일 접수 (arinly@sen.go.kr) · 문의 02-441-0951",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116692",
+      "posted": "2026-12-18",
+      "days": "월 13:00~15:40",
+      "lat": 37.55685,
+      "lng": 127.14648
+    },
+    {
+      "id": "j1737",
+      "region": "서울",
+      "area": "서울 강남구",
+      "sports": [
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "서울대모초등학교",
+      "title": "(서울 대모초) 방과후 맞춤형교실 교육활동 봉사자 위촉 공고",
+      "pay": "일급 30,000원",
+      "deadline": "2026-12-30 00:00",
+      "apply": "이메일 접수 (socks111@sen.go.kr) · 문의 02-2085-1072",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116700",
+      "posted": "2026-12-18",
+      "days": "월~금 9:00~11:30",
+      "lat": 37.48078,
+      "lng": 127.08608
+    },
+    {
+      "id": "j1736",
+      "region": "서울",
+      "area": "서울 강남구",
+      "sports": [
+        "기타 방과후"
+      ],
+      "type": "방과후",
+      "org": "서울정애학교",
+      "title": "2026학년도 서울정애학교 겨울방학 방과후교실 자원봉사자 모집 공고",
+      "pay": "일급 30000",
+      "deadline": "2026-12-23 23:59",
+      "apply": "이메일 접수 (dfact0730@sen.go.kr) · 문의 070-4398-5440",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116711",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.51435,
+      "lng": 127.05437
+    },
+    {
+      "id": "j1735",
+      "region": "서울",
+      "area": "서울 강남구",
+      "sports": [
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "서울정애학교",
+      "title": "2026학년도 서울정애학교 겨울방학 맞춤형교실 자원봉사자 모집 공고",
+      "pay": "공고문 참고",
+      "deadline": "2026-12-23 23:59",
+      "apply": "이메일 접수 (dfact0730@sen.go.kr) · 문의 070-4398-5440",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116713",
+      "posted": "2026-12-18",
+      "days": "",
+      "lat": 37.51435,
+      "lng": 127.05437
+    },
+    {
+      "id": "j1734",
+      "region": "서울",
+      "area": "서울 용산구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "서울후암초등학교",
+      "title": "(후암초)학교 보건 대체 강사 채용",
+      "pay": "시간당 25,000원",
+      "deadline": "2026-12-31 16:00",
+      "apply": "이메일 접수 (annely98@sen.go.kr) · 문의 02-779-3936",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116739",
+      "posted": "2026-12-18",
+      "days": "일 14:30~16:30",
+      "lat": 37.55122,
+      "lng": 126.98214
+    },
     {
       "id": "j1733",
       "region": "서울",
