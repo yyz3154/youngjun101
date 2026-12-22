@@ -1173,11 +1173,12 @@
   @media (prefers-color-scheme: dark){ .fj-toggle-card{background:#15243c;border-color:#274a7a} .fj-chip.on{background:#162742;color:#7db4ff} .fj-pay-seg{background:#162742} .fj-pay-seg button{color:#7db4ff} .sub-meta-l{color:#a8b3c0} .sub-pay{color:#7db4ff} }
 
   /* ── 찜한 목록 (전체 화면 시트) ── */
-  .fj-sheet-full{position:fixed;inset:0;z-index:60;background:var(--fj-bg);display:none;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  /* v1.0.12: 찜 목록에서도 하단 4탭 바가 그대로 보이도록 시트 아래를 4탭 높이만큼 비워 둔다 */
+  .fj-sheet-full{position:fixed;left:0;right:0;top:0;bottom:calc(var(--fj-nav-h) + env(safe-area-inset-bottom));z-index:60;background:var(--fj-bg);display:none;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch}
   .fj-sheet-full.open{display:flex}
   .fj-sheet-head{position:sticky;top:0;z-index:2;background:var(--fj-bg);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--fj-line)}
   .fj-sheet-head h1{margin:0;font-size:18px;font-weight:900;letter-spacing:-.5px;color:var(--fj-ink)}
-  .fj-sheet-body{padding:12px 16px calc(24px + env(safe-area-inset-bottom));max-width:720px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+  .fj-sheet-body{padding:12px 16px calc(90px + env(safe-area-inset-bottom));max-width:720px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:10px}
   .fj-sheet-body .fj-seg2{background:var(--card);border:1px solid var(--fj-line);box-shadow:none}
   .fav-row{position:relative;display:flex;align-items:flex-start;gap:10px;background:var(--card);border:1px solid var(--fj-line);border-radius:14px;padding:12px 12px 12px 14px}
   .fav-row.is-urgent{border-left:4px solid #F04452;padding-left:11px}
@@ -1229,6 +1230,7 @@
   .me-note{font-size:12px;color:var(--fj-sub2);font-weight:600;line-height:1.55;margin:4px 2px 0}
   /* 내 정보 맨 아래 — 채용공고 표시 설정(마감 포함) · 업데이트 주기 */
   .me-prefs{margin-top:16px;padding:14px;border:1px solid var(--fj-line);border-radius:16px;background:var(--fj-pill);display:flex;flex-direction:column;gap:10px}
+  .me-prefs[hidden]{display:none}
   .me-prefs-title{font-size:12px;font-weight:800;color:var(--fj-sub2);letter-spacing:-.2px}
   .me-prefs .jchk{font-size:13.5px;gap:8px;color:var(--fj-ink);font-weight:700;line-height:1.35;white-space:normal}
   .me-prefs .jchk input{width:19px;height:19px;border-radius:6px;border-color:#B9C5D4}
@@ -1244,12 +1246,26 @@
   .me-agree em{font-style:normal;color:#2F7BE8;font-weight:800}
   .me-acct-head{display:flex;align-items:center;gap:8px;margin-top:6px}
   .me-acct-head strong{font-size:17px;font-weight:800;color:var(--fj-ink)}
-  .me-acct-provider{margin-left:auto;font-size:11.5px;font-weight:800;color:#2F7BE8;background:#E8F1FF;border-radius:999px;padding:4px 9px}
-  .me-sync-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;background:linear-gradient(180deg,#E8F3FF,#F3F8FF);border:1px solid #D5E5FB;border-radius:18px;padding:22px 16px 18px;text-align:center}
-  .me-sync-pill{position:absolute;top:12px;right:12px;background:#22B573;color:#fff;font-size:10.5px;font-weight:800;border-radius:999px;padding:4px 8px}
-  .me-sync-ico{width:54px;height:54px;border-radius:16px;background:#2F7BE8;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 6px 14px rgba(47,123,232,.3);margin-bottom:4px}
-  .me-sync-card strong{font-size:16px;font-weight:800;color:var(--fj-ink)}
-  .me-sync-card small{font-size:12px;font-weight:600;color:var(--fj-sub2)}
+  /* v1.0.12: 슬림 프로필 카드 — 닉네임·이메일·로그인 방식 배지·관리자 배지·실시간 동기화 중 */
+  .me-profile{display:flex;flex-direction:column;gap:8px;background:linear-gradient(180deg,#E8F3FF,#F3F8FF);border:1px solid #D5E5FB;border-radius:16px;padding:13px 14px}
+  .me-profile-top{display:flex;align-items:center;gap:11px;min-width:0}
+  .me-profile-avatar{width:42px;height:42px;flex:0 0 auto;border-radius:50%;background:#3182F6;color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;box-shadow:0 4px 10px rgba(49,130,246,.26)}
+  .me-profile-id{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .me-profile-name{font-size:16px;font-weight:900;color:var(--fj-ink);letter-spacing:-.35px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .me-profile-email{font-size:12px;font-weight:600;color:var(--fj-sub2);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .me-sync-pill{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;background:#E4F7ED;color:#12915B;font-size:10.5px;font-weight:800;border-radius:999px;padding:4px 8px;white-space:nowrap}
+  .me-sync-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:#22B573}
+  .me-profile-row{display:flex;align-items:center;flex-wrap:wrap;gap:5px;min-width:0}
+  .me-badge{display:inline-flex;align-items:center;font-size:11px;font-weight:800;border-radius:999px;padding:3px 8px;white-space:nowrap;line-height:1.35}
+  .me-badge.provider{background:#FFFFFF;border:1px solid #CFE0F7;color:#2F7BE8}
+  .me-badge.admin{background:#FFE9C7;color:#B45309}
+  .me-badge[hidden]{display:none}
+  .me-profile-note{margin:0;font-size:11.5px;font-weight:600;color:#5B7AA3;line-height:1.45}
+  .me-sec-title{margin:2px 2px -2px;font-size:12px;font-weight:800;color:var(--fj-sub2);letter-spacing:-.2px}
+  .me-row-static{cursor:default}
+  .me-row .fj-switch{width:46px;height:28px;flex:0 0 auto}
+  .me-row .fj-switch i::after{width:20px;height:20px}
+  .me-row .fj-switch input:checked + i::after{transform:translateX(18px)}
   .me-list{background:var(--card);border:1px solid var(--fj-line);border-radius:16px;overflow:hidden}
   .me-row{display:flex;align-items:center;gap:10px;width:100%;border:0;border-bottom:1px solid var(--fj-line);background:transparent;padding:13px 14px;font-family:inherit;text-align:left;cursor:pointer;color:var(--fj-ink)}
   .me-row:last-child{border-bottom:0}
@@ -1262,10 +1278,45 @@
   .me-logout{color:#F04452}
   .me-sync-status{display:flex;flex-direction:column;gap:6px;background:var(--fj-pill);border-radius:12px;padding:12px;font-size:12.5px;font-weight:700;color:var(--fj-sub2);line-height:1.5}
   .me-sync-status b{color:var(--fj-ink)}
+  .me-sync-backup{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--fj-line);padding-top:12px}
+  .me-sync-backup-title{font-size:12px;font-weight:800;color:var(--fj-sub2);letter-spacing:-.2px}
+  .me-sync-backup-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .me-sync-backup-btns button{border:1px solid var(--fj-line);background:var(--card);color:var(--fj-ink);border-radius:12px;padding:12px 8px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
+  .me-sync-backup-btns button:active{background:var(--fj-pill)}
+  .me-info-card{display:flex;flex-direction:column;gap:9px;background:var(--fj-pill);border:1px solid var(--fj-line);border-radius:16px;padding:13px 14px}
+  .me-info-title{font-size:12.5px;font-weight:800;color:var(--fj-ink);letter-spacing:-.2px}
+  .me-info-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:600;color:var(--fj-sub2)}
+  .me-info-row b{font-size:12.5px;font-weight:800;color:var(--fj-ink);font-variant-numeric:tabular-nums}
+  .me-info-links{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding-top:2px}
+  .me-info-link{border:1px solid var(--fj-line);background:var(--card);color:var(--fj-ink);border-radius:9px;padding:7px 10px;font-family:inherit;font-size:12px;font-weight:800;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .me-info-link:active{background:var(--fj-pill)}
+  .me-info-link.primary{background:#2F7BE8;border-color:#2F7BE8;color:#fff}
+  .me-admin-sec{display:flex;flex-direction:column;gap:8px}
+  .me-admin-sec[hidden]{display:none}
+  .me-admin-sec .me-sec-title{color:#B45309}
+  .me-admin-sec .me-row-ico{background:#FFF3DC}
+  .me-hidden-list{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow-y:auto}
+  .me-hidden-row{display:flex;align-items:center;gap:10px;border:1px solid var(--fj-line);border-radius:12px;padding:10px 12px;background:var(--card)}
+  .me-hidden-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .me-hidden-txt strong{font-size:13px;font-weight:800;color:var(--fj-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .me-hidden-txt small{font-size:11px;font-weight:600;color:var(--fj-sub2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .me-restore-btn{flex:0 0 auto;border:1px solid #BBD8FF;background:#EAF3FF;color:#1B64DA;border-radius:9px;padding:8px 12px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+  .me-restore-btn:active{background:#DBEAFF}
+  .me-doc-body{font-size:12.5px;line-height:1.65;color:var(--fj-ink);font-weight:600;display:flex;flex-direction:column;gap:8px}
+  .me-doc-body p{margin:0}
+  .me-doc-mail{display:block;font-size:14px;font-weight:800;color:#1B64DA;word-break:break-all}
+  .me-doc-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .me-doc-actions .me-doc-link{flex:1 1 auto;text-align:center;border:0;border-radius:12px;padding:12px;font-family:inherit;font-size:13.5px;font-weight:800;text-decoration:none;cursor:pointer;background:#2F7BE8;color:#fff}
+  .me-doc-actions .me-doc-link.sub{background:var(--card);border:1px solid var(--fj-line);color:var(--fj-ink)}
   @media (prefers-color-scheme: dark){
-    .me-sync-card{background:linear-gradient(180deg,#15243c,#162742);border-color:#274a7a}
+    .me-profile{background:linear-gradient(180deg,#15243c,#162742);border-color:#274a7a}
+    .me-profile-note{color:#9db6d8}
     .me-row-ico{background:#1d2229}
-    .me-acct-provider{background:#162742;color:#7db4ff}
+    .me-badge.provider{background:#162742;border-color:#274a7a;color:#7db4ff}
+    .me-badge.admin{background:#4a3412;color:#ffc56b}
+    .me-sync-pill{background:#123b29;color:#6fe3a8}
+    .me-admin-sec .me-row-ico{background:#3a2a12}
+    .me-info-link{background:#1c222a}
   }
 
   /* ══════════════════════════════════════════════════════════════════
@@ -1300,6 +1351,7 @@
   .sub-empty-btn:active{transform:scale(.97)}
   /* 로그인 화면 안내 문단이 하단 4탭 바에 잘리지 않도록 */
   .me-pane{padding-bottom:100px}
+  #meAccountPane{padding-bottom:0}
   @media (prefers-color-scheme: dark){
     .admin-del-btn{background:#3a1d22;border-color:#5b2a31;color:#ff8a8a}
   }
@@ -1858,7 +1910,6 @@
   <!-- VIEW 5: 내 정보 (로그인·회원가입·동기화 — freejobs_login_preview 3화면) -->
   <main class="view" id="viewMe">
     <section id="meLoginPane" class="me-pane">
-      <div class="me-brand"><span class="fj-logo" aria-hidden="true">FJ</span><strong>프리잡스</strong></div>
       <h2 class="me-title">내 시간표·정산<br>어디서나 이어보세요</h2>
       <input class="inp me-inp" id="meLoginId" type="text" placeholder="아이디 입력" autocomplete="username" aria-label="아이디">
       <input class="inp me-inp" id="meLoginPw" type="password" placeholder="비밀번호 입력" autocomplete="current-password" aria-label="비밀번호">
@@ -1867,7 +1918,6 @@
       <div class="me-or"><span>간편 로그인</span></div>
       <div class="me-oauth">
         <button type="button" class="oauth-btn kakao" data-oauth="kakao"><span class="oi" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="#191600" d="M12 3.2C6.7 3.2 2.4 6.6 2.4 10.8c0 2.7 1.8 5.1 4.5 6.5l-.9 2.9c-.1.4.2.5.5.3l3.4-2.2c.7.1 1.4.2 2.1.2 5.3 0 9.6-3.4 9.6-7.7S17.3 3.2 12 3.2z"/><circle cx="8" cy="10.8" r="1.15" fill="#FEE500"/><circle cx="12" cy="10.8" r="1.15" fill="#FEE500"/><circle cx="16" cy="10.8" r="1.15" fill="#FEE500"/></svg></span>카카오로 3초 시작</button>
-        <button type="button" class="oauth-btn naver" data-oauth="naver"><span class="oi" aria-hidden="true">N</span>네이버로 시작</button>
         <button type="button" class="oauth-btn google" data-oauth="google"><span class="oi" aria-hidden="true">G</span>Google로 계속하기</button>
       </div>
       <p class="me-note">로그인하면 시간표·정산·찜한 공고가 기기끼리 자동으로 동기화돼요. 로그인 없이도 이 기기에만 저장해 쓸 수 있어요.</p>
@@ -1900,23 +1950,53 @@
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg>
         </button>
         <strong>내 계정</strong>
-        <span class="me-acct-provider" id="meAcctProvider">아이디 로그인</span>
       </div>
-      <div class="me-sync-card">
-        <span class="me-sync-pill">실시간 동기화 중</span>
-        <div class="me-sync-ico" aria-hidden="true">📅</div>
-        <strong>계정 연동 및 동기화 완료</strong>
-        <small>모든 기기에서 실시간으로 동기화됩니다</small>
+      <!-- v1.0.12: 슬림 프로필 카드 — 닉네임·이메일·로그인 방식·관리자 배지·실시간 동기화 중 -->
+      <div class="me-profile">
+        <div class="me-profile-top">
+          <span class="me-profile-avatar" id="meProfileAvatar" aria-hidden="true">U</span>
+          <div class="me-profile-id">
+            <strong class="me-profile-name" id="meProfileName">내 계정</strong>
+            <span class="me-profile-email" id="meProfileEmail"></span>
+          </div>
+          <span class="me-sync-pill">실시간 동기화 중</span>
+        </div>
+        <div class="me-profile-row">
+          <span class="me-badge provider" id="meAcctProvider">아이디 로그인</span>
+          <span class="me-badge admin" id="meAdminBadge" hidden>관리자</span>
+        </div>
+        <p class="me-profile-note" id="meSyncNote">모든 기기에서 시간표·정산·찜이 자동 동기화돼요.</p>
       </div>
       <div class="me-list">
         <button class="me-row" type="button" data-me-go="viewSchedule"><span class="me-row-ico" aria-hidden="true">📅</span><span class="me-row-txt"><strong>내 시간표 1·2·3</strong><small id="meRowSched">최근 업데이트: 방금 전</small></span><span class="me-row-arrow" aria-hidden="true">›</span></button>
         <button class="me-row" type="button" data-me-go="viewReport"><span class="me-row-ico" aria-hidden="true">📊</span><span class="me-row-txt"><strong>정산 가계부</strong><small id="meRowPay">이번 달 정산 내역</small></span><span class="me-row-arrow" aria-hidden="true">›</span></button>
-        <button class="me-row" type="button" data-me-go="fav"><span class="me-row-ico" aria-hidden="true">⭐</span><span class="me-row-txt"><strong>찜한 공고</strong><small id="meRowFav">스크랩한 공고 0건</small></span><span class="me-row-arrow" aria-hidden="true">›</span></button>
+        <button class="me-row" type="button" data-me-go="fav"><span class="me-row-ico" aria-hidden="true">⭐</span><span class="me-row-txt"><strong>찜한 공고</strong><small id="meRowFav">찜한 공고 0건 · 대타 0건</small></span><span class="me-row-arrow" aria-hidden="true">›</span></button>
       </div>
-      <button class="me-outline" id="meSyncManage" type="button">동기화 설정 관리</button>
-      <button class="submit me-submit" id="meHomeBtn" type="button">홈으로 이동</button>
-      <button class="me-link me-logout" id="meLogoutBtn" type="button">로그아웃</button>
-      <p class="me-note" id="meSyncNote">지금은 이 기기에만 저장돼요.</p>
+      <div class="me-list">
+        <div class="me-row me-row-static">
+          <span class="me-row-ico" aria-hidden="true">🔔</span>
+          <span class="me-row-txt"><strong>알림 설정</strong><small>마감 D-1 임박 알림</small></span>
+          <label class="fj-switch"><input type="checkbox" id="meNotiToggle" checked aria-label="마감 D-1 임박 알림"><i></i></label>
+        </div>
+        <button class="me-row" type="button" id="meSyncManage"><span class="me-row-ico" aria-hidden="true">🔄</span><span class="me-row-txt"><strong>동기화 설정 관리</strong><small>지금 바로 동기화 · 수동 백업·불러오기</small></span><span class="me-row-arrow" aria-hidden="true">›</span></button>
+      </div>
+      <div class="me-info-card" aria-label="앱 정보">
+        <div class="me-info-title">앱 정보</div>
+        <div class="me-info-row"><span>버전</span><b id="meAppVersion">v1.0.12</b></div>
+        <div class="me-info-row"><span>채용공고</span><b id="meJobCount">2,257건</b></div>
+        <div class="me-info-links">
+          <button type="button" class="me-info-link" id="meTermsBtn">이용약관</button>
+          <button type="button" class="me-info-link" id="mePrivacyBtn">개인정보처리방침</button>
+          <button type="button" class="me-info-link primary" id="meContactBtn">문의하기</button>
+        </div>
+      </div>
+      <div class="me-admin-sec" id="meAdminSection" hidden>
+        <div class="me-sec-title">관리자 전용</div>
+        <div class="me-list">
+          <button class="me-row" type="button" id="meHiddenManage"><span class="me-row-ico" aria-hidden="true">🗂️</span><span class="me-row-txt"><strong>숨긴 채용공고 관리</strong><small id="meHiddenCount">숨긴 공고 0건</small></span><span class="me-row-arrow" aria-hidden="true">›</span></button>
+        </div>
+      </div>
+      <button class="me-outline me-logout" id="meLogoutBtn" type="button">로그아웃</button>
     </section>
 
     <!-- 채용공고 표시 설정 — 메인 툴바의 ‘마감 포함’과 업데이트 주기를 여기로 옭겼다 (기존 ID 보존) -->
@@ -2069,8 +2149,39 @@
     <div class="me-sync-status" id="meSyncState"></div>
     <label class="fj-check"><input type="checkbox" id="meSyncOn" checked><span>자동 동기화 (시간표 · 정산 · 찜)</span></label>
     <label class="fj-check"><input type="checkbox" id="meSyncWifi" checked><span>Wi-Fi에서만 동기화</span></label>
-    <button class="submit" id="meSyncNow" type="button">지금 동기화</button>
-    <p class="fj-note">기기 백업 파일은 <b>정산 → 리포트 → 데이터 백업·복원</b>에서도 저장·복원할 수 있어요.</p>
+    <button class="submit" id="meSyncNow" type="button">지금 바로 동기화</button>
+    <div class="me-sync-backup">
+      <div class="me-sync-backup-title">수동 백업 · 불러오기</div>
+      <div class="me-sync-backup-btns">
+        <button type="button" id="meSyncBackupSave">백업 저장</button>
+        <button type="button" id="meSyncBackupLoad">백업 불러오기</button>
+      </div>
+    </div>
+    <p class="fj-note">백업 파일은 이 기기(다운로드 폴더)에 JSON으로 저장돼요. <b>정산 → 리포트</b>의 데이터 백업·복원에서도 같은 파일을 쓸 수 있어요.</p>
+  </div>
+</div>
+
+<!-- 숨긴 채용공고 관리 (관리자 전용) -->
+<div class="modal-bg" id="meHiddenSheetBg">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="숨긴 채용공고 관리">
+    <div class="fj-modal-head">
+      <strong>숨긴 채용공고 관리</strong>
+      <button class="del" id="meHiddenClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <p class="fj-note">관리자가 삭제한 공고예요. <b>복구</b>를 누르면 모든 사용자 화면에 다시 표시돼요.</p>
+    <div class="me-hidden-list" id="meHiddenList"></div>
+  </div>
+</div>
+
+<!-- 앱 정보 안내: 이용약관 · 개인정보처리방침 · 문의하기 -->
+<div class="modal-bg" id="meDocSheetBg">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="앱 정보 안내">
+    <div class="fj-modal-head">
+      <strong id="meDocTitle">이용약관</strong>
+      <button class="del" id="meDocClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="me-doc-body" id="meDocBody"></div>
+    <div class="me-doc-actions" id="meDocActions"></div>
   </div>
 </div>
 
@@ -2408,7 +2519,12 @@
     });
   });
   document.querySelectorAll('.nav-btn').forEach(function(btn){
-    btn.addEventListener('click', function(){ switchView(btn.getAttribute('data-view')); });
+    btn.addEventListener('click', function(){
+      // v1.0.12: 찜 목록이 열려 있으면 하단 4탭을 누를 때 찜 목록을 닫고 해당 탭으로 이동
+      var fm = document.getElementById('favModalBg');
+      if(fm && fm.classList.contains('open') && typeof pjOverlayClose === 'function') pjOverlayClose('favModalBg');
+      switchView(btn.getAttribute('data-view'));
+    });
   });
   document.getElementById('goInputBtn').addEventListener('click', function(){ switchView('viewInput'); });
 
@@ -5868,6 +5984,9 @@
         (Array.isArray(rows) ? rows : []).forEach(function(r){ if(r && r.job_id) map[String(r.job_id)] = true; });
         hiddenJobs = map; fjHiddenLoaded = true;
         syncFavBadges();
+        if(typeof renderMeHiddenCount === 'function') renderMeHiddenCount();
+        var hs = document.getElementById('meHiddenSheetBg');
+        if(hs && hs.classList.contains('open') && typeof fjRenderHiddenList === 'function') fjRenderHiddenList();
         if(typeof renderJobs === 'function') renderJobs();
         return true;
       })
@@ -5888,6 +6007,10 @@
         if(sc && !sc.hidden) renderSubList();
         var fm = document.getElementById('favModalBg');
         if(fm && fm.classList.contains('open')) renderFavModal();
+        if(typeof fjMeAdminVisible === 'function') fjMeAdminVisible();
+        if(typeof renderMeHiddenCount === 'function') renderMeHiddenCount();
+        var hs = document.getElementById('meHiddenSheetBg');
+        if(hs && hs.classList.contains('open') && isAdm && typeof fjRenderHiddenList === 'function') fjRenderHiddenList();
         return isAdm;
       });
   }
@@ -6888,15 +7011,48 @@
     a.hidden = pane !== 'login';
     if(b) b.hidden = pane !== 'signup';
     if(c) c.hidden = pane !== 'account';
+    // v1.0.12: 채용공고 설정은 로그인한 계정 화면에서만 — 로그인 전 화면은 깔끔하게
+    var prefs = document.querySelector('#viewMe .me-prefs');
+    if(prefs) prefs.hidden = pane !== 'account';
     try { window.scrollTo(0, 0); } catch(e){}
+  }
+  function fjAccountEmailText(){
+    var u = (fjAuth && fjAuth.user) || {};
+    var em = String(u.email || '').trim();
+    if(!em && String(u.id || '').indexOf('@') !== -1) em = String(u.id);
+    if(em && /@freejobs\.local$/i.test(em)) return em.replace(/@freejobs\.local$/i, '');
+    return em || '이메일 정보 없음';
+  }
+  function fjMeAdminVisible(){
+    var adm = (typeof fjIsAdmin === 'function') && fjIsAdmin();
+    var sec = document.getElementById('meAdminSection');
+    if(sec) sec.hidden = !adm;
+    var badge = document.getElementById('meAdminBadge');
+    if(badge) badge.hidden = !adm;
+    return adm;
+  }
+  function renderMeHiddenCount(){
+    var el = document.getElementById('meHiddenCount');
+    if(!el) return;
+    var n = Object.keys(hiddenJobs || {}).length;
+    el.textContent = '숨긴 공고 ' + n + '건';
   }
   function renderMePane(){
     var login = document.getElementById('meLoginPane');
     if(!login) return;
     if(fjAuth){ fjMeShow('account'); }
-    else { fjMeShow('login'); return; }
+    else { fjMeAdminVisible(); fjMeShow('login'); return; }
+    var u = (fjAuth && fjAuth.user) || {};
+    var name = String(u.name || u.id || '내 계정').trim() || '내 계정';
     var prov = document.getElementById('meAcctProvider');
-    if(prov) prov.textContent = FJAuth.providerLabel(fjAuth.user && fjAuth.user.provider) + (fjAuth.demo ? ' · 데모' : '');
+    if(prov) prov.textContent = FJAuth.providerLabel(u.provider) + (fjAuth.demo ? ' · 데모' : '');
+    var nameEl = document.getElementById('meProfileName');
+    if(nameEl) nameEl.textContent = name;
+    var emailEl = document.getElementById('meProfileEmail');
+    if(emailEl) emailEl.textContent = fjAccountEmailText();
+    var av = document.getElementById('meProfileAvatar');
+    if(av) av.textContent = name.charAt(0).toUpperCase();
+    fjMeAdminVisible();
     var rowFav = document.getElementById('meRowFav');
     if(rowFav) rowFav.textContent = '찜한 공고 ' + fjFavJobList().length + '건 · 대타 ' + fjFavSubList().length + '건';
     var rowSched = document.getElementById('meRowSched');
@@ -6911,9 +7067,17 @@
       rowPay.textContent = '이번 달 수입 기록 ' + rec.length + '건';
     }
     var note = document.getElementById('meSyncNote');
-    if(note) note.textContent = fjAuth.demo
-      ? '지금은 Supabase 키가 비어 있어 이 기기(로컬)에만 저장돼요. tax/supabase-config.js 의 window.FREEJOBS_SUPABASE.url·anonKey(Publishable key)를 채우면 실제 서버 동기화가 켜집니다.'
-      : 'Supabase와 연결돼 있어요. 시간표·정산·찜(fav_jobs·fav_subs)이 user_sync_data로 기기끼리 동기화됩니다.';
+    if(note) note.textContent = '모든 기기에서 시간표·정산·찜이 자동 동기화돼요.';
+    var ver = document.getElementById('meAppVersion');
+    if(ver) ver.textContent = 'v' + APP_VERSION;
+    var jc = document.getElementById('meJobCount');
+    if(jc){
+      var jn = (jobsStore && jobsStore.jobs) ? jobsStore.jobs.length : 0;
+      jc.textContent = jn.toLocaleString('ko-KR') + '건';
+    }
+    var nt = document.getElementById('meNotiToggle');
+    if(nt){ try { nt.checked = localStorage.getItem('fj_noti_pref') !== 'off'; } catch(e){} }
+    renderMeHiddenCount();
   }
   function doMeLogin(){
     var id = String(document.getElementById('meLoginId').value || '').trim();
@@ -6941,16 +7105,124 @@
   }
   function doMeLogout(){
     FJAuth.signOut().then(function(){
+      fjMeAdminVisible();
+      renderMeHiddenCount();
       fjMeShow('login');
       toast('로그아웃했어요');
     });
   }
   function openMeSyncSheet(){
     var st = document.getElementById('meSyncState');
-    if(st) st.innerHTML = !fjSupaReady()
-      ? '<b>로컬 데모 모드</b> · Supabase 키 미설정 (<b>tax/supabase-config.js</b> 의 window.FREEJOBS_SUPABASE.url · anonKey(Publishable key))'
-      : '<b>서버 연결됨</b> · user_sync_data 사용 중' + (fjRemoteActive() ? '' : ' · 로그인 후 동기화됩니다');
+    if(st){
+      if(fjSupaReady() && fjRemoteActive()) st.innerHTML = '<b>동기화 연결됨</b> · 모든 기기에서 시간표·정산·찜이 자동으로 동기화돼요.';
+      else if(fjSupaReady()) st.innerHTML = '<b>로그인이 필요해요</b> · 로그인하면 모든 기기에서 자동으로 동기화돼요.';
+      else st.innerHTML = '<b>이 기기에만 저장 중</b> · 로그인하면 다른 기기와 동기화할 수 있어요.';
+    }
+    var sOn = document.getElementById('meSyncOn');
+    if(sOn){ try { sOn.checked = localStorage.getItem('fj_sync_auto') !== 'off'; } catch(e){} }
+    var sWifi = document.getElementById('meSyncWifi');
+    if(sWifi){ try { sWifi.checked = localStorage.getItem('fj_sync_wifi') !== 'off'; } catch(e){} }
     pjOverlayOpen('meSyncSheetBg');
+  }
+  // ── 9-2) 관리자 전용: 숨긴 채용공고 목록 · 복구 ─────────────────────
+  function fjRenderHiddenList(){
+    var box = document.getElementById('meHiddenList');
+    if(!box) return;
+    box.innerHTML = '';
+    var ids = Object.keys(hiddenJobs || {});
+    if(!ids.length){
+      var e = document.createElement('div');
+      e.className = 'sub-empty';
+      e.textContent = '숨긴 채용공고가 없어요.';
+      box.appendChild(e);
+      return;
+    }
+    var byId = {};
+    ((jobsStore && jobsStore.jobs) ? jobsStore.jobs : []).forEach(function(j){ byId[String(j.id)] = j; });
+    ids.forEach(function(id){
+      var j = byId[String(id)];
+      var row = document.createElement('div'); row.className = 'me-hidden-row';
+      var tx = document.createElement('div'); tx.className = 'me-hidden-txt';
+      var t1 = document.createElement('strong');
+      t1.textContent = j ? (j.org + ' · ' + j.title) : ('공고 ID ' + id);
+      var t2 = document.createElement('small');
+      t2.textContent = j ? ((j.area || j.region || '') + ' · 마감 ' + (j.deadline || '공고 참고')) : '지금 목록에 없는 공고예요 (복구만 가능)';
+      tx.appendChild(t1); tx.appendChild(t2);
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'me-restore-btn'; btn.textContent = '복구';
+      btn.setAttribute('aria-label', '숨긴 공고 복구');
+      btn.addEventListener('click', function(){ fjAdminRestoreJob(id); });
+      row.appendChild(tx); row.appendChild(btn);
+      box.appendChild(row);
+    });
+  }
+  function fjAdminRestoreJob(id){
+    if(!fjIsAdmin()){ toast('관리자만 복구할 수 있어요'); return; }
+    fApi('DELETE', '/rest/v1/hidden_jobs?job_id=eq.' + encodeURIComponent(String(id)), null, 'return=minimal')
+      .then(function(){
+        delete hiddenJobs[String(id)];
+        renderMeHiddenCount();
+        fjRenderHiddenList();
+        syncFavBadges();
+        if(typeof renderJobs === 'function') renderJobs();
+        toast('공고를 복구했어요');
+      })
+      .catch(function(err){ toast(fjErrMsg(err, '공고를 복구하지 못했어요')); });
+  }
+  function openMeHiddenSheet(){
+    if(!fjIsAdmin()){ toast('관리자만 사용할 수 있어요'); return; }
+    fjRenderHiddenList();
+    pjOverlayOpen('meHiddenSheetBg');
+  }
+  // ── 9-3) 앱 정보: 이용약관 · 개인정보처리방침 · 문의하기 ─────────────
+  var FJ_CONTACT_EMAIL = 'a01057383155@gmail.com';
+  function openMeDoc(kind){
+    var titleEl = document.getElementById('meDocTitle');
+    var body = document.getElementById('meDocBody');
+    var acts = document.getElementById('meDocActions');
+    if(!titleEl || !body || !acts) return;
+    body.innerHTML = ''; acts.innerHTML = '';
+    function para(t){ var p = document.createElement('p'); p.textContent = t; body.appendChild(p); return p; }
+    function act(label, cls, fn, href){
+      var a = href ? document.createElement('a') : document.createElement('button');
+      a.className = 'me-doc-link' + (cls ? ' ' + cls : '');
+      a.textContent = label;
+      if(href){ a.href = href; a.target = '_blank'; a.rel = 'noopener'; }
+      if(fn) a.addEventListener('click', fn);
+      acts.appendChild(a); return a;
+    }
+    if(kind === 'terms'){
+      titleEl.textContent = '이용약관';
+      para('프리잡스는 전국 방과후·강사·프리랜서 채용공고를 모아 보여 주고, 시간표·정산·찜을 기록할 수 있는 무료 서비스예요.');
+      para('채용공고의 내용·마감일·급여는 각 기관이 공개한 원문을 그대로 옮긴 것으로, 최종 확인과 지원은 공고 원문에서 해 주세요.');
+      para('대타·구직 글과 강사 프로필은 이용자가 직접 올리는 정보이며, 허위·광고·불쾌한 내용은 신고·차단될 수 있어요.');
+      para('로그인 정보와 시간표·정산·찜 기록은 내 계정 동기화를 위해서만 사용하고, 다른 곳에 판매하거나 공개하지 않아요.');
+      act('확인', '', function(){ pjOverlayClose('meDocSheetBg'); });
+    } else if(kind === 'privacy'){
+      titleEl.textContent = '개인정보처리방침';
+      para('프리잡스는 서비스 제공에 꼭 필요한 정보만 수집해요. 시간표·정산·찜 기록은 내 계정 동기화에만 쓰이고, 로그인하지 않으면 이 기기에만 저장돼요.');
+      para('로그인 시 이메일·닉네임·로그인 방식 등 계정 식별 정보를 저장하며, 광고·분석 도구로 개인정보를 넘기지 않아요.');
+      para('대타·구직 글에 적은 연락처는 지원자에게만 공개되고, 언제든 글을 내리거나 로그아웃해 동기화를 멈출 수 있어요.');
+      act('전체 방침 보기', 'sub', null, 'privacy.html');
+      act('확인', '', function(){ pjOverlayClose('meDocSheetBg'); });
+    } else {
+      titleEl.textContent = '문의하기';
+      para('사용 중 불편한 점이나 제안하고 싶은 내용이 있으면 아래 이메일로 보내 주세요. 확인하는 대로 답장드릴게요.');
+      var em = document.createElement('span'); em.className = 'me-doc-mail'; em.textContent = FJ_CONTACT_EMAIL; body.appendChild(em);
+      act('메일 보내기', '', null, 'mailto:' + FJ_CONTACT_EMAIL + '?subject=' + encodeURIComponent('프리잡스 문의'));
+      act('이메일 복사', 'sub', function(){
+        var ok = false;
+        try { if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(FJ_CONTACT_EMAIL); ok = true; } } catch(e){}
+        if(!ok){
+          try {
+            var ta = document.createElement('textarea'); ta.value = FJ_CONTACT_EMAIL; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); ok = true;
+          } catch(e2){}
+        }
+        toast(ok ? '이메일 주소를 복사했어요' : FJ_CONTACT_EMAIL, 2000);
+      });
+    }
+    pjOverlayOpen('meDocSheetBg');
   }
 
   // ── 10) 이벤트 연결 ──────────────────────────────────────────────
@@ -6974,6 +7246,8 @@
     var notiPref = document.getElementById('notiPref');
     if(notiPref) notiPref.addEventListener('change', function(){
       try { localStorage.setItem('fj_noti_pref', notiPref.checked ? 'on' : 'off'); } catch(e){}
+      var mt0 = document.getElementById('meNotiToggle');
+      if(mt0) mt0.checked = notiPref.checked;
       toast(notiPref.checked ? '마감 임박 알림을 켰어요' : '마감 임박 알림을 껐어요');
     });
     var notiFav = document.getElementById('notiGoFav');
@@ -7124,6 +7398,14 @@
         switchView(go2);
       });
     });
+    // 알림 설정 토글 (마감 D-1 임박 알림 ON/OFF — localStorage 'fj_noti_pref')
+    var meNoti = document.getElementById('meNotiToggle');
+    if(meNoti) meNoti.addEventListener('change', function(){
+      try { localStorage.setItem('fj_noti_pref', meNoti.checked ? 'on' : 'off'); } catch(e){}
+      var np = document.getElementById('notiPref');
+      if(np) np.checked = meNoti.checked;
+      toast(meNoti.checked ? '마감 D-1 임박 알림을 켰어요' : '마감 D-1 임박 알림을 껐어요');
+    });
     var syncManage = document.getElementById('meSyncManage');
     if(syncManage) syncManage.addEventListener('click', openMeSyncSheet);
     var syncClose = document.getElementById('meSyncClose');
@@ -7134,12 +7416,49 @@
     if(syncNow) syncNow.addEventListener('click', function(){
       FJAuth.push().then(function(res){
         if(res && res.demo) toast('이 기기 미러에 동기화했어요 (로컬 데모)');
-        else if(res && res.ok) toast('서버(user_sync_data)에 동기화했어요');
+        else if(res && res.ok) toast('서버에 동기화했어요');
         else toast('로그인 후 동기화할 수 있어요');
       }).catch(function(err){ toast(fjErrMsg(err, '동기화에 실패했어요')); });
     });
-    var homeBtn = document.getElementById('meHomeBtn');
-    if(homeBtn) homeBtn.addEventListener('click', function(){ switchView('viewJobs'); });
+    var syncOn = document.getElementById('meSyncOn');
+    if(syncOn) syncOn.addEventListener('change', function(){
+      try { localStorage.setItem('fj_sync_auto', syncOn.checked ? 'on' : 'off'); } catch(e){}
+      toast(syncOn.checked ? '자동 동기화를 켰어요' : '자동 동기화를 껐어요');
+    });
+    var syncWifi = document.getElementById('meSyncWifi');
+    if(syncWifi) syncWifi.addEventListener('change', function(){
+      try { localStorage.setItem('fj_sync_wifi', syncWifi.checked ? 'on' : 'off'); } catch(e){}
+    });
+    var syncBackupSave = document.getElementById('meSyncBackupSave');
+    if(syncBackupSave) syncBackupSave.addEventListener('click', function(){
+      pjOverlayClose('meSyncSheetBg');
+      var be = document.getElementById('backupExport');
+      if(be){ try { be.click(); toast('백업 파일을 저장했어요'); } catch(e){} }
+    });
+    var syncBackupLoad = document.getElementById('meSyncBackupLoad');
+    if(syncBackupLoad) syncBackupLoad.addEventListener('click', function(){
+      pjOverlayClose('meSyncSheetBg');
+      var bi = document.getElementById('backupImportBtn');
+      if(bi) bi.click();
+    });
+    // 관리자 전용: 숨긴 채용공고 관리
+    var hiddenManage = document.getElementById('meHiddenManage');
+    if(hiddenManage) hiddenManage.addEventListener('click', openMeHiddenSheet);
+    var hiddenClose = document.getElementById('meHiddenClose');
+    if(hiddenClose) hiddenClose.addEventListener('click', function(){ pjOverlayClose('meHiddenSheetBg'); });
+    var hiddenBg = document.getElementById('meHiddenSheetBg');
+    if(hiddenBg) hiddenBg.addEventListener('click', function(e){ if(e.target === hiddenBg) pjOverlayClose('meHiddenSheetBg'); });
+    // 앱 정보: 이용약관 · 개인정보처리방침 · 문의하기
+    var termsBtn = document.getElementById('meTermsBtn');
+    if(termsBtn) termsBtn.addEventListener('click', function(){ openMeDoc('terms'); });
+    var privacyBtn = document.getElementById('mePrivacyBtn');
+    if(privacyBtn) privacyBtn.addEventListener('click', function(){ openMeDoc('privacy'); });
+    var contactBtn = document.getElementById('meContactBtn');
+    if(contactBtn) contactBtn.addEventListener('click', function(){ openMeDoc('contact'); });
+    var docClose = document.getElementById('meDocClose');
+    if(docClose) docClose.addEventListener('click', function(){ pjOverlayClose('meDocSheetBg'); });
+    var docBg = document.getElementById('meDocSheetBg');
+    if(docBg) docBg.addEventListener('click', function(e){ if(e.target === docBg) pjOverlayClose('meDocSheetBg'); });
     var logoutBtn = document.getElementById('meLogoutBtn');
     if(logoutBtn) logoutBtn.addEventListener('click', doMeLogout);
   })();
