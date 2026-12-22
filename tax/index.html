@@ -5566,11 +5566,12 @@
     if(err && err.status === 401) return '다시 로그인해 주세요';
     return (err && err.message) || fallback || '요청을 처리하지 못했어요';
   }
-  // PostgREST·GoTrue 공용 호출 — apikey + Authorization: Bearer <내 토큰 또는 publishable key>
+  // PostgREST·GoTrue 공용 호출 — apikey(Publishable key)는 항상, Authorization: Bearer <내 access token>은 로그인 후에만.
+  // (새 sb_publishable_... 키는 apikey 헤더로만 보내면 되고, 로그인 전에는 Authorization 을 붙이지 않는다 → anon 역할)
   function fApi(method, path, body, prefer){
     var c = fjSupaCfg();
     var headers = { 'apikey': c.anonKey, 'Content-Type': 'application/json' };
-    headers['Authorization'] = 'Bearer ' + ((fjAuth && fjAuth.token) || c.anonKey);
+    if(fjAuth && fjAuth.token && !fjAuth.demo) headers['Authorization'] = 'Bearer ' + fjAuth.token;
     if(prefer) headers['Prefer'] = prefer;
     var opt = { method: method, headers: headers };
     if(body !== undefined && body !== null) opt.body = JSON.stringify(body);
