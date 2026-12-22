@@ -1170,7 +1170,23 @@
   .fj-switch input:checked + i::after{transform:translateX(20px)}
   .fj-card-title-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .fj-load-btn{border:0;background:#2F7BE8;color:#fff;border-radius:9px;padding:7px 10px;font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}
-  @media (prefers-color-scheme: dark){ .fj-toggle-card{background:#15243c;border-color:#274a7a} .fj-chip.on{background:#162742;color:#7db4ff} .fj-pay-seg{background:#162742} .fj-pay-seg button{color:#7db4ff} .sub-meta-l{color:#a8b3c0} .sub-pay{color:#7db4ff} }
+  /* v1.0.12: 경력·자격 — 드롭다운 + 직접 입력 + 자격증 배지 */
+  .fj-cc{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .fj-cc-lbl{font-size:11.5px;font-weight:800;color:var(--fj-sub2);letter-spacing:-.2px;margin-bottom:-1px}
+  .fj-cc-lbl:not(:first-child){margin-top:4px}
+  .fj-cert-add{display:flex;align-items:stretch;gap:8px;min-width:0}
+  .fj-cert-add select.fj-inp{flex:1 1 auto;min-width:0}
+  .fj-cert-add-btn{flex:0 0 auto;border:0;border-radius:12px;background:#2F7BE8;color:#fff;padding:0 14px;min-height:45px;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+  .fj-cert-add-btn:active{transform:scale(.97)}
+  .fj-certs{display:flex;flex-wrap:wrap;gap:7px}
+  .fj-certs:empty{display:none}
+  .fj-cert-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;border:1px solid #BBD8FF;background:#E8F2FF;color:#1B64DA;border-radius:999px;padding:6px 6px 6px 12px;font-size:13px;font-weight:800;line-height:1.2}
+  .fj-cert-chip .fj-cert-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fj-cert-x{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border:0;border-radius:50%;background:rgba(47,123,232,.14);color:#1B64DA;font-family:inherit;font-size:15px;font-weight:900;line-height:1;cursor:pointer;padding:0}
+  .fj-cert-x:active{background:rgba(47,123,232,.3)}
+  .fj-cc-hint{margin:0;font-size:11.5px;font-weight:600;color:var(--fj-sub2);line-height:1.45}
+  .fj-cc-hint b{font-weight:800;color:#2F7BE8}
+  @media (prefers-color-scheme: dark){ .fj-toggle-card{background:#15243c;border-color:#274a7a} .fj-chip.on{background:#162742;color:#7db4ff} .fj-pay-seg{background:#162742} .fj-pay-seg button{color:#7db4ff} .sub-meta-l{color:#a8b3c0} .sub-pay{color:#7db4ff} .fj-cert-chip{background:#162742;border-color:#274a7a;color:#7db4ff} .fj-cert-x{background:rgba(125,180,255,.16);color:#7db4ff} .fj-cc-hint b{color:#7db4ff} }
 
   /* ── 찜한 목록 (전체 화면 시트) ── */
   /* v1.0.12: 찜 목록에서도 하단 4탭 바가 그대로 보이도록 시트 아래를 4탭 높이만큼 비워 둔다 */
@@ -1709,8 +1725,8 @@
         <div class="jobs-ctl">
           <div class="sort-box">
             <select class="sort-select" id="jobSortSel" aria-label="공고 정렬 기준">
-              <option value="deadline" selected>마감임박순</option>
-              <option value="newest">최신순</option>
+              <option value="newest" selected>최신순</option>
+              <option value="deadline">마감임박순</option>
               <option value="distance">거리순</option>
             </select>
             <svg class="sort-chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
@@ -1880,9 +1896,21 @@
           </div>
           <div class="fj-chips" id="pfTimes"></div>
         </div>
-        <div class="fj-field">
+        <div class="fj-field" id="pfCareerCertField">
           <span class="fj-lbl">경력 · 자격</span>
-          <div class="fj-chips" id="pfCareers"></div>
+          <div class="fj-cc">
+            <label class="fj-cc-lbl" for="pfCareerSel">경력</label>
+            <select class="fj-inp" id="pfCareerSel" aria-label="경력 선택"></select>
+            <input class="fj-inp" id="pfCareerCustom" type="text" maxlength="30" placeholder="예: 7년차, 초등 방과후 3년" aria-label="경력 직접 입력" hidden>
+            <label class="fj-cc-lbl" for="pfCertSel">자격증</label>
+            <div class="fj-cert-add">
+              <select class="fj-inp" id="pfCertSel" aria-label="자격증 선택"></select>
+              <button type="button" class="fj-cert-add-btn" id="pfCertAdd">+ 추가</button>
+            </div>
+            <input class="fj-inp" id="pfCertCustom" type="text" maxlength="30" placeholder="자격증 이름 직접 입력 후 Enter (예: 지체장애스포츠지도사)" aria-label="자격증 직접 입력" hidden>
+            <div class="fj-certs" id="pfCerts" aria-live="polite"></div>
+            <p class="fj-cc-hint">자격증을 고르고 <b>+ 추가</b>를 누르면 아래에 쌓여요. 목록에 없으면 <b>직접 입력…</b>을 골라 주세요.</p>
+          </div>
         </div>
         <div class="fj-field">
           <span class="fj-lbl">연락 방법</span>
@@ -3340,8 +3368,8 @@
     '제주': ['서귀포시', '제주시']
   };
 
-  // 정렬: 10안 1단계 기본 = 마감임박순 / 최신순 / 거리순
-  var jobSortMode = 'deadline';   // 'newest' | 'deadline' | 'distance'
+  // 정렬: 첫 화면 기본 = 최신순 / 마감임박순 / 거리순 (v1.0.12 사용자 요청으로 기본을 최신순으로 변경)
+  var jobSortMode = 'newest';   // 'newest' | 'deadline' | 'distance'
   var jobOrigin = null;         // { lat, lng, label, source: 'gps' | 'area' }
   var jobLocState = 'idle';     // idle | asking | denied
   var jobAreaInfo = {};         // area → { lat, lng, n, region }
@@ -5930,12 +5958,15 @@
   function fjMapRemoteProfile(r){
     var uid = (fjAuth && fjAuth.user && fjAuth.user.uid) || '';
     var times = String(r.available_time || '').split(/\s*\/\s*|\s*,\s*/).filter(function(t){ return t; });
+    var exps = Array.isArray(r.experiences) ? r.experiences : [];
+    var certsR = Array.isArray(r.certifications) ? r.certifications : [];
     return {
       id: String(r.id), kind: 'profile', remote: true,
       name: r.display_name || '강사', headline: r.headline || '',
       sports: Array.isArray(r.sports) ? r.sports : [], regions: Array.isArray(r.regions) ? r.regions : [],
       times: times, available_days: Array.isArray(r.available_days) ? r.available_days : [],
-      careers: (Array.isArray(r.experiences) ? r.experiences : []).concat(Array.isArray(r.certifications) ? r.certifications : []),
+      career: exps.join(' · '), certs: certsR.slice(),
+      careers: exps.concat(certsR),
       contact: fjMapContactFromDb(r.contact_method), contact_method: r.contact_method, contactVal: r.contact_value || '',
       urgent: !!r.urgent_available, memo: r.headline || '',
       user_id: r.user_id, mine: !!(uid && r.user_id === uid),
@@ -6499,9 +6530,18 @@
   var FJ_CONTACT_CHIPS = ['문자','전화','오픈카톡'];
   var FJ_PROFILE_SPORTS = ['배드민턴','컴퓨터·코딩','미술·클레이','음악줄넘기','체육·뉴스포츠','방송댄스·피아노','악기·오케스트라','과학·레고·로봇','영어','논술·독서','주산·수학','바둑·체스','보드게임·창의','요리·제과','한자·한국사','맞춤형·늘봄','기타 방과후'];
   var FJ_PROFILE_REGIONS = ['서울','경기','인천','부산','대구','광주','대전','울산','세종','강원','충북','충남','전북','전남','경북','경남','제주'];
-  var FJ_PROFILE_CAREERS = ['경력 1년','경력 3년','경력 5년','경력 10년 이상','생활스포츠지도사','유소년스포츠지도사','방과후지도사','정보처리기사','체육지도자 2급'];
+  // v1.0.12: 경력·자격 개편 — 경력 드롭다운(직접 입력 포함) + 자격증 그룹 드롭다운 + 직접 입력 + 배지 목록
+  var FJ_PROFILE_CAREER_OPTS = ['신입 (1년 미만)','1년','2년','3년','4년','5년','6~9년','10년 이상'];
+  var FJ_PROFILE_CERT_GROUPS = [
+    { label:'스포츠·체육', items:['생활스포츠지도사 2급','생활스포츠지도사 1급','유소년스포츠지도사','노인스포츠지도사','전문스포츠지도사 2급','전문스포츠지도사 1급','장애인스포츠지도사','건강운동관리사','수상안전법/수상구조사','인명구조요원','응급처치법/CPR'] },
+    { label:'방과후·교육·돌봄', items:['방과후지도사','초등돌봄전담사','보육교사 1급','보육교사 2급','유치원정교사','초등학교정교사','중등학교정교사','청소년지도사','평생교육사','사회복지사'] },
+    { label:'IT·코딩·메이커', items:['정보처리기사','정보처리산업기사','컴퓨터활용능력 1급','컴퓨터활용능력 2급','SW코딩지도사','로봇·AI지도사','3D프린팅지도사'] },
+    { label:'예술·어학·기타', items:['미술심리상담사','음악심리상담사','독서논술지도사','주산·암산지도사','한자지도사','바둑지도사','종이접기지도사','TESOL'] }
+  ];
+  var FJ_PROFILE_CAREER_CUSTOM = '__custom';
+  var FJ_PROFILE_CERT_MAX = 30;
   var fjPostState = { payType:'회당', target:[], contact:'문자' };
-  var fjProfState = { sports:[], regions:[], times:[], careers:[], contact:'오픈카톡' };
+  var fjProfState = { sports:[], regions:[], times:[], careers:[], career:'', certs:[], contact:'오픈카톡' };
 
   function fjFillSelect(sel, arr, val){
     if(!sel) return;
@@ -6651,17 +6691,92 @@
   }
 
   // ── 8) 강사 구직 프로필 등록 폼 ───────────────────────────────────
+  function fjNormCareerCert(v){ return String(v || '').replace(/\s+/g, ' ').trim().slice(0, 30); }
+  function buildCareerCertSelects(){
+    var cs = document.getElementById('pfCareerSel');
+    if(cs && cs.options.length === 0){
+      var o0 = document.createElement('option'); o0.value = ''; o0.textContent = '경력 선택 안 함'; cs.appendChild(o0);
+      FJ_PROFILE_CAREER_OPTS.forEach(function(v){ var o = document.createElement('option'); o.value = v; o.textContent = v; cs.appendChild(o); });
+      var oc = document.createElement('option'); oc.value = FJ_PROFILE_CAREER_CUSTOM; oc.textContent = '직접 입력'; cs.appendChild(oc);
+    }
+    var vs = document.getElementById('pfCertSel');
+    if(vs && vs.options.length === 0){
+      var p = document.createElement('option'); p.value = ''; p.textContent = '자격증 선택'; vs.appendChild(p);
+      FJ_PROFILE_CERT_GROUPS.forEach(function(g){
+        var og = document.createElement('optgroup'); og.label = g.label;
+        g.items.forEach(function(v){ var o = document.createElement('option'); o.value = v; o.textContent = v; og.appendChild(o); });
+        vs.appendChild(og);
+      });
+      var cst = document.createElement('option'); cst.value = FJ_PROFILE_CAREER_CUSTOM; cst.textContent = '직접 입력…'; vs.appendChild(cst);
+    }
+  }
+  function renderCertChips(){
+    var box = document.getElementById('pfCerts');
+    if(!box) return;
+    box.innerHTML = '';
+    (fjProfState.certs || []).forEach(function(name){
+      var chip = document.createElement('span'); chip.className = 'fj-cert-chip'; chip.setAttribute('data-cert', name);
+      var nm = document.createElement('span'); nm.className = 'fj-cert-name'; nm.textContent = name;
+      var x = document.createElement('button'); x.type = 'button'; x.className = 'fj-cert-x'; x.textContent = '×';
+      x.setAttribute('data-cert-drop', name); x.setAttribute('aria-label', name + ' 삭제');
+      chip.appendChild(nm); chip.appendChild(x); box.appendChild(chip);
+    });
+  }
+  function syncCareerCustom(){
+    var sel = document.getElementById('pfCareerSel'), inp = document.getElementById('pfCareerCustom');
+    if(!sel || !inp) return;
+    var isCustom = sel.value === FJ_PROFILE_CAREER_CUSTOM;
+    inp.hidden = !isCustom;
+    if(!isCustom) inp.value = '';
+    fjProfState.career = isCustom ? fjNormCareerCert(inp.value) : (sel.value || '');
+  }
+  function syncCertCustom(){
+    var sel = document.getElementById('pfCertSel'), inp = document.getElementById('pfCertCustom');
+    if(!sel || !inp) return;
+    var isCustom = sel.value === FJ_PROFILE_CAREER_CUSTOM;
+    inp.hidden = !isCustom;
+    if(!isCustom) inp.value = '';
+  }
+  function resetCareerCertForm(){
+    var sel = document.getElementById('pfCareerSel'), cus = document.getElementById('pfCareerCustom');
+    var vs = document.getElementById('pfCertSel'), vcus = document.getElementById('pfCertCustom');
+    if(sel) sel.value = '';
+    if(cus){ cus.value = ''; cus.hidden = true; }
+    if(vs) vs.value = '';
+    if(vcus){ vcus.value = ''; vcus.hidden = true; }
+    fjProfState.career = ''; fjProfState.certs = [];
+    renderCertChips();
+  }
+  function addCertFromSelect(){
+    var vs = document.getElementById('pfCertSel'), vcus = document.getElementById('pfCertCustom');
+    if(!vs) return;
+    var val = vs.value;
+    if(!val){ toast('추가할 자격증을 골라 주세요'); vs.focus(); return; }
+    var isCustom = val === FJ_PROFILE_CAREER_CUSTOM;
+    var name = isCustom ? fjNormCareerCert(vcus && vcus.value) : fjNormCareerCert(val);
+    if(!name){ toast('자격증 이름을 입력해 주세요'); if(vcus) vcus.focus(); return; }
+    if(fjProfState.certs.indexOf(name) !== -1){ toast('이미 추가한 자격증이에요'); vs.value = ''; if(vcus){ vcus.value = ''; vcus.hidden = true; } return; }
+    if(fjProfState.certs.length >= FJ_PROFILE_CERT_MAX){ toast('자격증은 ' + FJ_PROFILE_CERT_MAX + '개까지 추가할 수 있어요'); return; }
+    fjProfState.certs.push(name);
+    vs.value = '';
+    if(vcus){ vcus.value = ''; vcus.hidden = true; }
+    renderCertChips();
+    toast(name + ' 추가했어요');
+  }
   function renderProfChips(){
     renderChipGroup('pfSports', FJ_PROFILE_SPORTS, fjProfState.sports, false);
     renderChipGroup('pfRegions', FJ_PROFILE_REGIONS, fjProfState.regions, false);
     renderChipGroup('pfTimes', fjProfState.times.slice(), fjProfState.times, false);
-    renderChipGroup('pfCareers', FJ_PROFILE_CAREERS, fjProfState.careers, false);
     renderChipGroup('pfContactChips', FJ_CONTACT_CHIPS, [fjProfState.contact], true);
+    renderCertChips();
   }
   function initSubProfileForm(){
     var u = document.getElementById('pfUrgent');
     if(u) u.checked = true;
+    buildCareerCertSelects();
     renderProfChips();
+    syncCareerCustom();
+    syncCertCustom();
   }
   function loadFromTimetable(){
     // '내 시간표에서 불러오기' — 저장된 시간표 1·2·3의 일정을 '요일·시간대' 칩으로 바꾼다.
@@ -6686,7 +6801,11 @@
   // 프로필 → instructor_profiles 컬럼 (available_days: 0=월…6=일, experiences / certifications 분리)
   function fjProfilePayload(prof){
     var exp = [], cert = [];
-    (prof.careers || []).forEach(function(c){ if(String(c).indexOf('경력') === 0) exp.push(c); else cert.push(c); });
+    if(typeof prof.career === 'string' && prof.career) exp.push(fjNormCareerCert(prof.career));
+    if(Array.isArray(prof.certs)) prof.certs.forEach(function(c){ var n = fjNormCareerCert(c); if(n && cert.indexOf(n) === -1) cert.push(n); });
+    if(!exp.length && !cert.length){
+      (prof.careers || []).forEach(function(c){ if(String(c).indexOf('경력') === 0) exp.push(c); else cert.push(c); });
+    }
     var days = [];
     (prof.times || []).forEach(function(t){
       var head = String(t).split(/\s+/)[0] || '';
@@ -6718,11 +6837,21 @@
     if(!fjProfState.sports.length){ toast('가르칠 수 있는 종목을 하나 이상 골라 주세요'); return; }
     if(!fjProfState.regions.length){ toast('가능한 지역을 하나 이상 골라 주세요'); return; }
     if(fjRemoteActive() && !contactVal){ toast('연락처 또는 오픈카톡 ID를 입력해 주세요'); document.getElementById('pfContactVal').focus(); return; }
+    // v1.0.12: 경력(드롭다운·직접 입력 1개)과 자격증 목록을 분리 저장 + 기존 careers(합본)도 채워 카드·상세 표시 유지
+    var careerSel = document.getElementById('pfCareerSel'), careerInp = document.getElementById('pfCareerCustom');
+    var career = '';
+    if(careerSel){
+      career = careerSel.value === FJ_PROFILE_CAREER_CUSTOM ? fjNormCareerCert(careerInp && careerInp.value) : (careerSel.value || '');
+    } else {
+      career = fjNormCareerCert(fjProfState.career);
+    }
+    var certs = (fjProfState.certs || []).slice();
+    var careers = (career ? [career] : []).concat(certs);
     var prof = {
       id: 'pp' + Date.now(),
       name: name || '강사',
       sports: fjProfState.sports.slice(), regions: fjProfState.regions.slice(),
-      times: fjProfState.times.slice(), careers: fjProfState.careers.slice(),
+      times: fjProfState.times.slice(), career: career, certs: certs.slice(), careers: careers,
       contact: fjProfState.contact, contactVal: contactVal, urgent: urgent, memo: memo,
       mine: true, createdAt: Date.now()
     };
@@ -6730,7 +6859,8 @@
       document.getElementById('pfName').value = '';
       document.getElementById('pfContactVal').value = '';
       document.getElementById('pfMemo').value = '';
-      fjProfState = { sports:[], regions:[], times:[], careers:[], contact:'오픈카톡' };
+      fjProfState = { sports:[], regions:[], times:[], careers:[], career:'', certs:[], contact:'오픈카톡' };
+      resetCareerCertForm();
       fjSubState.tab = 'profs';
       fjSetSubPane('screen');
     }
@@ -6911,7 +7041,8 @@
             var chk = document.getElementById('jobShowExpiredChk');
             if(chk){ chk.checked = row.settings.jobShowExpired; var lbl = document.getElementById('jobShowExpiredLbl'); if(lbl) lbl.classList.toggle('on', chk.checked); }
           }
-          if(row.settings.sort){ jobSortMode = (row.settings.sort === 'newest' || row.settings.sort === 'distance') ? row.settings.sort : 'deadline'; var ss = document.getElementById('jobSortSel'); if(ss) ss.value = jobSortMode; }
+          // v1.0.12: 기본 정렬을 최신순으로 바꿈 — 예전 기본값('deadline')으로 자동 저장된 스냅샷이 첫 화면을 되돌리지 않도록 'distance'(:거리순)만 복원한다.
+          if(row.settings.sort){ jobSortMode = (row.settings.sort === 'distance') ? 'distance' : 'newest'; var ss = document.getElementById('jobSortSel'); if(ss) ss.value = jobSortMode; }
         }
         try { renderQuickSchools(); renderSchedule(); schSyncWidget(); renderJobs(); } catch(e){}
         syncFavBadges();
@@ -7355,7 +7486,35 @@
     bindProfMulti('pfSports', 'sports');
     bindProfMulti('pfRegions', 'regions');
     bindProfMulti('pfTimes', 'times');
-    bindProfMulti('pfCareers', 'careers');
+    // v1.0.12: 경력 드롭다운(+직접 입력) · 자격증 드롭다운(+직접 입력·추가) · 배지 × 삭제
+    var pfCareerSel = document.getElementById('pfCareerSel');
+    var pfCareerCustom = document.getElementById('pfCareerCustom');
+    if(pfCareerSel) pfCareerSel.addEventListener('change', function(){
+      syncCareerCustom();
+      if(pfCareerSel.value === FJ_PROFILE_CAREER_CUSTOM && pfCareerCustom) pfCareerCustom.focus();
+    });
+    if(pfCareerCustom) pfCareerCustom.addEventListener('input', function(){
+      if(pfCareerSel && pfCareerSel.value === FJ_PROFILE_CAREER_CUSTOM) fjProfState.career = fjNormCareerCert(pfCareerCustom.value);
+    });
+    var pfCertSel = document.getElementById('pfCertSel');
+    var pfCertCustom = document.getElementById('pfCertCustom');
+    if(pfCertSel) pfCertSel.addEventListener('change', function(){
+      syncCertCustom();
+      if(pfCertSel.value === FJ_PROFILE_CAREER_CUSTOM && pfCertCustom) pfCertCustom.focus();
+    });
+    if(pfCertCustom) pfCertCustom.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.keyCode === 13){ e.preventDefault(); addCertFromSelect(); }
+    });
+    var pfCertAdd = document.getElementById('pfCertAdd');
+    if(pfCertAdd) pfCertAdd.addEventListener('click', addCertFromSelect);
+    var pfCertsBox = document.getElementById('pfCerts');
+    if(pfCertsBox) pfCertsBox.addEventListener('click', function(e){
+      var x = e.target.closest ? e.target.closest('[data-cert-drop]') : null;
+      if(!x) return;
+      var drop = x.getAttribute('data-cert-drop');
+      fjProfState.certs = (fjProfState.certs || []).filter(function(c){ return c !== drop; });
+      renderCertChips();
+    });
     var pfC = document.getElementById('pfContactChips');
     if(pfC) pfC.addEventListener('click', function(e){
       var b = e.target.closest ? e.target.closest('[data-chip]') : null; if(!b) return;
