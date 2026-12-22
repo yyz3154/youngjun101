@@ -1186,7 +1186,15 @@
   .fj-cert-x:active{background:rgba(47,123,232,.3)}
   .fj-cc-hint{margin:0;font-size:11.5px;font-weight:600;color:var(--fj-sub2);line-height:1.45}
   .fj-cc-hint b{font-weight:800;color:#2F7BE8}
-  @media (prefers-color-scheme: dark){ .fj-toggle-card{background:#15243c;border-color:#274a7a} .fj-chip.on{background:#162742;color:#7db4ff} .fj-pay-seg{background:#162742} .fj-pay-seg button{color:#7db4ff} .sub-meta-l{color:#a8b3c0} .sub-pay{color:#7db4ff} .fj-cert-chip{background:#162742;border-color:#274a7a;color:#7db4ff} .fj-cert-x{background:rgba(125,180,255,.16);color:#7db4ff} .fj-cc-hint b{color:#7db4ff} }
+  /* v1.0.12: 종목 직접 입력 — 입력창 + [+ 추가], 직접 추가한 종목은 × 붙은 선택 칩으로 */
+  .fj-sport-add{display:flex;align-items:stretch;gap:8px;min-width:0;margin-top:2px}
+  .fj-sport-add input.fj-inp{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:600;padding:11px 12px}
+  .fj-sport-add input.fj-inp::placeholder{font-weight:600;opacity:.72}
+  .fj-chip.fj-chip-rm{display:inline-flex;align-items:center;gap:5px;padding-right:8px;max-width:100%}
+  .fj-chip-rm .fj-chip-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fj-chip-rm .fj-chip-x{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:rgba(47,123,232,.16);font-size:12px;font-weight:900;line-height:1;flex:0 0 auto}
+  .fj-sport-note{margin-top:-1px}
+  @media (prefers-color-scheme: dark){ .fj-toggle-card{background:#15243c;border-color:#274a7a} .fj-chip.on{background:#162742;color:#7db4ff} .fj-pay-seg{background:#162742} .fj-pay-seg button{color:#7db4ff} .sub-meta-l{color:#a8b3c0} .sub-pay{color:#7db4ff} .fj-cert-chip{background:#162742;border-color:#274a7a;color:#7db4ff} .fj-cert-x{background:rgba(125,180,255,.16);color:#7db4ff} .fj-cc-hint b{color:#7db4ff} .fj-chip-rm .fj-chip-x{background:rgba(125,180,255,.18)} }
 
   /* ── 찜한 목록 (전체 화면 시트) ── */
   /* v1.0.12: 찜 목록에서도 하단 4탭 바가 그대로 보이도록 시트 아래를 4탭 높이만큼 비워 둔다 */
@@ -1821,6 +1829,10 @@
             <select class="fj-inp" id="spSub" aria-label="시·군·구"></select>
           </div>
           <select class="fj-inp" id="spSport" aria-label="종목"></select>
+          <div class="fj-sport-add">
+            <input class="fj-inp" id="spSportCustom" type="text" maxlength="30" placeholder="목록에 없는 종목 직접 입력 (예: 피클볼, 드론)" aria-label="종목 직접 입력">
+            <button type="button" class="fj-cert-add-btn" id="spSportAdd">+ 추가</button>
+          </div>
         </div>
         <div class="fj-field">
           <label class="fj-check" for="spPrivate"><input type="checkbox" id="spPrivate" checked><span>학교·센터명은 지원자에게만 공개</span></label>
@@ -1884,6 +1896,11 @@
         <div class="fj-field">
           <span class="fj-lbl">종목</span>
           <div class="fj-chips" id="pfSports"></div>
+          <div class="fj-sport-add">
+            <input class="fj-inp" id="pfSportCustom" type="text" maxlength="30" placeholder="목록에 없는 종목 직접 입력 (예: 피클볼, 드론)" aria-label="종목 직접 입력">
+            <button type="button" class="fj-cert-add-btn" id="pfSportAdd">+ 추가</button>
+          </div>
+          <p class="fj-cc-hint fj-sport-note">목록에 없는 종목은 직접 입력하고 <b>+ 추가</b>하세요. 직접 추가한 종목은 칩의 <b>×</b>로 지울 수 있어요.</p>
         </div>
         <div class="fj-field">
           <span class="fj-lbl">가능 지역</span>
@@ -5904,7 +5921,21 @@
   }
   // PostgREST·GoTrue 공용 호출 — apikey(Publishable key)는 항상, Authorization: Bearer <내 access token>은 로그인 후에만.
   // (새 sb_publishable_... 키는 apikey 헤더로만 보내면 되고, 로그인 전에는 Authorization 을 붙이지 않는다 → anon 역할)
+  // v1.0.12: 요청 전에 만료된 세션(5분 이내)은 refresh_token 으로 자동 갱신하고, 401 이면 한 번 더 갱신 후 재시도한다.
   function fApi(method, path, body, prefer){
+    return fjWithFreshSession().then(function(){
+      return fApiOnce(method, path, body, prefer);
+    }).catch(function(err){
+      if(err && err.status === 401 && fjAuth && !fjAuth.demo && fjAuth.refreshToken && fjSupaReady()){
+        return fjAuthRefresh().then(function(ok){
+          if(ok) return fApiOnce(method, path, body, prefer);
+          throw err;
+        });
+      }
+      throw err;
+    });
+  }
+  function fApiOnce(method, path, body, prefer){
     var c = fjSupaCfg();
     var headers = { 'apikey': c.anonKey, 'Content-Type': 'application/json' };
     if(fjAuth && fjAuth.token && !fjAuth.demo) headers['Authorization'] = 'Bearer ' + fjAuth.token;
@@ -6540,8 +6571,44 @@
   ];
   var FJ_PROFILE_CAREER_CUSTOM = '__custom';
   var FJ_PROFILE_CERT_MAX = 30;
-  var fjPostState = { payType:'회당', target:[], contact:'문자' };
+  // v1.0.12: 종목 직접 입력 — 목록(FJ_PROFILE_SPORTS)에 없는 종목을 직접 적어 추가한다.
+  var FJ_SPORT_CUSTOM_VAL = '__custom';
+  var FJ_SPORT_NAME_MAX = 30;   // DB: substitute_posts.sport check <= 30
+  var FJ_SPORT_MAX = 10;        // 프로필 종목 최대 10개(프리셋 + 직접 입력 합산)
+  var FJ_SPORT_CUSTOM_MAX = 10; // 대타 폼에 기억해 두는 직접 입력 종목 수
+  var fjPostState = { payType:'회당', target:[], contact:'문자', customSports:[] };
   var fjProfState = { sports:[], regions:[], times:[], careers:[], career:'', certs:[], contact:'오픈카톡' };
+  // 공백 정리(앞뒤·연속 공백 하나로) + 30자 제한
+  function fjNormSport(v){ return String(v || '').replace(/\s+/g, ' ').trim().slice(0, FJ_SPORT_NAME_MAX).trim(); }
+  // 프로필 종목 칩: 프리셋 칩 + 직접 추가한 종목(선택된 칩 + ×) 을 함께 그린다.
+  function renderProfSportChips(){
+    var box = document.getElementById('pfSports');
+    if(!box) return;
+    renderChipGroup('pfSports', FJ_PROFILE_SPORTS, fjProfState.sports, false);
+    (fjProfState.sports || []).forEach(function(s){
+      if(FJ_PROFILE_SPORTS.indexOf(s) !== -1) return;
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'fj-chip on fj-chip-rm';
+      b.setAttribute('data-chip', s); b.setAttribute('data-sport-custom', s);
+      b.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-label', s + ' 빼기(직접 추가한 종목)');
+      var t = document.createElement('span'); t.className = 'fj-chip-txt'; t.textContent = s;
+      var x = document.createElement('span'); x.className = 'fj-chip-x'; x.textContent = '×'; x.setAttribute('aria-hidden', 'true');
+      b.appendChild(t); b.appendChild(x); box.appendChild(b);
+    });
+  }
+  function addProfSportFromInput(){
+    var inp = document.getElementById('pfSportCustom');
+    if(!inp) return;
+    var name = fjNormSport(inp.value);
+    if(!name){ toast('추가할 종목을 입력해 주세요'); inp.focus(); return; }
+    if(fjProfState.sports.indexOf(name) !== -1){ toast('이미 추가한 종목이에요'); inp.value = ''; inp.focus(); return; }
+    if(fjProfState.sports.length >= FJ_SPORT_MAX){ toast('종목은 ' + FJ_SPORT_MAX + '개까지 고를 수 있어요'); return; }
+    fjProfState.sports.push(name);
+    inp.value = '';
+    renderProfChips();
+    toast(name + ' 추가했어요');
+    inp.focus();
+  }
 
   function fjFillSelect(sel, arr, val){
     if(!sel) return;
@@ -6595,6 +6662,36 @@
     if(b) b.classList.toggle('on', t === '시급');
     if(u) u.textContent = t === '시급' ? '원/시급' : '원/회당';
   }
+  // 대타 폼 종목 드롭다운: 프리셋 + 직접 추가한 종목 + '직접 입력…' 항목
+  function renderPostSportOptions(selected){
+    var sel = document.getElementById('spSport');
+    if(!sel) return;
+    var cur = selected || sel.value || '배드민턴';
+    if(cur === FJ_SPORT_CUSTOM_VAL) cur = '배드민턴';
+    sel.innerHTML = '';
+    FJ_PROFILE_SPORTS.forEach(function(v){ var o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o); });
+    (fjPostState.customSports || []).forEach(function(v){
+      if(FJ_PROFILE_SPORTS.indexOf(v) === -1){ var o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o); }
+    });
+    var oc = document.createElement('option'); oc.value = FJ_SPORT_CUSTOM_VAL; oc.textContent = '직접 입력…'; sel.appendChild(oc);
+    sel.value = cur;
+    if(sel.value !== cur) sel.value = '배드민턴';
+  }
+  function addPostSportFromInput(){
+    var sel = document.getElementById('spSport'), inp = document.getElementById('spSportCustom');
+    if(!inp) return;
+    var name = fjNormSport(inp.value);
+    if(!name){ toast('추가할 종목을 입력해 주세요'); inp.focus(); return; }
+    var isPreset = FJ_PROFILE_SPORTS.indexOf(name) !== -1;
+    if(!isPreset && fjPostState.customSports.indexOf(name) === -1){
+      if(fjPostState.customSports.length >= FJ_SPORT_CUSTOM_MAX){ toast('직접 추가한 종목은 ' + FJ_SPORT_CUSTOM_MAX + '개까지예요'); return; }
+      fjPostState.customSports.push(name);
+    }
+    renderPostSportOptions(name);
+    inp.value = '';
+    toast(name + ' 종목으로 골랐어요');
+    inp.focus();
+  }
   function initSubPostForm(){
     var dEl = document.getElementById('spDate');
     if(!dEl) return;
@@ -6604,7 +6701,8 @@
     if(!eEl.value) eEl.value = '15:30';
     fjEnsureSelect(document.getElementById('spSido'), REGIONS.slice(1), '서울');
     if(document.getElementById('spSub') && document.getElementById('spSub').options.length === 0) onSidoChange();
-    fjEnsureSelect(document.getElementById('spSport'), FJ_PROFILE_SPORTS, '배드민턴');
+    var spSportSel = document.getElementById('spSport');
+    if(spSportSel && spSportSel.options.length === 0) renderPostSportOptions('배드민턴');
     renderChipGroup('spTargetChips', FJ_TARGET_CHIPS, fjPostState.target, false);
     renderChipGroup('spContactChips', FJ_CONTACT_CHIPS, [fjPostState.contact], true);
     setPostPayType(fjPostState.payType);
@@ -6643,7 +6741,13 @@
     var date = document.getElementById('spDate').value;
     var start = document.getElementById('spStart').value, end = document.getElementById('spEnd').value;
     var sido = document.getElementById('spSido').value, sub = document.getElementById('spSub').value;
-    var sport = document.getElementById('spSport').value;
+    // v1.0.12: 직접 입력한 종목이 있으면 그것을, 없으면 드롭다운 선택값을 쓴다.
+    var spSportSelEl = document.getElementById('spSport'), spSportInpEl = document.getElementById('spSportCustom');
+    var sport = fjNormSport(spSportInpEl && spSportInpEl.value);
+    if(!sport){
+      var spSelVal = spSportSelEl ? spSportSelEl.value : '';
+      sport = (spSelVal && spSelVal !== FJ_SPORT_CUSTOM_VAL) ? fjNormSport(spSelVal) : '';
+    }
     var pay = parseInt(String(document.getElementById('spPay').value || '').replace(/[^0-9]/g, ''), 10);
     var school = String(document.getElementById('spSchool').value || '').trim();
     var privateSchool = !!document.getElementById('spPrivate').checked;
@@ -6651,8 +6755,10 @@
     var memo = String(document.getElementById('spMemo').value || '').trim();
     if(!date){ toast('날짜를 골라 주세요'); return; }
     if(!start || !end){ toast('수업 시간을 골라 주세요'); return; }
+    if(!sport){ toast('종목을 입력해 주세요'); if(spSportInpEl) spSportInpEl.focus(); return; }
     if(!(pay > 0)){ toast('급여를 입력해 주세요'); document.getElementById('spPay').focus(); return; }
     if(fjRemoteActive() && !contactVal){ toast('연락처 또는 오픈카톡 ID를 입력해 주세요'); document.getElementById('spContactVal').focus(); return; }
+    if(FJ_PROFILE_SPORTS.indexOf(sport) === -1 && fjPostState.customSports.indexOf(sport) === -1 && fjPostState.customSports.length < FJ_SPORT_CUSTOM_MAX) fjPostState.customSports.push(sport);
     var region = sido + (sub ? ' ' + sub : '');
     var post = {
       id: 'sp' + Date.now(),
@@ -6670,6 +6776,9 @@
       document.getElementById('spSchool').value = '';
       document.getElementById('spContactVal').value = '';
       document.getElementById('spMemo').value = '';
+      var spCustom = document.getElementById('spSportCustom');
+      if(spCustom) spCustom.value = '';
+      if(spSportSelEl) renderPostSportOptions('배드민턴');
       fjPostState.target = [];
       document.getElementById('spPrivate').checked = true;
       fjSubState.tab = 'subs';
@@ -6764,7 +6873,7 @@
     toast(name + ' 추가했어요');
   }
   function renderProfChips(){
-    renderChipGroup('pfSports', FJ_PROFILE_SPORTS, fjProfState.sports, false);
+    renderProfSportChips();
     renderChipGroup('pfRegions', FJ_PROFILE_REGIONS, fjProfState.regions, false);
     renderChipGroup('pfTimes', fjProfState.times.slice(), fjProfState.times, false);
     renderChipGroup('pfContactChips', FJ_CONTACT_CHIPS, [fjProfState.contact], true);
@@ -6859,6 +6968,8 @@
       document.getElementById('pfName').value = '';
       document.getElementById('pfContactVal').value = '';
       document.getElementById('pfMemo').value = '';
+      var pfSportCustomEl = document.getElementById('pfSportCustom');
+      if(pfSportCustomEl) pfSportCustomEl.value = '';
       fjProfState = { sports:[], regions:[], times:[], careers:[], career:'', certs:[], contact:'오픈카톡' };
       resetCareerCertForm();
       fjSubState.tab = 'profs';
@@ -6882,6 +6993,60 @@
   var AUTH_KEY = 'fj_auth_v1';
   var fjAuth = (function(){ try { return JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'); } catch(e){ return null; } })();
   function fjAuthSave(){ try { localStorage.setItem(AUTH_KEY, JSON.stringify(fjAuth)); } catch(e){} }
+
+  // ── v1.0.12: 앱 WebView 감지 · 자동 로그인 유지(refresh_token) · OAuth 딥링크 복귀 ──
+  var FJ_NATIVE_REDIRECT = 'freejobs://auth/callback';
+  var fjRefreshPromise = null;
+  function fjIsAndroidApp(){
+    try {
+      if(window.FreeJobsAndroid || window.FreeJobsWidget) return true;
+      return / FreeJobs\//.test(String(navigator.userAgent || ''));
+    } catch(e){ return false; }
+  }
+  // access_token 만료가 5분 이내로 다가오면 true
+  function fjAuthExpiredSoon(){
+    return !!(fjAuth && !fjAuth.demo && fjAuth.refreshToken && fjAuth.expiresAt && (fjAuth.expiresAt - Date.now() < 5 * 60 * 1000));
+  }
+  function fjWithFreshSession(){
+    if(!fjAuth || fjAuth.demo || !fjAuth.refreshToken || !fjSupaReady()) return Promise.resolve();
+    if(fjAuthExpiredSoon()) return fjAuthRefresh();
+    return Promise.resolve();
+  }
+  // refresh_token 으로 세션 갱신 — Supabase 는 갱신할 때마다 refresh_token 을 새 값으로 돌려주므로 반드시 저장한다.
+  //   · 동시에 여러 요청이 와도 한 번만 갱신(fjRefreshPromise 공유)
+  //   · 네트워크 오류·서버 오류로는 로그아웃하지 않는다(로그아웃 버튼을 누르기 전까지 세션 유지)
+  function fjAuthRefresh(){
+    if(fjRefreshPromise) return fjRefreshPromise;
+    if(!fjAuth || fjAuth.demo || !fjAuth.refreshToken || !fjSupaReady()) return Promise.resolve(false);
+    var c = fjSupaCfg();
+    var rt = fjAuth.refreshToken;
+    fjRefreshPromise = fetch(c.url + '/auth/v1/token?grant_type=refresh_token', {
+      method: 'POST',
+      headers: { 'apikey': c.anonKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refresh_token: rt })
+    }).then(function(r){
+      return r.json().catch(function(){ return {}; }).then(function(d){
+        if(!r.ok || !d || !d.access_token){
+          var e = new Error((d && (d.error_description || d.msg || d.message)) || '세션을 갱신하지 못했어요');
+          e.status = r.status; throw e;
+        }
+        if(!fjAuth || fjAuth.refreshToken !== rt) return true;   // 그 사이 로그아웃됐거나 새 토큰으로 바뀜
+        fjAuth.token = d.access_token;
+        if(d.refresh_token) fjAuth.refreshToken = d.refresh_token;
+        fjAuth.expiresAt = Date.now() + (parseInt(d.expires_in, 10) || 3600) * 1000;
+        fjAuth.ts = Date.now();
+        fjAuthSave();
+        return true;
+      });
+    }).catch(function(err){
+      try { console.warn('[FJAuth] refresh failed', err && err.message); } catch(e){}
+      return false;
+    }).then(function(ok){ fjRefreshPromise = null; return ok; });
+    return fjRefreshPromise;
+  }
+  function fjKickSession(){
+    if(fjAuth && !fjAuth.demo && fjAuth.refreshToken && fjAuthExpiredSoon()) fjAuthRefresh();
+  }
 
   function fjSessionFromToken(d){
     var u = (d && d.user) || {};
@@ -6960,7 +7125,9 @@
         return Promise.reject(new Error('네이버 로그인은 Custom OAuth2(프록시) 설정 후 2단계에서 열려요'));
       }
       var c = fjSupaCfg();
-      var cfgRedirect = (window.FREEJOBS_SUPABASE && window.FREEJOBS_SUPABASE.redirectTo) || (location.origin + location.pathname);
+      // v1.0.12: 안드로이드 앱 WebView 에서는 딥링크(freejobs://auth/callback)로 돌려받고, 일반 웹 브라우저는 기존 URL 유지
+      var isApp = fjIsAndroidApp();
+      var cfgRedirect = isApp ? FJ_NATIVE_REDIRECT : ((window.FREEJOBS_SUPABASE && window.FREEJOBS_SUPABASE.redirectTo) || (location.origin + location.pathname));
       // v1.0.12: 카카오는 account_email 동의항목이 없는 개인 앱이라 profile_nickname·profile_image 만 명시한다.
       //   ※ Supabase GoTrue 는 이 scopes 를 기본 스코프(account_email profile_image profile_nickname)에 '추가'하므로,
       //     실제 카카오로 나가는 scope 에서 account_email 을 빼려면 카카오 비즈 앱 전환(동의항목 account_email 활성)이 필요하다.
@@ -7075,37 +7242,112 @@
       };
       return fApi('POST', '/rest/v1/user_sync_data?on_conflict=user_id', payload, 'resolution=merge-duplicates,return=minimal')
         .then(function(){ return { ok:true, at:snap.client_updated_at }; });
-    }
+    },
+    // v1.0.12: OAuth 복귀 처리 — 안드로이드 앱 딥링크(freejobs://auth/callback#...) 또는 웹 해시(#access_token=...)
+    //   · hash(access_token·refresh_token·expires_in·token_type) 또는 query(code) 파싱 → 세션 저장(refresh_token 포함)
+    //   · /auth/v1/user 로 내 정보 확인 → profiles.is_admin · user_sync_data · 원격 목록 즉시 로드 → 내 계정 화면 이동
+    handleOAuthCallback: function(url){
+      try {
+        var p = fjParseOAuthUrl(url);
+        var errDesc = p.error_description || p.error || '';
+        if(errDesc){ toast('로그인에 실패했어요: ' + errDesc, 2800); return 'error'; }
+        var at = p.access_token || '';
+        var rt = p.refresh_token || '';
+        var exp = parseInt(p.expires_in, 10) || 3600;
+        if(!at && p.code){
+          // PKCE 코드 흐름으로 돌아온 경우 — 저장해 둔 code_verifier 가 있으면 토큰 교환
+          var ver = ''; try { ver = localStorage.getItem('fj_pkce_verifier') || ''; } catch(e){}
+          if(!ver){ toast('로그인 정보를 받지 못했어요. 다시 시도해 주세요', 2600); return 'error'; }
+          fjExchangePkceCode(p.code, ver);
+          return 'ok';
+        }
+        if(!at){ toast('로그인 정보를 받지 못했어요. 다시 시도해 주세요', 2600); return 'error'; }
+        fjApplySessionTokens(at, rt, exp, p.provider || 'oauth');
+        return 'ok';
+      } catch(e){ return 'error'; }
+    },
+    // 수동/자동 세션 갱신(콘솔·테스트용)
+    refreshSession: fjAuthRefresh
   };
   window.FJAuth = FJAuth;   // 콘솔·연동 테스트용
 
-  // OAuth 리다이렉트 복귀: URL 해시(#access_token=...&refresh_token=...) → 세션 저장 → /auth/v1/user 로 내 정보 확인
-  function fjConsumeAuthRedirect(){
-    var h = String(location.hash || '');
-    if(h.indexOf('access_token=') === -1 && h.indexOf('error_description=') === -1) return false;
-    function q(k){
-      var m = h.slice(1).match(new RegExp('(?:^|&)' + k + '=([^&]*)'));
-      return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
+  // URL 의 hash(#access_token=...) 와 query(?code=...) 를 모두 읽어 하나의 맵으로
+  function fjParseOAuthUrl(url){
+    var s = String(url || '');
+    var hi = s.indexOf('#'), hash = hi >= 0 ? s.slice(hi + 1) : '';
+    var qi = s.indexOf('?'), query = '';
+    if(qi >= 0 && (hi < 0 || qi < hi)){ query = s.slice(qi + 1, hi >= 0 ? hi : undefined); }
+    function parse(str){
+      var out = {};
+      String(str || '').split('&').forEach(function(kv){
+        if(!kv) return;
+        var i = kv.indexOf('=');
+        var k = i >= 0 ? kv.slice(0, i) : kv;
+        var v = i >= 0 ? kv.slice(i + 1) : '';
+        try { out[decodeURIComponent(k)] = decodeURIComponent(v.replace(/\+/g, ' ')); } catch(e){}
+      });
+      return out;
     }
-    var errDesc = q('error_description');
-    try { history.replaceState(null, '', location.pathname + location.search); } catch(e){}
-    if(errDesc){ toast('로그인에 실패했어요: ' + errDesc, 2600); return true; }
-    var at = q('access_token'), rt = q('refresh_token');
-    var exp = parseInt(q('expires_in'), 10) || 3600;
-    if(!at) return false;
-    fjAuth = { demo:false, user:{ uid:'', id:'', email:'', name:'', provider:'oauth' }, token: at, refreshToken: rt, expiresAt: Date.now() + exp * 1000, ts: Date.now() };
-    fApi('GET', '/auth/v1/user').then(function(u){
-      var meta = (u && u.user_metadata) || {};
-      var prov = (u && u.app_metadata && u.app_metadata.provider) || 'oauth';
+    var q = parse(query), h = parse(hash), out = {};
+    Object.keys(q).forEach(function(k){ out[k] = q[k]; });
+    Object.keys(h).forEach(function(k){ out[k] = h[k]; });
+    return out;
+  }
+  // 토큰을 세션으로 저장하고 내 정보·관리자·동기화·목록을 불러온 뒤 내 계정 화면으로 이동
+  function fjApplySessionTokens(at, rt, exp, providerHint){
+    fjAuth = { demo:false, user:{ uid:'', id:'', email:'', name:'', provider: providerHint || 'oauth' }, token: at, refreshToken: rt || '', expiresAt: Date.now() + (exp || 3600) * 1000, ts: Date.now() };
+    fjAuthSave();
+    try { if(typeof switchView === 'function') switchView('viewMe'); } catch(e){}
+    fjMeShow('account');
+    return fApiOnce('GET', '/auth/v1/user').then(function(u){
+      var user = (u && u.user) || u || {};
+      var meta = user.user_metadata || {};
+      var prov = (user.app_metadata && user.app_metadata.provider) || providerHint || 'oauth';
       if(prov === 'custom:naver' || prov === 'naver') prov = 'naver';
       if(prov === 'email') prov = 'id';
-      fjAuth.user = { uid: u.id || '', id: u.email || u.id || '', email: u.email || '', name: meta.nickname || meta.full_name || meta.name || (u.email || '내 계정'), provider: prov };
+      fjAuth.user = {
+        uid: user.id || fjAuth.user.uid || '',
+        id: user.email || user.id || '',
+        email: user.email || '',
+        name: meta.nickname || meta.full_name || meta.name || meta.preferred_username || (user.email || '내 계정'),
+        provider: prov
+      };
       fjAuthSave();
-      fjMeShow('account');
       renderMePane();
-      fjAfterRemoteLogin();
-    }).catch(function(){ fjAuth = null; try { localStorage.removeItem(AUTH_KEY); } catch(e){} });
-    return true;
+      toast('로그인하고 동기화를 시작했어요', 2200);
+      fjRefreshAdmin();       // profiles.is_admin
+      fjAfterRemoteLogin();   // user_sync_data pull/push → 관리자·원격 목록
+      return 'ok';
+    }).catch(function(){
+      // /auth/v1/user 조회가 일시 실패해도 토큰은 살려 두고 다음 요청에서 이어서 복구
+      fjAuthSave();
+      renderMePane();
+      fjRefreshAdmin();
+      if(fjRemoteActive()) fjAfterRemoteLogin();
+      return 'ok';
+    });
+  }
+  // PKCE(code) 흐름 지원 — code_verifier 로 토큰 교환
+  function fjExchangePkceCode(code, verifier){
+    if(!fjSupaReady()) return;
+    var c = fjSupaCfg();
+    fetch(c.url + '/auth/v1/token?grant_type=pkce', {
+      method:'POST', headers:{ 'apikey': c.anonKey, 'Content-Type':'application/json' },
+      body: JSON.stringify({ auth_code: code, code_verifier: verifier })
+    }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){
+      if(!r.ok || !d.access_token) throw new Error((d && (d.error_description || d.msg || d.message)) || '로그인에 실패했어요');
+      try { localStorage.removeItem('fj_pkce_verifier'); } catch(e){}
+      return fjApplySessionTokens(d.access_token, d.refresh_token || '', parseInt(d.expires_in, 10) || 3600, 'oauth');
+    }); }).catch(function(err){ toast((err && err.message) || '로그인에 실패했어요', 2600); });
+  }
+
+  // OAuth 리다이렉트 복귀(웹 브라우저): URL 해시(#access_token=...) → handleOAuthCallback 으로 처리
+  function fjConsumeAuthRedirect(){
+    var s = String(location.href || '');
+    var h = String(location.hash || ''), q = String(location.search || '');
+    if(h.indexOf('access_token=') === -1 && h.indexOf('error_description=') === -1 && q.indexOf('code=') === -1) return false;
+    try { history.replaceState(null, '', location.pathname); } catch(e){}
+    return FJAuth.handleOAuthCallback(s) !== 'error';
   }
   // 로그인 직후(원격 모드): 서버 user_sync_data 가 있으면 복원, 비어 있으면 이 기기 데이터를 올린다 → 대타·구직 목록 새로고침
   function fjAfterRemoteLogin(){
@@ -7447,6 +7689,17 @@
     });
     var sido = document.getElementById('spSido');
     if(sido) sido.addEventListener('change', onSidoChange);
+    // v1.0.12: 대타 폼 종목 직접 입력 — Enter 또는 [+ 추가] 로 드롭다운에 더하고 선택
+    var spSportSel = document.getElementById('spSport');
+    var spSportCustom = document.getElementById('spSportCustom');
+    if(spSportSel) spSportSel.addEventListener('change', function(){
+      if(spSportSel.value === FJ_SPORT_CUSTOM_VAL && spSportCustom) spSportCustom.focus();
+    });
+    if(spSportCustom) spSportCustom.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.keyCode === 13){ e.preventDefault(); addPostSportFromInput(); }
+    });
+    var spSportAdd = document.getElementById('spSportAdd');
+    if(spSportAdd) spSportAdd.addEventListener('click', addPostSportFromInput);
     var box = document.getElementById('spTargetChips');
     if(box) box.addEventListener('click', function(e){
       var b = e.target.closest ? e.target.closest('[data-chip]') : null; if(!b) return;
@@ -7486,6 +7739,13 @@
     bindProfMulti('pfSports', 'sports');
     bindProfMulti('pfRegions', 'regions');
     bindProfMulti('pfTimes', 'times');
+    // v1.0.12: 프로필 종목 직접 입력 — Enter 또는 [+ 추가] → 선택 칩(× 삭제)
+    var pfSportCustom = document.getElementById('pfSportCustom');
+    if(pfSportCustom) pfSportCustom.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.keyCode === 13){ e.preventDefault(); addProfSportFromInput(); }
+    });
+    var pfSportAdd = document.getElementById('pfSportAdd');
+    if(pfSportAdd) pfSportAdd.addEventListener('click', addProfSportFromInput);
     // v1.0.12: 경력 드롭다운(+직접 입력) · 자격증 드롭다운(+직접 입력·추가) · 배지 × 삭제
     var pfCareerSel = document.getElementById('pfCareerSel');
     var pfCareerCustom = document.getElementById('pfCareerCustom');
@@ -7628,11 +7888,16 @@
 
   renderSchedule();
   schSyncWidget();
-  document.addEventListener('visibilitychange', function(){ if(!document.hidden) schSyncWidget(); });
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden){ schSyncWidget(); fjKickSession(); } });
   renderJobs();
+  // v1.0.12: 웹 브라우저 OAuth 복귀(#access_token=... / ?code=...) 처리 — 앱 딥링크 복귀는 MainActivity 가 handleOAuthCallback 을 호출한다.
+  try { fjConsumeAuthRedirect(); } catch(e){}
+  // v1.0.12: 자동 로그인 유지 — refresh_token 으로 만료 전 세션을 계속 갱신한다(로그아웃 전까지 유지).
+  fjKickSession();
+  setInterval(fjKickSession, 60 * 1000);
   // v1.0.12: 관리자가 삭제한 공고 목록(hidden_jobs)은 로그인 전에도 받아 모든 사용자 화면에서 숨긴다.
   fjLoadHiddenJobs();
-  if(fjAuth && !fjAuth.demo) fjRefreshAdmin();
+  if(fjAuth && !fjAuth.demo){ fjRefreshAdmin(); if(fjRemoteActive()) fjRefreshRemoteLists(); }
 
 })();
 </script>

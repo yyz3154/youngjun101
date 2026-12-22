@@ -36,6 +36,8 @@ import android.widget.Toast;
 
 import androidx.webkit.WebViewAssetLoader;
 
+import org.json.JSONObject;
+
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -132,6 +134,9 @@ public class MainActivity extends Activity {
     private boolean pageLoaded;
     private boolean pendingOpenSchedule;
     private boolean pendingOpenScheduleSettings;
+    /** v1.0.12: OAuth 딥링크(freejobs://auth/callback...) 복귀 URL — 페이지 로드 전이면 onPageFinished 에서 전달한다. */
+    private String pendingOAuthUrl;
+    private int oauthRetryCount;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -151,11 +156,16 @@ public class MainActivity extends Activity {
 
         setupWindow();
         setupWebView();
-        pendingOpenScheduleSettings = wantsOpenScheduleSettings(getIntent());
-        pendingOpenSchedule = !pendingOpenScheduleSettings && wantsOpenSchedule(getIntent());
+        // v1.0.12: OAuth 딥링크(freejobs://auth/callback#access_token=... 또는 ?code=...)로 앱이 열린 경우
+        boolean authCallback = consumeAuthDeepLink(getIntent());
+        pendingOpenScheduleSettings = !authCallback && wantsOpenScheduleSettings(getIntent());
+        pendingOpenSchedule = !authCallback && !pendingOpenScheduleSettings && wantsOpenSchedule(getIntent());
 
         if (savedInstanceState != null && webView.restoreState(savedInstanceState) != null) {
-            // 이전 상태 복원됨
+            // 이전 상태 복원됨 — 복원 직후에는 onPageFinished 가 다시 오지 않을 수 있어 잠시 뒤 OAuth 복귀를 전달한다.
+            if (authCallback) {
+                webView.postDelayed(() -> { pageLoaded = true; flushPendingOAuth(); }, 600);
+            }
         } else {
             webView.loadUrl(START_URL);
         }
@@ -172,6 +182,11 @@ public class MainActivity extends Activity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
+        // v1.0.12: Chrome Custom Tab 에서 OAuth 로그인을 마치고 freejobs://auth/callback 으로 돌아오면
+        //   기존 앱(WebView)을 그대로 둔 채 JS(FJAuth.handleOAuthCallback)로 URL 을 넘긴다.
+        if (consumeAuthDeepLink(intent)) {
+            return;
+        }
         if (wantsOpenScheduleSettings(intent)) {
             pendingOpenScheduleSettings = true;
             pendingOpenSchedule = false;
@@ -195,6 +210,59 @@ public class MainActivity extends Activity {
     private static boolean wantsOpenScheduleSettings(Intent intent) {
         return intent != null
                 && OPEN_VIEW_SCHEDULE_SETTINGS.equals(intent.getStringExtra(EXTRA_OPEN_VIEW));
+    }
+
+    /**
+     * v1.0.12: OAuth 딥링크 복귀 처리.
+     * Intent data 가 freejobs://auth/callback... 이면 전체 URL(해시 포함)을 pendingOAuthUrl 에 담아 두고,
+     * 인텐트의 data 는 초기화해 같은 복귀가 다시 처리되지 않게 한다.
+     */
+    private boolean consumeAuthDeepLink(Intent intent) {
+        if (intent == null) {
+            return false;
+        }
+        Uri data = intent.getData();
+        if (data == null) {
+            return false;
+        }
+        String scheme = data.getScheme() == null ? "" : data.getScheme().toLowerCase();
+        String host = data.getHost() == null ? "" : data.getHost().toLowerCase();
+        String path = data.getPath();
+        if (!"freejobs".equals(scheme) || !"auth".equals(host) || path == null || !path.startsWith("/callback")) {
+            return false;
+        }
+        String url = data.toString();
+        intent.setData(null);
+        pendingOAuthUrl = url;
+        oauthRetryCount = 0;
+        if (pageLoaded) {
+            flushPendingOAuth();
+        }
+        return true;
+    }
+
+    /** pendingOAuthUrl 을 WebView 의 window.FJAuth.handleOAuthCallback(url) 로 전달한다. 페이지 JS 가 아직 없으면 잠시 뒤 재시도. */
+    private void flushPendingOAuth() {
+        if (pendingOAuthUrl == null || webView == null) {
+            return;
+        }
+        final String url = pendingOAuthUrl;
+        pendingOAuthUrl = null;
+        String js = "(function(){try{"
+                + "if(window.FJAuth&&typeof window.FJAuth.handleOAuthCallback==='function'){"
+                + "return String(window.FJAuth.handleOAuthCallback(" + JSONObject.quote(url) + "));"
+                + "}return 'pending';}catch(e){return 'err';}})()";
+        webView.evaluateJavascript(js, value -> {
+            String r = normalizeJsResult(value);
+            if (("pending".equals(r) || "err".equals(r)) && oauthRetryCount < 8 && webView != null) {
+                oauthRetryCount++;
+                pendingOAuthUrl = url;
+                webView.postDelayed(MainActivity.this::flushPendingOAuth, 500);
+            } else {
+                oauthRetryCount = 0;
+                Log.i(TAG, "OAuth callback delivered: " + r);
+            }
+        });
     }
 
     /** 홈 화면 위젯의 격자를 눌러 앱이 열리면 '내 시간표'로 이동한다. */
@@ -338,6 +406,9 @@ public class MainActivity extends Activity {
             super.onPageFinished(view, url);
             view.evaluateJavascript(DOWNLOAD_SHIM, null);
             pageLoaded = true;
+            if (pendingOAuthUrl != null) {
+                flushPendingOAuth();
+            }
             if (pendingOpenScheduleSettings) {
                 openScheduleSettingsView();
             } else if (pendingOpenSchedule) {

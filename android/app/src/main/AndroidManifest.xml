@@ -32,12 +32,20 @@
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|density|uiMode"
             android:enableOnBackInvokedCallback="false"
             android:exported="true"
-            android:launchMode="singleTop"
+            android:launchMode="singleTask"
             android:theme="@style/AppTheme"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- v1.0.12: OAuth 로그인 후 딥링크 복귀 (freejobs://auth/callback#access_token=... / ?code=...)
+                 Chrome Custom Tab → Supabase → 이 주소로 되돌아오면 기존 앱 화면(WebView)으로 전달된다 -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="freejobs" android:host="auth" android:pathPrefix="/callback" />
             </intent-filter>
         </activity>
 

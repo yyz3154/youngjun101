@@ -29,6 +29,7 @@
  *  Redirect URLs (Authentication → URL Configuration) 에 아래 주소가 있어야 돌아옵니다.
  *    https://yyz3154.github.io/youngjun101/tax/index.html
  *    https://yyz3154.github.io/youngjun101/tax/index.html*
+ *    freejobs://auth/callback   (v1.0.12 안드로이드 앱 OAuth 딥링크 복귀 — 앱 WebView 에서만 사용)
  */
 window.FREEJOBS_SUPABASE = {
   url: 'https://ljmkpaxavnolymwcomjv.supabase.co',
