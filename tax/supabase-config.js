@@ -31,7 +31,7 @@
  *    https://yyz3154.github.io/youngjun101/tax/index.html*
  */
 window.FREEJOBS_SUPABASE = {
-  url: '',          // 예: 'https://<project-ref>.supabase.co'
-  anonKey: '',      // 예: 'sb_publishable_...'   (❌ sb_secret_... 금지)
+  url: 'https://ljmkpaxavnolymwcomjv.supabase.co',
+  anonKey: 'sb_publishable_aPW-LiFeVkfNaGEbHCbOuA_qEEnBdOE',   // Publishable key (❌ sb_secret_... 금지)
   redirectTo: ''    // 비우면 location.origin + location.pathname 사용
 };
