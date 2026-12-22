@@ -935,7 +935,7 @@
      ══════════════════════════════════════════════════════════════════ */
   :root{
     --sky-1:#D7E8FF; --sky-2:#E3F0FF; --sky-3:#EAF4FF;
-    --fj-bg:#F2F6FC; --fj-line:#E1E9F3; --fj-ink:#0F1B2D; --fj-sub2:#7B8798;
+    --fj-bg:#FFFFFF; --fj-line:#E1E9F3; --fj-ink:#0F1B2D; --fj-sub2:#7B8798;
     --fj-pill:#EFF4FA; --fj-star:#FFC53D; --fj-nav-h:62px;
   }
   @media (prefers-color-scheme: dark){
@@ -983,58 +983,70 @@
     .fj-search-box .inp{color:#f2f4f6}
   }
 
-  /* 필터 줄 · 대타·구직 버튼 */
+  /* 필터 줄 · 대타·구직 버튼 (시안 10안: 지역 전체 · 종목 전체 | 대타·구직 →) */
   .fj-filter-row{display:flex;align-items:center;gap:7px;margin-top:12px;min-width:0}
-  #jobMainPane > .fj-filter-row{margin-top:2px}
-  .fj-filter-btn{display:inline-flex;align-items:center;gap:4px;flex:0 1 auto;min-width:0;max-width:46%;border:1px solid var(--fj-line);background:var(--card);color:var(--fj-ink);border-radius:10px;padding:6px 10px;font-family:inherit;font-size:12.5px;line-height:1.3;font-weight:800;letter-spacing:-.3px;white-space:nowrap;cursor:pointer;box-shadow:0 1px 2px rgba(16,40,70,.03)}
-  .fj-filter-btn .fb-k{flex:0 0 auto;color:var(--fj-sub2);font-weight:700;margin-right:1px}
-  .fj-filter-btn .fb-v{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:inherit;font-weight:800}
-  .fj-filter-btn .fb-chev{flex:0 0 auto;color:#7B8798}
+  #jobMainPane > .fj-filter-row{margin-top:4px}
+  .fj-filter-btn{display:inline-flex;align-items:center;gap:3px;flex:0 1 auto;min-width:0;max-width:46%;border:1px solid #DCE3EC;background:#fff;color:#334155;border-radius:9px;padding:7px 10px;font-family:inherit;font-size:12.5px;line-height:1.3;font-weight:700;letter-spacing:-.3px;white-space:nowrap;cursor:pointer;box-shadow:none}
+  .fj-filter-btn .fb-k{flex:0 0 auto;color:inherit;font-weight:inherit;margin-right:0}
+  .fj-filter-btn .fb-v{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:inherit;font-weight:700}
+  .fj-filter-btn .fb-chev{flex:0 0 auto;color:#64748B}
   .fj-filter-btn.on{border-color:var(--blue);background:var(--blue-soft)}
   .fj-filter-btn.on .fb-k,.fj-filter-btn.on .fb-v,.fj-filter-btn.on .fb-chev{color:var(--blue)}
-  .fj-sub-btn{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;border:1.5px solid #8FC0FF;background:#EAF3FF;color:#1B64DA;border-radius:999px;padding:6px 11px;font-family:inherit;font-size:12.5px;line-height:1.3;font-weight:800;letter-spacing:-.3px;white-space:nowrap;cursor:pointer}
+  .fj-sub-btn{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;border:1px solid #93C5FD;background:#EDF4FF;color:#2563EB;border-radius:999px;padding:7px 12px;font-family:inherit;font-size:12.5px;line-height:1.3;font-weight:800;letter-spacing:-.3px;white-space:nowrap;cursor:pointer}
   .fj-sub-btn:active{transform:scale(.97)}
-  @media (prefers-color-scheme: dark){ .fj-sub-btn{background:#162742;border-color:#2a5fa8;color:#7db4ff} }
-
-  /* 건수 · 정렬 줄 */
-  .jobs-meta-row{margin-top:7px}
-  #jobsCountLbl{font-size:12.5px;font-weight:800;color:var(--fj-sub2)}
-  .sort-select{padding:5px 22px 5px 9px;border-radius:9px;border:1px solid var(--fj-line);background:var(--card);font-size:11.5px;line-height:1.3;font-weight:800;color:var(--fj-ink)}
-  .sort-box .sort-chev{right:8px}
-  .jchk{color:var(--fj-sub2)}
-  .fj-upd{display:flex;justify-content:flex-end;align-items:center;gap:4px;margin-top:2px;line-height:1.3}
-  .fj-upd .jub-top{background:transparent;padding:0;border-radius:0;color:var(--fj-sub2);font-size:10px;font-weight:700;letter-spacing:-.1px;gap:4px}
-  .fj-upd .jub-sub{font-size:10px;font-weight:600;color:var(--fj-sub2)}
-  .fj-upd .jub-dot{width:4px;height:4px;box-shadow:0 0 0 1.5px rgba(49,130,246,.16);background:#3182F6}
-
-  /* ── 공고 카드 (10안 컴팩트 · v1.0.11 컴팩트화) ── */
-  #jobsList{gap:8px;margin-top:4px}
-  .job-card{background:var(--card);border-radius:14px;padding:9px 12px 10px;border:1px solid var(--fj-line);box-shadow:0 2px 8px rgba(20,52,90,.05);display:flex;flex-direction:column;gap:3px}
-  .job-card .job-badges{padding-right:28px;gap:4px}
-  .jbadge{font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:6px;line-height:1.35}
-  .jbadge.dday{background:#E8F1FF;color:#2F7BE8}
-  .jbadge.urgent{background:#F04452;color:#fff}
-  .jbadge.closed{background:var(--fj-pill);color:var(--fj-sub2)}
-  .jbadge.dist{background:var(--teal-soft);color:var(--teal)}
-  .job-fav{top:4px;right:4px;width:28px;height:28px;border:0;border-radius:50%;background:transparent;font-size:17px;line-height:1;color:#BCC7D4}
-  .job-fav.on{background:transparent;border:0;color:var(--fj-star)}
-  .job-title{font-size:13.5px;font-weight:800;line-height:1.34;color:var(--fj-ink);letter-spacing:-.3px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:24px}
-  .job-meta-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0;line-height:1.3}
-  .job-meta-left{flex:1 1 auto;min-width:0;font-size:11px;font-weight:600;color:var(--fj-sub2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .job-meta-pay{flex:0 0 auto;max-width:48%;font-size:11.5px;font-weight:800;color:#1B64DA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .job-actions{margin-top:2px;gap:6px}
-  .job-summary-btn{flex:0 0 42%;height:31px;padding:0 6px;border-radius:7px;background:#3182F6;color:#fff;font-size:12px;font-weight:800}
-  .job-summary-btn:active{background:var(--blue-dark)}
-  .job-link{flex:1 1 auto;height:31px;padding:0 6px;border-radius:7px;background:#EAF3FF;color:#1B64DA;font-size:12px;font-weight:800}
-  .job-link:active{background:#DBE9FF}
   @media (prefers-color-scheme: dark){
+    .fj-filter-btn{background:var(--card);border-color:var(--fj-line);color:var(--fj-ink)}
+    .fj-filter-btn .fb-chev{color:var(--fj-sub2)}
+    .fj-sub-btn{background:#162742;border-color:#2a5fa8;color:#7db4ff}
+  }
+
+  /* 건수 · 정렬 줄 (시안: 총 N건 | 마감임박순 ▾) */
+  .jobs-meta-row{margin-top:4px;align-items:center}
+  #jobsCountLbl{font-size:12.5px;font-weight:600;color:#6B7A8F}
+  .sort-select{padding:6px 24px 6px 10px;border-radius:9px;border:1px solid #DCE3EC;background:#fff;font-size:12px;line-height:1.35;font-weight:700;color:#334155}
+  .sort-box .sort-chev{right:9px;color:#64748B}
+  .jchk{color:var(--fj-sub2)}
+  .fj-upd{display:flex;align-items:center;gap:6px;line-height:1.4;flex-wrap:wrap}
+  .fj-upd .jub-top{background:transparent;padding:0;border-radius:0;color:var(--fj-sub2);font-size:11px;font-weight:700;letter-spacing:-.1px;gap:4px}
+  .fj-upd .jub-sub{font-size:11px;font-weight:600;color:var(--fj-sub2)}
+  .fj-upd .jub-dot{width:4px;height:4px;box-shadow:0 0 0 1.5px rgba(49,130,246,.16);background:#3182F6}
+  @media (prefers-color-scheme: dark){
+    .sort-select{background:var(--card);border-color:var(--fj-line);color:var(--fj-ink)}
+    .sort-box .sort-chev{color:var(--fj-sub2)}
+  }
+
+  /* ── 공고 카드 (10안 최종 시안: 순백 · 얇은 연파랑 테두리 · 그림자 없음) ── */
+  #jobsList{gap:10px;margin-top:4px}
+  .job-card{background:#fff;border-radius:14px;padding:11px 13px 11px;border:1px solid #E2EBF6;box-shadow:none;display:flex;flex-direction:column;gap:4px}
+  .job-card .job-badges{padding-right:30px;gap:5px;min-height:20px}
+  .jbadge{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;line-height:1.3}
+  .jbadge.dday{background:#EBF3FF;color:#2563EB}
+  .jbadge.urgent{background:#FDECEC;color:#DC2626}
+  .jbadge.closed{background:#F1F5F9;color:#8B95A1}
+  .jbadge.dist{background:var(--teal-soft);color:var(--teal)}
+  .job-fav{top:9px;right:9px;width:28px;height:28px;border:0;border-radius:50%;background:transparent;font-size:17px;line-height:1;color:#B4C0CF}
+  .job-fav.on{background:transparent;border:0;color:var(--fj-star)}
+  .job-title{font-size:14.5px;font-weight:800;line-height:1.35;color:var(--fj-ink);letter-spacing:-.35px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:26px}
+  .job-meta-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0;line-height:1.3}
+  .job-meta-left{flex:1 1 auto;min-width:0;font-size:11.5px;font-weight:600;color:#6B7A8F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .job-meta-pay{flex:0 0 auto;max-width:52%;font-size:12px;font-weight:800;color:#1B64DA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .job-actions{margin-top:5px;gap:8px}
+  .job-summary-btn{flex:0 0 42%;height:32px;padding:0 6px;border-radius:8px;background:#3182F6;color:#fff;font-size:12.5px;font-weight:800}
+  .job-summary-btn:active{background:var(--blue-dark)}
+  .job-link{flex:1 1 auto;height:32px;padding:0 6px;border-radius:8px;background:#F0F6FF;color:#2563EB;font-size:12.5px;font-weight:800}
+  .job-link:active{background:#E3EEFF}
+  @media (prefers-color-scheme: dark){
+    .job-card{background:var(--card);border-color:#26303c}
+    .job-title{color:var(--fj-ink)}
     .job-meta-pay{color:#7db4ff}
+    .job-meta-left{color:var(--fj-sub2)}
     .job-link{background:#162742;color:#7db4ff}
     .jbadge.dday{background:#162742;color:#7db4ff}
+    .jbadge.urgent{background:#3a1d22;color:#ff8a8a}
   }
 
   /* ── 하단 4탭 고정 바 ── */
-  .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:25;display:block;background:var(--nav-bg);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--fj-line);padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
+  .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:25;display:block;background:#fff;border-top:1px solid var(--fj-line);padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
   .bottom-nav.hide{display:block}
   .bottom-inner{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
   .nav-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 2px 4px;min-height:50px;border-radius:14px;border:0;background:transparent;color:#8B95A1;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -1043,6 +1055,7 @@
   .nav-btn.on{color:#2F7BE8;background:#E8F2FF}
   .nav-btn.on svg{color:#2F7BE8}
   @media (prefers-color-scheme: dark){
+    .bottom-nav{background:rgba(23,26,30,.96)}
     .nav-btn{color:#7c8794}
     .nav-btn.on{color:#7db4ff;background:#162742}
   }
@@ -1202,6 +1215,14 @@
   .oauth-btn.google .oi{background:#fff;border:1px solid #DADCE0;color:#4285F4}
   .oauth-btn:active{transform:scale(.99);opacity:.92}
   .me-note{font-size:12px;color:var(--fj-sub2);font-weight:600;line-height:1.55;margin:4px 2px 0}
+  /* 내 정보 맨 아래 — 채용공고 표시 설정(마감 포함) · 업데이트 주기 */
+  .me-prefs{margin-top:16px;padding:14px;border:1px solid var(--fj-line);border-radius:16px;background:var(--fj-pill);display:flex;flex-direction:column;gap:10px}
+  .me-prefs-title{font-size:12px;font-weight:800;color:var(--fj-sub2);letter-spacing:-.2px}
+  .me-prefs .jchk{font-size:13.5px;gap:8px;color:var(--fj-ink);font-weight:700;line-height:1.35;white-space:normal}
+  .me-prefs .jchk input{width:19px;height:19px;border-radius:6px;border-color:#B9C5D4}
+  .me-prefs .jchk input:checked::after{left:5.5px;top:2px;width:5px;height:10px}
+  .me-prefs .jchk.on{color:var(--blue)}
+  .me-prefs .fj-upd{margin-top:0;padding-top:10px;border-top:1px solid var(--fj-line)}
   .me-signup-head{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
   .me-signup-head strong{font-size:17px;font-weight:800;color:var(--fj-ink)}
   .me-agree{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--fj-ink);padding:4px 2px;cursor:pointer}
@@ -1594,15 +1615,7 @@
             </select>
             <svg class="sort-chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </div>
-          <label class="jchk" id="jobShowExpiredLbl" for="jobShowExpiredChk">
-            <input type="checkbox" id="jobShowExpiredChk">
-            <span>마감 포함</span>
-          </label>
         </div>
-      </div>
-      <div class="fj-upd" aria-label="매일 08:30, 12:30, 18:30 채용공고 자동 업데이트">
-        <span class="jub-top"><i class="jub-dot" aria-hidden="true"></i>매일 08:30·12:30·18:30</span>
-        <span class="jub-sub">업데이트 · <span id="jobsUpdatedSub">12-22 13:10</span></span>
       </div>
       <div class="dist-panel" id="jobDistPanel" hidden>
         <div class="dist-status" id="jobDistStatus">출발 지역을 고르면 가까운 순서로 보여드려요</div>
@@ -1613,7 +1626,7 @@
           <button class="gps-btn" id="jobGpsBtn" type="button">📍 내 위치로 다시 찾기</button>
         </div>
       </div>
-      <div id="jobsList" style="display:flex;flex-direction:column;gap:8px"></div>
+      <div id="jobsList" style="display:flex;flex-direction:column;gap:10px"></div>
     </div>
 
     <!-- ② 대타·구직 목록 -->
@@ -1856,6 +1869,19 @@
       <button class="submit me-submit" id="meHomeBtn" type="button">홈으로 이동</button>
       <button class="me-link me-logout" id="meLogoutBtn" type="button">로그아웃</button>
       <p class="me-note" id="meSyncNote">지금은 이 기기에만 저장돼요.</p>
+    </section>
+
+    <!-- 채용공고 표시 설정 — 메인 툴바의 ‘마감 포함’과 업데이트 주기를 여기로 옭겼다 (기존 ID 보존) -->
+    <section class="me-prefs" aria-label="채용공고 표시 설정">
+      <div class="me-prefs-title">채용공고 설정</div>
+      <label class="jchk" id="jobShowExpiredLbl" for="jobShowExpiredChk">
+        <input type="checkbox" id="jobShowExpiredChk">
+        <span>마감된 공고도 함께 보기</span>
+      </label>
+      <div class="fj-upd" aria-label="매일 08:30, 12:30, 18:30 채용공고 자동 업데이트">
+        <span class="jub-top"><i class="jub-dot" aria-hidden="true"></i>매일 08:30·12:30·18:30</span>
+        <span class="jub-sub">업데이트 · <span id="jobsUpdatedSub">12-22 13:10</span></span>
+      </div>
     </section>
   </main>
 </div>
@@ -3752,6 +3778,67 @@
       || (location.protocol || '') === 'file:';
   }
 
+  // ── 카드 표시용 제목: '짧은 기관명 · 대표과목' ─────────────────────
+  //  시안 카드 제목 예: '대전관저초 · 보드게임' / '사직초 · 방과후·돌봄'
+  //  상세 요약 모달에서는 기존 전체 원문 title을 그대로 보여 준다.
+  var JOB_SPORT_SHORT = {
+    '체육·뉴스포츠':'체육', '악기·오케스트라':'악기', '미술·클레이':'미술',
+    '기간제·시간강사':'기간제', '과학·레고·로봇':'과학·로봇', '방송댄스·피아노':'방송댄스',
+    '컴퓨터·코딩':'컴퓨터', '논술·독서':'논술', '기타 방과후':'방과후',
+    '보드게임·창의':'보드게임', '주산·수학':'주산', '음악줄넘기':'줄넘기',
+    '한자·한국사':'한자', '요리·제과':'요리', '바둑·체스':'바둑',
+    '수영·생존수영':'수영', '서예·캘리':'서예', '맞춤형·늘봄':'돌봄'
+  };
+  var JOB_GENERIC_SPORTS = { '맞춤형·늘봄':1, '기타 방과후':1, '기간제·시간강사':1, '협력강사':1 };
+  function jobShortOrgName(org){
+    var s = String(org == null ? '' : org).replace(/\s+/g, ' ').trim();
+    if(!s) return '';
+    // 끝에 붙은 괄호 별칭은 뗀다: '성북구도시관리공단(개운산스포츠센터)' → '성북구도시관리공단'
+    var stripped = s.replace(/\s*[\(（][^()（）]*[\)）]\s*$/g, '').trim();
+    if(stripped) s = stripped;
+    s = s.replace(/초등학교병설유치원$/, '초병설유치원')
+         .replace(/초등학교$/, '초').replace(/중학교$/, '중').replace(/고등학교$/, '고');
+    return s;
+  }
+  function jobSportShort(s){
+    var key = String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+    if(JOB_SPORT_SHORT[key]) return JOB_SPORT_SHORT[key];
+    return key.split('·')[0].replace(/\s*방과후$/, '').trim() || key;
+  }
+  function jobCardSubject(j){
+    var sports = (j && j.sports && j.sports.length) ? j.sports : [];
+    var named = sports.filter(function(sp){ return !JOB_GENERIC_SPORTS[sp]; });
+    // 여러 과목을 두루 뽑는 '방과후·돌봄' 공고
+    if(sports.indexOf('맞춤형·늘봄') !== -1 && named.length >= 2) return '방과후·돌봄';
+    if(named.length) return jobSportShort(named[0]);
+    var title = String((j && j.title) || '');
+    if(/방과후|방과 후/.test(title) && /돌봄/.test(title)) return '방과후·돌봄';
+    if(/돌봄/.test(title)) return '돌봄';
+    if(/방과후|방과 후/.test(title)) return '방과후';
+    if(/평생교육/.test(title)) return '평생교육';
+    if(/사회화교육/.test(title)) return '사회화교육';
+    if(/특성화/.test(title)) return '특성화';
+    if(/기간제/.test(title)) return '기간제';
+    if(/시간강사/.test(title)) return '시간강사';
+    if(/협력강사/.test(title)) return '협력강사';
+    if(sports.length) return jobSportShort(sports[0]);
+    return '';
+  }
+  /* 카드용 급여(짧게): 괄호 주석·뒤쪽 부가 조건은 빼고 앞의 핵심 급여만 (원문은 요약 모달에서) */
+  function jobCardPayText(pay){
+    var s = String(pay == null ? '' : pay).replace(/\s+/g, ' ').trim();
+    if(!s) return '급여 협의';
+    s = s.replace(/\s*[\(（][^()（）]*[\)）]\s*$/g, '').trim();   // 뒤에 붙은 괄호 주석만 뗀다 (예: '… (경력별)')
+    var cut = s.split(/\s+\/\s+/)[0].trim();
+    return cut || s;
+  }
+  function jobCardTitleText(j){
+    var org = jobShortOrgName(j && j.org);
+    var sub = jobCardSubject(j);
+    if(org && sub) return org + ' · ' + sub;
+    return org || sub || String((j && j.title) || '') || '채용공고';
+  }
+
   function renderJobs(){
     renderJobFilters();
     syncFavChip();
@@ -3804,9 +3891,9 @@
         emptyMsg = '아직 담아 둔 관심공고가 없어요. 공고 카드 오른쪽 위 ☆를 누르면 여기에 모아 볼 수 있어요.';
       } else if(terms.length){
         emptyMsg = '검색어에 맞는 공고를 찾지 못했어요. 다른 단어로 찾아보거나 지역·종목을 바꿔 보세요.'
-          + (hiddenClosed > 0 ? ' (마감된 공고 ' + hiddenClosed + '건은 위의 ‘마감 포함’을 켜면 보여요)' : '');
+          + (hiddenClosed > 0 ? ' (마감된 공고 ' + hiddenClosed + '건은 ‘내 정보’ 탭 맨 아래의 ‘마감된 공고도 함께 보기’를 켜면 보여요)' : '');
       } else if(hiddenClosed > 0){
-        emptyMsg = '진행 중인 공고가 없어요. 위의 ‘마감 포함’을 켜면 마감된 공고 ' + hiddenClosed + '건도 볼 수 있어요.';
+        emptyMsg = '진행 중인 공고가 없어요. ‘내 정보’ 탭 맨 아래의 ‘마감된 공고도 함께 보기’를 켜면 마감된 공고 ' + hiddenClosed + '건도 볼 수 있어요.';
       } else if(favOnly){
         emptyMsg = '담아 둔 관심공고 중 지금 조건에 맞는 공고가 없어요. 검색어·필터를 풀어 보세요.';
       } else {
@@ -3840,24 +3927,25 @@
       dB.textContent = dInfo.text;
       badges.appendChild(dB);
 
-      // 제목 (2줄까지)
+      // 제목 — 원문 title 대신 '짧은 기관명 · 대표과목' 한 줄 (전체 원문은 요약 보기 모달에서)
       var title = document.createElement('div');
       title.className = 'job-title';
-      fillHighlighted(title, j.title, terms);
+      title.setAttribute('title', j.title || '');
+      fillHighlighted(title, jobCardTitleText(j), terms);
 
-      // 아래 줄: 왼쪽 기관·지역·종목 / 오른쪽 급여(파랑)
+      // 아래 줄: 왼쪽 지역·구분 / 오른쪽 급여(파랑)
       var metaRow = document.createElement('div');
       metaRow.className = 'job-meta-row';
       var metaLeft = document.createElement('span');
       metaLeft.className = 'job-meta-left';
       var metaTxt = [];
-      if(j.org) metaTxt.push(j.org);
       if(j.area) metaTxt.push(j.area);
-      (j.sports || []).slice(0, 2).forEach(function(sp){ metaTxt.push(sp); });
+      if(j.type) metaTxt.push(j.type);
       fillHighlighted(metaLeft, metaTxt.join(' · '), terms);
       var payEl = document.createElement('span');
       payEl.className = 'job-meta-pay';
-      fillHighlighted(payEl, j.pay || '급여 협의', terms);
+      payEl.setAttribute('title', j.pay || '');
+      fillHighlighted(payEl, jobCardPayText(j.pay), terms);
       metaRow.appendChild(metaLeft);
       metaRow.appendChild(payEl);
 
