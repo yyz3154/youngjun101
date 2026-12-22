@@ -4,7 +4,7 @@
 
 - 앱 이름(홈 화면): **프리잡스**
 - Bundle Identifier: `io.github.yyz3154.freejobs`
-- 버전: `1.0.0` (build 1), iOS 16.0 이상, iPhone 전용(세로)
+- 버전: `1.0.0` (build 2), iOS 16.0 이상, iPhone 전용(세로)
 - 언어: 한국어
 
 ## 폴더 구조
@@ -16,10 +16,10 @@ freejobs-ios/
 ├── .github/workflows/ios-build.yml # macOS 빌드 + TestFlight 업로드(초안)
 ├── docs/                           # App Store Connect·심사 메모
 ├── FreeJobs/
-│   ├── Info.plist                  # 위치 권한 한국어 문구, ATS(루프백), 암호화 미사용
+│   ├── Info.plist                  # 위치 권한 한국어 문구, 암호화 미사용 (ATS 예외 없음)
 │   ├── PrivacyInfo.xcprivacy       # 개인정보 매니페스트(추적 없음·수집 없음)
 │   ├── App/                        # SwiftUI 진입점·첫 화면·소개 시트·앱 상태
-│   ├── Core/                       # 로컬 웹 서버·공고 동기화·네트워크 감시·위치
+│   ├── Core/                       # 번들 스킴 핸들러·공고 동기화·네트워크 감시·위치
 │   ├── Web/                        # WKWebView 연결, 공유 시트, 주입 스크립트
 │   └── Resources/
 │       ├── Assets.xcassets         # AppIcon 1024(투명도 없음)·AccentColor·LaunchBackground
@@ -64,8 +64,8 @@ xcodebuild -project FreeJobs.xcodeproj -scheme FreeJobs \
 
 ## 웹 화면과의 관계
 
-- 실행하면 번들된 `Resources/Web/index.html` 을 **기기 안 루프백 서버(127.0.0.1)** 로 열어 `fetch`·`localStorage`·위치가 정상 동작합니다. 외부에 열려 있지 않습니다.
-- 실행할 때와 당겨서 새로고침할 때 `https://yyz3154.github.io/youngjun101/tax/jobs.json` 을 받아 **채용공고만** 갱신합니다. 앱 업데이트 없이 새 공고가 반영됩니다.
+- 실행하면 번들된 `Resources/Web/index.html` 을 앱 전용 URL 스킴 **`freejobs://app/index.html`** 로 엽니다. `WKURLSchemeHandler`(`FreeJobsSchemeHandler`)가 앱 번들 파일만 응답하므로 HTTP 서버·소켓·포트를 열지 않고, 같은 출처(`freejobs://app`)라서 `fetch('./jobs.json')`·`localStorage`·위치가 정상 동작합니다. ATS 예외도 없습니다.
+- 실행할 때와 당겨서 새로고침할 때 `https://yyz3154.github.io/youngjun101/tax/jobs.json` 을 HTTPS로 받아 **공고 목록 필드만** 추려 기기에 저장합니다. 내려받은 HTML·JS·설정값·업데이트 안내는 받지 않으며, 앱 업데이트 없이 새 공고만 반영됩니다.
 - 화면(HTML/CSS/JS)을 고치면 `scripts/sync_web_assets.sh` 로 번들을 갱신하고 새 빌드를 올려야 합니다. (안드로이드와 같은 방식)
 
 ## 애플 심사(Guideline 4.2) 대응 — 웹뷰만 있는 앱이 아니게 만든 것

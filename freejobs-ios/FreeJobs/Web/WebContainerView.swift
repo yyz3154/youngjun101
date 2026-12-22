@@ -5,7 +5,7 @@ import WebKit
 /// 프리잡스 화면(WKWebView) + 네이티브 기능을 잇는 뷰.
 ///
 /// 네이티브로 처리하는 것
-/// - 번들 화면을 기기 안 루프백 서버로 열기 (오프라인에서도 동작)
+/// - 번들 화면을 앱 전용 URL 스킴(freejobs://)으로 열기 (오프라인에서도 동작, 서버·소켓 없음)
 /// - 당겨서 새로고침 → 최신 채용공고(jobs.json) 내려받고 다시 그리기
 /// - 공고 원문 링크 → Safari(앱 안 Safari 화면)로 열기 / 공유 시트
 /// - CSV·백업 파일 저장 → 파일 앱에 저장·공유
@@ -38,6 +38,9 @@ struct WebContainerView: UIViewRepresentable {
         configuration.websiteDataStore = .default()
         configuration.defaultWebpagePreferences.allowsContentJavaScript = true
         configuration.allowsInlineMediaPlayback = true
+        // 번들 파일은 앱 전용 스킴(freejobs://app/...)으로만 제공한다. 소켓을 열지 않는다.
+        configuration.setURLSchemeHandler(context.coordinator.schemeHandler,
+                                          forURLScheme: FreeJobsSchemeHandler.scheme)
 
         let webView = WKWebView(frame: .zero, configuration: configuration)
         webView.navigationDelegate = context.coordinator
@@ -75,8 +78,11 @@ struct WebContainerView: UIViewRepresentable {
 
         private let state: AppState
         private weak var webView: WKWebView?
+        let schemeHandler = FreeJobsSchemeHandler()
         var handledReloadTicket = 0
         private var didStartInitialLoad = false
+        private var didReloadAfterSync = false
+        private var pendingSyncReload = false
 
         init(state: AppState) {
             self.state = state
@@ -87,40 +93,34 @@ struct WebContainerView: UIViewRepresentable {
             self.webView = webView
         }
 
+        /// 번들 화면을 바로 연다. 실행 직후 최신 공고를 빠르게 받으면(2.5초 안) 한 번 다시 읽는다.
+        /// 받지 못하거나 늦어지면 번들·기기에 저장된 공고 그대로 화면을 보여 준다.
         @MainActor
         func load() {
-            LocalWebServer.shared.start { [weak self] url in
-                Task { @MainActor in
-                    guard let self else { return }
-                    guard let url else {
-                        self.state.isLoading = false
-                        self.state.loadFailed = true
-                        return
-                    }
-                    self.beginInitialLoad(url)
-                }
-            }
-        }
-
-        /// 실행할 때 최신 공고를 먼저 받아 두되, 2.5초를 넘기면 번들 사본으로 바로 연다.
-        @MainActor
-        private func beginInitialLoad(_ url: URL) {
-            JobSync.fetchLatest { [weak self] _, _ in
-                Task { @MainActor in
-                    self?.loadInitialPage(url)
-                }
-            }
-            Task { @MainActor [weak self] in
-                try? await Task.sleep(nanoseconds: 2_500_000_000)
-                self?.loadInitialPage(url)
-            }
-        }
-
-        @MainActor
-        private func loadInitialPage(_ url: URL) {
             guard !didStartInitialLoad else { return }
             didStartInitialLoad = true
-            webView?.load(URLRequest(url: url))
+            webView?.load(URLRequest(url: WebAssetStore.startURL))
+            reloadAfterQuickSync()
+        }
+
+        @MainActor
+        private func reloadAfterQuickSync() {
+            let startedAt = Date()
+            JobSync.fetchLatest { [weak self] count, _ in
+                guard let count, count > 0 else { return }
+                DispatchQueue.main.async {
+                    guard let self else { return }
+                    guard Date().timeIntervalSince(startedAt) < 2.5 else { return }
+                    guard !self.didReloadAfterSync else { return }
+                    if self.state.isLoading {
+                        // 첫 화면이 끝난 뒤(didFinish) 한 번 다시 읽는다.
+                        self.pendingSyncReload = true
+                    } else {
+                        self.didReloadAfterSync = true
+                        self.webView?.reload()
+                    }
+                }
+            }
         }
 
         @MainActor @objc
@@ -155,10 +155,11 @@ struct WebContainerView: UIViewRepresentable {
 
         @MainActor
         private func requestLocation(id: String) {
-            LocationService.shared.request(id: id) { [weak self] granted, latitude, longitude in
+            let safeID = id.filter { $0.isLetter || $0.isNumber }
+            LocationService.shared.request(id: safeID) { [weak self] granted, latitude, longitude in
                 Task { @MainActor in
-                    let script = "window.__fjGeoResult && window.__fjGeoResult('\(id)', "
-                        + (granted ? "true" : "false") + ", \(latitude), \(longitude));"
+                    let grantedJS = granted ? "true" : "false"
+                    let script = "window.__fjGeoResult && window.__fjGeoResult('\(safeID)', \(grantedJS), \(latitude), \(longitude));"
                     self?.webView?.evaluateJavaScript(script, completionHandler: nil)
                 }
             }
@@ -200,12 +201,10 @@ struct WebContainerView: UIViewRepresentable {
             }
             switch url.scheme?.lowercased() {
             case "http", "https":
-                if navigationAction.navigationType == .linkActivated {
-                    decisionHandler(.cancel)
-                    Task { @MainActor in self.presentLinkActions(url) }
-                } else {
-                    decisionHandler(.allow)
-                }
+                // 앱 화면은 번들(freejobs://)만 연다. 공고 원문 같은 외부 주소는
+                // 웹뷰 안에서 이동시키지 않고 Safari·공유 액션 시트로 넘긴다.
+                decisionHandler(.cancel)
+                Task { @MainActor in self.presentLinkActions(url) }
             case "mailto", "tel":
                 decisionHandler(.cancel)
                 Task { @MainActor in UIApplication.shared.open(url) }
@@ -218,6 +217,11 @@ struct WebContainerView: UIViewRepresentable {
             Task { @MainActor in
                 self.state.isLoading = false
                 self.state.loadFailed = false
+                if self.pendingSyncReload && !self.didReloadAfterSync {
+                    self.pendingSyncReload = false
+                    self.didReloadAfterSync = true
+                    webView.reload()
+                }
             }
         }
 
@@ -255,10 +259,9 @@ struct WebContainerView: UIViewRepresentable {
 
         // MARK: - Helpers
 
+        /// 앱 번들 화면(freejobs://)인지 확인한다. 이 스킴만 웹뷰 안에서 연다.
         private func isLocal(_ url: URL) -> Bool {
-            if url.isFileURL { return true }
-            guard let host = url.host else { return false }
-            return host == "127.0.0.1" || host == "localhost"
+            url.scheme?.lowercased() == FreeJobsSchemeHandler.scheme
         }
 
         /// 공고 원문을 앱 안 Safari 로 열지, 공유할지 고르는 네이티브 액션 시트.
