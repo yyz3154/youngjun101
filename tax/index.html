@@ -62,6 +62,7 @@
     }
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  button,input,select,textarea{font-family:inherit}
   html,body{margin:0;height:100%;overflow-x:hidden;max-width:100%}
   body{
     background:var(--bg);color:var(--text);
@@ -950,7 +951,7 @@
 
   /* ── 하늘색 투톤 물결 헤더 ── */
   .fj-header{
-    position:relative; margin:0 -16px; padding:calc(7px + env(safe-area-inset-top)) 16px 13px;
+    position:relative; margin:0 -16px; padding:calc(7px + env(safe-area-inset-top)) 16px 16px;
     background:linear-gradient(180deg,var(--sky-1) 0%,var(--sky-2) 56%,var(--sky-3) 100%);
     border-radius:0 0 50% 50% / 0 0 22px 22px;
   }
@@ -967,7 +968,7 @@
   .fj-back:active{background:rgba(49,130,246,.12)}
 
   /* 검색창 */
-  .fj-search-row{display:flex;align-items:center;gap:6px;margin-top:8px;min-width:0}
+  .fj-search-row{display:flex;align-items:center;gap:6px;margin-top:10px;min-width:0}
   .fj-search-box{position:relative;flex:1 1 auto;min-width:0;display:flex;align-items:center;height:42px;background:#fff;border-radius:14px;box-shadow:0 5px 14px rgba(33,86,160,.08);padding:0 32px 0 38px}
   .fj-search-box .s-ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);display:flex;color:#6E7C90;pointer-events:none}
   .fj-search-box .inp{flex:1 1 auto;min-width:0;width:auto;height:100%;border:0;border-radius:14px;background:transparent;padding:0;font-size:14px;font-weight:600;color:#191f28;box-shadow:none}
@@ -985,7 +986,7 @@
 
   /* 필터 줄 · 대타·구직 버튼 (시안 10안: 지역 전체 · 종목 전체 | 대타·구직 →) */
   .fj-filter-row{display:flex;align-items:center;gap:7px;margin-top:12px;min-width:0}
-  #jobMainPane > .fj-filter-row{margin-top:4px}
+  #jobMainPane > .fj-filter-row{margin-top:10px}
   .fj-filter-btn{display:inline-flex;align-items:center;gap:3px;flex:0 1 auto;min-width:0;max-width:46%;border:1px solid #DCE3EC;background:#fff;color:#334155;border-radius:9px;padding:7px 10px;font-family:inherit;font-size:12.5px;line-height:1.3;font-weight:700;letter-spacing:-.3px;white-space:nowrap;cursor:pointer;box-shadow:none}
   .fj-filter-btn .fb-k{flex:0 0 auto;color:inherit;font-weight:inherit;margin-right:0}
   .fj-filter-btn .fb-v{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:inherit;font-weight:700}
@@ -1001,7 +1002,7 @@
   }
 
   /* 건수 · 정렬 줄 (시안: 총 N건 | 마감임박순 ▾) */
-  .jobs-meta-row{margin-top:4px;align-items:center}
+  .jobs-meta-row{margin-top:12px;align-items:center}
   #jobsCountLbl{font-size:12.5px;font-weight:600;color:#6B7A8F}
   .sort-select{padding:6px 24px 6px 10px;border-radius:9px;border:1px solid #DCE3EC;background:#fff;font-size:12px;line-height:1.35;font-weight:700;color:#334155}
   .sort-box .sort-chev{right:9px;color:#64748B}
@@ -1016,24 +1017,24 @@
   }
 
   /* ── 공고 카드 (10안 최종 시안: 순백 · 얇은 연파랑 테두리 · 그림자 없음) ── */
-  #jobsList{gap:10px;margin-top:4px}
-  .job-card{background:#fff;border-radius:14px;padding:11px 13px 11px;border:1px solid #E2EBF6;box-shadow:none;display:flex;flex-direction:column;gap:4px}
+  #jobsList{gap:14px;margin-top:12px}
+  .job-card{background:#fff;border-radius:14px;padding:16px 16px;border:1px solid #E2EBF6;box-shadow:none;display:flex;flex-direction:column;gap:6px}
   .job-card .job-badges{padding-right:30px;gap:5px;min-height:20px}
   .jbadge{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;line-height:1.3}
   .jbadge.dday{background:#EBF3FF;color:#2563EB}
   .jbadge.urgent{background:#FDECEC;color:#DC2626}
   .jbadge.closed{background:#F1F5F9;color:#8B95A1}
   .jbadge.dist{background:var(--teal-soft);color:var(--teal)}
-  .job-fav{top:9px;right:9px;width:28px;height:28px;border:0;border-radius:50%;background:transparent;font-size:17px;line-height:1;color:#B4C0CF}
+  .job-fav{top:11px;right:11px;width:28px;height:28px;border:0;border-radius:50%;background:transparent;font-size:17px;line-height:1;color:#B4C0CF}
   .job-fav.on{background:transparent;border:0;color:var(--fj-star)}
-  .job-title{font-size:14.5px;font-weight:800;line-height:1.35;color:var(--fj-ink);letter-spacing:-.35px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:26px}
+  .job-title{font-size:15px;font-weight:800;line-height:1.35;color:var(--fj-ink);letter-spacing:-.35px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:26px}
   .job-meta-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0;line-height:1.3}
-  .job-meta-left{flex:1 1 auto;min-width:0;font-size:11.5px;font-weight:600;color:#6B7A8F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .job-meta-pay{flex:0 0 auto;max-width:52%;font-size:13px;font-weight:700;letter-spacing:-.02em;color:#1E3A8A;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .job-actions{margin-top:5px;gap:8px}
-  .job-summary-btn{flex:0 0 42%;height:32px;padding:0 6px;border-radius:8px;background:#3182F6;color:#fff;font-size:12.5px;font-weight:800}
+  .job-meta-left{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:600;color:#6B7A8F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .job-meta-pay{flex:0 0 auto;max-width:52%;font-size:13.5px;font-weight:700;letter-spacing:-.02em;color:#1E3A8A;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .job-actions{margin-top:6px;gap:8px}
+  .job-summary-btn{flex:0 0 42%;height:38px;padding:0 6px;border-radius:8px;background:#3182F6;color:#fff;font-size:13.5px;font-weight:800}
   .job-summary-btn:active{background:var(--blue-dark)}
-  .job-link{flex:1 1 auto;height:32px;padding:0 6px;border-radius:8px;background:#F0F6FF;color:#2563EB;font-size:12.5px;font-weight:800}
+  .job-link{flex:1 1 auto;height:38px;padding:0 6px;border-radius:8px;background:#F0F6FF;color:#2563EB;font-size:13.5px;font-weight:800}
   .job-link:active{background:#E3EEFF}
   @media (prefers-color-scheme: dark){
     .job-card{background:var(--card);border-color:#26303c}
@@ -1626,7 +1627,7 @@
           <button class="gps-btn" id="jobGpsBtn" type="button">📍 내 위치로 다시 찾기</button>
         </div>
       </div>
-      <div id="jobsList" style="display:flex;flex-direction:column;gap:10px"></div>
+      <div id="jobsList" style="display:flex;flex-direction:column;gap:14px"></div>
     </div>
 
     <!-- ② 대타·구직 목록 -->
