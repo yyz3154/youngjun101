@@ -1356,6 +1356,7 @@
   .jbadge{font-size:10px;padding:2px 7px;line-height:1.2}
   .job-fav{top:6px;right:8px;width:27px;height:27px;font-size:16px}
   .job-title{font-size:14px;line-height:1.25;padding-right:24px}
+  .job-subline{font-size:11.5px;font-weight:600;line-height:1.35;letter-spacing:-.15px;color:#5A6B82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
   .job-meta-row{line-height:1.2}
   .job-meta-left{font-size:11.5px}
   .job-meta-pay{font-size:12.5px}
@@ -1378,6 +1379,7 @@
   #meAccountPane{padding-bottom:0}
   @media (prefers-color-scheme: dark){
     .admin-del-btn{background:#3a1d22;border-color:#5b2a31;color:#ff8a8a}
+    .job-subline{color:var(--fj-sub2)}
   }
 
 </style>
@@ -4060,12 +4062,303 @@
     var cut = s.split(/\s+\/\s+/)[0].trim();
     return cut || s || '공고문 참고';
   }
+  // v1.0.12: 제목 뒤 유형 꼬리 — '서울송파초 · 배드민턴 방과후' (공고 type·제목에 실제 적힌 유형만)
+  function jobCardTypeSuffix(j, sub){
+    var t = String((j && j.type) || '').trim();
+    var title = String((j && j.title) || '');
+    var s = String(sub || '');
+    if(!s) return '';
+    if(t === '방과후'){
+      if(/(방과후|돌봄|늘봄)/.test(s)) return '';
+      if(/늘봄/.test(title) && !/방과후/.test(title)) return '늘봄';
+      if(/돌봄/.test(title) && !/방과후/.test(title)) return '돌봄';
+      return '방과후';
+    }
+    if(t === '협력강사') return s.indexOf('협력') === -1 ? '협력강사' : '';
+    if(t === '기간제') return s.indexOf('기간제') === -1 ? '기간제' : '';
+    if(t === '시간강사') return s.indexOf('시간') === -1 ? '시간강사' : '';
+    if(t === '코치·센터') return s.indexOf('코치') === -1 ? '코치' : '';
+    return '';
+  }
   function jobCardTitleText(j){
     var org = jobShortOrgName(j && j.org);
     var sub = jobCardSubject(j);
+    if(sub){
+      var suffix = jobCardTypeSuffix(j, sub);
+      if(suffix && sub.indexOf(suffix) === -1) sub = sub + ' ' + suffix;
+    }
     if(org && sub) return org + ' · ' + sub;
     return org || sub || String((j && j.title) || '') || '채용공고';
   }
+
+  // ── v1.0.12: 카드 정보(서브 라인) — days·title·pay 에 실제로 적힌 값만 뽑아 한 줄로 ──
+  //   예: '초등 · 주2회 | 월금 90분 | 13:50~15:20'   (없는 값은 지어내지 않는다)
+  var JC_GENERIC_SPORTS = { '맞춤형·늘봄':1, '기타 방과후':1, '기간제·시간강사':1, '협력강사':1 };
+  var JC_GENERIC_SUBJ = { '돌봄':1, '방과후':1, '방과후·돌봄':1, '기간제':1, '시간강사':1, '협력강사':1, '평생교육':1, '사회화교육':1, '특성화':1 };
+  var JC_WD = '월화수목금토일';
+  var JC_LEVEL_TXT = { '초등':'초등', '중':'중등', '고':'고등', '유치원':'유치원' };
+
+  function jcNorm(s){ return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+  function jcNormLabel(s){
+    return jcNorm(s).replace(/[\(（][^()（）]*[\)）]/g, '').replace(/\s+/g, '');
+  }
+  function jcPrimaryNamed(j){
+    var named = (j && j.sports ? j.sports : []).filter(function(sp){ return !JC_GENERIC_SPORTS[sp]; });
+    return named.length ? named[0] : '';
+  }
+  function jcSubjectKeywords(j){
+    var subj = jobCardSubject(j);
+    var kws = [];
+    function add(k){ k = jcNorm(k); if(k && kws.indexOf(k) === -1) kws.push(k); }
+    add(subj);
+    var pn = jcPrimaryNamed(j);
+    if(pn){
+      add(pn);
+      pn.split('·').forEach(function(part){ if(['수학','창의','방과후'].indexOf(part) === -1) add(part); });
+      add(jobSportShort(pn));
+    }
+    if(subj === '돌봄' || subj === '방과후·돌봄'){ add('돌봄'); add('늘봄'); add('맞춤형'); }
+    if(subj === '방과후') add('방과후');
+    return kws;
+  }
+  function jcClauseLabel(clause){
+    var m = String(clause).match(/^([^:：]{1,40})[:：]/);
+    if(!m) return null;
+    var lab = m[1].trim();
+    if(!/[가-힣A-Za-z]/.test(lab)) return null;
+    if(/\d\s*$/.test(lab)) return null;
+    if(/\d{1,2}\s*[:：]\s*\d{2}/.test(lab)) return null;
+    return lab;
+  }
+  function jcSplitClauses(raw){
+    var out = [];
+    String(raw).split(/[\r\n]+/).forEach(function(line){
+      line.split(/\s*\/\s*/).forEach(function(c){
+        c = c.trim(); if(c) out.push(c);
+      });
+    });
+    return out;
+  }
+  function jcParseTimes(text){
+    var res = [];
+    var re = /(\d{1,2})\s*[:：시]\s*(\d{2})?\s*(?:~|～|-|–|—|→|？|\?)\s*(\d{1,2})\s*[:：시]\s*(\d{2})?/g;
+    var m, t = String(text);
+    while((m = re.exec(t))){
+      if(m.index > 0 && /\d/.test(t.charAt(m.index - 1))) continue;   // '2026-12-23' 같은 숫자열 제외
+      var h1 = parseInt(m[1], 10), mi1 = parseInt(m[2] || '0', 10), h2 = parseInt(m[3], 10), mi2 = parseInt(m[4] || '0', 10);
+      if(mi1 > 59 || mi2 > 59) continue;
+      if(h1 < 8) h1 += 12;
+      if(h2 < 8) h2 += 12;
+      if(h1 < 6 || h1 > 23 || h2 < 6 || h2 > 24) continue;
+      var dur = (h2 * 60 + mi2) - (h1 * 60 + mi1);
+      if(dur <= 0 || dur > 480) continue;
+      res.push({ h1:h1, mi1:mi1, h2:h2, mi2:mi2, mins:dur });
+    }
+    return res;
+  }
+  function jcPad2(n){ return (n < 10 ? '0' : '') + n; }
+  function jcWeekdaysOf(text){
+    var out = [];
+    var re = /((?:[월화수목금토일])(?:\s*(?:[·,./~～]|또는|or|OR)?\s*(?:[월화수목금토일]))*)(?=요일|\s|[(),:\-]|$)/g;
+    var m, t = String(text);
+    while((m = re.exec(t))){
+      var seqRaw = m[1], start = m.index, end = m.index + seqRaw.length;
+      var prev = start > 0 ? t.charAt(start - 1) : '';
+      if(prev && /[0-9가-힣A-Za-z]/.test(prev)) continue;
+      var nxt = t.slice(end, end + 3);
+      if(seqRaw.length === 1 && (nxt.charAt(0) === '급' || nxt.charAt(0) === '회')) continue;
+      if(seqRaw === '월'){
+        var tail = t.slice(end, end + 12);
+        if(/^\s*(?:[\d,]+\s*(?:원|주|회|개월|차시|시간)|강사료|급여|수당|보수|인건비|세전|급|기준)/.test(tail)) continue;
+      }
+      var toks = seqRaw.match(/또는|or|OR|[월화수목금토일]/g) || [];
+      var orFlag = toks.indexOf('또는') !== -1 || toks.indexOf('or') !== -1 || toks.indexOf('OR') !== -1;
+      var ds = toks.filter(function(x){ return JC_WD.indexOf(x) !== -1; });
+      if(/[월화수목금토일]\s*[~～]\s*[월화수목금토일]/.test(seqRaw) && ds.length >= 2){
+        var i0 = JC_WD.indexOf(ds[0]), i1 = JC_WD.indexOf(ds[ds.length - 1]);
+        if(i0 <= i1) ds = JC_WD.slice(i0, i1 + 1).split('');
+      }
+      var pre = t.slice(Math.max(0, start - 14), start);
+      if(/\d{1,2}\s*월\s*\d{1,2}\s*일\s*$/.test(pre)) continue;
+      if(nxt.indexOf('요일') !== -1 && /\d{1,2}\s*일\s*$/.test(pre) && /\d{1,2}\s*월/.test(pre)) continue;
+      // '일'(일요일)은 '일요일'로 적힌 경우에만 인정 (주 5일·날짜·공휴일 오인 방지)
+      if(ds[ds.length - 1] === '일' && nxt.indexOf('요일') !== 0) ds.pop();
+      if(!ds.length) continue;
+      if(orFlag) out.push(ds.join('/'));
+      else ds.forEach(function(d){ out.push(d); });
+    }
+    return out;
+  }
+  function jcWeekN(text){
+    var m = String(text).match(/(?:매\s*주|주\s*당|주|1\s*주)\s*(\d)\s*회|주\s*(\d)\s*일/);
+    if(!m) return null;
+    var wn = parseInt(m[1] || m[2], 10);
+    if(!m[1] && wn > 3) return null;
+    return wn;
+  }
+  function jcExtract(text){
+    var r = {};
+    if(!text) return r;
+    var ds = jcWeekdaysOf(text);
+    if(ds.length){
+      var dd = [];
+      ds.forEach(function(d){ if(dd.indexOf(d) === -1) dd.push(d); });
+      dd.sort(function(a, b){ return JC_WD.indexOf(a.charAt(0)) - JC_WD.indexOf(b.charAt(0)); });
+      r.days = dd;
+    }
+    var wn = jcWeekN(text);
+    if(wn) r.weekly = wn;
+    var trs = jcParseTimes(text);
+    r.trs = trs.length;
+    if(trs.length){
+      r.mins = trs[0].mins;
+      r.time = jcPad2(trs[0].h1) + ':' + jcPad2(trs[0].mi1) + '~' + jcPad2(trs[0].h2) + ':' + jcPad2(trs[0].mi2);
+    }
+    if(!r.mins){
+      var mm = String(text).match(/(\d{1,3})\s*분/);
+      if(mm && +mm[1] >= 10 && +mm[1] <= 300) r.dur = (+mm[1]) + '분';
+      else {
+        var mc = String(text).match(/(\d)\s*차시/);
+        if(mc) r.dur = (+mc[1]) + '차시';
+      }
+    }
+    return r;
+  }
+  function jcSelectSchedule(j){
+    var raw = String((j && j.days != null) ? j.days : '').trim();
+    if(!raw) return { text:null, matched:0, ambiguous:false };
+    var clauses = jcSplitClauses(raw);
+    var kws = jcSubjectKeywords(j).map(jcNormLabel).filter(function(k){ return k.length >= 2; });
+    var labels = clauses.map(jcClauseLabel);
+    var matched = [];
+    for(var i = 0; i < clauses.length; i++){
+      var lab = labels[i]; if(!lab) continue;
+      var nl = jcNormLabel(lab);
+      for(var k = 0; k < kws.length; k++){
+        var kw = kws[k];
+        if(kw && (nl.indexOf(kw) !== -1 || (nl.length >= 2 && kw.indexOf(nl) !== -1))){ matched.push(i); break; }
+      }
+    }
+    var subj = jobCardSubject(j);
+    if(matched.length){
+      var idx = matched[0];
+      var chosen = [clauses[idx]];
+      var k2 = idx + 1;
+      while(k2 < clauses.length && labels[k2] === null){ chosen.push(clauses[k2]); k2++; }
+      var text = chosen.join(' / ');
+      // 여러 부서를 두루 적은 일반 유형(돌봄·방과후 등)에서 줄이 이어지거나 시간대가 여럿이면 어느 부서인지 특정 불가 → 비움
+      if(JC_GENERIC_SUBJ[subj] && (chosen.length > 1 || jcParseTimes(text).length > 1)) return { text:null, matched:0, ambiguous:true };
+      return { text:text, matched:matched.length, ambiguous:false };
+    }
+    if(labels.some(function(l){ return l !== null; })) return { text:null, matched:0, ambiguous:true };
+    if(clauses.length === 1) return { text:clauses[0], matched:0, ambiguous:false };
+    var kwsRaw = jcSubjectKeywords(j).filter(function(k){ return k.length >= 2; });
+    var hit = [];
+    for(i = 0; i < clauses.length; i++){
+      for(var q = 0; q < kwsRaw.length; q++){ if(clauses[i].indexOf(kwsRaw[q]) !== -1){ hit.push(i); break; } }
+    }
+    if(hit.length) return { text:hit.map(function(ix){ return clauses[ix]; }).join(' / '), matched:hit.length, ambiguous:false };
+    return { text:null, matched:0, ambiguous:true };
+  }
+  function jcRegFind(re, s){
+    re.lastIndex = 0; var m;
+    while((m = re.exec(s))){
+      if(m.index > 0 && /\d/.test(s.charAt(m.index - 1))) continue;
+      return m;
+    }
+    return null;
+  }
+  var JC_GRADE_RANGE = /([1-6])\s*[-~～]\s*([1-6])\s*학년(?!도)/g;
+  var JC_GRADE_BETWEEN = /([1-6])\s*[·,٫]\s*([1-6])\s*학년(?!도)/g;
+  var JC_GRADE_SINGLE = /([1-6])\s*학년(?!도)/g;
+  var JC_TITLE_GRADE = /초\s*([1-6])\s*(?:[-~～·,٫.]\s*([1-6]))?\s*(?:학년\s*)?맞춤형|초\s*([1-6])\s*[-~～]\s*([1-6])\s*학년|([1-6])\s*[-~～]\s*([1-6])\s*학년(?!도)|전학년|특수학급/g;
+  function jcGradeIn(t){
+    if(!t) return '';
+    var s = String(t), m;
+    m = jcRegFind(JC_GRADE_RANGE, s); if(m) return m[1] + '~' + m[2] + '학년';
+    if(s.indexOf('전학년') !== -1) return '전학년';
+    m = jcRegFind(JC_GRADE_BETWEEN, s); if(m) return m[1] + '~' + m[2] + '학년';
+    m = jcRegFind(JC_GRADE_SINGLE, s); if(m) return m[1] + '학년';
+    if(s.indexOf('특수학급') !== -1) return '특수학급';
+    return '';
+  }
+  function jcTitleGrade(j){
+    var t = String((j && j.title) || '');
+    var m = jcRegFind(JC_TITLE_GRADE, t);
+    if(!m) return '';
+    var frag = m[0];
+    if(frag.indexOf('맞춤형') !== -1 && (/방과후/.test(t) || /돌봄/.test(t))) return '';
+    if(m[1]) return m[2] ? (m[1] + '~' + m[2] + '학년') : (m[1] + '학년');
+    if(m[3]) return m[3] + '~' + m[4] + '학년';
+    if(m[5]) return m[5] + '~' + m[6] + '학년';
+    if(frag === '전학년' || frag === '특수학급') return frag;
+    return '';
+  }
+  function jcSchoolLevel(j){
+    var org = String((j && j.org) || ''), title = String((j && j.title) || '');
+    var o = org.replace(/\s+/g, '');
+    if(o.indexOf('유치원') !== -1) return '유치원';
+    if(/초등학교|초$/.test(o)) return '초등';
+    if(/중학교|중$/.test(o)) return '중';
+    if(/고등학교|고$/.test(o)) return '고';
+    if(/초등(학교|방과후|돌봄|학생|부)/.test(title)) return '초등';
+    if(/중학교|중등/.test(title)) return '중';
+    if(/고등학교/.test(title)) return '고';
+    if(title.indexOf('유치원') !== -1) return '유치원';
+    return '';
+  }
+  function jobCardInfoLine(j){
+    var lvl = jcSchoolLevel(j);
+    var sel = jcSelectSchedule(j);
+    var clause = sel.text || '';
+    var info = clause ? jcExtract(clause) : {};
+    if(clause && !(info.time || (info.days && info.days.length) || info.dur || info.weekly)){ clause = ''; info = {}; }
+    if(!clause){
+      var payTxt = String((j && j.pay) || ''), titleTxt = String((j && j.title) || '');
+      var kws = jcSubjectKeywords(j).filter(function(k){ return k.length >= 2; });
+      var named = (j && j.sports ? j.sports : []).filter(function(sp){ return !JC_GENERIC_SPORTS[sp]; });
+      var hasKw = function(t){ for(var i = 0; i < kws.length; i++){ if(t.indexOf(kws[i]) !== -1) return true; } return false; };
+      if(payTxt && (hasKw(payTxt) || named.length <= 1)){
+        var ex = jcExtract(payTxt);
+        if(ex.time || (ex.days && ex.days.length) || ex.dur || ex.weekly){ clause = payTxt; info = ex; }
+      }
+      if(!clause && titleTxt && jcParseTimes(titleTxt).length && (hasKw(titleTxt) || named.length <= 1)){
+        var ex2 = jcExtract(titleTxt);
+        if(ex2.time || (ex2.days && ex2.days.length) || ex2.dur || ex2.weekly){ clause = titleTxt; info = ex2; }
+      }
+    }
+    var gr = clause ? jcGradeIn(clause) : '';
+    if(!gr) gr = jcTitleGrade(j);
+    if(!gr){
+      var payStr = String((j && j.pay) || '');
+      var kws2 = jcSubjectKeywords(j);
+      for(var z = 0; z < kws2.length; z++){ if(kws2[z] && payStr.indexOf(kws2[z]) !== -1){ gr = jcGradeIn(payStr); break; } }
+    }
+    var weekly = info.weekly || null;
+    if(!weekly && info.days && info.days.length){
+      var hasOr = info.days.some(function(d){ return d.indexOf('/') !== -1; });
+      var multiT = (info.trs > 1) || /(?:^|[\s(])[AB]\s*(?:반|[),])/.test(clause || '');
+      if(!hasOr && !multiT) weekly = info.days.length;
+    }
+    var partsA = [];
+    if(lvl || gr){
+      if(gr){ partsA.push((lvl && gr.indexOf(lvl) !== 0) ? (JC_LEVEL_TXT[lvl] || lvl) + ' ' + gr : gr); }
+      else partsA.push(JC_LEVEL_TXT[lvl] || lvl);
+    }
+    if(weekly) partsA.push('주' + weekly + '회');
+    var middle = '';
+    if(info.days && info.days.length) middle += info.days.join('');
+    var dur = info.mins ? (info.mins + '분') : (info.dur || '');
+    if(dur) middle = (middle + ' ' + dur).trim();
+    var segs = [];
+    if(partsA.length) segs.push(partsA.join(' · '));
+    if(middle) segs.push(middle);
+    if(info.time) segs.push(info.time);
+    // 학교급(초등/중등…)만 덩그러니 남는 경우는 줄을 띄우지 않는다 (카드 컴팩트 유지)
+    if(!gr && !weekly && !middle && !info.time) return '';
+    return segs.join(' | ');
+  }
+
 
   function renderJobs(){
     renderJobFilters();
@@ -4175,6 +4468,16 @@
       title.setAttribute('title', j.title || '');
       fillHighlighted(title, jobCardTitleText(j), terms);
 
+      // v1.0.12: 정보 라인 — 대상·횟수 | 요일·수업분 | 시간대 (실제 데이터에서 뽑은 값만, 없으면 생략)
+      var subLineTxt = jobCardInfoLine(j);
+      var subLineEl = null;
+      if(subLineTxt){
+        subLineEl = document.createElement('div');
+        subLineEl.className = 'job-subline';
+        subLineEl.setAttribute('title', subLineTxt);
+        fillHighlighted(subLineEl, subLineTxt, terms);
+      }
+
       // 아래 줄: 왼쪽 지역·구분 / 오른쪽 급여(파랑)
       var metaRow = document.createElement('div');
       metaRow.className = 'job-meta-row';
@@ -4182,7 +4485,8 @@
       metaLeft.className = 'job-meta-left';
       var metaTxt = [];
       if(j.area) metaTxt.push(j.area);
-      if(j.type) metaTxt.push(j.type);
+      // 유형(방과후·시간강사 등)이 제목 꼬리에 이미 붙었으면 아래 줄에서는 중복으로 적지 않는다
+      if(j.type && !jobCardTypeSuffix(j, jobCardSubject(j))) metaTxt.push(j.type);
       fillHighlighted(metaLeft, metaTxt.join(' · '), terms);
       var payEl = document.createElement('span');
       payEl.className = 'job-meta-pay';
@@ -4256,6 +4560,7 @@
       card.appendChild(favBtn);
       card.appendChild(badges);
       card.appendChild(title);
+      if(subLineEl) card.appendChild(subLineEl);
       card.appendChild(metaRow);
       card.appendChild(actionRow);
       listEl.appendChild(card);
