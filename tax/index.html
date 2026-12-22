@@ -929,32 +929,355 @@
   .sch-del{flex:0 0 auto;padding:14px 16px;border-radius:14px;font-size:13px;min-height:48px}
   .sch-del.armed{background:var(--danger);border-color:var(--danger);color:#fff}
   .sch-save{flex:1 1 auto;padding:14px;border-radius:14px;min-height:48px}
+
+  /* ══════════════════════════════════════════════════════════════════
+     v1.0.11 · 10안 1단계 UI — 하늘색 물결 헤더 · 4탭 · 찜 · 대타·구직 · 로그인
+     ══════════════════════════════════════════════════════════════════ */
+  :root{
+    --sky-1:#D7E8FF; --sky-2:#E3F0FF; --sky-3:#EAF4FF;
+    --fj-bg:#F2F6FC; --fj-line:#E1E9F3; --fj-ink:#0F1B2D; --fj-sub2:#7B8798;
+    --fj-pill:#EFF4FA; --fj-star:#FFC53D; --fj-nav-h:62px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --sky-1:#11213a; --sky-2:#142845; --sky-3:#17304f; --fj-bg:#101214; --fj-line:#2a3038; --fj-ink:#f2f4f6; --fj-sub2:#8f9aa8; --fj-pill:#1d2229; }
+  }
+  body{ background:var(--fj-bg); }
+  .app{ padding:0 16px calc(var(--fj-nav-h) + 28px + env(safe-area-inset-bottom)); gap:12px; }
+  body.nav-hidden .app{ padding-bottom:calc(var(--fj-nav-h) + 28px + env(safe-area-inset-bottom)); }
+  body.sched-on .app{ padding-bottom:calc(var(--fj-nav-h) + 86px + env(safe-area-inset-bottom)); }
+  .toast, body.nav-hidden .toast{ bottom:calc(var(--fj-nav-h) + 22px + env(safe-area-inset-bottom)); }
+  body.sched-on .toast{ bottom:calc(var(--fj-nav-h) + 80px + env(safe-area-inset-bottom)); }
+
+  /* ── 하늘색 투톤 물결 헤더 ── */
+  .fj-header{
+    position:relative; margin:0 -16px; padding:calc(10px + env(safe-area-inset-top)) 16px 22px;
+    background:linear-gradient(180deg,var(--sky-1) 0%,var(--sky-2) 56%,var(--sky-3) 100%);
+    border-radius:0 0 50% 50% / 0 0 26px 26px;
+  }
+  .fj-head{display:flex;align-items:center;gap:8px;min-height:40px;min-width:0}
+  .fj-head h1{margin:0;font-size:18px;font-weight:900;letter-spacing:-.5px;color:var(--fj-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fj-brand{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto}
+  .fj-logo{width:34px;height:34px;flex:0 0 auto;border-radius:11px;background:#3182F6;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:900;letter-spacing:-.7px;box-shadow:0 4px 10px rgba(49,130,246,.28)}
+  .fj-head-actions{display:flex;align-items:center;gap:2px;margin-left:auto;flex:0 0 auto}
+  .fj-icon-btn{position:relative;width:40px;height:40px;border:0;border-radius:50%;background:transparent;padding:0;display:inline-flex;align-items:center;justify-content:center;color:var(--fj-ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .fj-icon-btn:active{background:rgba(49,130,246,.12)}
+  .fj-icon-badge{position:absolute;top:1px;right:-1px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#F04452;color:#fff;font-size:10.5px;font-weight:900;line-height:17px;text-align:center;border:2px solid #DEEDFF;box-sizing:content-box}
+  .fj-icon-badge[hidden]{display:none}
+  .fj-back{width:38px;height:38px;flex:0 0 auto;border:0;border-radius:50%;background:transparent;color:var(--fj-ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+  .fj-back:active{background:rgba(49,130,246,.12)}
+
+  /* 검색창 */
+  .fj-search-row{display:flex;align-items:center;gap:6px;margin-top:12px;min-width:0}
+  .fj-search-box{position:relative;flex:1 1 auto;min-width:0;display:flex;align-items:center;height:48px;background:#fff;border-radius:16px;box-shadow:0 6px 16px rgba(33,86,160,.08);padding:0 34px 0 40px}
+  .fj-search-box .s-ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);display:flex;color:#6E7C90;pointer-events:none}
+  .fj-search-box .inp{flex:1 1 auto;min-width:0;width:auto;height:100%;border:0;border-radius:16px;background:transparent;padding:0;font-size:15px;font-weight:600;color:#191f28;box-shadow:none}
+  .fj-search-box .inp:focus{border:0;background:transparent}
+  .fj-search-box .inp::placeholder{color:#9AA6B6;font-weight:600}
+  .fj-search-box input[type="search"]::-webkit-search-cancel-button,
+  .fj-search-box input[type="search"]::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+  .fj-search-box .job-search-clear{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:22px;height:22px;padding:0;border:0;border-radius:50%;background:#E7EDF5;color:#5B6B80;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;line-height:1;cursor:pointer}
+  .fj-search-box .job-search-clear[hidden]{display:none}
+  #jobSearchBtn{display:none}
+  @media (prefers-color-scheme: dark){
+    .fj-search-box{background:#1c222a;box-shadow:none}
+    .fj-search-box .inp{color:#f2f4f6}
+  }
+
+  /* 필터 줄 · 대타·구직 버튼 */
+  .fj-filter-row{display:flex;align-items:center;gap:7px;margin-top:12px;min-width:0}
+  #jobMainPane > .fj-filter-row{margin-top:2px}
+  .fj-filter-btn{display:inline-flex;align-items:center;gap:4px;flex:0 1 auto;min-width:0;max-width:46%;border:1px solid var(--fj-line);background:var(--card);color:var(--fj-ink);border-radius:12px;padding:9px 11px;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;cursor:pointer;box-shadow:0 1px 2px rgba(16,40,70,.03)}
+  .fj-filter-btn .fb-k{flex:0 0 auto;color:var(--fj-sub2);font-weight:700;margin-right:1px}
+  .fj-filter-btn .fb-v{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:inherit;font-weight:800}
+  .fj-filter-btn .fb-chev{flex:0 0 auto;color:#7B8798}
+  .fj-filter-btn.on{border-color:var(--blue);background:var(--blue-soft)}
+  .fj-filter-btn.on .fb-k,.fj-filter-btn.on .fb-v,.fj-filter-btn.on .fb-chev{color:var(--blue)}
+  .fj-sub-btn{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;border:1.5px solid #8FC0FF;background:#EAF3FF;color:#1B64DA;border-radius:999px;padding:8px 12px;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;cursor:pointer}
+  .fj-sub-btn:active{transform:scale(.97)}
+  @media (prefers-color-scheme: dark){ .fj-sub-btn{background:#162742;border-color:#2a5fa8;color:#7db4ff} }
+
+  /* 건수 · 정렬 줄 */
+  .jobs-meta-row{margin-top:12px}
+  #jobsCountLbl{font-size:13.5px;font-weight:800;color:var(--fj-sub2)}
+  .sort-select{padding:8px 26px 8px 12px;border-radius:12px;border:1px solid var(--fj-line);background:var(--card);font-size:12.5px;font-weight:800;color:var(--fj-ink)}
+  .sort-box .sort-chev{right:10px}
+  .jchk{color:var(--fj-sub2)}
+  .fj-upd{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-top:6px}
+
+  /* ── 공고 카드 (10안 컴팩트) ── */
+  #jobsList{gap:10px}
+  .job-card{background:var(--card);border-radius:16px;padding:12px 14px;border:1px solid var(--fj-line);box-shadow:0 2px 10px rgba(20,52,90,.05);display:flex;flex-direction:column;gap:4px}
+  .job-card .job-badges{padding-right:36px;gap:6px}
+  .jbadge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:8px}
+  .jbadge.dday{background:#E8F1FF;color:#2F7BE8}
+  .jbadge.urgent{background:#F04452;color:#fff}
+  .jbadge.closed{background:var(--fj-pill);color:var(--fj-sub2)}
+  .jbadge.dist{background:var(--teal-soft);color:var(--teal)}
+  .job-fav{top:8px;right:8px;width:32px;height:32px;border:0;border-radius:50%;background:transparent;font-size:20px;line-height:1;color:#BCC7D4}
+  .job-fav.on{background:transparent;border:0;color:var(--fj-star)}
+  .job-title{font-size:15px;font-weight:800;line-height:1.38;color:var(--fj-ink);letter-spacing:-.3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .job-meta-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0}
+  .job-meta-left{flex:1 1 auto;min-width:0;font-size:12px;font-weight:600;color:var(--fj-sub2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .job-meta-pay{flex:0 0 auto;max-width:50%;font-size:12.5px;font-weight:800;color:#1B64DA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .job-actions{margin-top:6px;gap:8px}
+  .job-summary-btn{flex:0 0 42%;padding:10px 8px;border-radius:10px;background:#3182F6;color:#fff;font-size:13.5px;font-weight:800}
+  .job-summary-btn:active{background:var(--blue-dark)}
+  .job-link{flex:1 1 auto;padding:10px 8px;border-radius:10px;background:#EAF3FF;color:#1B64DA;font-size:13.5px;font-weight:800}
+  .job-link:active{background:#DBE9FF}
+  @media (prefers-color-scheme: dark){
+    .job-meta-pay{color:#7db4ff}
+    .job-link{background:#162742;color:#7db4ff}
+    .jbadge.dday{background:#162742;color:#7db4ff}
+  }
+
+  /* ── 하단 4탭 고정 바 ── */
+  .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:25;display:block;background:var(--nav-bg);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--fj-line);padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
+  .bottom-nav.hide{display:block}
+  .bottom-inner{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .nav-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 2px 4px;min-height:50px;border-radius:14px;border:0;background:transparent;color:#8B95A1;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .nav-btn svg{width:22px;height:22px}
+  .nav-btn span{font-size:11px;font-weight:800;letter-spacing:-.3px}
+  .nav-btn.on{color:#2F7BE8;background:#E8F2FF}
+  .nav-btn.on svg{color:#2F7BE8}
+  @media (prefers-color-scheme: dark){
+    .nav-btn{color:#7c8794}
+    .nav-btn.on{color:#7db4ff;background:#162742}
+  }
+
+  /* ── 정산 하위 탭 바 ── */
+  .pay-subnav{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .pay-subnav[hidden]{display:none}
+  .pay-subnav-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--card);border:1px solid var(--fj-line);border-radius:14px;padding:4px}
+  .pay-subnav-seg button{border:0;background:transparent;font-family:inherit;font-size:13px;font-weight:800;color:var(--fj-sub2);padding:10px 4px;border-radius:11px;cursor:pointer}
+  .pay-subnav-seg button.on{background:#2F7BE8;color:#fff}
+  .pay-subnav-ctl{display:flex;align-items:center;justify-content:flex-end;gap:6px}
+  .pay-subnav-ctl .month-pill{padding:6px 10px;font-size:12.5px}
+
+  /* ── 시간표 FAB 바: 4탭 위로 ── */
+  .sch-fab-bar{bottom:calc(var(--fj-nav-h) + env(safe-area-inset-bottom));padding:8px 16px 10px}
+
+  /* ── 대타·구직 화면 ── */
+  body.sub-on .fj-header{display:none}
+  body.sub-on #paySubnav{display:none}
+  .fj-pane[hidden]{display:none !important}
+  .fj-sub-header{margin:0 -16px;padding:calc(10px + env(safe-area-inset-top)) 16px 22px;background:linear-gradient(180deg,var(--sky-1) 0%,var(--sky-2) 56%,var(--sky-3) 100%);border-radius:0 0 50% 50% / 0 0 22px 22px}
+  .fj-form-header{padding-bottom:20px}
+  .fj-seg2{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#fff;border-radius:999px;padding:0;margin-top:12px;overflow:hidden;box-shadow:0 4px 12px rgba(33,86,160,.08)}
+  .fj-seg2 button{border:0;background:transparent;font-family:inherit;font-size:14px;font-weight:800;color:#5B6B80;padding:12px 6px;border-radius:999px;cursor:pointer}
+  .fj-seg2 button.on{background:#2F7BE8;color:#fff}
+  .fj-seg2 em{font-style:normal;font-size:11.5px;font-weight:800;opacity:.8;margin-left:2px}
+  @media (prefers-color-scheme: dark){ .fj-seg2{background:#1c222a} .fj-seg2 button{color:#a8b3c0} }
+
+  .sub-filter-row{display:flex;align-items:center;gap:7px;margin-top:12px;min-width:0}
+  .fj-sub-chip-btn{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--fj-line);background:var(--card);color:var(--fj-ink);border-radius:999px;padding:8px 12px;font-family:inherit;font-size:12.5px;font-weight:800;white-space:nowrap;cursor:pointer;max-width:44%;overflow:hidden;text-overflow:ellipsis}
+  .fj-sub-chip-btn.on{border-color:var(--blue);background:var(--blue-soft);color:var(--blue)}
+  .sub-count{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--fj-sub2);white-space:nowrap}
+  .fj-chip-scroll{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .fj-chip-scroll[hidden]{display:none}
+  .sub-list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+  .sub-card{position:relative;background:var(--card);border-radius:16px;padding:13px 14px 12px;border:1px solid var(--fj-line);box-shadow:0 2px 10px rgba(20,52,90,.05);display:flex;flex-direction:column;gap:5px}
+  .sub-card .job-fav{top:7px;right:7px;width:32px;height:32px}
+  .sub-card-top{display:flex;align-items:center;gap:6px;padding-right:36px;min-height:24px}
+  .sub-badge{display:inline-flex;align-items:center;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .sub-badge.urgent{background:#F04452;color:#fff}
+  .sub-badge.soon{background:#2F7BE8;color:#fff}
+  .sub-badge.week{background:#E8F1FF;color:#2F7BE8}
+  .sub-badge.plain{background:var(--fj-pill);color:var(--fj-sub2)}
+  .sub-badge.fire{background:#FFEAE6;color:#E5452F}
+  .sub-title{font-size:15.5px;font-weight:800;color:var(--fj-ink);letter-spacing:-.3px;line-height:1.36}
+  .sub-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+  .sub-meta-l{font-size:12.5px;font-weight:600;color:#5B6B80;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .sub-pay{flex:0 0 auto;font-size:13.5px;font-weight:800;color:#1B64DA;white-space:nowrap}
+  .sub-actions{display:flex;justify-content:flex-end;margin-top:2px}
+  .sub-contact-btn{border:0;background:#2F7BE8;color:#fff;border-radius:10px;padding:9px 14px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
+  .sub-contact-btn:active{background:var(--blue-dark)}
+  .sub-profile-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+  .sub-mini-chip{font-size:11px;font-weight:700;color:#4E5968;background:var(--fj-pill);border-radius:8px;padding:4px 7px}
+  .sub-empty{text-align:center;padding:34px 12px;font-size:13px;color:var(--fj-sub2);font-weight:600;line-height:1.6;white-space:pre-line}
+
+  /* 플로팅 + 대타 구해요 */
+  .fj-fab{position:fixed;z-index:24;right:max(16px, calc((100vw - 720px)/2 + 16px));bottom:calc(var(--fj-nav-h) + 16px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:4px;border:0;border-radius:999px;background:#2F7BE8;color:#fff;padding:14px 18px;font-family:inherit;font-size:14.5px;font-weight:800;letter-spacing:-.3px;box-shadow:0 8px 20px rgba(47,123,232,.38);cursor:pointer}
+  .fj-fab[hidden]{display:none}
+  .fj-fab:active{transform:scale(.97)}
+
+  /* ── 글쓰기 폼 ── */
+  .fj-card{background:var(--card);border-radius:18px;padding:16px;border:1px solid var(--fj-line);box-shadow:0 2px 10px rgba(20,52,90,.05);display:flex;flex-direction:column;gap:12px}
+  .fj-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .fj-lbl{font-size:12.5px;font-weight:800;color:var(--fj-sub2)}
+  .fj-inp{width:100%;min-width:0;border:1px solid var(--fj-line);border-radius:12px;padding:12px;font-family:inherit;font-size:14.5px;font-weight:700;color:var(--fj-ink);background:var(--card);outline:none}
+  .fj-inp:focus{border-color:var(--blue)}
+  select.fj-inp{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237B8798' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:30px}
+  .fj-dt-line{display:flex;align-items:center;gap:8px}
+  .fj-dt-line .fj-inp{flex:1 1 auto}
+  .fj-dt-times{display:flex;align-items:center;gap:6px}
+  .fj-dt-times .fj-inp{flex:1 1 0;text-align:center}
+  .fj-dt-times span{font-weight:800;color:var(--fj-sub2)}
+  .fj-dt-preview{font-size:12.5px;font-weight:700;color:var(--fj-sub2);text-align:center}
+  .fj-check{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--fj-ink);cursor:pointer}
+  .fj-check input{appearance:none;-webkit-appearance:none;width:20px;height:20px;border-radius:6px;border:1.5px solid #B9C5D4;margin:0;flex:0 0 auto;position:relative;background:var(--card);cursor:pointer}
+  .fj-check input:checked{background:#2F7BE8;border-color:#2F7BE8}
+  .fj-check input:checked::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .fj-chips{display:flex;flex-wrap:wrap;gap:7px}
+  .fj-chip{border:1px solid var(--fj-line);background:var(--card);color:#4E5968;border-radius:999px;padding:8px 13px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+  .fj-chip.on{background:#E8F2FF;border-color:#2F7BE8;color:#1B64DA}
+  .fj-pay-row{display:flex;align-items:center;gap:8px}
+  .fj-pay-seg{display:inline-flex;flex:0 0 auto;background:#E8F2FF;border-radius:10px;padding:3px;gap:2px}
+  .fj-pay-seg button{border:0;background:transparent;border-radius:8px;padding:9px 12px;font-family:inherit;font-size:13px;font-weight:800;color:#5B8DCB;cursor:pointer}
+  .fj-pay-seg button.on{background:#2F7BE8;color:#fff}
+  .fj-pay-box{flex:1 1 auto;display:flex;align-items:center;gap:6px;border:1px solid var(--fj-line);border-radius:12px;padding:0 12px;min-width:0;background:var(--card)}
+  .fj-pay-box input{flex:1 1 auto;min-width:0;border:0;outline:none;background:transparent;text-align:right;font-family:inherit;font-size:18px;font-weight:900;color:var(--fj-ink);padding:11px 0}
+  .fj-pay-box span{font-size:13px;font-weight:700;color:var(--fj-sub2);flex:0 0 auto}
+  .fj-form-foot{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+  .fj-report-row{display:flex;justify-content:center;gap:14px}
+  .fj-report-btn{border:0;background:transparent;color:var(--fj-sub2);font-family:inherit;font-size:12px;font-weight:700;text-decoration:underline;cursor:pointer;padding:6px 4px}
+
+  /* 토글 스위치 */
+  .fj-toggle-card{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #BBD8FF;background:#F2F8FF;border-radius:14px;padding:14px 14px}
+  .fj-toggle-card strong{font-size:15px;font-weight:800;color:var(--fj-ink)}
+  .fj-switch{position:relative;width:50px;height:30px;flex:0 0 auto;display:inline-block}
+  .fj-switch input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:2}
+  .fj-switch i{position:absolute;inset:0;border-radius:999px;background:#C9D4E2;transition:background .15s}
+  .fj-switch i::after{content:"";position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18);transition:transform .15s}
+  .fj-switch input:checked + i{background:#2F7BE8}
+  .fj-switch input:checked + i::after{transform:translateX(20px)}
+  .fj-card-title-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .fj-load-btn{border:0;background:#2F7BE8;color:#fff;border-radius:9px;padding:7px 10px;font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+  @media (prefers-color-scheme: dark){ .fj-toggle-card{background:#15243c;border-color:#274a7a} .fj-chip.on{background:#162742;color:#7db4ff} .fj-pay-seg{background:#162742} .fj-pay-seg button{color:#7db4ff} .sub-meta-l{color:#a8b3c0} .sub-pay{color:#7db4ff} }
+
+  /* ── 찜한 목록 (전체 화면 시트) ── */
+  .fj-sheet-full{position:fixed;inset:0;z-index:60;background:var(--fj-bg);display:none;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .fj-sheet-full.open{display:flex}
+  .fj-sheet-head{position:sticky;top:0;z-index:2;background:var(--fj-bg);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--fj-line)}
+  .fj-sheet-head h1{margin:0;font-size:18px;font-weight:900;letter-spacing:-.5px;color:var(--fj-ink)}
+  .fj-sheet-body{padding:12px 16px calc(24px + env(safe-area-inset-bottom));max-width:720px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+  .fj-sheet-body .fj-seg2{background:var(--card);border:1px solid var(--fj-line);box-shadow:none}
+  .fav-row{position:relative;display:flex;align-items:flex-start;gap:10px;background:var(--card);border:1px solid var(--fj-line);border-radius:14px;padding:12px 12px 12px 14px}
+  .fav-row.is-urgent{border-left:4px solid #F04452;padding-left:11px}
+  .fav-row-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px;cursor:pointer;text-align:left;border:0;background:transparent;padding:0;font-family:inherit}
+  .fav-row-title{font-size:14.5px;font-weight:800;color:var(--fj-ink);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .fav-row-sub{font-size:12px;font-weight:600;color:var(--fj-sub2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fav-row .job-fav{position:static;flex:0 0 auto;width:32px;height:32px;color:var(--fj-star);font-size:20px}
+  .fav-empty{text-align:center;padding:36px 12px;font-size:13px;color:var(--fj-sub2);font-weight:600;line-height:1.6;white-space:pre-line}
+
+  /* ── 알림 시트 · 대타 상세 시트 · 공용 ── */
+  .fj-modal-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .fj-modal-head strong{font-size:17px;font-weight:800;color:var(--fj-ink)}
+  .fj-note{font-size:12px;color:var(--fj-sub2);font-weight:600;line-height:1.55;margin:0}
+  .fj-note b{color:var(--fj-ink)}
+  .noti-row{display:flex;align-items:flex-start;gap:9px;padding:10px 2px;border-bottom:1px solid var(--fj-line);font-size:13px;font-weight:600;color:var(--fj-ink);line-height:1.45}
+  .noti-row:last-child{border-bottom:0}
+  .noti-row .nb{flex:0 0 auto;font-size:11px;font-weight:800;padding:2px 7px;border-radius:7px;background:#FFE9EB;color:#F04452;white-space:nowrap}
+  .noti-row .nb.blue{background:#E8F1FF;color:#2F7BE8}
+  .fj-detail-rows{display:flex;flex-direction:column;gap:8px}
+  .fj-detail-row{display:flex;gap:8px;font-size:13px;line-height:1.5;color:var(--fj-ink)}
+  .fj-detail-row small{flex:0 0 74px;font-size:12px;font-weight:800;color:var(--fj-sub2)}
+  .fj-detail-row span{flex:1 1 auto;min-width:0;font-weight:600;word-break:keep-all}
+  .fj-detail-btns{display:flex;gap:8px}
+  .fj-detail-btns .submit,.fj-detail-btns .qbtn{padding:13px;border-radius:13px;font-size:14px;flex:1 1 0;min-height:46px}
+  .fj-detail-tools{display:flex;justify-content:center;gap:14px}
+
+  /* ── 내 정보 · 로그인/동기화 ── */
+  #viewMe{gap:12px}
+  .me-pane{display:flex;flex-direction:column;gap:10px}
+  .me-pane[hidden]{display:none !important}
+  .me-brand{display:flex;align-items:center;gap:8px;margin-top:6px}
+  .me-brand strong{font-size:20px;font-weight:900;color:#3182F6;letter-spacing:-.5px}
+  .me-title{font-size:22px;font-weight:900;line-height:1.35;letter-spacing:-.6px;color:var(--fj-ink);margin:6px 0 2px}
+  .me-lbl{font-size:12.5px;font-weight:800;color:var(--fj-sub2);margin-top:4px}
+  .me-submit{margin-top:6px}
+  .me-link{border:0;background:transparent;color:var(--fj-sub2);font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;padding:10px;text-align:center}
+  .me-or{display:flex;align-items:center;gap:10px;color:var(--fj-sub2);font-size:12px;font-weight:700;margin:6px 0}
+  .me-or::before,.me-or::after{content:"";flex:1 1 auto;height:1px;background:var(--fj-line)}
+  .me-oauth{display:flex;flex-direction:column;gap:8px}
+  .oauth-btn{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;border-radius:12px;border:1px solid var(--fj-line);background:var(--card);font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer;color:#191f28}
+  .oauth-btn .oi{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font-size:12px;font-weight:900;flex:0 0 auto}
+  .oauth-btn.kakao{background:#FEE500;border-color:#FEE500;color:#191600}
+  .oauth-btn.kakao .oi{background:#191600;color:#FEE500}
+  .oauth-btn.naver{background:#03C75A;border-color:#03C75A;color:#fff}
+  .oauth-btn.naver .oi{background:#fff;color:#03C75A}
+  .oauth-btn.google .oi{background:#fff;border:1px solid #DADCE0;color:#4285F4}
+  .oauth-btn:active{transform:scale(.99);opacity:.92}
+  .me-note{font-size:12px;color:var(--fj-sub2);font-weight:600;line-height:1.55;margin:4px 2px 0}
+  .me-signup-head{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+  .me-signup-head strong{font-size:17px;font-weight:800;color:var(--fj-ink)}
+  .me-agree{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--fj-ink);padding:4px 2px;cursor:pointer}
+  .me-agree input{appearance:none;-webkit-appearance:none;width:20px;height:20px;border-radius:6px;border:1.5px solid #B9C5D4;margin:0;flex:0 0 auto;background:var(--card);position:relative;cursor:pointer}
+  .me-agree input:checked{background:#2F7BE8;border-color:#2F7BE8}
+  .me-agree input:checked::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .me-agree em{font-style:normal;color:#2F7BE8;font-weight:800}
+  .me-acct-head{display:flex;align-items:center;gap:8px;margin-top:6px}
+  .me-acct-head strong{font-size:17px;font-weight:800;color:var(--fj-ink)}
+  .me-acct-provider{margin-left:auto;font-size:11.5px;font-weight:800;color:#2F7BE8;background:#E8F1FF;border-radius:999px;padding:4px 9px}
+  .me-sync-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;background:linear-gradient(180deg,#E8F3FF,#F3F8FF);border:1px solid #D5E5FB;border-radius:18px;padding:22px 16px 18px;text-align:center}
+  .me-sync-pill{position:absolute;top:12px;right:12px;background:#22B573;color:#fff;font-size:10.5px;font-weight:800;border-radius:999px;padding:4px 8px}
+  .me-sync-ico{width:54px;height:54px;border-radius:16px;background:#2F7BE8;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 6px 14px rgba(47,123,232,.3);margin-bottom:4px}
+  .me-sync-card strong{font-size:16px;font-weight:800;color:var(--fj-ink)}
+  .me-sync-card small{font-size:12px;font-weight:600;color:var(--fj-sub2)}
+  .me-list{background:var(--card);border:1px solid var(--fj-line);border-radius:16px;overflow:hidden}
+  .me-row{display:flex;align-items:center;gap:10px;width:100%;border:0;border-bottom:1px solid var(--fj-line);background:transparent;padding:13px 14px;font-family:inherit;text-align:left;cursor:pointer;color:var(--fj-ink)}
+  .me-row:last-child{border-bottom:0}
+  .me-row-ico{width:34px;height:34px;flex:0 0 auto;border-radius:10px;background:#EFF4FA;display:flex;align-items:center;justify-content:center;font-size:16px}
+  .me-row-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .me-row-txt strong{font-size:14px;font-weight:800;color:var(--fj-ink)}
+  .me-row-txt small{font-size:12px;font-weight:600;color:var(--fj-sub2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .me-row-arrow{color:#B9C5D4;font-size:18px;font-weight:700}
+  .me-outline{width:100%;height:48px;border-radius:13px;border:1px solid var(--fj-line);background:var(--card);font-family:inherit;font-size:14px;font-weight:800;color:var(--fj-ink);cursor:pointer}
+  .me-logout{color:#F04452}
+  .me-sync-status{display:flex;flex-direction:column;gap:6px;background:var(--fj-pill);border-radius:12px;padding:12px;font-size:12.5px;font-weight:700;color:var(--fj-sub2);line-height:1.5}
+  .me-sync-status b{color:var(--fj-ink)}
+  @media (prefers-color-scheme: dark){
+    .me-sync-card{background:linear-gradient(180deg,#15243c,#162742);border-color:#274a7a}
+    .me-row-ico{background:#1d2229}
+    .me-acct-provider{background:#162742;color:#7db4ff}
+  }
+
 </style>
+<!-- v1.0.11: Supabase / OAuth 키 자리 (기본은 비어 있음 → 로컬 데모 모드) -->
+<!-- window.FREEJOBS_SUPABASE = { url, anonKey } — anonKey 에는 sb_publishable_... (Publishable key) 만. sb_secret_... 절대 금지 -->
+<script src="supabase-config.js"></script>
+<script>window.FREEJOBS_SUPABASE = window.FREEJOBS_SUPABASE || { url: '', anonKey: '' };</script>
 </head>
-<body class="nav-hidden">
+<body>
 <div class="app">
-  <header class="topbar">
-    <div style="display:flex;align-items:center;gap:10px;min-width:0">
-      <button class="menu-btn" id="menuOpenBtn" type="button" aria-label="전체 메뉴">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
-      <div class="brand">
-      <div class="logo-mark" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 12 4-10 4 10 4-12"/><path d="M3 11h18"/></svg>
-      </div>
-      <div class="brand-txt">
+  <!-- v1.0.11 10안: 하늘색 물결 헤더 (≡ 햄버거 없음) — 왼쪽 FJ 프리잡스 · 오른쪽 ⭐(찜)·🔔(알림) -->
+  <header class="fj-header" id="fjMainHeader">
+    <div class="fj-head">
+      <div class="fj-brand">
+        <span class="fj-logo" aria-hidden="true">FJ</span>
         <h1>프리잡스</h1>
       </div>
+      <div class="fj-head-actions">
+        <button type="button" class="fj-icon-btn" id="favStarBtn" aria-label="찜한 공고 보기" title="찜한 공고">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="#FFC53D" stroke="#F2A900" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z"/></svg>
+          <span class="fj-icon-badge js-fav-badge" id="favStarBadge" hidden>0</span>
+        </button>
+        <button type="button" class="fj-icon-btn" id="notiBtn" aria-label="알림" title="알림">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        </button>
+      </div>
     </div>
+    <div class="fj-search-row" id="fjHeaderSearch">
+      <div class="fj-search-box">
+        <span class="s-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
+        <input class="inp" id="jobSearchInp" type="search" enterkeyhint="search" autocomplete="off" placeholder="학교명, 종목, 지역 검색">
+        <button class="job-search-clear" id="jobSearchClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+      </div>
+      <button class="job-search-go" id="jobSearchBtn" type="button" aria-label="검색">검색</button>
     </div>
-    <div class="top-right hide">
+  </header>
+
+  <!-- 정산 하위 탭 — 기존 3개 정산 화면(이번 달·입력·리포트)을 그대로 잇는다. 조회 월·공제율 표시도 여기로 옮겼다. -->
+  <div class="pay-subnav" id="paySubnav" hidden>
+    <div class="pay-subnav-seg" role="tablist" aria-label="정산 화면 전환">
+      <button type="button" data-pview="viewHome" role="tab">이번 달</button>
+      <button type="button" data-pview="viewInput" role="tab">정산 입력</button>
+      <button type="button" data-pview="viewReport" role="tab">리포트</button>
+    </div>
+    <div class="pay-subnav-ctl">
       <span class="rate-pill" id="ruleBadge">3.3% 적용</span>
       <input class="month-pill" type="month" id="monthFilter" aria-label="조회 월">
     </div>
-    <button class="fav-chip" id="jobFavChip" type="button" aria-pressed="false" aria-label="관심공고만 모아보기" title="관심공고만 모아보기">
-      <span class="fc-star" aria-hidden="true">★</span><span class="fc-txt">관심공고</span><span class="fc-n" id="jobFavChipN">0</span>
-    </button>
-  </header>
+  </div>
 
   <!-- VIEW 1: HOME -->
   <main class="view" id="viewHome">
@@ -1238,35 +1561,22 @@
     </div>
   </main>
 
-  <!-- VIEW 4: JOBS -->
+  <!-- VIEW 4: JOBS (10안 1단계 — 채용공고 · 대타·구직 · 글쓰기 · 프로필 등록) -->
   <main class="view on" id="viewJobs">
-    <section class="card">
-      <div class="card-head jobs-head" style="margin-bottom:2px">
-        <h2 class="card-title">강사 · 방과후 채용공고</h2>
-        <div class="jobs-update-badge" aria-label="매일 08:30, 12:30, 18:30 채용공고 자동 업데이트">
-          <span class="jub-top"><i class="jub-dot" aria-hidden="true"></i>매일 08:30·12:30·18:30</span>
-          <span class="jub-sub">업데이트 · <span id="jobsUpdatedSub">12-22 13:10</span></span>
-        </div>
-      </div>
-      <div class="job-search-row">
-        <div class="job-search-box">
-          <span class="s-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
-          <input class="inp" id="jobSearchInp" type="search" enterkeyhint="search" autocomplete="off" placeholder="학교명, 종목, 지역 검색 (예: 배드민턴, 초등학교)">
-          <button class="job-search-clear" id="jobSearchClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
-        </div>
-        <button class="job-search-go" id="jobSearchBtn" type="button" aria-label="검색">검색</button>
-      </div>
-      <div class="filter-bar">
-        <button type="button" class="filter-btn" id="jobRegionBtn" aria-haspopup="dialog">
+    <!-- ① 채용공고 메인 -->
+    <div id="jobMainPane">
+      <div class="fj-filter-row">
+        <button type="button" class="fj-filter-btn" id="jobRegionBtn" aria-haspopup="dialog">
           <span class="fb-k">지역</span>
           <span class="fb-v" id="jobRegionBtnVal">전체</span>
           <svg class="fb-chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </button>
-        <button type="button" class="filter-btn" id="jobSportBtn" aria-haspopup="dialog">
-          <span class="fb-k">종목·분야</span>
+        <button type="button" class="fj-filter-btn" id="jobSportBtn" aria-haspopup="dialog">
+          <span class="fb-k">종목</span>
           <span class="fb-v" id="jobSportBtnVal">전체</span>
           <svg class="fb-chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </button>
+        <button type="button" class="fj-sub-btn" id="goSubBtn">대타·구직 <span aria-hidden="true">→</span></button>
       </div>
       <div class="sel-tags" id="jobSelTags" hidden></div>
       <div class="jobs-meta-row">
@@ -1274,8 +1584,8 @@
         <div class="jobs-ctl">
           <div class="sort-box">
             <select class="sort-select" id="jobSortSel" aria-label="공고 정렬 기준">
+              <option value="deadline" selected>마감임박순</option>
               <option value="newest">최신순</option>
-              <option value="deadline">마감임박순</option>
               <option value="distance">거리순</option>
             </select>
             <svg class="sort-chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
@@ -1286,6 +1596,10 @@
           </label>
         </div>
       </div>
+      <div class="fj-upd" aria-label="매일 08:30, 12:30, 18:30 채용공고 자동 업데이트">
+        <span class="jub-top"><i class="jub-dot" aria-hidden="true"></i>매일 08:30·12:30·18:30</span>
+        <span class="jub-sub">업데이트 · <span id="jobsUpdatedSub">12-22 13:10</span></span>
+      </div>
       <div class="dist-panel" id="jobDistPanel" hidden>
         <div class="dist-status" id="jobDistStatus">출발 지역을 고르면 가까운 순서로 보여드려요</div>
         <div class="dist-row">
@@ -1295,8 +1609,250 @@
           <button class="gps-btn" id="jobGpsBtn" type="button">📍 내 위치로 다시 찾기</button>
         </div>
       </div>
+      <div id="jobsList" style="display:flex;flex-direction:column;gap:10px"></div>
+    </div>
+
+    <!-- ② 대타·구직 목록 -->
+    <div id="subScreen" class="fj-pane" hidden>
+      <div class="fj-sub-header">
+        <div class="fj-head">
+          <button type="button" class="fj-back" id="subBackBtn" aria-label="채용공고로 돌아가기">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg>
+          </button>
+          <h1>대타·구직</h1>
+          <div class="fj-head-actions">
+            <button type="button" class="fj-icon-btn js-fav-open" aria-label="찜한 대타·구직 보기">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFC53D" stroke="#F2A900" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z"/></svg>
+              <span class="fj-icon-badge js-fav-badge" hidden>0</span>
+            </button>
+            <button type="button" class="fj-icon-btn js-noti-open" aria-label="알림">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="fj-seg2" role="tablist" aria-label="대타·구직 종류">
+          <button type="button" class="on" id="subTabSubs" role="tab" aria-selected="true">대체강사</button>
+          <button type="button" id="subTabProfs" role="tab" aria-selected="false">강사 구직</button>
+        </div>
+        <div class="fj-search-row">
+          <div class="fj-search-box">
+            <span class="s-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
+            <input class="inp" id="subSearchInp" type="search" enterkeyhint="search" autocomplete="off" placeholder="종목, 지역, 날짜 검색">
+            <button class="job-search-clear" id="subSearchClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+          </div>
+        </div>
+      </div>
+      <div class="sub-filter-row">
+        <button type="button" class="fj-sub-chip-btn" id="subRegionBtn"><span id="subRegionVal">지역 전체</span> <span aria-hidden="true">▾</span></button>
+        <div class="sort-box">
+          <select class="sort-select" id="subSortSel" aria-label="대타·구직 정렬">
+            <option value="newest">최신순</option>
+            <option value="urgent">마감임박순</option>
+          </select>
+          <svg class="sort-chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="sub-count" id="subCountLbl">총 0건</div>
+      </div>
+      <div id="subRegionChips" class="fj-chip-scroll" hidden></div>
+      <div id="subList" class="sub-list"></div>
+    </div>
+
+    <!-- ③ 대타 구해요 글쓰기 (design_10_post_forms 왼쪽) -->
+    <div id="subPostForm" class="fj-pane" hidden>
+      <div class="fj-sub-header fj-form-header">
+        <div class="fj-head">
+          <button type="button" class="fj-back" id="subPostBack" aria-label="뒤로">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg>
+          </button>
+          <h1>대타 구해요 글쓰기</h1>
+        </div>
+      </div>
+      <div class="fj-card">
+        <div class="fj-field">
+          <span class="fj-lbl">날짜 · 시간</span>
+          <div class="fj-dt-line">
+            <input class="fj-inp" id="spDate" type="date" aria-label="날짜">
+            <span class="sub-badge urgent" id="spDateBadge">급구·오늘</span>
+          </div>
+          <div class="fj-dt-times">
+            <input class="fj-inp" id="spStart" type="time" aria-label="시작 시간">
+            <span>~</span>
+            <input class="fj-inp" id="spEnd" type="time" aria-label="종료 시간">
+          </div>
+          <div class="fj-dt-preview" id="spDtPreview">12/23(수) · 14:00~15:30</div>
+        </div>
+        <div class="fj-field">
+          <span class="fj-lbl">지역 · 종목</span>
+          <div class="grid2">
+            <select class="fj-inp" id="spSido" aria-label="시·도"></select>
+            <select class="fj-inp" id="spSub" aria-label="시·군·구"></select>
+          </div>
+          <select class="fj-inp" id="spSport" aria-label="종목"></select>
+        </div>
+        <div class="fj-field">
+          <label class="fj-check" for="spPrivate"><input type="checkbox" id="spPrivate" checked><span>학교·센터명은 지원자에게만 공개</span></label>
+          <input class="fj-inp" id="spSchool" type="text" maxlength="40" placeholder="학교·센터명 (지원자에게만 공개)">
+        </div>
+        <div class="fj-field">
+          <span class="fj-lbl">급여</span>
+          <div class="fj-pay-row">
+            <div class="fj-pay-seg" role="group" aria-label="급여 방식">
+              <button type="button" class="on" id="spPaySession">회당</button>
+              <button type="button" id="spPayHour">시급</button>
+            </div>
+            <div class="fj-pay-box">
+              <input id="spPay" type="number" inputmode="numeric" placeholder="50,000" aria-label="급여 금액">
+              <span id="spPayUnit">원/회당</span>
+            </div>
+          </div>
+        </div>
+        <div class="fj-field">
+          <span class="fj-lbl">대상 · 준비물</span>
+          <div class="fj-chips" id="spTargetChips"></div>
+        </div>
+        <div class="fj-field">
+          <span class="fj-lbl">연락 방법</span>
+          <div class="fj-chips" id="spContactChips"></div>
+          <input class="fj-inp" id="spContactVal" type="text" maxlength="60" placeholder="연락처 또는 오픈카톡 ID (지원자에게만 공개)">
+        </div>
+        <div class="fj-field">
+          <span class="fj-lbl">추가 안내 (선택)</span>
+          <input class="fj-inp" id="spMemo" type="text" maxlength="120" placeholder="예: 장비는 센터에 있어요">
+        </div>
+      </div>
+      <div class="fj-form-foot">
+        <button type="button" class="submit" id="subPostSubmit">등록하기</button>
+        <div class="fj-report-row">
+          <button type="button" class="fj-report-btn" id="subPostReport">신고하기</button>
+          <button type="button" class="fj-report-btn" id="subPostBlock">차단하기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ④ 강사 구직 프로필 등록 (design_10_post_forms 오른쪽) -->
+    <div id="subProfileForm" class="fj-pane" hidden>
+      <div class="fj-sub-header fj-form-header">
+        <div class="fj-head">
+          <button type="button" class="fj-back" id="subProfBack" aria-label="뒤로">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg>
+          </button>
+          <h1>강사 구직 프로필 등록</h1>
+        </div>
+      </div>
+      <div class="fj-card">
+        <div class="fj-toggle-card">
+          <strong>🔥 긴급·대타 가능</strong>
+          <label class="fj-switch"><input type="checkbox" id="pfUrgent" checked aria-label="긴급·대타 가능"><i></i></label>
+        </div>
+        <div class="fj-field">
+          <span class="fj-lbl">이름 · 활동명 (선택)</span>
+          <input class="fj-inp" id="pfName" type="text" maxlength="20" placeholder="예: 김민턴 코치">
+        </div>
+        <div class="fj-field">
+          <span class="fj-lbl">종목</span>
+          <div class="fj-chips" id="pfSports"></div>
+        </div>
+        <div class="fj-field">
+          <span class="fj-lbl">가능 지역</span>
+          <div class="fj-chips" id="pfRegions"></div>
+        </div>
+        <div class="fj-field">
+          <div class="fj-card-title-row">
+            <span class="fj-lbl">가능 요일·시간</span>
+            <button type="button" class="fj-load-btn" id="pfFromTimetable">내 시간표에서 불러오기</button>
+          </div>
+          <div class="fj-chips" id="pfTimes"></div>
+        </div>
+        <div class="fj-field">
+          <span class="fj-lbl">경력 · 자격</span>
+          <div class="fj-chips" id="pfCareers"></div>
+        </div>
+        <div class="fj-field">
+          <span class="fj-lbl">연락 방법</span>
+          <div class="fj-chips" id="pfContactChips"></div>
+          <input class="fj-inp" id="pfContactVal" type="text" maxlength="60" placeholder="연락처 또는 오픈카톡 ID (지원자에게만 공개)">
+        </div>
+        <div class="fj-field">
+          <span class="fj-lbl">한 줄 소개 (선택)</span>
+          <input class="fj-inp" id="pfMemo" type="text" maxlength="120" placeholder="예: 초등 방과후 5년 지도, 대타 가능해요">
+        </div>
+      </div>
+      <div class="fj-form-foot">
+        <button type="button" class="submit" id="subProfileSubmit">프로필 저장하기</button>
+        <div class="fj-report-row">
+          <button type="button" class="fj-report-btn" id="subProfReport">신고하기</button>
+          <button type="button" class="fj-report-btn" id="subProfBlock">차단하기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 우측 하단 + 대타 구해요 (대타·구직 목록에서만 표시) -->
+    <button type="button" class="fj-fab" id="subFab" hidden>+ 대타 구해요</button>
+  </main>
+
+  <!-- VIEW 5: 내 정보 (로그인·회원가입·동기화 — freejobs_login_preview 3화면) -->
+  <main class="view" id="viewMe">
+    <section id="meLoginPane" class="me-pane">
+      <div class="me-brand"><span class="fj-logo" aria-hidden="true">FJ</span><strong>프리잡스</strong></div>
+      <h2 class="me-title">내 시간표·정산<br>어디서나 이어보세요</h2>
+      <input class="inp me-inp" id="meLoginId" type="text" placeholder="아이디 입력" autocomplete="username" aria-label="아이디">
+      <input class="inp me-inp" id="meLoginPw" type="password" placeholder="비밀번호 입력" autocomplete="current-password" aria-label="비밀번호">
+      <button class="submit me-submit" id="meLoginBtn" type="button">로그인</button>
+      <button class="me-link" id="meGoSignup" type="button">회원가입</button>
+      <div class="me-or"><span>간편 로그인</span></div>
+      <div class="me-oauth">
+        <button type="button" class="oauth-btn kakao" data-oauth="kakao"><span class="oi" aria-hidden="true">T</span>카카오로 3초 시작</button>
+        <button type="button" class="oauth-btn naver" data-oauth="naver"><span class="oi" aria-hidden="true">N</span>네이버로 시작</button>
+        <button type="button" class="oauth-btn google" data-oauth="google"><span class="oi" aria-hidden="true">G</span>Google로 계속하기</button>
+      </div>
+      <p class="me-note">로그인하면 시간표·정산·찜한 공고가 기기끼리 자동으로 동기화돼요. 로그인 없이도 이 기기에만 저장해 쓸 수 있어요.</p>
     </section>
-    <div id="jobsList" style="display:flex;flex-direction:column;gap:10px"></div>
+
+    <section id="meSignupPane" class="me-pane" hidden>
+      <div class="me-signup-head">
+        <button type="button" class="fj-back" id="meSignupBack" aria-label="뒤로">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg>
+        </button>
+        <strong>회원가입</strong>
+        <span style="width:38px" aria-hidden="true"></span>
+      </div>
+      <h2 class="me-title">새로운 계정을 만들고<br>동기화를 시작해 보세요</h2>
+      <label class="me-lbl" for="meSignupId">아이디</label>
+      <input class="inp me-inp" id="meSignupId" type="text" maxlength="20" placeholder="사용할 아이디 입력 (6~20자)" autocomplete="username">
+      <label class="me-lbl" for="meSignupPw">비밀번호</label>
+      <input class="inp me-inp" id="meSignupPw" type="password" placeholder="영문, 숫자, 특수문자 포함 8자 이상" autocomplete="new-password">
+      <label class="me-lbl" for="meSignupName">이름/활동명</label>
+      <input class="inp me-inp" id="meSignupName" type="text" maxlength="20" placeholder="이름 또는 활동명 입력">
+      <label class="me-agree"><input type="checkbox" id="meAgreeAll"><span>전체 동의하기</span></label>
+      <label class="me-agree"><input type="checkbox" class="me-agree-item"><span>서비스 이용약관 동의 <em>(필수)</em></span></label>
+      <label class="me-agree"><input type="checkbox" class="me-agree-item"><span>개인정보 수집 및 이용 동의 <em>(필수)</em></span></label>
+      <button class="submit me-submit" id="meSignupBtn" type="button">가입하고 동기화하기</button>
+    </section>
+
+    <section id="meAccountPane" class="me-pane" hidden>
+      <div class="me-acct-head">
+        <button type="button" class="fj-back" id="meAcctBack" aria-label="채용공고로 이동">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg>
+        </button>
+        <strong>내 계정</strong>
+        <span class="me-acct-provider" id="meAcctProvider">아이디 로그인</span>
+      </div>
+      <div class="me-sync-card">
+        <span class="me-sync-pill">실시간 동기화 중</span>
+        <div class="me-sync-ico" aria-hidden="true">📅</div>
+        <strong>계정 연동 및 동기화 완료</strong>
+        <small>모든 기기에서 실시간으로 동기화됩니다</small>
+      </div>
+      <div class="me-list">
+        <button class="me-row" type="button" data-me-go="viewSchedule"><span class="me-row-ico" aria-hidden="true">📅</span><span class="me-row-txt"><strong>내 시간표 1·2·3</strong><small id="meRowSched">최근 업데이트: 방금 전</small></span><span class="me-row-arrow" aria-hidden="true">›</span></button>
+        <button class="me-row" type="button" data-me-go="viewReport"><span class="me-row-ico" aria-hidden="true">📊</span><span class="me-row-txt"><strong>정산 가계부</strong><small id="meRowPay">이번 달 정산 내역</small></span><span class="me-row-arrow" aria-hidden="true">›</span></button>
+        <button class="me-row" type="button" data-me-go="fav"><span class="me-row-ico" aria-hidden="true">⭐</span><span class="me-row-txt"><strong>찜한 공고</strong><small id="meRowFav">스크랩한 공고 0건</small></span><span class="me-row-arrow" aria-hidden="true">›</span></button>
+      </div>
+      <button class="me-outline" id="meSyncManage" type="button">동기화 설정 관리</button>
+      <button class="submit me-submit" id="meHomeBtn" type="button">홈으로 이동</button>
+      <button class="me-link me-logout" id="meLogoutBtn" type="button">로그아웃</button>
+      <p class="me-note" id="meSyncNote">지금은 이 기기에만 저장돼요.</p>
+    </section>
   </main>
 </div>
 
@@ -1368,57 +1924,97 @@
   </div>
 </div>
 
-<!-- Left Slide-Out Drawer -->
-<div class="drawer-bg" id="sideDrawerBg">
-  <aside class="drawer" aria-label="전체 메뉴">
-    <div class="drawer-head">
-      <div class="brand">
-        <div class="logo-mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 12 4-10 4 10 4-12"/><path d="M3 11h18"/></svg>
-        </div>
-        <div class="brand-txt">
-          <h1>프리잡스</h1>
-          <div class="brand-sub">방과후·강사·프리랜서 채용 &amp; 정산</div>
-        </div>
-      </div>
-      <button class="del" id="menuCloseBtn" type="button" aria-label="닫기">✕</button>
+<!-- 찜한 목록 (⭐) — [채용공고 | 대타·구직] 전환 · 마감 임박 순 정렬 -->
+<div class="fj-sheet-full" id="favModalBg" role="dialog" aria-modal="true" aria-label="찜한 목록">
+  <div class="fj-sheet-head">
+    <button type="button" class="fj-back" id="favBackBtn" aria-label="뒤로">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg>
+    </button>
+    <h1>찜한 목록</h1>
+    <div class="fj-head-actions">
+      <span class="fj-icon-btn" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFC53D" stroke="#F2A900" stroke-width="1.3" stroke-linejoin="round"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z"/></svg>
+      </span>
     </div>
-    <button class="drawer-item on" data-dview="viewJobs">
-      <span class="d-left">채용공고</span>
-      <span class="drawer-badge" id="drawerJobCount">2050</span>
-    </button>
-    <button class="drawer-item" data-dview="viewSchedule">
-      <span class="d-left">내 시간표</span>
-    </button>
-    <div class="drawer-div"></div>
-    <button class="drawer-item" data-dview="viewHome">
-      <span class="d-left">홈 · 이번 달 정산</span>
-    </button>
-    <button class="drawer-item" data-dview="viewInput">
-      <span class="d-left">정산하기 · 입력</span>
-    </button>
-    <button class="drawer-item" data-dview="viewReport">
-      <span class="d-left">리포트 · 종소세</span>
-    </button>
-    <div style="margin-top:auto;font-size:11.5px;color:var(--muted);line-height:1.5;padding:8px 4px">
-      방과후·강사·프리랜서를 위한<br>채용공고 &amp; 실수령 정산
+  </div>
+  <div class="fj-sheet-body">
+    <div class="fj-seg2" id="favSeg" role="tablist" aria-label="찜한 목록 종류">
+      <button type="button" class="on" data-favtab="jobs" role="tab">채용공고 <em id="favTabJobsN">0</em></button>
+      <button type="button" data-favtab="subs" role="tab">대타·구직 <em id="favTabSubsN">0</em></button>
     </div>
-  </aside>
+    <div class="sub-list" id="favJobList"></div>
+    <div class="sub-list" id="favSubList" hidden></div>
+  </div>
 </div>
 
-<nav class="bottom-nav hide" aria-label="메인 메뉴">
+<!-- 알림 (🔔) -->
+<div class="modal-bg" id="notiModalBg">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="알림">
+    <div class="fj-modal-head">
+      <strong>알림</strong>
+      <button class="del" id="notiCloseBtn" type="button" aria-label="닫기">✕</button>
+    </div>
+    <p class="fj-note">찜한 공고·대타 중 <b>오늘 마감 · D-1 임박</b>인 글만 모았어요.</p>
+    <div id="notiList"></div>
+    <label class="fj-check"><input type="checkbox" id="notiPref" checked><span>마감 임박 알림 받기</span></label>
+    <button class="qbtn sel" id="notiGoFav" type="button" style="padding:12px;border-radius:12px">찜한 목록 열기</button>
+  </div>
+</div>
+
+<!-- 대타·구직 상세 · 지원 연락 -->
+<div class="modal-bg" id="subDetailBg">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="대타·구직 상세">
+    <div class="fj-modal-head">
+      <strong id="subDetailTitle">대타·구직</strong>
+      <button class="del" id="subDetailClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="fj-detail-rows" id="subDetailBody"></div>
+    <div class="fj-detail-btns">
+      <button class="qbtn" id="subDetailFav" type="button">☆ 찜하기</button>
+      <button class="submit" id="subDetailContact" type="button">지원·연락</button>
+    </div>
+    <div class="fj-detail-tools">
+      <button type="button" class="fj-report-btn" id="subDetailClosePost" hidden>마감하기</button>
+      <button type="button" class="fj-report-btn" id="subDetailReport">신고하기</button>
+      <button type="button" class="fj-report-btn" id="subDetailBlock">차단하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 동기화 설정 관리 -->
+<div class="modal-bg" id="meSyncSheetBg">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="동기화 설정 관리">
+    <div class="fj-modal-head">
+      <strong>동기화 설정 관리</strong>
+      <button class="del" id="meSyncClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="me-sync-status" id="meSyncState"></div>
+    <label class="fj-check"><input type="checkbox" id="meSyncOn" checked><span>자동 동기화 (시간표 · 정산 · 찜)</span></label>
+    <label class="fj-check"><input type="checkbox" id="meSyncWifi" checked><span>Wi-Fi에서만 동기화</span></label>
+    <button class="submit" id="meSyncNow" type="button">지금 동기화</button>
+    <p class="fj-note">기기 백업 파일은 <b>정산 → 리포트 → 데이터 백업·복원</b>에서도 저장·복원할 수 있어요.</p>
+  </div>
+</div>
+
+<!-- Left Slide-Out Drawer (v1.0.11: 햄버거 메뉴 없음 — 4탭·정산 하위 탭으로 이동) -->
+<!-- 하단 고정 4탭: 채용공고 · 시간표 · 정산 · 내 정보 -->
+<nav class="bottom-nav" id="fjBottomNav" aria-label="메인 메뉴">
   <div class="bottom-inner">
-    <button class="nav-btn" data-view="viewHome">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
-      <span>홈</span>
+    <button class="nav-btn on" type="button" data-view="viewJobs">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3 12.5h18"/></svg>
+      <span>채용공고</span>
     </button>
-    <button class="nav-btn" data-view="viewInput">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
-      <span>정산하기</span>
+    <button class="nav-btn" type="button" data-view="viewSchedule">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+      <span>시간표</span>
     </button>
-    <button class="nav-btn" data-view="viewReport">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-9"/></svg>
-      <span>리포트</span>
+    <button class="nav-btn" type="button" data-view="viewHome" data-tab-group="pay">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.2 9l2.4 6 1.4-4.4L13.4 15l2.4-6"/><path d="M9.2 14.2h5.6"/></svg>
+      <span>정산</span>
+    </button>
+    <button class="nav-btn" type="button" data-view="viewMe">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+      <span>내 정보</span>
     </button>
   </div>
 </nav>
@@ -1690,34 +2286,43 @@
 
   // Navigation
   function switchView(viewId){
-    ['viewHome','viewInput','viewReport','viewJobs','viewSchedule'].forEach(function(id){
+    ['viewHome','viewInput','viewReport','viewJobs','viewSchedule','viewMe'].forEach(function(id){
       var el = document.getElementById(id);
       if(el) el.classList.toggle('on', id === viewId);
     });
+    // 하단 4탭: 채용공고 · 시간표 · 정산(이번 달·입력·리포트 묶음) · 내 정보
+    var isPay = (viewId === 'viewHome' || viewId === 'viewInput' || viewId === 'viewReport');
+    var topTab = isPay ? 'viewHome' : viewId;
     document.querySelectorAll('.nav-btn').forEach(function(btn){
-      btn.classList.toggle('on', btn.getAttribute('data-view') === viewId);
+      btn.classList.toggle('on', btn.getAttribute('data-view') === topTab);
     });
-    document.querySelectorAll('.drawer-item[data-dview]').forEach(function(btn){
-      btn.classList.toggle('on', btn.getAttribute('data-dview') === viewId);
+    var payNav = document.getElementById('paySubnav');
+    if(payNav){ payNav.hidden = !isPay; }
+    document.querySelectorAll('#paySubnav [data-pview]').forEach(function(b){
+      var on = b.getAttribute('data-pview') === viewId;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
     var isJobs = viewId === 'viewJobs';
     var isSched = viewId === 'viewSchedule';
-    var hdrRight = document.querySelector('.top-right');
-    if(hdrRight){ hdrRight.classList.toggle('hide', isJobs || isSched); }
-    var bottomNav = document.querySelector('.bottom-nav');
-    if(bottomNav){ bottomNav.classList.toggle('hide', isJobs || isSched); }
-    var favChipEl = document.getElementById('jobFavChip');
-    if(favChipEl){ favChipEl.classList.toggle('hide', !isJobs); }
-    document.body.classList.toggle('nav-hidden', isJobs || isSched);
     document.body.classList.toggle('sched-on', isSched);
-    if(isJobs){ renderJobs(); }
+    document.body.classList.toggle('tab-jobs', isJobs);
+    if(isJobs){
+      if(typeof fjCloseSubScreens === 'function') fjCloseSubScreens();   // 탭을 누르면 대타 화면에서 바로 복귀
+      renderJobs();
+    }
     if(isSched){ renderSchedule(); }
+    if(viewId === 'viewMe' && typeof renderMePane === 'function'){ renderMePane(); }
+    if(typeof syncHeaderState === 'function') syncHeaderState();
     window.scrollTo(0,0);
   }
+  // v1.0.11: 햄버거 서랍은 없어졌다(4탭+정산 하위 탭). 남아 있을 때만 연결한다.
   var drawerBg = document.getElementById('sideDrawerBg');
-  document.getElementById('menuOpenBtn').addEventListener('click', function(){ pjOverlayOpen('sideDrawerBg'); });
-  document.getElementById('menuCloseBtn').addEventListener('click', function(){ pjOverlayClose('sideDrawerBg'); });
-  drawerBg.addEventListener('click', function(e){ if(e.target === drawerBg) pjOverlayClose('sideDrawerBg'); });
+  var menuOpenBtnEl = document.getElementById('menuOpenBtn');
+  var menuCloseBtnEl = document.getElementById('menuCloseBtn');
+  if(menuOpenBtnEl && drawerBg) menuOpenBtnEl.addEventListener('click', function(){ pjOverlayOpen('sideDrawerBg'); });
+  if(menuCloseBtnEl) menuCloseBtnEl.addEventListener('click', function(){ pjOverlayClose('sideDrawerBg'); });
+  if(drawerBg) drawerBg.addEventListener('click', function(e){ if(e.target === drawerBg) pjOverlayClose('sideDrawerBg'); });
   document.querySelectorAll('.drawer-item[data-dview]').forEach(function(btn){
     btn.addEventListener('click', function(){
       pjOverlayClose('sideDrawerBg');
@@ -2541,8 +3146,8 @@
     '제주': ['서귀포시', '제주시']
   };
 
-  // 정렬: 최신순(기본) / 거리순
-  var jobSortMode = 'newest';   // 'newest' | 'deadline' | 'distance'
+  // 정렬: 10안 1단계 기본 = 마감임박순 / 최신순 / 거리순
+  var jobSortMode = 'deadline';   // 'newest' | 'deadline' | 'distance'
   var jobOrigin = null;         // { lat, lng, label, source: 'gps' | 'area' }
   var jobLocState = 'idle';     // idle | asking | denied
   var jobAreaInfo = {};         // area → { lat, lng, n, region }
@@ -3209,6 +3814,7 @@
     }
     filtered.forEach(function(j){
       var jobClosed = isJobClosed(j);
+      var dInfo = jobDdayInfo(j);            // 10안 배지: 오늘 마감·D-1 임박=빨강 / D-2·D-5…=파랑 / 마감=회색
       var card = document.createElement('div');
       card.className = 'job-card' + (jobClosed ? ' is-closed' : '');
 
@@ -3225,38 +3831,34 @@
         }
       }
 
-      var regB = document.createElement('span');
-      regB.className = 'jbadge reg';
-      fillHighlighted(regB, j.area || j.region, terms);
-      badges.appendChild(regB);
-
-      (j.sports || []).slice(0, 3).forEach(function(sp){
-        var spB = document.createElement('span');
-        spB.className = 'jbadge';
-        fillHighlighted(spB, sp, terms);
-        badges.appendChild(spB);
-      });
-
-      var dd = calcDday(j.deadline);
       var dB = document.createElement('span');
-      dB.className = 'jbadge ' + (jobClosed ? 'closed' : (dd.urgent ? 'urgent' : 'dday'));
-      dB.textContent = jobClosed ? '마감' : dd.text;
+      dB.className = 'jbadge ' + dInfo.cls;
+      dB.textContent = dInfo.text;
       badges.appendChild(dB);
 
-      var org = document.createElement('div');
-      org.className = 'job-org';
-      fillHighlighted(org, j.org + ' · ' + (j.type || '채용'), terms);
-
+      // 제목 (2줄까지)
       var title = document.createElement('div');
       title.className = 'job-title';
       fillHighlighted(title, j.title, terms);
 
-      var meta = document.createElement('div');
-      meta.className = 'job-meta';
-      fillHighlighted(meta, (j.pay || '급여 협의') + ' · ' + (j.apply || '상세 참고'), terms);
+      // 아래 줄: 왼쪽 기관·지역·종목 / 오른쪽 급여(파랑)
+      var metaRow = document.createElement('div');
+      metaRow.className = 'job-meta-row';
+      var metaLeft = document.createElement('span');
+      metaLeft.className = 'job-meta-left';
+      var metaTxt = [];
+      if(j.org) metaTxt.push(j.org);
+      if(j.area) metaTxt.push(j.area);
+      (j.sports || []).slice(0, 2).forEach(function(sp){ metaTxt.push(sp); });
+      fillHighlighted(metaLeft, metaTxt.join(' · '), terms);
+      var payEl = document.createElement('span');
+      payEl.className = 'job-meta-pay';
+      fillHighlighted(payEl, j.pay || '급여 협의', terms);
+      metaRow.appendChild(metaLeft);
+      metaRow.appendChild(payEl);
 
       // 카드 하단 2버튼
-      //  · [요약 보기]  : 상세 팝업(지역·급여·접수·마감·원문 주소)을 연다
+      //  · [요약 보기]  : 상세 팝업(지역·급여·접수·마감·운영 요일·원문 주소)을 연다
       //  · [원문 바로가기 →] : 공식 원문 사이트로 바로 보낸다(주소가 없을 때만 상세 팝업).
       // 앱(WebView·미니앱·인앱 브라우저)은 현재 화면에서, 일반 브라우저는 새 탭에서 연다.
       // 새 창을 막는 미니앱에서도 동작하도록 window.open·location.href 없이 순수 <a href>만 쓴다.
@@ -3301,7 +3903,7 @@
       actionRow.appendChild(summaryBtn);
       actionRow.appendChild(link);
 
-      // 관심공고 별표 (카드 오른쪽 위)
+      // 즐겨찾기 별표 (카드 오른쪽 위 ⭐/☆)
       var isFav = favHas(j.id);
       var favBtn = document.createElement('button');
       favBtn.type = 'button';
@@ -3319,9 +3921,8 @@
 
       card.appendChild(favBtn);
       card.appendChild(badges);
-      card.appendChild(org);
       card.appendChild(title);
-      card.appendChild(meta);
+      card.appendChild(metaRow);
       card.appendChild(actionRow);
       listEl.appendChild(card);
     });
@@ -3444,6 +4045,7 @@
     var chip = document.getElementById('jobFavChip');
     var n = document.getElementById('jobFavChipN');
     if(n) n.textContent = favJobs.length;
+    if(typeof syncFavBadges === 'function') syncFavBadges();
     if(chip){
       chip.classList.toggle('on', favOnly);
       chip.setAttribute('aria-pressed', favOnly ? 'true' : 'false');
@@ -3593,6 +4195,10 @@
       pjSyncFilterHistory();
       return;
     }
+    if(document.getElementById('viewJobs').classList.contains('on') && typeof fjSubBack === 'function' && fjSubState && fjSubState.pane !== 'main'){
+      fjSubBack();                          // 1.5순위: 대타 글쓰기 → 대타 목록 → 채용공고 메인
+      return;
+    }
     if(pjFilterPushed){                     // 2순위: 걸린 검색어·필터 해제
       pjFilterPushed = false;
       pjResetFilters();
@@ -3615,6 +4221,10 @@
   function pjBackStep(){
     if(pjOverlayStack.length){                       // 1순위: 열린 팝업·바텀시트 닫기
       pjOverlayClose(pjOverlayStack[pjOverlayStack.length - 1]);
+      return 'closed';
+    }
+    if(document.getElementById('viewJobs').classList.contains('on') && typeof fjSubBack === 'function' && fjSubState && fjSubState.pane !== 'main'){
+      fjSubBack();                                   // 대타 글쓰기/프로필 → 대타 목록 → 채용공고 메인
       return 'closed';
     }
     if(pjFilterPushed){                              // 2순위: 걸린 검색어·필터 해제
@@ -3871,7 +4481,8 @@
     var v = document.getElementById('viewJobs');
     if(!v || !v.classList.contains('on')) return true;
     if(ptfScrollTop() > 2) return true;
-    if(document.querySelector('.modal-bg.open, .drawer-bg.open')) return true;
+    if(document.querySelector('.modal-bg.open, .drawer-bg.open, .fj-sheet-full.open')) return true;
+    if(typeof fjSubState !== 'undefined' && fjSubState && fjSubState.pane !== 'main') return true;
     if(pjOverlayStack.length) return true;
     return false;
   }
@@ -4757,6 +5368,1490 @@
     if(vw) vw.style.display = schMode === 'week' ? '' : 'none';
     if(schMode === 'week'){ try { requestAnimationFrame(schScrollWeekToToday); } catch(e){ schScrollWeekToToday(); } }
   })();
+
+  // ════════════════════════════════════════════════════════════════════════
+  // v1.0.11 · 10안 1단계 UI — 찜(⭐)·마감 D-1 배지·대타·구직·로그인/동기화
+  //   · 기존 jobsStore·필터·상세 모달·시간표·정산은 그대로 두고 그 위에 얹는다.
+  //   · Supabase 계약은 documents/freejobs-supabase/schema.sql (2026-12-22, PostgreSQL 16.2 검증) 기준.
+  //       - 개인 동기화        : user_sync_data (fav_jobs, fav_subs, timetable, settlements, settings)
+  //       - 대타 목록 조회     : substitute_posts_public 뷰 (학교명 마스킹·차단 숨김 적용)
+  //       - 대타 글쓰기·수정·마감: substitute_posts 기본 테이블
+  //       - 강사 구직 프로필   : instructor_profiles (user_id unique → upsert)
+  //       - 신고 / 차단        : ugc_reports / ugc_blocks
+  //       - 지원(학교명 공개)  : substitute_applications
+  //   · window.FREEJOBS_SUPABASE.url / anonKey(sb_publishable_...) 가 비어 있으면 '로컬 데모 모드'.
+  //   · ❌ sb_secret_... (service_role) 키는 절대 클라이언트에 넣지 않는다.
+  // ════════════════════════════════════════════════════════════════════════
+
+  // ── 1) 찜한 공고·대타 (localStorage) ───────────────────────────────
+  //  favJobs : 기존 'pj_fav_jobs_v1' (관심공고) 그대로 사용
+  //  favSubs : 'pj_fav_subs_v1' (대타·구직 글 찜) — 스키마의 user_sync_data.fav_subs 와 같은 ID 배열
+  var FAV_SUBS_KEY = 'pj_fav_subs_v1';
+  var favSubs = (function(){
+    try {
+      var raw = JSON.parse(localStorage.getItem(FAV_SUBS_KEY) || '[]');
+      if(!Array.isArray(raw)) return [];
+      return raw.filter(function(x){ return typeof x === 'string' || typeof x === 'number'; }).map(String);
+    } catch(e){ return []; }
+  })();
+  function favSubHas(id){ return favSubs.indexOf(String(id)) !== -1; }
+  function favSubSave(){ try { localStorage.setItem(FAV_SUBS_KEY, JSON.stringify(favSubs)); } catch(e){} }
+  function favSubToggle(id){
+    var k = String(id), i = favSubs.indexOf(k), added = (i === -1);
+    if(added) favSubs.push(k); else favSubs.splice(i, 1);
+    favSubSave();
+    syncFavBadges();
+    return added;
+  }
+
+  // 달력 날짜 기준 차이(오늘 0, 내일 1) — 공고 마감·대타 날짜 배지에 같이 쓴다.
+  function fjCalendarDiff(ts){
+    var now = new Date();
+    var d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    var d = new Date(ts);
+    var d1 = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    return Math.round((d1 - d0) / 86400000);
+  }
+  // 10안 배지: 오늘 마감·D-1 임박(빨강) / D-2, D-5…(파랑) / 마감(회색) / 상시채용(파랑)
+  function jobDdayInfo(j){
+    var raw = j ? j.deadline : '';
+    var t = jobDeadlineTime(raw);
+    if(t === null){
+      var s = String(raw == null ? '' : raw).trim();
+      return { text: s || '상시채용', cls: 'dday', urgent: false, closed: false, diff: null, ts: null };
+    }
+    if(t < Date.now()) return { text: '마감', cls: 'closed', urgent: false, closed: true, diff: -1, ts: t };
+    var diff = fjCalendarDiff(t);
+    if(diff <= 0) return { text: '오늘 마감', cls: 'urgent', urgent: true, closed: false, diff: 0, ts: t };
+    if(diff === 1) return { text: 'D-1 임박', cls: 'urgent', urgent: true, closed: false, diff: 1, ts: t };
+    return { text: 'D-' + diff, cls: 'dday', urgent: false, closed: false, diff: diff, ts: t };
+  }
+  // 우상단 ⭐ 빨간 숫자 = 찜한 공고·대타 중 오늘 마감·D-1 임박 건수
+  function favUrgentCount(){
+    var n = 0;
+    var jobs = (jobsStore && jobsStore.jobs) ? jobsStore.jobs : [];
+    var byId = {};
+    jobs.forEach(function(j){ byId[String(j.id)] = j; });
+    (favJobs || []).forEach(function(id){
+      var j = byId[String(id)];
+      if(j && jobDdayInfo(j).urgent) n++;
+    });
+    (favSubs || []).forEach(function(id){
+      var s = fjFindSub(id);
+      if(s && s.kind === 'post' && fjSubBadge(s).urgent) n++;
+    });
+    return n;
+  }
+  function syncFavBadges(){
+    var n = favUrgentCount();
+    document.querySelectorAll('.js-fav-badge').forEach(function(b){
+      b.textContent = n > 0 ? String(n) : '';
+      b.hidden = !(n > 0);
+    });
+    var nj = document.getElementById('favTabJobsN');
+    if(nj) nj.textContent = (favJobs || []).length;
+    var ns = document.getElementById('favTabSubsN');
+    if(ns) ns.textContent = (favSubs || []).length;
+    var favModal = document.getElementById('favModalBg');
+    if(favModal && favModal.classList.contains('open')) renderFavModal();
+  }
+
+  // ── 2) 대타·구직 데이터 ─────────────────────────────────────────────
+  //  키가 없을 때(로컬 데모 모드): localStorage에 저장하고 첫 실행에만 예시 글을 채운다.
+  //  키가 있고 로그인했을 때: substitute_posts_public 뷰 / instructor_profiles 를 읽는다.
+  var SUB_POSTS_KEY = 'fj_sub_posts_v1';
+  var SUB_PROFS_KEY = 'fj_sub_profiles_v1';
+  var SUB_BLOCKED_KEY = 'fj_sub_blocked_v1';
+  function fjISO(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+  function fjDateAdd(days){ var d = new Date(); d.setDate(d.getDate() + days); return fjISO(d); }
+  function fjWeekdayKo(iso){
+    var p = String(iso).split('-');
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    return '일월화수목금토'.charAt(d.getDay());
+  }
+  function fjSubSeedPosts(){
+    return [
+      { id:'s1', region:'서울 도봉구', sido:'서울', sport:'배드민턴', date:fjDateAdd(0), start:'14:00', end:'15:30', payType:'회당', pay:50000, target:['초등 1~4학년','교구 있음','라켓 지참'], contact:'문자', contactVal:'', school:'도봉구 체육관', privateSchool:true, memo:'오후 수업 대타 선생님 구합니다. 장비는 센터에 있어요.', createdAt: Date.now() - 1000*60*60*2, demo:true },
+      { id:'s2', region:'경기 의정부시', sido:'경기', sport:'컴퓨터·코딩', date:fjDateAdd(1), start:'13:50', end:'15:20', payType:'회당', pay:45000, target:['초등 3~6학년','노트북 있음','주차 가능'], contact:'오픈카톡', contactVal:'', school:'의정부 초등학교 컴퓨터실', privateSchool:true, memo:'엔트리 수업 1차시입니다.', createdAt: Date.now() - 1000*60*60*5, demo:true },
+      { id:'s3', region:'서울 노원구', sido:'서울', sport:'음악줄넘기', date:fjDateAdd(4), start:'10:00', end:'11:20', payType:'회당', pay:40000, target:['초등 전학년','줄넘기 있음','체육관'], contact:'전화', contactVal:'', school:'노원구 초등학교', privateSchool:true, memo:'', createdAt: Date.now() - 1000*60*60*9, demo:true },
+      { id:'s4', region:'인천 연수구', sido:'인천', sport:'미술·클레이', date:fjDateAdd(2), start:'14:00', end:'15:30', payType:'시급', pay:35000, target:['초등 1~3학년','교구 있음'], contact:'문자', contactVal:'', school:'연수구 지역아동센터', privateSchool:true, memo:'', createdAt: Date.now() - 1000*60*60*14, demo:true },
+      { id:'s5', region:'대전 유성구', sido:'대전', sport:'체육·뉴스포츠', date:fjDateAdd(7), start:'15:00', end:'16:30', payType:'회당', pay:42000, target:['중등','체육관','주차 가능'], contact:'오픈카톡', contactVal:'', school:'유성구 중학교', privateSchool:true, memo:'', createdAt: Date.now() - 1000*60*60*20, demo:true }
+    ];
+  }
+  function fjSubSeedProfs(){
+    return [
+      { id:'p1', name:'김민턴 코치', sports:['배드민턴','체육·뉴스포츠'], regions:['서울','경기'], times:['수·목 오후','토 오전'], careers:['경력 5년','생활스포츠지도사','유소년스포츠지도사'], contact:'오픈카톡', contactVal:'', urgent:true, memo:'초등 방과후 배드민턴 5년 지도했습니다. 대타·긴급 수업 가능해요.', createdAt: Date.now() - 1000*60*60*3, demo:true },
+      { id:'p2', name:'박코딩 강사', sports:['컴퓨터·코딩'], regions:['경기','서울'], times:['월·화 오전','수·목 오후'], careers:['경력 3년','정보처리기사','방과후지도사'], contact:'문자', contactVal:'', urgent:false, memo:'엔트리·스크래치·파이썬 기초 지도 가능합니다.', createdAt: Date.now() - 1000*60*60*8, demo:true },
+      { id:'p3', name:'이미술 선생님', sports:['미술·클레이'], regions:['서울','인천'], times:['금 오전','토 오전'], careers:['경력 7년'], contact:'이메일', contactVal:'', urgent:false, memo:'클레이·수채화·토탈공예 수업 가능해요.', createdAt: Date.now() - 1000*60*60*26, demo:true }
+    ];
+  }
+  function fjLoadSubPosts(){
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem(SUB_POSTS_KEY) || 'null'); } catch(e){}
+    if(!Array.isArray(raw)){ raw = fjSubSeedPosts(); try { localStorage.setItem(SUB_POSTS_KEY, JSON.stringify(raw)); } catch(e){} }
+    return raw;
+  }
+  function fjSaveSubPosts(list){ try { localStorage.setItem(SUB_POSTS_KEY, JSON.stringify(list)); } catch(e){} }
+  function fjLoadSubProfs(){
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem(SUB_PROFS_KEY) || 'null'); } catch(e){}
+    if(!Array.isArray(raw)){ raw = fjSubSeedProfs(); try { localStorage.setItem(SUB_PROFS_KEY, JSON.stringify(raw)); } catch(e){} }
+    return raw;
+  }
+  function fjSaveSubProfs(list){ try { localStorage.setItem(SUB_PROFS_KEY, JSON.stringify(list)); } catch(e){} }
+  function fjBlockedList(){
+    try { var a = JSON.parse(localStorage.getItem(SUB_BLOCKED_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch(e){ return []; }
+  }
+  function fjBlockSub(id){
+    var a = fjBlockedList();
+    if(a.indexOf(String(id)) === -1){ a.push(String(id)); try { localStorage.setItem(SUB_BLOCKED_KEY, JSON.stringify(a)); } catch(e){} }
+  }
+  function fjParseISO(iso){
+    var p = String(iso || '').split('-');
+    if(p.length < 3) return null;
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function fjSubDateDiff(s){ var d = fjParseISO(s && s.date); return d ? fjCalendarDiff(d.getTime()) : 99; }
+  function fjSubBadge(s){
+    var diff = fjSubDateDiff(s);
+    if(diff < 0) return { text:'마감', cls:'plain', urgent:false };
+    if(diff === 0) return { text:'급구·오늘', cls:'urgent', urgent:true };
+    if(diff === 1) return { text:'내일', cls:'soon', urgent:true };
+    if(diff <= 6) return { text:'이번 주', cls:'week', urgent:false };
+    return { text:'D-' + diff, cls:'plain', urgent:false };
+  }
+  function fjSubDateText(s){
+    var d = fjParseISO(s && s.date);
+    if(!d) return (s && s.date) || '';
+    var mm = String(d.getMonth()+1).padStart(2,'0'), dd = String(d.getDate()).padStart(2,'0');
+    return mm + '/' + dd + '(' + fjWeekdayKo(s.date) + ') ' + (s.start || '') + '–' + (s.end || '');
+  }
+  function fjSubPayText(s){
+    var p = Number(s && s.pay) || 0;
+    return (s && s.payType === '시급' ? '시급 ' : '회당 ') + p.toLocaleString('ko-KR') + '원';
+  }
+  // 원격 목록 캐시 (substitute_posts_public 뷰 · instructor_profiles)
+  var fjRemote = { posts: [], profiles: [], loaded: false, loading: false, error: '' };
+  function fjSubSourcePosts(){
+    if(fjRemoteActive() && fjRemote.loaded) return fjRemote.posts.slice();
+    return fjLoadSubPosts().map(function(x){ x.kind = 'post'; return x; });
+  }
+  function fjSubSourceProfs(){
+    if(fjRemoteActive() && fjRemote.loaded) return fjRemote.profiles.slice();
+    return fjLoadSubProfs().map(function(x){ x.kind = 'profile'; return x; });
+  }
+  function fjFindSub(id){
+    id = String(id);
+    var posts = fjSubSourcePosts();
+    for(var i = 0; i < posts.length; i++){ if(String(posts[i].id) === id){ posts[i].kind = posts[i].kind || 'post'; return posts[i]; } }
+    var profs = fjSubSourceProfs();
+    for(var k = 0; k < profs.length; k++){ if(String(profs[k].id) === id){ profs[k].kind = profs[k].kind || 'profile'; return profs[k]; } }
+    return null;
+  }
+  function fjSubTitlePost(s){ return (s.region || '') + ' · ' + (s.sport || '') + ' 대타'; }
+
+  // ── 3) Supabase REST 어댑터 (공개 키만 사용) ────────────────────────
+  //  설정 자리: tax/supabase-config.js → window.FREEJOBS_SUPABASE = { url, anonKey }
+  //  anonKey 에는 'sb_publishable_...' (Publishable key / 구 anon) 만 넣는다.
+  //  ❌ 'sb_secret_...' (service_role) 는 RLS 를 무시하므로 클라이언트·저장소·문서 어디에도 넣지 않는다.
+  function fjSupaCfg(){
+    var c = window.FREEJOBS_SUPABASE || window.FJ_SUPABASE_CONFIG || {};
+    return { url: String(c.url || '').replace(/\/+$/, ''), anonKey: String(c.anonKey || '') };
+  }
+  function fjSupaReady(){ var c = fjSupaCfg(); return !!(c.url && c.anonKey); }
+  function fjRemoteActive(){ return fjSupaReady() && !!(fjAuth && fjAuth.token && fjAuth.user && fjAuth.user.uid); }
+  function fjErrMsg(err, fallback){
+    if(err && (err.code === '23505' || err.status === 409)) return '이미 등록한 내용이 있어요 (중복)';
+    if(err && err.status === 401) return '다시 로그인해 주세요';
+    return (err && err.message) || fallback || '요청을 처리하지 못했어요';
+  }
+  // PostgREST·GoTrue 공용 호출 — apikey + Authorization: Bearer <내 토큰 또는 publishable key>
+  function fApi(method, path, body, prefer){
+    var c = fjSupaCfg();
+    var headers = { 'apikey': c.anonKey, 'Content-Type': 'application/json' };
+    headers['Authorization'] = 'Bearer ' + ((fjAuth && fjAuth.token) || c.anonKey);
+    if(prefer) headers['Prefer'] = prefer;
+    var opt = { method: method, headers: headers };
+    if(body !== undefined && body !== null) opt.body = JSON.stringify(body);
+    return fetch(c.url + path, opt).then(function(r){
+      return r.text().then(function(t){
+        var d = null; try { d = t ? JSON.parse(t) : null; } catch(e){ d = t; }
+        if(!r.ok){
+          var msg = (d && (d.message || d.error_description || d.msg || d.error)) || ('요청 실패 (' + r.status + ')');
+          var err = new Error(msg); err.status = r.status; err.code = d && (d.code || d.error_code); err.body = d;
+          throw err;
+        }
+        return d;
+      });
+    });
+  }
+  function fjIdToEmail(id){
+    id = String(id || '').trim();
+    return id.indexOf('@') !== -1 ? id : (id + '@freejobs.local');   // 자체 아이디 → 내부 이메일 (Confirm email OFF 전제)
+  }
+  function fjMapContactFromDb(m){
+    return ({ sms:'문자', phone:'전화', kakao_openchat:'오픈카톡', email:'이메일', app:'앱', other:'기타' })[m] || '문자';
+  }
+  function fjMapContactToDb(label){
+    return ({ '문자':'sms', '전화':'phone', '오픈카톡':'kakao_openchat', '이메일':'email' })[label] || 'other';
+  }
+  // substitute_posts_public 뷰 행 → 앱 카드 모델 (org_name 은 뷰에서 이미 마스킹됨: null + org_name_hidden)
+  function fjMapRemotePost(r){
+    var hm = String(r.start_time || '').slice(0, 5), em = String(r.end_time || '').slice(0, 5);
+    var audience = Array.isArray(r.target_audience) ? r.target_audience.slice() : [];
+    var prep = Array.isArray(r.prep_items) ? r.prep_items.slice() : [];
+    var uid = (fjAuth && fjAuth.user && fjAuth.user.uid) || '';
+    return {
+      id: String(r.id), kind: 'post', remote: true,
+      region: r.region + (r.district ? ' ' + r.district : ''), sido: r.region, district: r.district || '',
+      sport: r.sport, title: r.title || '',
+      date: r.post_date, start: hm, end: em,
+      payType: r.pay_type === 'hourly' ? '시급' : '회당', pay: Number(r.pay_amount) || 0,
+      target: audience.concat(prep), target_audience: audience, prep_items: prep,
+      contact: fjMapContactFromDb(r.contact_method), contact_method: r.contact_method, contactVal: r.contact_value || '',
+      school: r.org_name || '', privateSchool: !!r.hide_org_until_apply, org_name_hidden: !!r.org_name_hidden,
+      author_id: r.author_id, author_name: r.author_name || '작성자',
+      status: r.status || 'open', applicant_count: Number(r.applicant_count) || 0,
+      memo: r.description || '',
+      createdAt: Date.parse(r.created_at) || 0,
+      mine: !!(uid && r.author_id === uid)
+    };
+  }
+  function fjMapRemoteProfile(r){
+    var uid = (fjAuth && fjAuth.user && fjAuth.user.uid) || '';
+    var times = String(r.available_time || '').split(/\s*\/\s*|\s*,\s*/).filter(function(t){ return t; });
+    return {
+      id: String(r.id), kind: 'profile', remote: true,
+      name: r.display_name || '강사', headline: r.headline || '',
+      sports: Array.isArray(r.sports) ? r.sports : [], regions: Array.isArray(r.regions) ? r.regions : [],
+      times: times, available_days: Array.isArray(r.available_days) ? r.available_days : [],
+      careers: (Array.isArray(r.experiences) ? r.experiences : []).concat(Array.isArray(r.certifications) ? r.certifications : []),
+      contact: fjMapContactFromDb(r.contact_method), contact_method: r.contact_method, contactVal: r.contact_value || '',
+      urgent: !!r.urgent_available, memo: r.headline || '',
+      user_id: r.user_id, mine: !!(uid && r.user_id === uid),
+      createdAt: Date.parse(r.created_at) || 0
+    };
+  }
+  // 목록 새로고침: 반드시 substitute_posts_public 뷰(마스킹·차단 숨김) + instructor_profiles
+  function fjRefreshRemoteLists(){
+    if(!fjRemoteActive()) return Promise.resolve(false);
+    fjRemote.loading = true;
+    return fApi('GET', '/rest/v1/substitute_posts_public?select=*&status=eq.open&order=created_at.desc&limit=100')
+      .then(function(rows){
+        fjRemote.posts = (Array.isArray(rows) ? rows : []).map(fjMapRemotePost);
+        return fApi('GET', '/rest/v1/instructor_profiles?select=*&is_public=eq.true&order=updated_at.desc&limit=100');
+      })
+      .then(function(rows){
+        fjRemote.profiles = (Array.isArray(rows) ? rows : []).map(fjMapRemoteProfile);
+        fjRemote.loaded = true; fjRemote.loading = false; fjRemote.error = '';
+        var sc = document.getElementById('subScreen');
+        if(sc && !sc.hidden) renderSubList();
+        syncFavBadges();
+        return true;
+      })
+      .catch(function(err){
+        fjRemote.loading = false; fjRemote.error = fjErrMsg(err, '목록을 불러오지 못했어요');
+        return false;
+      });
+  }
+
+  // ── 4) 대타·구직 화면 상태 & 렌더 ─────────────────────────────────
+  var fjSubState = { pane:'main', tab:'subs', region:'전체', sort:'newest', q:'' };
+
+  function syncHeaderState(){
+    var jobsOn = document.getElementById('viewJobs').classList.contains('on');
+    var searchRow = document.getElementById('fjHeaderSearch');
+    if(searchRow) searchRow.style.display = (jobsOn && fjSubState.pane === 'main') ? '' : 'none';
+    var fab = document.getElementById('subFab');
+    if(fab){
+      var showFab = jobsOn && fjSubState.pane === 'screen';
+      fab.hidden = !showFab;
+      if(showFab) fab.textContent = (fjSubState.tab === 'profs') ? '+ 프로필 등록' : '+ 대타 구해요';
+    }
+    document.body.classList.toggle('sub-on', jobsOn && fjSubState.pane !== 'main');
+    document.body.classList.toggle('tab-jobs', jobsOn);
+  }
+  function fjSetSubPane(pane){
+    fjSubState.pane = pane;
+    var m = document.getElementById('jobMainPane');
+    var s = document.getElementById('subScreen');
+    var p = document.getElementById('subPostForm');
+    var q = document.getElementById('subProfileForm');
+    if(m) m.hidden = pane !== 'main';
+    if(s) s.hidden = pane !== 'screen';
+    if(p) p.hidden = pane !== 'post';
+    if(q) q.hidden = pane !== 'profile';
+    syncHeaderState();
+    if(pane === 'screen'){
+      renderSubList();
+      if(fjRemoteActive() && !fjRemote.loaded && !fjRemote.loading) fjRefreshRemoteLists();
+    }
+    if(pane === 'post') initSubPostForm();
+    if(pane === 'profile') initSubProfileForm();
+    try { window.scrollTo(0, 0); } catch(e){}
+  }
+  function fjCloseSubScreens(){
+    fjSubState.pane = 'main';
+    var m = document.getElementById('jobMainPane'); if(m) m.hidden = false;
+    ['subScreen','subPostForm','subProfileForm'].forEach(function(id){ var el = document.getElementById(id); if(el) el.hidden = true; });
+    syncHeaderState();
+  }
+  function fjSubBack(){
+    if(fjSubState.pane === 'post' || fjSubState.pane === 'profile'){ fjSetSubPane('screen'); return true; }
+    if(fjSubState.pane === 'screen'){ fjSetSubPane('main'); return true; }
+    return false;
+  }
+
+  function fjSubSearchText(s){
+    if(s.kind === 'profile'){
+      return [s.name, (s.sports||[]).join(' '), (s.regions||[]).join(' '), (s.times||[]).join(' '), (s.careers||[]).join(' '), s.memo || ''].join(' ').toLowerCase();
+    }
+    return [s.region, s.sport, s.school || '', s.memo || '', fjSubDateText(s), (s.target||[]).join(' ')].join(' ').toLowerCase();
+  }
+  function fjSubFilterList(list){
+    var q = String(fjSubState.q || '').toLowerCase().split(/\s+/).filter(function(t){ return t; });
+    var reg = fjSubState.region;
+    var blocked = fjBlockedList();
+    return list.filter(function(s){
+      if(!s.remote && blocked.indexOf(String(s.id)) !== -1) return false;   // 원격 목록은 뷰(ugc_blocks)가 이미 숨김
+      if(reg && reg !== '전체'){
+        if(s.kind === 'profile'){ if((s.regions || []).indexOf(reg) === -1) return false; }
+        else if(String(s.region || '').indexOf(reg) === -1 && s.sido !== reg) return false;
+      }
+      if(q.length){
+        var hay = fjSubSearchText(s);
+        if(!q.every(function(t){ return hay.indexOf(t) !== -1; })) return false;
+      }
+      return !!(s.status === undefined || s.status === 'open');
+    });
+  }
+  function fjSubSortPosts(list){
+    var arr = list.slice();
+    arr.sort(function(a, b){
+      if(fjSubState.sort === 'urgent'){
+        var da = a.date || '9999-12-31', db = b.date || '9999-12-31';
+        if(da !== db) return da < db ? -1 : 1;
+      }
+      return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);
+    });
+    return arr;
+  }
+  function renderSubList(){
+    var listEl = document.getElementById('subList');
+    if(!listEl) return;
+    var isSubs = (fjSubState.tab !== 'profs');
+    var t1 = document.getElementById('subTabSubs'), t2 = document.getElementById('subTabProfs');
+    if(t1){ t1.classList.toggle('on', isSubs); t1.setAttribute('aria-selected', isSubs ? 'true' : 'false'); }
+    if(t2){ t2.classList.toggle('on', !isSubs); t2.setAttribute('aria-selected', isSubs ? 'false' : 'true'); }
+    var items;
+    if(isSubs){
+      items = fjSubSortPosts(fjSubFilterList(fjSubSourcePosts()));
+    } else {
+      items = fjSubFilterList(fjSubSourceProfs()).slice().sort(function(a, b){
+        if(!!b.urgent !== !!a.urgent) return (b.urgent ? 1 : 0) - (a.urgent ? 1 : 0);
+        return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);
+      });
+    }
+    var cnt = document.getElementById('subCountLbl');
+    if(cnt) cnt.textContent = '총 ' + items.length + '건';
+    var rVal = document.getElementById('subRegionVal');
+    if(rVal) rVal.textContent = (fjSubState.region && fjSubState.region !== '전체') ? fjSubState.region + ' 전체' : '지역 전체';
+    var rBtn = document.getElementById('subRegionBtn');
+    if(rBtn) rBtn.classList.toggle('on', fjSubState.region !== '전체');
+    var sel = document.getElementById('subSortSel');
+    if(sel) sel.value = fjSubState.sort;
+    var fab = document.getElementById('subFab');
+    if(fab){ fab.textContent = isSubs ? '+ 대타 구해요' : '+ 프로필 등록'; }
+    var clearBtn = document.getElementById('subSearchClear');
+    var sInp = document.getElementById('subSearchInp');
+    if(clearBtn) clearBtn.hidden = !(sInp && sInp.value.length > 0);
+
+    listEl.innerHTML = '';
+    if(!items.length){
+      var em = document.createElement('div');
+      em.className = 'sub-empty';
+      if(fjRemoteActive() && fjRemote.loading) em.textContent = '대타·구직 글을 불러오는 중...';
+      else if(fjRemoteActive() && fjRemote.error) em.textContent = '글을 불러오지 못했어요.\n' + fjRemote.error;
+      else em.textContent = isSubs ? '조건에 맞는 대타 글이 없어요.\n오른쪽 아래 [+ 대타 구해요]로 첫 글을 올려 보세요.' : '조건에 맞는 강사 프로필이 없어요.\n오른쪽 아래 [+ 프로필 등록]으로 프로필을 올려 보세요.';
+      listEl.appendChild(em);
+      return;
+    }
+    items.forEach(function(s){
+      var card = document.createElement('div');
+      card.className = 'sub-card';
+      var fav = document.createElement('button');
+      fav.type = 'button';
+      fav.className = 'job-fav' + (favSubHas(s.id) ? ' on' : '');
+      fav.textContent = favSubHas(s.id) ? '★' : '☆';
+      fav.setAttribute('aria-label', favSubHas(s.id) ? '찜에서 빼기' : '찜하기');
+      fav.addEventListener('click', function(e){
+        e.preventDefault(); e.stopPropagation();
+        var added = favSubToggle(s.id);
+        toast(added ? '찜했어요' : '찜에서 뺐어요');
+        renderSubList();
+      });
+      card.appendChild(fav);
+
+      var top = document.createElement('div'); top.className = 'sub-card-top';
+      if(isSubs){
+        var b = fjSubBadge(s);
+        var bd = document.createElement('span'); bd.className = 'sub-badge ' + b.cls; bd.textContent = b.text; top.appendChild(bd);
+        if(s.mine){ var mb = document.createElement('span'); mb.className = 'sub-badge plain'; mb.textContent = '내가 올림'; top.appendChild(mb); }
+        var title = document.createElement('div'); title.className = 'sub-title'; title.textContent = fjSubTitlePost(s);
+        var meta = document.createElement('div'); meta.className = 'sub-meta';
+        var ml = document.createElement('span'); ml.className = 'sub-meta-l'; ml.textContent = fjSubDateText(s);
+        var mp = document.createElement('span'); mp.className = 'sub-pay'; mp.textContent = fjSubPayText(s);
+        meta.appendChild(ml); meta.appendChild(mp);
+        var act = document.createElement('div'); act.className = 'sub-actions';
+        var cbtn = document.createElement('button'); cbtn.type = 'button'; cbtn.className = 'sub-contact-btn'; cbtn.textContent = '지원·연락';
+        cbtn.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); openSubDetail(s); });
+        act.appendChild(cbtn);
+        card.appendChild(top); card.appendChild(title);
+        if((s.target || []).length){
+          var tc = document.createElement('div'); tc.className = 'sub-profile-chips';
+          (s.target || []).slice(0, 4).forEach(function(t){ var c = document.createElement('span'); c.className = 'sub-mini-chip'; c.textContent = t; tc.appendChild(c); });
+          card.appendChild(tc);
+        }
+        card.appendChild(meta); card.appendChild(act);
+      } else {
+        var b2 = document.createElement('span'); b2.className = 'sub-badge ' + (s.urgent ? 'fire' : 'week'); b2.textContent = s.urgent ? '🔥 긴급·대타 가능' : '강사 구직'; top.appendChild(b2);
+        if(s.mine){ var mb2 = document.createElement('span'); mb2.className = 'sub-badge plain'; mb2.textContent = '내 프로필'; top.appendChild(mb2); }
+        var title2 = document.createElement('div'); title2.className = 'sub-title'; title2.textContent = (s.name || '강사') + ' · ' + ((s.sports || []).slice(0, 3).join(', ') || '종목 협의');
+        var chips = document.createElement('div'); chips.className = 'sub-profile-chips';
+        (s.sports || []).slice(0, 4).forEach(function(t){ var c = document.createElement('span'); c.className = 'sub-mini-chip'; c.textContent = t; chips.appendChild(c); });
+        var meta2 = document.createElement('div'); meta2.className = 'sub-meta';
+        var ml2 = document.createElement('span'); ml2.className = 'sub-meta-l'; ml2.textContent = (s.regions || []).join('·') + ' | ' + (s.times || []).join(', ');
+        var mp2 = document.createElement('span'); mp2.className = 'sub-pay'; mp2.textContent = (s.careers || []).slice(0, 2).join(' · ');
+        meta2.appendChild(ml2); meta2.appendChild(mp2);
+        var act2 = document.createElement('div'); act2.className = 'sub-actions';
+        var cbtn2 = document.createElement('button'); cbtn2.type = 'button'; cbtn2.className = 'sub-contact-btn'; cbtn2.textContent = '연락하기';
+        cbtn2.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); openSubDetail(s); });
+        act2.appendChild(cbtn2);
+        card.appendChild(top); card.appendChild(title2); card.appendChild(chips); card.appendChild(meta2); card.appendChild(act2);
+      }
+      listEl.appendChild(card);
+    });
+  }
+
+  // 지원·연락 / 상세 시트
+  function openSubDetail(s){
+    var bg = document.getElementById('subDetailBg');
+    if(!bg) return;
+    var isPost = s.kind !== 'profile';
+    document.getElementById('subDetailTitle').textContent = isPost ? fjSubTitlePost(s) : ((s.name || '강사') + ' 프로필');
+    var body = document.getElementById('subDetailBody');
+    body.innerHTML = '';
+    function row(lbl, val){
+      if(!val) return;
+      var r = document.createElement('div'); r.className = 'fj-detail-row';
+      var sm = document.createElement('small'); sm.textContent = lbl;
+      var sp = document.createElement('span'); sp.textContent = val;
+      r.appendChild(sm); r.appendChild(sp); body.appendChild(r);
+    }
+    if(isPost){
+      var b = fjSubBadge(s);
+      row('날짜·시간', fjSubDateText(s) + ' (' + b.text + ')');
+      row('지역·종목', (s.region || '') + ' · ' + (s.sport || ''));
+      row('급여', fjSubPayText(s));
+      row('대상·준비물', (s.target || []).join(' · '));
+      row('연락 방법', s.contact ? (s.contact + (s.contactVal ? ' · ' + s.contactVal : '')) : '');
+      var orgTxt;
+      if(s.remote){
+        orgTxt = s.org_name_hidden ? '지원하면 공개돼요 (지원자에게만 공개)' : (s.school || '');
+      } else {
+        orgTxt = s.privateSchool ? (s.school ? (s.school + ' (지원자에게만 공개)') : '지원자에게만 공개') : (s.school || '');
+      }
+      row('학교·센터', orgTxt);
+      row('안내', s.memo || '');
+      if(s.author_name) row('작성자', s.author_name + (s.applicant_count ? (' · 지원 ' + s.applicant_count + '명') : ''));
+    } else {
+      row('종목', (s.sports || []).join(' · '));
+      row('가능 지역', (s.regions || []).join(' · '));
+      row('가능 시간', (s.times || []).join(' · '));
+      row('경력·자격', (s.careers || []).join(' · '));
+      row('연락 방법', s.contact ? (s.contact + (s.contactVal ? ' · ' + s.contactVal : '')) : '');
+      row('소개', s.memo || '');
+    }
+    var contactBtn = document.getElementById('subDetailContact');
+    contactBtn.textContent = isPost ? '지원·연락' : '연락하기';
+    contactBtn.onclick = function(){
+      if(isPost && s.remote){
+        if(!fjRemoteActive()){ toast('로그인 후 지원할 수 있어요', 2200); return; }
+        if(s.mine){ toast(s.contact + '로 직접 연락할 수 있어요' + (s.contactVal ? (' · ' + s.contactVal) : ''), 2200); return; }
+        // [substitute_applications] 지원 INSERT → 뷰에서 학교·센터명(org_name)이 지원자에게 공개된다.
+        fApi('POST', '/rest/v1/substitute_applications', { post_id: s.id, applicant_id: fjAuth.user.uid, message: '' }, 'return=minimal')
+          .then(function(){
+            toast('지원했어요. 학교·센터명이 공개돼요', 2400);
+            pjOverlayClose('subDetailBg');
+            return fjRefreshRemoteLists();
+          })
+          .catch(function(err){
+            toast((err && (err.code === '23505' || err.status === 409)) ? '이미 지원한 글이에요' : fjErrMsg(err, '지원하지 못했어요'));
+          });
+        return;
+      }
+      var how = s.contact || '문자';
+      var val = s.contactVal ? (' · ' + s.contactVal) : '';
+      // [로컬 데모 모드] 연락 방법만 안내한다.
+      toast(how + '로 연락해 주세요' + val, 2400);
+    };
+    // 내 글 마감하기 (substitute_posts.status: open → closed, closed_at 기록)
+    var closeBtn = document.getElementById('subDetailClosePost');
+    if(closeBtn){
+      var canClose = isPost && (s.mine || (!s.remote && s.mine));
+      closeBtn.hidden = !canClose;
+      closeBtn.onclick = function(){
+        if(s.remote){
+          fApi('PATCH', '/rest/v1/substitute_posts?id=eq.' + encodeURIComponent(s.id), { status: 'closed', closed_at: new Date().toISOString() }, 'return=minimal')
+            .then(function(){ pjOverlayClose('subDetailBg'); toast('글을 마감했어요'); return fjRefreshRemoteLists(); })
+            .catch(function(err){ toast(fjErrMsg(err, '마감하지 못했어요')); });
+        } else {
+          var list = fjLoadSubPosts();
+          list = list.filter(function(x){ return String(x.id) !== String(s.id); });
+          fjSaveSubPosts(list);
+          pjOverlayClose('subDetailBg');
+          renderSubList();
+          toast('글을 내렸어요');
+        }
+      };
+    }
+    document.getElementById('subDetailReport').onclick = function(){
+      // [ugc_reports] 신고 INSERT (reporter_id = 내 uid, status 는 서버 기본 'pending' 만 허용)
+      if(s.remote && fjRemoteActive()){
+        fjReportTarget(isPost ? 'substitute_post' : 'instructor_profile', s.id)
+          .then(function(){ pjOverlayClose('subDetailBg'); toast('신고가 접수됐어요. 운영팀이 확인할게요', 2200); })
+          .catch(function(err){ toast((err && (err.code === '23505' || err.status === 409)) ? '이미 신고한 글이에요' : fjErrMsg(err, '신고하지 못했어요')); });
+        return;
+      }
+      pjOverlayClose('subDetailBg');
+      toast('신고가 접수됐어요. 운영팀이 확인할게요', 2200);
+    };
+    document.getElementById('subDetailBlock').onclick = function(){
+      // [ugc_blocks] 차단 INSERT → substitute_posts_public 뷰·instructor_profiles 목록에서 즉시 숨겨진다.
+      var targetUid = isPost ? (s.author_id || '') : (s.user_id || '');
+      if(s.remote && fjRemoteActive() && targetUid){
+        fjBlockUser(targetUid)
+          .then(function(){ pjOverlayClose('subDetailBg'); toast('이 작성자를 차단했어요. 목록에서 숨겼어요'); return fjRefreshRemoteLists(); })
+          .catch(function(err){ toast(fjErrMsg(err, '차단하지 못했어요')); });
+        return;
+      }
+      fjBlockSub(s.id);
+      pjOverlayClose('subDetailBg');
+      renderSubList();
+      toast('이 글을 차단했어요. 목록에서 숨겼어요');
+    };
+    var favBtn = document.getElementById('subDetailFav');
+    favBtn.textContent = favSubHas(s.id) ? '★ 찜 해제' : '☆ 찜하기';
+    favBtn.onclick = function(){
+      var added = favSubToggle(s.id);
+      favBtn.textContent = added ? '★ 찜 해제' : '☆ 찜하기';
+      if(document.getElementById('subScreen') && !document.getElementById('subScreen').hidden) renderSubList();
+    };
+    pjOverlayOpen('subDetailBg');
+  }
+  function fjReportTarget(targetType, targetId){
+    return fApi('POST', '/rest/v1/ugc_reports', {
+      reporter_id: fjAuth.user.uid,
+      target_type: targetType,
+      target_id: targetId,
+      reason: 'other',
+      detail: ''
+    }, 'return=minimal');
+  }
+  function fjBlockUser(blockedUserId){
+    return fApi('POST', '/rest/v1/ugc_blocks', {
+      blocker_id: fjAuth.user.uid,
+      blocked_user_id: blockedUserId
+    }, 'return=minimal');
+  }
+
+  // ── 5) 찜한 목록 (⭐ 탭) ──────────────────────────────────────────
+  var fjFavTab = 'jobs';
+  function renderFavModal(){
+    var tJ = document.getElementById('favTabJobsN'), tS = document.getElementById('favTabSubsN');
+    if(tJ) tJ.textContent = (favJobs || []).length;
+    if(tS) tS.textContent = (favSubs || []).length;
+    document.querySelectorAll('#favSeg [data-favtab]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-favtab') === fjFavTab); });
+    var jl = document.getElementById('favJobList'), sl = document.getElementById('favSubList');
+    if(!jl || !sl) return;
+    jl.hidden = fjFavTab !== 'jobs';
+    sl.hidden = fjFavTab !== 'subs';
+    jl.innerHTML = ''; sl.innerHTML = '';
+    if(fjFavTab === 'jobs'){
+      var jobs = (jobsStore && jobsStore.jobs) ? jobsStore.jobs : [];
+      var byId = {}; jobs.forEach(function(j){ byId[String(j.id)] = j; });
+      var favList = (favJobs || []).map(function(id){ return byId[String(id)]; }).filter(Boolean);
+      favList.sort(compareJobsDeadline);
+      if(!favList.length){
+        var e = document.createElement('div'); e.className = 'fav-empty';
+        e.textContent = '아직 찜한 채용공고가 없어요.\n공고 카드 오른쪽 위 ☆를 누르면 여기에 모아 볼 수 있어요.';
+        jl.appendChild(e); return;
+      }
+      favList.forEach(function(j){
+        var info = jobDdayInfo(j);
+        var rowEl = document.createElement('div'); rowEl.className = 'fav-row' + (info.urgent ? ' is-urgent' : '');
+        var main = document.createElement('button'); main.type = 'button'; main.className = 'fav-row-main';
+        var top = document.createElement('div'); top.style.display = 'flex'; top.style.gap = '5px'; top.style.flexWrap = 'wrap';
+        var bd = document.createElement('span'); bd.className = 'jbadge ' + info.cls; bd.textContent = info.text; top.appendChild(bd);
+        var rg = document.createElement('span'); rg.className = 'jbadge dday'; rg.textContent = j.area || j.region || ''; top.appendChild(rg);
+        var t = document.createElement('div'); t.className = 'fav-row-title'; t.textContent = j.org + ' · ' + j.title;
+        var sub = document.createElement('div'); sub.className = 'fav-row-sub'; sub.textContent = (j.pay || '급여 협의');
+        main.appendChild(top); main.appendChild(t); main.appendChild(sub);
+        main.addEventListener('click', function(){ pjOverlayClose('favModalBg'); openJobModal(j); });
+        var fb = document.createElement('button'); fb.type = 'button'; fb.className = 'job-fav on'; fb.textContent = '★'; fb.setAttribute('aria-label', '찜에서 빼기');
+        fb.addEventListener('click', function(){ var added = favToggle(j.id); toast(added ? '찜했어요' : '찜에서 뺐어요'); });
+        rowEl.appendChild(main); rowEl.appendChild(fb); jl.appendChild(rowEl);
+      });
+    } else {
+      var subs = (favSubs || []).map(function(id){ return fjFindSub(id); }).filter(Boolean);
+      subs.sort(function(a, b){
+        var pa = a.kind === 'post' ? fjSubDateDiff(a) : 999, pb = b.kind === 'post' ? fjSubDateDiff(b) : 999;
+        if(pa !== pb) return pa - pb;
+        return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);
+      });
+      if(!subs.length){
+        var e2 = document.createElement('div'); e2.className = 'fav-empty';
+        e2.textContent = '아직 찜한 대타·구직 글이 없어요.\n대타·구직 카드 오른쪽 위 ☆를 누르면 여기에 모아 볼 수 있어요.';
+        sl.appendChild(e2); return;
+      }
+      subs.forEach(function(s){
+        var isPost = s.kind === 'post';
+        var urgent = isPost && fjSubBadge(s).urgent;
+        var rowEl = document.createElement('div'); rowEl.className = 'fav-row' + (urgent ? ' is-urgent' : '');
+        var main = document.createElement('button'); main.type = 'button'; main.className = 'fav-row-main';
+        var top = document.createElement('div'); top.style.display = 'flex'; top.style.gap = '5px'; top.style.flexWrap = 'wrap';
+        var bd = document.createElement('span');
+        if(isPost){ var b = fjSubBadge(s); bd.className = 'sub-badge ' + b.cls; bd.textContent = b.text; }
+        else { bd.className = 'sub-badge ' + (s.urgent ? 'fire' : 'week'); bd.textContent = s.urgent ? '🔥 긴급·대타 가능' : '강사 구직'; }
+        top.appendChild(bd);
+        var t = document.createElement('div'); t.className = 'fav-row-title'; t.textContent = isPost ? fjSubTitlePost(s) : ((s.name || '강사') + ' · ' + ((s.sports || []).slice(0, 2).join(', ') || '종목 협의'));
+        var sub = document.createElement('div'); sub.className = 'fav-row-sub'; sub.textContent = isPost ? (fjSubDateText(s) + ' · ' + fjSubPayText(s)) : ((s.regions || []).join('·') + ' | ' + (s.times || []).join(', '));
+        main.appendChild(top); main.appendChild(t); main.appendChild(sub);
+        main.addEventListener('click', function(){ pjOverlayClose('favModalBg'); openSubDetail(s); });
+        var fb = document.createElement('button'); fb.type = 'button'; fb.className = 'job-fav on'; fb.textContent = '★'; fb.setAttribute('aria-label', '찜에서 빼기');
+        fb.addEventListener('click', function(){
+          var added = favSubToggle(s.id);
+          toast(added ? '찜했어요' : '찜에서 뺐어요');
+          renderFavModal();
+          if(document.getElementById('subScreen') && !document.getElementById('subScreen').hidden) renderSubList();
+        });
+        rowEl.appendChild(main); rowEl.appendChild(fb); sl.appendChild(rowEl);
+      });
+    }
+  }
+  function openFavModal(){
+    renderFavModal();
+    pjOverlayOpen('favModalBg');
+  }
+
+  // ── 6) 알림 (🔔) ────────────────────────────────────────────────
+  function renderNotiModal(){
+    var box = document.getElementById('notiList');
+    if(!box) return;
+    box.innerHTML = '';
+    var jobs = (jobsStore && jobsStore.jobs) ? jobsStore.jobs : [];
+    var byId = {}; jobs.forEach(function(j){ byId[String(j.id)] = j; });
+    var n = 0;
+    (favSubs || []).forEach(function(id){
+      var s = fjFindSub(id);
+      if(s && s.kind === 'post' && fjSubBadge(s).urgent){
+        n++;
+        var r = document.createElement('div'); r.className = 'noti-row';
+        var b = document.createElement('span'); b.className = 'nb'; b.textContent = fjSubBadge(s).text;
+        var tx = document.createElement('span'); tx.textContent = '찜한 대타 · ' + fjSubTitlePost(s) + ' (' + fjSubDateText(s) + ')';
+        r.appendChild(b); r.appendChild(tx); box.appendChild(r);
+      }
+    });
+    var urgJobs = [];
+    (favJobs || []).forEach(function(id){ var j = byId[String(id)]; if(j && jobDdayInfo(j).urgent) urgJobs.push(j); });
+    urgJobs.sort(compareJobsDeadline);
+    urgJobs.forEach(function(j){
+      n++;
+      var info = jobDdayInfo(j);
+      var r = document.createElement('div'); r.className = 'noti-row';
+      var b = document.createElement('span'); b.className = 'nb' + (info.diff === 0 ? '' : ' blue'); b.textContent = info.text;
+      var tx = document.createElement('span'); tx.textContent = '찜한 공고 · ' + j.org + ' ' + j.title;
+      r.appendChild(b); r.appendChild(tx); box.appendChild(r);
+    });
+    if(!n){
+      var e = document.createElement('div'); e.className = 'sub-empty';
+      e.textContent = '지금은 임박한 알림이 없어요.\n찜한 공고·대타 중 오늘·내일 마감인 글이 생기면 여기에 모여요.';
+      box.appendChild(e);
+    }
+    var pref = document.getElementById('notiPref');
+    if(pref){ try { pref.checked = localStorage.getItem('fj_noti_pref') !== 'off'; } catch(e2){} }
+  }
+
+  // ── 7) 대타 구해요 글쓰기 폼 ─────────────────────────────────────
+  var FJ_TARGET_CHIPS = ['초등 1~4학년','초등 5~6학년','초등 전학년','중등','교구 있음','라켓 지참','주차 가능','체육관','급식실','노트북 있음'];
+  var FJ_CONTACT_CHIPS = ['문자','전화','오픈카톡'];
+  var FJ_PROFILE_SPORTS = ['배드민턴','컴퓨터·코딩','미술·클레이','음악줄넘기','체육·뉴스포츠','방송댄스·피아노','악기·오케스트라','과학·레고·로봇','영어','논술·독서','주산·수학','바둑·체스','보드게임·창의','요리·제과','한자·한국사','맞춤형·늘봄','기타 방과후'];
+  var FJ_PROFILE_REGIONS = ['서울','경기','인천','부산','대구','광주','대전','울산','세종','강원','충북','충남','전북','전남','경북','경남','제주'];
+  var FJ_PROFILE_CAREERS = ['경력 1년','경력 3년','경력 5년','경력 10년 이상','생활스포츠지도사','유소년스포츠지도사','방과후지도사','정보처리기사','체육지도자 2급'];
+  var fjPostState = { payType:'회당', target:[], contact:'문자' };
+  var fjProfState = { sports:[], regions:[], times:[], careers:[], contact:'오픈카톡' };
+
+  function fjFillSelect(sel, arr, val){
+    if(!sel) return;
+    sel.innerHTML = '';
+    arr.forEach(function(v){ var o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o); });
+    if(val) sel.value = val;
+  }
+  function fjEnsureSelect(sel, arr, val){ if(sel && sel.options.length === 0) fjFillSelect(sel, arr, val); }
+  function renderChipGroup(boxId, items, selected, single){
+    var box = document.getElementById(boxId);
+    if(!box) return;
+    box.innerHTML = '';
+    items.forEach(function(it){
+      var on = selected.indexOf(it) !== -1;
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'fj-chip' + (on ? ' on' : '');
+      b.textContent = it; b.setAttribute('data-chip', it);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      box.appendChild(b);
+    });
+  }
+  function onSidoChange(){
+    var sido = document.getElementById('spSido');
+    var sub = document.getElementById('spSub');
+    if(!sido || !sub) return;
+    var arr = SUB_REGIONS[sido.value] || [];
+    sub.innerHTML = '';
+    if(!arr.length){ var o = document.createElement('option'); o.value = ''; o.textContent = '세부 지역 없음'; sub.appendChild(o); sub.disabled = true; return; }
+    sub.disabled = false;
+    arr.forEach(function(v){ var o = document.createElement('option'); o.value = v; o.textContent = v; sub.appendChild(o); });
+  }
+  function updatePostDatePreview(){
+    var dEl = document.getElementById('spDate'), sEl = document.getElementById('spStart'), eEl = document.getElementById('spEnd');
+    if(!dEl) return;
+    var badge = document.getElementById('spDateBadge'), prev = document.getElementById('spDtPreview');
+    var pd = fjParseISO(dEl.value);
+    var diff = pd ? fjCalendarDiff(pd.getTime()) : 99;
+    var cls = 'plain', txt = dEl.value ? (dEl.value.slice(5,7) + '/' + dEl.value.slice(8,10)) : '';
+    if(diff < 0){ cls = 'plain'; txt = '지난 날짜'; }
+    else if(diff === 0){ cls = 'urgent'; txt = '급구·오늘'; }
+    else if(diff === 1){ cls = 'soon'; txt = '내일'; }
+    else if(diff <= 6){ cls = 'week'; txt = '이번 주'; }
+    else { cls = 'week'; txt = 'D-' + diff; }
+    if(badge){ badge.className = 'sub-badge ' + cls; badge.textContent = txt; }
+    if(prev){ prev.textContent = dEl.value ? (dEl.value.slice(5,7) + '/' + dEl.value.slice(8,10) + '(' + fjWeekdayKo(dEl.value) + ') · ' + (sEl.value || '') + '–' + (eEl.value || '')) : '날짜와 시간을 골라 주세요'; }
+  }
+  function setPostPayType(t){
+    fjPostState.payType = t;
+    var a = document.getElementById('spPaySession'), b = document.getElementById('spPayHour'), u = document.getElementById('spPayUnit');
+    if(a) a.classList.toggle('on', t === '회당');
+    if(b) b.classList.toggle('on', t === '시급');
+    if(u) u.textContent = t === '시급' ? '원/시급' : '원/회당';
+  }
+  function initSubPostForm(){
+    var dEl = document.getElementById('spDate');
+    if(!dEl) return;
+    if(!dEl.value) dEl.value = fjDateAdd(1);
+    var sEl = document.getElementById('spStart'), eEl = document.getElementById('spEnd');
+    if(!sEl.value) sEl.value = '14:00';
+    if(!eEl.value) eEl.value = '15:30';
+    fjEnsureSelect(document.getElementById('spSido'), REGIONS.slice(1), '서울');
+    if(document.getElementById('spSub') && document.getElementById('spSub').options.length === 0) onSidoChange();
+    fjEnsureSelect(document.getElementById('spSport'), FJ_PROFILE_SPORTS, '배드민턴');
+    renderChipGroup('spTargetChips', FJ_TARGET_CHIPS, fjPostState.target, false);
+    renderChipGroup('spContactChips', FJ_CONTACT_CHIPS, [fjPostState.contact], true);
+    setPostPayType(fjPostState.payType);
+    updatePostDatePreview();
+  }
+  // 대타 글 → substitute_posts 테이블 컬럼 (pay_type: per_session/hourly, target_audience[], prep_items[], hide_org_until_apply ...)
+  function fjPostPayload(post){
+    var audience = [], prep = [];
+    (post.target || []).forEach(function(t){
+      if(/교구|라켓|주차|체육관|급식실|노트북/.test(t)) prep.push(t); else audience.push(t);
+    });
+    var title = post.region + ' · ' + post.sport + ' 대타';
+    if(title.length > 80) title = title.slice(0, 80);
+    return {
+      author_id: fjAuth.user.uid,
+      title: title,
+      description: (post.memo || null),
+      post_date: post.date,
+      start_time: post.start,
+      end_time: post.end || null,
+      region: post.sido || post.region,
+      district: post.district || null,
+      sport: post.sport,
+      org_name: post.school || null,
+      hide_org_until_apply: !!post.privateSchool,
+      pay_type: (post.payType === '시급') ? 'hourly' : 'per_session',
+      pay_amount: Number(post.pay) || 0,
+      target_audience: audience,
+      prep_items: prep,
+      contact_method: fjMapContactToDb(post.contact),
+      contact_value: String(post.contactVal || post.contact || '문자').slice(0, 200),
+      status: 'open'
+    };
+  }
+  function submitSubPost(){
+    var date = document.getElementById('spDate').value;
+    var start = document.getElementById('spStart').value, end = document.getElementById('spEnd').value;
+    var sido = document.getElementById('spSido').value, sub = document.getElementById('spSub').value;
+    var sport = document.getElementById('spSport').value;
+    var pay = parseInt(String(document.getElementById('spPay').value || '').replace(/[^0-9]/g, ''), 10);
+    var school = String(document.getElementById('spSchool').value || '').trim();
+    var privateSchool = !!document.getElementById('spPrivate').checked;
+    var contactVal = String(document.getElementById('spContactVal').value || '').trim();
+    var memo = String(document.getElementById('spMemo').value || '').trim();
+    if(!date){ toast('날짜를 골라 주세요'); return; }
+    if(!start || !end){ toast('수업 시간을 골라 주세요'); return; }
+    if(!(pay > 0)){ toast('급여를 입력해 주세요'); document.getElementById('spPay').focus(); return; }
+    if(fjRemoteActive() && !contactVal){ toast('연락처 또는 오픈카톡 ID를 입력해 주세요'); document.getElementById('spContactVal').focus(); return; }
+    var region = sido + (sub ? ' ' + sub : '');
+    var post = {
+      id: 'sp' + Date.now(),
+      region: region, sido: sido, district: sub || '', sport: sport,
+      date: date, start: start, end: end,
+      payType: fjPostState.payType, pay: pay,
+      target: fjPostState.target.slice(),
+      contact: fjPostState.contact, contactVal: contactVal,
+      school: school, privateSchool: privateSchool,
+      memo: memo, mine: true,
+      createdAt: Date.now()
+    };
+    function afterPost(){
+      document.getElementById('spPay').value = '';
+      document.getElementById('spSchool').value = '';
+      document.getElementById('spContactVal').value = '';
+      document.getElementById('spMemo').value = '';
+      fjPostState.target = [];
+      document.getElementById('spPrivate').checked = true;
+      fjSubState.tab = 'subs';
+      fjSetSubPane('screen');
+    }
+    if(fjRemoteActive()){
+      // [substitute_posts] 글쓰기 INSERT — 로그인한 본인(author_id = auth.uid()) 명의로만 가능(RLS).
+      fApi('POST', '/rest/v1/substitute_posts', fjPostPayload(post), 'return=minimal')
+        .then(function(){ afterPost(); toast('대타 구하는 글을 올렸어요'); return fjRefreshRemoteLists(); })
+        .catch(function(err){ toast(fjErrMsg(err, '글을 올리지 못했어요')); });
+      return;
+    }
+    // [로컬 데모 모드] 키가 비어 있으면 이 기기의 localStorage(fj_sub_posts_v1)에만 저장한다.
+    var list = fjLoadSubPosts();
+    list.unshift(post);
+    fjSaveSubPosts(list);
+    afterPost();
+    toast('대타 구하는 글을 올렸어요');
+  }
+
+  // ── 8) 강사 구직 프로필 등록 폼 ───────────────────────────────────
+  function renderProfChips(){
+    renderChipGroup('pfSports', FJ_PROFILE_SPORTS, fjProfState.sports, false);
+    renderChipGroup('pfRegions', FJ_PROFILE_REGIONS, fjProfState.regions, false);
+    renderChipGroup('pfTimes', fjProfState.times.slice(), fjProfState.times, false);
+    renderChipGroup('pfCareers', FJ_PROFILE_CAREERS, fjProfState.careers, false);
+    renderChipGroup('pfContactChips', FJ_CONTACT_CHIPS, [fjProfState.contact], true);
+  }
+  function initSubProfileForm(){
+    var u = document.getElementById('pfUrgent');
+    if(u) u.checked = true;
+    renderProfChips();
+  }
+  function loadFromTimetable(){
+    // '내 시간표에서 불러오기' — 저장된 시간표 1·2·3의 일정을 '요일·시간대' 칩으로 바꾼다.
+    var items = [];
+    try { for(var t = 1; t <= SCH_TBL_COUNT; t++){ items = items.concat(schLoadItems(t)); } } catch(e){ items = []; }
+    if(!items.length){ toast('저장된 시간표가 없어요. 시간표 탭에서 먼저 일정을 추가해 주세요', 2400); return; }
+    var map = {};
+    items.forEach(function(it){
+      var days = (it.days || []).slice().sort();
+      if(!days.length) return;
+      var h = parseInt(String(it.start || '09:00').slice(0, 2), 10) || 9;
+      var part = h < 12 ? '오전' : (h < 18 ? '오후' : '저녁');
+      var key = days.map(function(d){ return SCH_DAYS[d]; }).join('·') + ' ' + part;
+      map[key] = 1;
+    });
+    var keys = Object.keys(map);
+    if(!keys.length){ toast('시간표 일정에 요일이 없어 불러오지 못했어요'); return; }
+    keys.forEach(function(k){ if(fjProfState.times.indexOf(k) === -1) fjProfState.times.push(k); });
+    renderProfChips();
+    toast('내 시간표에서 ' + keys.length + '개 시간대를 불러왔어요');
+  }
+  // 프로필 → instructor_profiles 컬럼 (available_days: 0=월…6=일, experiences / certifications 분리)
+  function fjProfilePayload(prof){
+    var exp = [], cert = [];
+    (prof.careers || []).forEach(function(c){ if(String(c).indexOf('경력') === 0) exp.push(c); else cert.push(c); });
+    var days = [];
+    (prof.times || []).forEach(function(t){
+      var head = String(t).split(/\s+/)[0] || '';
+      head.split(/[·,]/).forEach(function(ch){ var d = SCH_DAYS.indexOf(ch); if(d !== -1 && days.indexOf(d) === -1) days.push(d); });
+    });
+    days.sort();
+    return {
+      user_id: fjAuth.user.uid,
+      display_name: String(prof.name || '강사').slice(0, 40),
+      headline: prof.memo ? String(prof.memo).slice(0, 120) : null,
+      urgent_available: !!prof.urgent,
+      sports: prof.sports || [],
+      regions: prof.regions || [],
+      available_days: days,
+      available_time: (prof.times || []).join(', ').slice(0, 200) || null,
+      experiences: exp,
+      certifications: cert,
+      contact_method: fjMapContactToDb(prof.contact),
+      contact_value: String(prof.contactVal || prof.contact || '오픈카톡').slice(0, 200),
+      is_public: true
+    };
+  }
+  function submitSubProfile(){
+    var name = String(document.getElementById('pfName').value || '').trim();
+    var contactVal = String(document.getElementById('pfContactVal').value || '').trim();
+    var memo = String(document.getElementById('pfMemo').value || '').trim();
+    var urgentEl = document.getElementById('pfUrgent');
+    var urgent = !!(urgentEl && urgentEl.checked);
+    if(!fjProfState.sports.length){ toast('가르칠 수 있는 종목을 하나 이상 골라 주세요'); return; }
+    if(!fjProfState.regions.length){ toast('가능한 지역을 하나 이상 골라 주세요'); return; }
+    if(fjRemoteActive() && !contactVal){ toast('연락처 또는 오픈카톡 ID를 입력해 주세요'); document.getElementById('pfContactVal').focus(); return; }
+    var prof = {
+      id: 'pp' + Date.now(),
+      name: name || '강사',
+      sports: fjProfState.sports.slice(), regions: fjProfState.regions.slice(),
+      times: fjProfState.times.slice(), careers: fjProfState.careers.slice(),
+      contact: fjProfState.contact, contactVal: contactVal, urgent: urgent, memo: memo,
+      mine: true, createdAt: Date.now()
+    };
+    function afterProf(){
+      document.getElementById('pfName').value = '';
+      document.getElementById('pfContactVal').value = '';
+      document.getElementById('pfMemo').value = '';
+      fjProfState = { sports:[], regions:[], times:[], careers:[], contact:'오픈카톡' };
+      fjSubState.tab = 'profs';
+      fjSetSubPane('screen');
+    }
+    if(fjRemoteActive()){
+      // [instructor_profiles] upsert (user_id unique → 1인 1프로필). RLS: user_id = auth.uid() 만 허용.
+      fApi('POST', '/rest/v1/instructor_profiles?on_conflict=user_id', fjProfilePayload(prof), 'resolution=merge-duplicates,return=minimal')
+        .then(function(){ afterProf(); toast('강사 구직 프로필을 저장했어요'); return fjRefreshRemoteLists(); })
+        .catch(function(err){ toast(fjErrMsg(err, '프로필을 저장하지 못했어요')); });
+      return;
+    }
+    var list = fjLoadSubProfs();
+    list.unshift(prof);
+    fjSaveSubProfs(list);
+    afterProf();
+    toast('강사 구직 프로필을 저장했어요');
+  }
+
+  // ── 9) 로그인·동기화 — Supabase 어댑터 (스키마: user_sync_data / substitute_* / instructor_profiles / ugc_*) ──
+  var AUTH_KEY = 'fj_auth_v1';
+  var fjAuth = (function(){ try { return JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'); } catch(e){ return null; } })();
+  function fjAuthSave(){ try { localStorage.setItem(AUTH_KEY, JSON.stringify(fjAuth)); } catch(e){} }
+
+  function fjSessionFromToken(d){
+    var u = (d && d.user) || {};
+    var meta = u.user_metadata || {};
+    var prov = (u.app_metadata && u.app_metadata.provider) || (d && d.provider) || 'email';
+    if(prov === 'custom:naver' || prov === 'naver') prov = 'naver';
+    if(prov === 'email') prov = 'id';
+    return {
+      demo: false,
+      session: { accessToken: d.access_token, refreshToken: d.refresh_token, expiresIn: d.expires_in || 3600 },
+      profile: { uid: u.id || '', id: u.email || u.id || '', email: u.email || '', name: meta.nickname || meta.full_name || meta.name || (u.email || '내 계정'), provider: prov }
+    };
+  }
+  var FJAuth = {
+    config: fjSupaCfg,
+    ready: fjSupaReady,
+    isDemo: function(){ return !!(fjAuth && fjAuth.demo); },
+    isLoggedIn: function(){ return !!(fjAuth && fjAuth.user); },
+    providerLabel: function(p){
+      var m = { id:'아이디 로그인', google:'Google 로그인', kakao:'카카오 로그인', naver:'네이버 로그인', email:'아이디 로그인', oauth:'소셜 로그인' };
+      return m[p] || '로그인';
+    },
+    // 자체 아이디 로그인 — Supabase Auth(GoTrue) 이메일+비밀번호. 아이디 문자열은 'id@freejobs.local' 로 매핑.
+    //   (가이드 4-1: Confirm email OFF 전제. 이메일을 그대로 아이디로 쓰고 싶으면 @가 든 문자열을 그대로 넣어도 된다.)
+    signInWithId: function(id, pw){
+      if(!fjSupaReady()){
+        // [로컬 데모 모드] 서버 없이 이 기기에서만 로그인 상태를 만든다.
+        return Promise.resolve({ ok:true, demo:true, session:null, profile:{ uid:'demo', id:id, email:'', name:id, provider:'id' } });
+      }
+      var c = fjSupaCfg();
+      return fetch(c.url + '/auth/v1/token?grant_type=password', {
+        method:'POST',
+        headers:{ 'apikey': c.anonKey, 'Content-Type':'application/json' },
+        body: JSON.stringify({ email: fjIdToEmail(id), password: pw })
+      }).then(function(r){
+        return r.json().catch(function(){ return {}; }).then(function(d){
+          if(!r.ok) throw new Error((d && (d.error_description || d.msg || d.message)) || '아이디 또는 비밀번호가 맞지 않아요');
+          var res = fjSessionFromToken(d); res.profile.id = id; res.profile.provider = 'id';
+          res.ok = true; return res;
+        });
+      });
+    },
+    // 자체 아이디 회원가입 — GoTrue /signup. 가입 트리거(on_auth_user_created)가 profiles·user_sync_data 행을 자동 생성.
+    signUpWithId: function(id, pw, name){
+      if(!fjSupaReady()){
+        return Promise.resolve({ ok:true, demo:true, session:null, profile:{ uid:'demo', id:id, email:'', name:name || id, provider:'id' } });
+      }
+      var c = fjSupaCfg();
+      return fetch(c.url + '/auth/v1/signup', {
+        method:'POST',
+        headers:{ 'apikey': c.anonKey, 'Content-Type':'application/json' },
+        body: JSON.stringify({ email: fjIdToEmail(id), password: pw, data:{ nickname: name || id } })
+      }).then(function(r){
+        return r.json().catch(function(){ return {}; }).then(function(d){
+          if(!r.ok) throw new Error((d && (d.error_description || d.msg || d.message)) || '회원가입에 실패했어요');
+          if(d.access_token){
+            var res = fjSessionFromToken(d); res.profile.id = id; res.profile.provider = 'id'; res.ok = true; return res;
+          }
+          // Confirm email 이 켜져 있으면 세션이 바로 생기지 않는다 → 로그인 화면으로 안내
+          var err = new Error('가입 확인 메일을 보냈어요. 메일 인증 후 로그인해 주세요'); err.code = 'confirm_email'; throw err;
+        });
+      });
+    },
+    // 소셜 로그인 — Supabase Auth OAuth authorize 로 이동하고, 돌아올 때 URL 해시(#access_token=...)를 fjConsumeAuthRedirect 가 받는다.
+    //   · Google : 바로 사용 가능 (Authentication > Providers > Google). WebView(안드로이드)는 403 disallowed_useragent 가 날 수 있어
+    //              Chrome Custom Tabs(androidx.browser)·iOS ASWebAuthenticationSession 같은 외부/커스텀탭 열기가 필요하다.
+    //   · Kakao  : 바로 사용 가능 (Providers > Kakao, REST API 키 + Client Secret, 이메일 미동의면 "Allow users without an email" ON)
+    //   · Naver  : ⚠ 2단계(출시 후) — Supabase 기본 제공자가 없다. Custom OAuth2 Provider('custom:naver') +
+    //              Edge Function 프록시(naver-userinfo, 비표준 /v1/nid/me 응답을 펼침)를 먼저 배포해야 동작한다.
+    signInWithOAuth: function(provider){
+      if(!fjSupaReady()){
+        return Promise.resolve({ ok:true, demo:true, session:null, profile:{ uid:'demo', id: provider + '_demo', email:'', name: this.providerLabel(provider) + ' 데모', provider: provider } });
+      }
+      if(provider === 'naver'){
+        // 2단계: Custom OAuth2 프록시(Edge Function naver-userinfo) 설정 후 provider 'custom:naver' 로 열 수 있다.
+        return Promise.reject(new Error('네이버 로그인은 Custom OAuth2(프록시) 설정 후 2단계에서 열려요'));
+      }
+      var c = fjSupaCfg();
+      var cfgRedirect = (window.FREEJOBS_SUPABASE && window.FREEJOBS_SUPABASE.redirectTo) || (location.origin + location.pathname);
+      location.href = c.url + '/auth/v1/authorize?provider=' + encodeURIComponent(provider) + '&redirect_to=' + encodeURIComponent(cfgRedirect);
+      return new Promise(function(){});
+    },
+    signOut: function(){
+      var wasRemote = fjRemoteActive();
+      var p = (wasRemote && fjAuth && fjAuth.token)
+        ? fetch(fjSupaCfg().url + '/auth/v1/logout', { method:'POST', headers:{ 'apikey': fjSupaCfg().anonKey, 'Authorization': 'Bearer ' + fjAuth.token } }).catch(function(){})
+        : Promise.resolve();
+      return p.then(function(){
+        fjAuth = null;
+        try { localStorage.removeItem(AUTH_KEY); } catch(e){}
+        fjRemote = { posts: [], profiles: [], loaded: false, loading: false, error: '' };
+        syncFavBadges();
+        if(document.getElementById('subScreen') && !document.getElementById('subScreen').hidden) renderSubList();
+      });
+    },
+    // user_sync_data 행 모양 (동기화 예시 그대로): timetable{activeTable,tables[],items[]} · settlements{records,schools} · fav_jobs · fav_subs · settings
+    snapshot: function(){
+      var snap = {
+        schema_version: 1,
+        timetable: { activeTable: String(schActiveTbl), tables: [], items: [] },
+        settlements: { records: [], schools: [] },
+        fav_jobs: (favJobs || []).slice(),
+        fav_subs: (favSubs || []).slice(),
+        settings: {
+          widgetTheme: schWidgetTheme,
+          jobShowExpired: !!(document.getElementById('jobShowExpiredChk') && document.getElementById('jobShowExpiredChk').checked),
+          sort: jobSortMode,
+          activeTbl: String(schActiveTbl)
+        },
+        client_updated_at: new Date().toISOString()
+      };
+      try {
+        for(var t = 1; t <= SCH_TBL_COUNT; t++){
+          snap.timetable.tables.push({ id: String(t), name: schTblName(t) });
+          schLoadItems(t).forEach(function(it){
+            snap.timetable.items.push({ id: it.id, tbl: String(it.tbl || t), name: it.name, cat: it.cat, days: it.days, start: it.start, end: it.end, memo: it.memo, color: it.color, updatedAt: it.updatedAt });
+          });
+        }
+      } catch(e){}
+      try { snap.settlements.records = loadList(KEY); snap.settlements.schools = loadSchools(); } catch(e){}
+      return snap;
+    },
+    // 로컬 스냅샷을 서버(user_sync_data)에서 읽어온 행에 적용
+    applyRow: function(row){
+      if(!row) return;
+      try {
+        if(row.timetable && typeof row.timetable === 'object'){
+          var tt = row.timetable;
+          if(Array.isArray(tt.items)){
+            var del = [];
+            for(var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if(k && k.indexOf(SCH_PREFIX) === 0) del.push(k); }
+            del.forEach(function(kk){ try { localStorage.removeItem(kk); } catch(e){} });
+            tt.items.forEach(function(it){
+              if(it && it.id && it.name) try {
+                localStorage.setItem(SCH_PREFIX + it.id, JSON.stringify({ id: String(it.id), name: String(it.name), cat: it.cat || 'school', days: it.days || [], start: it.start || '14:00', end: it.end || '15:00', memo: it.memo || '', color: it.color || '', updatedAt: Number(it.updatedAt) || 0, tbl: schTblId(it.tbl) || 1 }));
+              } catch(e){}
+            });
+          }
+          if(Array.isArray(tt.tables)) tt.tables.forEach(function(tb){ if(tb && tb.id && tb.name) try { localStorage.setItem(SCH_TBL_NAME_PREFIX + schTblId(tb.id), String(tb.name).slice(0, 14)); } catch(e){} });
+          if(tt.activeTable){ schActiveTbl = schNormTbl(tt.activeTable); try { localStorage.setItem(SCH_TBL_ACTIVE_KEY, String(schActiveTbl)); } catch(e){} }
+        }
+        if(row.settlements && typeof row.settlements === 'object'){
+          if(Array.isArray(row.settlements.records)) saveList(KEY, row.settlements.records);
+          if(Array.isArray(row.settlements.schools)) saveList(KEY_SCHOOLS, row.settlements.schools);
+        }
+        if(Array.isArray(row.fav_jobs)){ favJobs = row.fav_jobs.map(String); try { localStorage.setItem(FAV_KEY, JSON.stringify(favJobs)); } catch(e){} }
+        if(Array.isArray(row.fav_subs)){ favSubs = row.fav_subs.map(String); try { localStorage.setItem(FAV_SUBS_KEY, JSON.stringify(favSubs)); } catch(e){} }
+        if(row.settings && typeof row.settings === 'object'){
+          if(row.settings.widgetTheme){ schWidgetTheme = schNormWidgetTheme(row.settings.widgetTheme); try { localStorage.setItem(SCH_WIDGET_THEME_KEY, schWidgetTheme); } catch(e){} }
+          if(typeof row.settings.jobShowExpired === 'boolean'){
+            var chk = document.getElementById('jobShowExpiredChk');
+            if(chk){ chk.checked = row.settings.jobShowExpired; var lbl = document.getElementById('jobShowExpiredLbl'); if(lbl) lbl.classList.toggle('on', chk.checked); }
+          }
+          if(row.settings.sort){ jobSortMode = (row.settings.sort === 'newest' || row.settings.sort === 'distance') ? row.settings.sort : 'deadline'; var ss = document.getElementById('jobSortSel'); if(ss) ss.value = jobSortMode; }
+        }
+        try { renderQuickSchools(); renderSchedule(); schSyncWidget(); renderJobs(); } catch(e){}
+        syncFavBadges();
+      } catch(e){}
+    },
+    // Pull — user_sync_data 에서 내 행 1개 읽기
+    pull: function(){
+      if(!fjRemoteActive()) return Promise.resolve(null);
+      return fApi('GET', '/rest/v1/user_sync_data?user_id=eq.' + encodeURIComponent(fjAuth.user.uid) + '&select=*')
+        .then(function(rows){ return (Array.isArray(rows) && rows[0]) || null; });
+    },
+    // Push — user_sync_data upsert (user_id PK, on_conflict=user_id). 키가 없으면 기기 안 미러에만 기록.
+    push: function(){
+      var snap = this.snapshot();
+      if(!fjSupaReady() || !fjAuth || fjAuth.demo){
+        try { localStorage.setItem('fj_sync_mirror_v1', JSON.stringify(snap)); } catch(e){}
+        return Promise.resolve({ ok:true, demo:true, at:snap.client_updated_at });
+      }
+      if(!fjRemoteActive()) return Promise.resolve({ ok:false });
+      var payload = {
+        user_id: fjAuth.user.uid,
+        schema_version: 1,
+        timetable: snap.timetable,
+        settlements: snap.settlements,
+        fav_jobs: snap.fav_jobs,
+        fav_subs: snap.fav_subs,
+        settings: snap.settings,
+        client_updated_at: snap.client_updated_at,
+        device: String(((navigator.userAgent || '').match(/Android|iPhone|iPad|Windows|Mac/) || ['web'])[0]).slice(0, 120)
+      };
+      return fApi('POST', '/rest/v1/user_sync_data?on_conflict=user_id', payload, 'resolution=merge-duplicates,return=minimal')
+        .then(function(){ return { ok:true, at:snap.client_updated_at }; });
+    }
+  };
+  window.FJAuth = FJAuth;   // 콘솔·연동 테스트용
+
+  // OAuth 리다이렉트 복귀: URL 해시(#access_token=...&refresh_token=...) → 세션 저장 → /auth/v1/user 로 내 정보 확인
+  function fjConsumeAuthRedirect(){
+    var h = String(location.hash || '');
+    if(h.indexOf('access_token=') === -1 && h.indexOf('error_description=') === -1) return false;
+    function q(k){
+      var m = h.slice(1).match(new RegExp('(?:^|&)' + k + '=([^&]*)'));
+      return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
+    }
+    var errDesc = q('error_description');
+    try { history.replaceState(null, '', location.pathname + location.search); } catch(e){}
+    if(errDesc){ toast('로그인에 실패했어요: ' + errDesc, 2600); return true; }
+    var at = q('access_token'), rt = q('refresh_token');
+    var exp = parseInt(q('expires_in'), 10) || 3600;
+    if(!at) return false;
+    fjAuth = { demo:false, user:{ uid:'', id:'', email:'', name:'', provider:'oauth' }, token: at, refreshToken: rt, expiresAt: Date.now() + exp * 1000, ts: Date.now() };
+    fApi('GET', '/auth/v1/user').then(function(u){
+      var meta = (u && u.user_metadata) || {};
+      var prov = (u && u.app_metadata && u.app_metadata.provider) || 'oauth';
+      if(prov === 'custom:naver' || prov === 'naver') prov = 'naver';
+      if(prov === 'email') prov = 'id';
+      fjAuth.user = { uid: u.id || '', id: u.email || u.id || '', email: u.email || '', name: meta.nickname || meta.full_name || meta.name || (u.email || '내 계정'), provider: prov };
+      fjAuthSave();
+      fjMeShow('account');
+      renderMePane();
+      fjAfterRemoteLogin();
+    }).catch(function(){ fjAuth = null; try { localStorage.removeItem(AUTH_KEY); } catch(e){} });
+    return true;
+  }
+  // 로그인 직후(원격 모드): 서버 user_sync_data 가 있으면 복원, 비어 있으면 이 기기 데이터를 올린다 → 대타·구직 목록 새로고침
+  function fjAfterRemoteLogin(){
+    FJAuth.pull().then(function(row){
+      var has = !!(row && ((row.timetable && row.timetable.items && row.timetable.items.length) || (row.settlements && row.settlements.records && row.settlements.records.length) || (row.fav_jobs && row.fav_jobs.length) || (row.fav_subs && row.fav_subs.length)));
+      if(has){ FJAuth.applyRow(row); toast('서버에 저장된 시간표·정산·찜을 불러왔어요', 2400); }
+      else { return FJAuth.push(); }
+    }).then(function(){
+      return fjRefreshRemoteLists();
+    }).catch(function(err){
+      toast(fjErrMsg(err, '동기화에 실패했어요'));
+    });
+  }
+  function fjAfterLogin(res){
+    fjAuth = {
+      demo: !!res.demo,
+      user: res.profile,
+      token: res.session ? res.session.accessToken : '',
+      refreshToken: res.session ? (res.session.refreshToken || '') : '',
+      expiresAt: res.session ? (Date.now() + (res.session.expiresIn || 3600) * 1000) : 0,
+      ts: Date.now()
+    };
+    fjAuthSave();
+    fjMeShow('account');
+    renderMePane();
+    if(fjRemoteActive()){ fjAfterRemoteLogin(); }
+    else { try { FJAuth.push(); } catch(e){} }
+    toast(res.demo ? '로컬 데모 모드로 로그인했어요 (이 기기에만 저장)' : '로그인하고 동기화를 시작했어요', 2200);
+  }
+  function fjMeShow(pane){
+    var a = document.getElementById('meLoginPane'), b = document.getElementById('meSignupPane'), c = document.getElementById('meAccountPane');
+    if(!a) return;
+    a.hidden = pane !== 'login';
+    if(b) b.hidden = pane !== 'signup';
+    if(c) c.hidden = pane !== 'account';
+    try { window.scrollTo(0, 0); } catch(e){}
+  }
+  function renderMePane(){
+    var login = document.getElementById('meLoginPane');
+    if(!login) return;
+    if(fjAuth){ fjMeShow('account'); }
+    else { fjMeShow('login'); return; }
+    var prov = document.getElementById('meAcctProvider');
+    if(prov) prov.textContent = FJAuth.providerLabel(fjAuth.user && fjAuth.user.provider) + (fjAuth.demo ? ' · 데모' : '');
+    var rowFav = document.getElementById('meRowFav');
+    if(rowFav) rowFav.textContent = '찜한 공고 ' + (favJobs || []).length + '건 · 대타 ' + (favSubs || []).length + '건';
+    var rowSched = document.getElementById('meRowSched');
+    if(rowSched){
+      var cnt = 0; try { for(var t = 1; t <= SCH_TBL_COUNT; t++) cnt += schLoadItems(t).length; } catch(e){}
+      rowSched.textContent = '일정 ' + cnt + '개 · 최근 업데이트: 방금 전';
+    }
+    var rowPay = document.getElementById('meRowPay');
+    if(rowPay){
+      var m = document.getElementById('monthFilter') ? document.getElementById('monthFilter').value : '';
+      var rec = loadList(KEY).filter(function(x){ return (x.date || '').slice(0, 7) === m && x.kind === 'inc'; });
+      rowPay.textContent = '이번 달 수입 기록 ' + rec.length + '건';
+    }
+    var note = document.getElementById('meSyncNote');
+    if(note) note.textContent = fjAuth.demo
+      ? '지금은 Supabase 키가 비어 있어 이 기기(로컬)에만 저장돼요. tax/supabase-config.js 의 window.FREEJOBS_SUPABASE.url·anonKey(Publishable key)를 채우면 실제 서버 동기화가 켜집니다.'
+      : 'Supabase와 연결돼 있어요. 시간표·정산·찜(fav_jobs·fav_subs)이 user_sync_data로 기기끼리 동기화됩니다.';
+  }
+  function doMeLogin(){
+    var id = String(document.getElementById('meLoginId').value || '').trim();
+    var pw = String(document.getElementById('meLoginPw').value || '');
+    if(!id){ toast('아이디를 입력해 주세요'); return; }
+    if(!pw){ toast('비밀번호를 입력해 주세요'); return; }
+    FJAuth.signInWithId(id, pw).then(function(res){ fjAfterLogin(res); })
+      .catch(function(err){ toast((err && err.message) || '로그인에 실패했어요'); });
+  }
+  function doMeOAuth(provider){
+    FJAuth.signInWithOAuth(provider).then(function(res){ fjAfterLogin(res); })
+      .catch(function(err){ toast((err && err.message) || '소셜 로그인을 시작하지 못했어요'); });
+  }
+  function doMeSignup(){
+    var id = String(document.getElementById('meSignupId').value || '').trim();
+    var pw = String(document.getElementById('meSignupPw').value || '');
+    var name = String(document.getElementById('meSignupName').value || '').trim();
+    var items = Array.prototype.slice.call(document.querySelectorAll('#meSignupPane .me-agree-item'));
+    if(id.length < 6 || id.length > 20){ toast('아이디는 6~20자로 입력해 주세요'); return; }
+    if(pw.length < 8){ toast('비밀번호는 8자 이상 입력해 주세요'); return; }
+    if(!name){ toast('이름 또는 활동명을 입력해 주세요'); return; }
+    if(!items.every(function(c){ return c.checked; })){ toast('이용약관·개인정보 동의를 확인해 주세요'); return; }
+    FJAuth.signUpWithId(id, pw, name).then(function(res){ fjAfterLogin(res); })
+      .catch(function(err){ toast((err && err.message) || '회원가입에 실패했어요'); });
+  }
+  function doMeLogout(){
+    FJAuth.signOut().then(function(){
+      fjMeShow('login');
+      toast('로그아웃했어요');
+    });
+  }
+  function openMeSyncSheet(){
+    var st = document.getElementById('meSyncState');
+    if(st) st.innerHTML = !fjSupaReady()
+      ? '<b>로컬 데모 모드</b> · Supabase 키 미설정 (<b>tax/supabase-config.js</b> 의 window.FREEJOBS_SUPABASE.url · anonKey(Publishable key))'
+      : '<b>서버 연결됨</b> · user_sync_data 사용 중' + (fjRemoteActive() ? '' : ' · 로그인 후 동기화됩니다');
+    pjOverlayOpen('meSyncSheetBg');
+  }
+
+  // ── 10) 이벤트 연결 ──────────────────────────────────────────────
+  (function bindV1011(){
+    // 10-1. 헤더 ⭐ · 🔔
+    ['favStarBtn'].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) el.addEventListener('click', function(){ openFavModal(); });
+    });
+    document.querySelectorAll('.js-fav-open').forEach(function(el){ el.addEventListener('click', function(){ openFavModal(); }); });
+    ['notiBtn'].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) el.addEventListener('click', function(){ renderNotiModal(); pjOverlayOpen('notiModalBg'); });
+    });
+    document.querySelectorAll('.js-noti-open').forEach(function(el){ el.addEventListener('click', function(){ renderNotiModal(); pjOverlayOpen('notiModalBg'); }); });
+
+    var notiClose = document.getElementById('notiCloseBtn');
+    if(notiClose) notiClose.addEventListener('click', function(){ pjOverlayClose('notiModalBg'); });
+    var notiBg = document.getElementById('notiModalBg');
+    if(notiBg) notiBg.addEventListener('click', function(e){ if(e.target === notiBg) pjOverlayClose('notiModalBg'); });
+    var notiPref = document.getElementById('notiPref');
+    if(notiPref) notiPref.addEventListener('change', function(){
+      try { localStorage.setItem('fj_noti_pref', notiPref.checked ? 'on' : 'off'); } catch(e){}
+      toast(notiPref.checked ? '마감 임박 알림을 켰어요' : '마감 임박 알림을 껐어요');
+    });
+    var notiFav = document.getElementById('notiGoFav');
+    if(notiFav) notiFav.addEventListener('click', function(){ pjOverlayClose('notiModalBg'); openFavModal(); });
+
+    // 10-2. 찜한 목록 시트
+    var favBack = document.getElementById('favBackBtn');
+    if(favBack) favBack.addEventListener('click', function(){ pjOverlayClose('favModalBg'); });
+    var favSeg = document.getElementById('favSeg');
+    if(favSeg) favSeg.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('[data-favtab]') : null;
+      if(!b) return;
+      fjFavTab = b.getAttribute('data-favtab') === 'subs' ? 'subs' : 'jobs';
+      renderFavModal();
+    });
+
+    // 10-3. 정산 하위 탭
+    document.querySelectorAll('#paySubnav [data-pview]').forEach(function(b){
+      b.addEventListener('click', function(){ switchView(b.getAttribute('data-pview')); });
+    });
+
+    // 10-4. 대타·구직 화면
+    var go = document.getElementById('goSubBtn');
+    if(go) go.addEventListener('click', function(){ fjSetSubPane('screen'); });
+    var back = document.getElementById('subBackBtn');
+    if(back) back.addEventListener('click', function(){ fjSubBack(); });
+    var postBack = document.getElementById('subPostBack');
+    if(postBack) postBack.addEventListener('click', function(){ fjSetSubPane('screen'); });
+    var profBack = document.getElementById('subProfBack');
+    if(profBack) profBack.addEventListener('click', function(){ fjSetSubPane('screen'); });
+    var t1 = document.getElementById('subTabSubs'), t2 = document.getElementById('subTabProfs');
+    if(t1) t1.addEventListener('click', function(){ fjSubState.tab = 'subs'; renderSubList(); syncHeaderState(); });
+    if(t2) t2.addEventListener('click', function(){ fjSubState.tab = 'profs'; renderSubList(); syncHeaderState(); });
+    var fab = document.getElementById('subFab');
+    if(fab) fab.addEventListener('click', function(){ fjSetSubPane(fjSubState.tab === 'profs' ? 'profile' : 'post'); });
+    var sInp = document.getElementById('subSearchInp');
+    var sClr = document.getElementById('subSearchClear');
+    if(sInp){
+      sInp.addEventListener('input', function(){ fjSubState.q = sInp.value; renderSubList(); });
+      sInp.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.keyCode === 13){ e.preventDefault(); sInp.blur(); renderSubList(); } });
+    }
+    if(sClr) sClr.addEventListener('click', function(){ if(sInp){ sInp.value = ''; fjSubState.q = ''; renderSubList(); sInp.focus(); } });
+    var sortSel = document.getElementById('subSortSel');
+    if(sortSel) sortSel.addEventListener('change', function(){ fjSubState.sort = this.value === 'urgent' ? 'urgent' : 'newest'; renderSubList(); });
+    var regBtn = document.getElementById('subRegionBtn');
+    var regBox = document.getElementById('subRegionChips');
+    if(regBtn && regBox){
+      regBtn.addEventListener('click', function(){ regBox.hidden = !regBox.hidden; });
+      renderChipGroup('subRegionChips', ['전체'].concat(REGIONS.slice(1)), [fjSubState.region], true);
+      regBox.addEventListener('click', function(e){
+        var b = e.target.closest ? e.target.closest('[data-chip]') : null; if(!b) return;
+        fjSubState.region = b.getAttribute('data-chip');
+        renderChipGroup('subRegionChips', ['전체'].concat(REGIONS.slice(1)), [fjSubState.region], true);
+        renderSubList();
+      });
+    }
+    var detBg = document.getElementById('subDetailBg');
+    if(detBg) detBg.addEventListener('click', function(e){ if(e.target === detBg) pjOverlayClose('subDetailBg'); });
+    var detClose = document.getElementById('subDetailClose');
+    if(detClose) detClose.addEventListener('click', function(){ pjOverlayClose('subDetailBg'); });
+
+    // 10-5. 대타 구해요 글쓰기 폼
+    ['spDate','spStart','spEnd'].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el){ el.addEventListener('change', updatePostDatePreview); el.addEventListener('input', updatePostDatePreview); }
+    });
+    var sido = document.getElementById('spSido');
+    if(sido) sido.addEventListener('change', onSidoChange);
+    var box = document.getElementById('spTargetChips');
+    if(box) box.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('[data-chip]') : null; if(!b) return;
+      var v = b.getAttribute('data-chip'), i = fjPostState.target.indexOf(v);
+      if(i === -1) fjPostState.target.push(v); else fjPostState.target.splice(i, 1);
+      renderChipGroup('spTargetChips', FJ_TARGET_CHIPS, fjPostState.target, false);
+    });
+    var cbox = document.getElementById('spContactChips');
+    if(cbox) cbox.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('[data-chip]') : null; if(!b) return;
+      fjPostState.contact = b.getAttribute('data-chip');
+      renderChipGroup('spContactChips', FJ_CONTACT_CHIPS, [fjPostState.contact], true);
+    });
+    var ps = document.getElementById('spPaySession'), ph = document.getElementById('spPayHour');
+    if(ps) ps.addEventListener('click', function(){ setPostPayType('회당'); });
+    if(ph) ph.addEventListener('click', function(){ setPostPayType('시급'); });
+    var subPostSubmit = document.getElementById('subPostSubmit');
+    if(subPostSubmit) subPostSubmit.addEventListener('click', submitSubPost);
+    ['subPostReport','subPostBlock'].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) el.addEventListener('click', function(){
+        toast(id === 'subPostReport' ? '신고가 접수됐어요. 운영팀이 확인할게요' : '이 작성자를 차단했어요', 2200);
+      });
+    });
+
+    // 10-6. 강사 구직 프로필 폼
+    function bindProfMulti(boxId, key){
+      var el = document.getElementById(boxId);
+      if(!el) return;
+      el.addEventListener('click', function(e){
+        var b = e.target.closest ? e.target.closest('[data-chip]') : null; if(!b) return;
+        var v = b.getAttribute('data-chip'), arr = fjProfState[key], i = arr.indexOf(v);
+        if(i === -1) arr.push(v); else arr.splice(i, 1);
+        renderProfChips();
+      });
+    }
+    bindProfMulti('pfSports', 'sports');
+    bindProfMulti('pfRegions', 'regions');
+    bindProfMulti('pfTimes', 'times');
+    bindProfMulti('pfCareers', 'careers');
+    var pfC = document.getElementById('pfContactChips');
+    if(pfC) pfC.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('[data-chip]') : null; if(!b) return;
+      fjProfState.contact = b.getAttribute('data-chip');
+      renderProfChips();
+    });
+    var fromTt = document.getElementById('pfFromTimetable');
+    if(fromTt) fromTt.addEventListener('click', loadFromTimetable);
+    var profSubmit = document.getElementById('subProfileSubmit');
+    if(profSubmit) profSubmit.addEventListener('click', submitSubProfile);
+    ['subProfReport','subProfBlock'].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) el.addEventListener('click', function(){ toast(id === 'subProfReport' ? '신고가 접수됐어요. 운영팀이 확인할게요' : '이 작성자를 차단했어요', 2200); });
+    });
+
+    // 10-7. 내 정보 · 로그인/동기화
+    var loginBtn = document.getElementById('meLoginBtn');
+    if(loginBtn) loginBtn.addEventListener('click', doMeLogin);
+    var loginPw = document.getElementById('meLoginPw');
+    if(loginPw) loginPw.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.keyCode === 13){ e.preventDefault(); doMeLogin(); } });
+    var goSignup = document.getElementById('meGoSignup');
+    if(goSignup) goSignup.addEventListener('click', function(){ fjMeShow('signup'); });
+    var signupBack = document.getElementById('meSignupBack');
+    if(signupBack) signupBack.addEventListener('click', function(){ fjMeShow('login'); });
+    var signupBtn = document.getElementById('meSignupBtn');
+    if(signupBtn) signupBtn.addEventListener('click', doMeSignup);
+    document.querySelectorAll('#meLoginPane [data-oauth]').forEach(function(b){
+      b.addEventListener('click', function(){ doMeOAuth(b.getAttribute('data-oauth')); });
+    });
+    var agreeAll = document.getElementById('meAgreeAll');
+    if(agreeAll) agreeAll.addEventListener('change', function(){
+      document.querySelectorAll('#meSignupPane .me-agree-item').forEach(function(c){ c.checked = agreeAll.checked; });
+    });
+    var acctBack = document.getElementById('meAcctBack');
+    if(acctBack) acctBack.addEventListener('click', function(){ switchView('viewJobs'); });
+    document.querySelectorAll('#meAccountPane [data-me-go]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var go2 = b.getAttribute('data-me-go');
+        if(go2 === 'fav'){ openFavModal(); return; }
+        switchView(go2);
+      });
+    });
+    var syncManage = document.getElementById('meSyncManage');
+    if(syncManage) syncManage.addEventListener('click', openMeSyncSheet);
+    var syncClose = document.getElementById('meSyncClose');
+    if(syncClose) syncClose.addEventListener('click', function(){ pjOverlayClose('meSyncSheetBg'); });
+    var syncBg = document.getElementById('meSyncSheetBg');
+    if(syncBg) syncBg.addEventListener('click', function(e){ if(e.target === syncBg) pjOverlayClose('meSyncSheetBg'); });
+    var syncNow = document.getElementById('meSyncNow');
+    if(syncNow) syncNow.addEventListener('click', function(){
+      FJAuth.push().then(function(res){
+        if(res && res.demo) toast('이 기기 미러에 동기화했어요 (로컬 데모)');
+        else if(res && res.ok) toast('서버(user_sync_data)에 동기화했어요');
+        else toast('로그인 후 동기화할 수 있어요');
+      }).catch(function(err){ toast(fjErrMsg(err, '동기화에 실패했어요')); });
+    });
+    var homeBtn = document.getElementById('meHomeBtn');
+    if(homeBtn) homeBtn.addEventListener('click', function(){ switchView('viewJobs'); });
+    var logoutBtn = document.getElementById('meLogoutBtn');
+    if(logoutBtn) logoutBtn.addEventListener('click', doMeLogout);
+  })();
+
+  // 첫 화면 상태 반영
+  syncFavBadges();
+  syncHeaderState();
 
   renderSchedule();
   schSyncWidget();
