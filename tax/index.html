@@ -73,7 +73,7 @@
   }
   .app{
     width:100%;max-width:720px;margin:0 auto;overflow-x:hidden;
-    padding:12px 16px calc(92px + env(safe-area-inset-bottom));
+    padding:12px 16px calc(92px + var(--safe-b));
     display:flex;flex-direction:column;gap:14px;
   }
 
@@ -313,11 +313,11 @@
     position:fixed;left:0;right:0;bottom:0;z-index:25;
     background:var(--nav-bg);backdrop-filter:blur(18px);
     border-top:1px solid var(--line);
-    padding:8px 16px calc(8px + env(safe-area-inset-bottom));
+    padding:8px 16px calc(8px + var(--safe-b));
   }
   .bottom-nav.hide{display:none}
-  body.nav-hidden .app{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
-  body.nav-hidden .toast{bottom:calc(28px + env(safe-area-inset-bottom))}
+  body.nav-hidden .app{padding-bottom:calc(28px + var(--safe-b))}
+  body.nav-hidden .toast{bottom:calc(28px + var(--safe-b))}
   .bottom-inner{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .nav-btn{
     border:0;background:transparent;color:var(--muted);
@@ -336,7 +336,7 @@
   .modal{
     width:100%;max-width:460px;background:var(--card);
     border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:14px;
-    margin-bottom:env(safe-area-inset-bottom);box-shadow:0 16px 40px rgba(0,0,0,0.22);
+    margin-bottom:var(--safe-b);box-shadow:0 16px 40px rgba(0,0,0,0.22);
   }
   .modal-head{display:flex;align-items:center;justify-content:space-between}
   .modal-head strong{font-size:17px;font-weight:800}
@@ -357,7 +357,7 @@
 
   .toast{
     position:fixed;left:50%;transform:translateX(-50%) translateY(10px);
-    bottom:calc(82px + env(safe-area-inset-bottom));
+    bottom:calc(82px + var(--safe-b));
     background:#191f28;color:#ffffff;
     font-size:13px;font-weight:700;padding:11px 18px;border-radius:999px;
     opacity:0;transition:opacity .18s, transform .18s;pointer-events:none;z-index:50;
@@ -380,7 +380,7 @@
   .drawer-bg.open{display:block}
   .drawer{
     position:fixed;top:0;left:0;bottom:0;width:272px;max-width:82vw;
-    background:var(--card);z-index:46;padding:calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
+    background:var(--card);z-index:46;padding:calc(20px + var(--safe-t)) 16px calc(20px + var(--safe-b));
     display:flex;flex-direction:column;gap:8px;
     transform:translateX(-100%);transition:transform .22s ease;
     box-shadow:8px 0 32px rgba(0,0,0,0.18);
@@ -683,7 +683,7 @@
 
   /* ── 당겨서 새로고침 (채용공고 화면) ── */
   #jobsPullWrap{
-    position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top, 0px) - 48px);
+    position:fixed;left:0;right:0;top:calc(var(--safe-t) - 48px);
     z-index:35;display:flex;justify-content:center;
     padding:0 16px;pointer-events:none;
     opacity:0;transform:translateY(0);
@@ -838,12 +838,12 @@
   /* 하단 + 일정 추가 */
   .sch-fab-bar{
     position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;justify-content:center;
-    padding:10px 16px calc(14px + env(safe-area-inset-bottom));
+    padding:10px 16px calc(14px + var(--safe-b));
     background:linear-gradient(to top, var(--bg) 72%, transparent);pointer-events:none;
   }
   body.sched-on .sch-fab-bar{display:flex}
-  body.sched-on .app{padding-bottom:calc(136px + env(safe-area-inset-bottom))}
-  body.sched-on .toast{bottom:calc(88px + env(safe-area-inset-bottom))}
+  body.sched-on .app{padding-bottom:calc(136px + var(--safe-b))}
+  body.sched-on .toast{bottom:calc(88px + var(--safe-b))}
   .sch-fab-inner{width:100%;max-width:688px;display:flex;pointer-events:auto}
   .sch-fab-btn{padding:15px;border-radius:16px}
 
@@ -938,20 +938,25 @@
     --sky-1:#D7E8FF; --sky-2:#E3F0FF; --sky-3:#EAF4FF;
     --fj-bg:#FFFFFF; --fj-line:#E1E9F3; --fj-ink:#0F1B2D; --fj-sub2:#7B8798;
     --fj-pill:#EFF4FA; --fj-star:#FFC53D; --fj-nav-h:62px;
+    /* v1.0.14(미리보기): safe-area 값은 여기 한 곳에서 관리한다. */
+    --safe-t:env(safe-area-inset-top, 0px); --safe-b:env(safe-area-inset-bottom, 0px);
   }
+  /* 안드로이드 설치 앱은 MainActivity가 시스템 바·키보드 높이만큼 네이티브 여백을 이미 주므로
+     WebView의 env(safe-area-inset-*)를 한 번 더 더하면 흰 여백이 이중으로 생긴다(삼성 3버튼 바 위 흰 간격). */
+  html.fj-android-native{ --safe-t:0px; --safe-b:0px; }
   @media (prefers-color-scheme: dark){
     :root{ --sky-1:#11213a; --sky-2:#142845; --sky-3:#17304f; --fj-bg:#101214; --fj-line:#2a3038; --fj-ink:#f2f4f6; --fj-sub2:#8f9aa8; --fj-pill:#1d2229; }
   }
   body{ background:var(--fj-bg); }
-  .app{ padding:0 16px calc(var(--fj-nav-h) + 28px + env(safe-area-inset-bottom)); gap:8px; }
-  body.nav-hidden .app{ padding-bottom:calc(var(--fj-nav-h) + 28px + env(safe-area-inset-bottom)); }
-  body.sched-on .app{ padding-bottom:calc(var(--fj-nav-h) + 86px + env(safe-area-inset-bottom)); }
-  .toast, body.nav-hidden .toast{ bottom:calc(var(--fj-nav-h) + 22px + env(safe-area-inset-bottom)); }
-  body.sched-on .toast{ bottom:calc(var(--fj-nav-h) + 80px + env(safe-area-inset-bottom)); }
+  .app{ padding:0 16px calc(var(--fj-nav-h) + 28px + var(--safe-b)); gap:8px; }
+  body.nav-hidden .app{ padding-bottom:calc(var(--fj-nav-h) + 28px + var(--safe-b)); }
+  body.sched-on .app{ padding-bottom:calc(var(--fj-nav-h) + 86px + var(--safe-b)); }
+  .toast, body.nav-hidden .toast{ bottom:calc(var(--fj-nav-h) + 22px + var(--safe-b)); }
+  body.sched-on .toast{ bottom:calc(var(--fj-nav-h) + 80px + var(--safe-b)); }
 
   /* ── 하늘색 투톤 물결 헤더 ── */
   .fj-header{
-    position:relative; margin:0 -16px; padding:calc(7px + env(safe-area-inset-top)) 16px 16px;
+    position:relative; margin:0 -16px; padding:calc(7px + var(--safe-t)) 16px 16px;
     background:linear-gradient(180deg,var(--sky-1) 0%,var(--sky-2) 56%,var(--sky-3) 100%);
     border-radius:0 0 50% 50% / 0 0 22px 22px;
   }
@@ -1058,7 +1063,7 @@
   }
 
   /* ── 하단 4탭 고정 바 ── */
-  .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:25;display:block;background:#fff;border-top:1px solid var(--fj-line);padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
+  .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:25;display:block;background:#fff;border-top:1px solid var(--fj-line);padding:6px 10px calc(6px + var(--safe-b))}
   .bottom-nav.hide{display:block}
   .bottom-inner{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
   .nav-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 2px 4px;min-height:50px;border-radius:14px;border:0;background:transparent;color:#8B95A1;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -1082,13 +1087,13 @@
   .pay-subnav-ctl .month-pill{padding:6px 10px;font-size:12.5px}
 
   /* ── 시간표 FAB 바: 4탭 위로 ── */
-  .sch-fab-bar{bottom:calc(var(--fj-nav-h) + env(safe-area-inset-bottom));padding:8px 16px 10px}
+  .sch-fab-bar{bottom:calc(var(--fj-nav-h) + var(--safe-b));padding:8px 16px 10px}
 
   /* ── 대타·구직 화면 ── */
   body.sub-on .fj-header{display:none}
   body.sub-on #paySubnav{display:none}
   .fj-pane[hidden]{display:none !important}
-  .fj-sub-header{margin:0 -16px;padding:calc(10px + env(safe-area-inset-top)) 16px 22px;background:linear-gradient(180deg,var(--sky-1) 0%,var(--sky-2) 56%,var(--sky-3) 100%);border-radius:0 0 50% 50% / 0 0 22px 22px}
+  .fj-sub-header{margin:0 -16px;padding:calc(10px + var(--safe-t)) 16px 22px;background:linear-gradient(180deg,var(--sky-1) 0%,var(--sky-2) 56%,var(--sky-3) 100%);border-radius:0 0 50% 50% / 0 0 22px 22px}
   .fj-form-header{padding-bottom:20px}
   .fj-seg2{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#fff;border-radius:999px;padding:0;margin-top:12px;overflow:hidden;box-shadow:0 4px 12px rgba(33,86,160,.08)}
   .fj-seg2 button{border:0;background:transparent;font-family:inherit;font-size:14px;font-weight:800;color:#5B6B80;padding:12px 6px;border-radius:999px;cursor:pointer}
@@ -1124,7 +1129,7 @@
   .sub-empty{text-align:center;padding:34px 12px;font-size:13px;color:var(--fj-sub2);font-weight:600;line-height:1.6;white-space:pre-line}
 
   /* 플로팅 + 대타 구해요 */
-  .fj-fab{position:fixed;z-index:24;right:max(16px, calc((100vw - 720px)/2 + 16px));bottom:calc(var(--fj-nav-h) + 16px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:4px;border:0;border-radius:999px;background:#2F7BE8;color:#fff;padding:14px 18px;font-family:inherit;font-size:14.5px;font-weight:800;letter-spacing:-.3px;box-shadow:0 8px 20px rgba(47,123,232,.38);cursor:pointer}
+  .fj-fab{position:fixed;z-index:24;right:max(16px, calc((100vw - 720px)/2 + 16px));bottom:calc(var(--fj-nav-h) + 16px + var(--safe-b));display:inline-flex;align-items:center;gap:4px;border:0;border-radius:999px;background:#2F7BE8;color:#fff;padding:14px 18px;font-family:inherit;font-size:14.5px;font-weight:800;letter-spacing:-.3px;box-shadow:0 8px 20px rgba(47,123,232,.38);cursor:pointer}
   .fj-fab[hidden]{display:none}
   .fj-fab:active{transform:scale(.97)}
 
@@ -1198,11 +1203,11 @@
 
   /* ── 찜한 목록 (전체 화면 시트) ── */
   /* v1.0.12: 찜 목록에서도 하단 4탭 바가 그대로 보이도록 시트 아래를 4탭 높이만큼 비워 둔다 */
-  .fj-sheet-full{position:fixed;left:0;right:0;top:0;bottom:calc(var(--fj-nav-h) + env(safe-area-inset-bottom));z-index:60;background:var(--fj-bg);display:none;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .fj-sheet-full{position:fixed;left:0;right:0;top:0;bottom:calc(var(--fj-nav-h) + var(--safe-b));z-index:60;background:var(--fj-bg);display:none;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch}
   .fj-sheet-full.open{display:flex}
-  .fj-sheet-head{position:sticky;top:0;z-index:2;background:var(--fj-bg);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--fj-line)}
+  .fj-sheet-head{position:sticky;top:0;z-index:2;background:var(--fj-bg);padding:calc(10px + var(--safe-t)) 16px 10px;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--fj-line)}
   .fj-sheet-head h1{margin:0;font-size:18px;font-weight:900;letter-spacing:-.5px;color:var(--fj-ink)}
-  .fj-sheet-body{padding:12px 16px calc(90px + env(safe-area-inset-bottom));max-width:720px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+  .fj-sheet-body{padding:12px 16px calc(90px + var(--safe-b));max-width:720px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:10px}
   .fj-sheet-body .fj-seg2{background:var(--card);border:1px solid var(--fj-line);box-shadow:none}
   .fav-row{position:relative;display:flex;align-items:flex-start;gap:10px;background:var(--card);border:1px solid var(--fj-line);border-radius:14px;padding:12px 12px 12px 14px}
   .fav-row.is-urgent{border-left:4px solid #F04452;padding-left:11px}
@@ -1399,7 +1404,7 @@
     position:fixed;inset:0;z-index:300;flex-direction:column;align-items:center;
     overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
     background:#FFFFFF;
-    padding:calc(28px + env(safe-area-inset-top)) 28px calc(24px + env(safe-area-inset-bottom));
+    padding:calc(28px + var(--safe-t)) 28px calc(24px + var(--safe-b));
     color:#191F28;
   }
   .ag-wrap{width:100%;max-width:400px;margin:auto;display:flex;flex-direction:column;min-width:0}
@@ -1504,6 +1509,14 @@
     else if(cb) c = 'fj-auth-boot';
   } catch(e){ c = 'fj-auth-gate'; }
   document.documentElement.classList.add(c);
+})();
+</script>
+<script>
+(function(){
+  // v1.0.14(미리보기): 안드로이드 설치 앱(WebViewAssetLoader)에서만 시스템 바 여백을 네이티브가 담당한다
+  try {
+    if ((location.hostname || '').toLowerCase() === 'appassets.androidplatform.net') document.documentElement.classList.add('fj-android-native');
+  } catch(e){}
 })();
 </script>
 </head>
@@ -4192,6 +4205,72 @@
     if(JOB_SPORT_SHORT[key]) return JOB_SPORT_SHORT[key];
     return key.split('·')[0].replace(/\s*방과후$/, '').trim() || key;
   }
+  // ── v1.0.14(미리보기): 카드 제목을 더 구체적으로 — 실제 기관·종목·공고문 제목에 적힌 사실만 쓴다 ──
+  var JC_GENERIC_ORG_RE = /^(?:학교지원센터|방과후지원센터|교육지원센터|학교종합지원센터|지원센터|교육지원청|교육청)$/;
+  function jcIsGenericOrg(j){
+    var raw = String((j && j.org) || '').replace(/\s+/g, ' ').trim();
+    return JC_GENERIC_ORG_RE.test(raw) || /(?:^|\s)(?:학교지원센터|방과후지원센터)$/.test(raw);
+  }
+  function jobCardOrgName(j){
+    var org = jobShortOrgName(j && j.org);
+    if(jcIsGenericOrg(j)){
+      var m = String((j && j.title) || '').match(/([가-힣]{2,16}(?:교육지원청|교육청))/);
+      if(m) return m[1];
+    }
+    return org;
+  }
+  function jobCardNamedSports(j){
+    var sports = (j && j.sports && j.sports.length) ? j.sports : [];
+    return sports.filter(function(sp){ return !JOB_GENERIC_SPORTS[sp]; });
+  }
+  function jobCardMultiSubject(j){
+    var named = jobCardNamedSports(j);
+    if(named.length < 2) return '';
+    var sports = (j && j.sports) || [];
+    var title = String((j && j.title) || '');
+    // 돌봄(맞춤형·늘봄) 프로그램은 과목 나열보다 기존 '방과후·돌봄' 묶음이 더 정확하다
+    if(sports.indexOf('맞춤형·늘봄') !== -1 && /돌봄|늘봄/.test(title)) return '';
+    var labels = named.map(function(sp){ return jobSportShort(sp).replace(/·/g, '/'); });
+    if(labels.length <= 3) return labels.join('·');
+    return labels.slice(0, 2).join('·') + ' 외 ' + (labels.length - 2) + '개';
+  }
+  // 과목 태그가 '기타 방과후'뿐일 때, 공고문 제목에 적힌 역할명을 살린다 (방과후전담교사·숲 체험활동교사 등)
+  var JC_ROLE_PATTERNS = [
+    [/방과후\s*전담\s*교사/, '방과후전담교사'],
+    [/숲\s*체험\s*활동\s*교사/, '숲 체험활동교사'],
+    [/방과후\s*과정\s*특성화\s*(?:활동|프로그램|강사)?/, '방과후과정특성화활동'],
+    [/방과후\s*특성화\s*(?:활동|프로그램|강사)/, '방과후특성화활동'],
+    [/특성화\s*(?:활동|프로그램|강사)/, '특성화활동'],
+    [/방과후\s*교사/, '방과후교사'],
+    [/담임\s*교사/, '담임교사'],
+    [/정\s*교사/, '정교사'],
+    [/부담임/, '부담임'],
+    [/응급\s*위기\s*대응관/, '응급위기대응관'],
+    [/방과후\s*아카데미/, '방과후아카데미'],
+    [/순회\s*강사/, '순회강사']
+  ];
+  function jcRolePhrase(title){
+    var t = String(title || '');
+    for(var i = 0; i < JC_ROLE_PATTERNS.length; i++){
+      if(JC_ROLE_PATTERNS[i][0].test(t)) return JC_ROLE_PATTERNS[i][1];
+    }
+    return '';
+  }
+  // 교육지원청 학교지원센터가 여러 학교를 묶어 모집하는 공고 — 제목에서 구분되는 표현을 뽑는다
+  function jcBundledPhrase(j){
+    var t = String((j && j.title) || '');
+    if(!(jcIsGenericOrg(j) || /학교지원센터/.test(t))) return '';
+    if(!/(방과후|특수학급|초등|중등|유치원)/.test(t)) return '';
+    if(/특수학급\s*포함/.test(t)) return /정시/.test(t) ? '정시 방과후·특수학급' : '방과후·특수학급';
+    var bits = [];
+    if(/정시/.test(t)) bits.push('정시');
+    if(/특수학급/.test(t)) bits.push('특수학급');
+    else if(/초등/.test(t)) bits.push('초등');
+    else if(/중등/.test(t)) bits.push('중등');
+    if(!bits.length) return '';
+    bits.push('방과후');
+    return bits.join(' ');
+  }
   function jobCardSubject(j){
     var sports = (j && j.sports && j.sports.length) ? j.sports : [];
     var named = sports.filter(function(sp){ return !JOB_GENERIC_SPORTS[sp]; });
@@ -4257,9 +4336,20 @@
     return '';
   }
   function jobCardTitleText(j){
-    var org = jobShortOrgName(j && j.org);
-    var sub = jobCardSubject(j);
-    if(sub){
+    var org = jobCardOrgName(j);
+    var sub = '';
+    var isRole = false;
+    var named = jobCardNamedSports(j);
+    if(!named.length){
+      sub = jcBundledPhrase(j);
+      if(!sub){
+        var role = jcRolePhrase(String((j && j.title) || ''));
+        if(role){ sub = role; isRole = true; }
+      }
+    }
+    if(!sub) sub = jobCardMultiSubject(j);
+    if(!sub) sub = jobCardSubject(j);
+    if(sub && !isRole){
       var suffix = jobCardTypeSuffix(j, sub);
       if(suffix && sub.indexOf(suffix) === -1) sub = sub + ' ' + suffix;
     }
@@ -4483,7 +4573,71 @@
     if(title.indexOf('유치원') !== -1) return '유치원';
     return '';
   }
+  // ── v1.0.14(미리보기): days(운영 요일·시간)가 없는 공고의 사실 요약 줄 ──
+  //   제목·종목 태그에 실제로 적힌 단서만 쓴다: 연도·정시·특수학급·과목·모집 방식
+  function jcInfoYearCue(title){
+    var m = String(title || '').match(/(20\d{2})\s*(?:학년도|년도|\.|년)/);
+    return m ? m[1] : '';
+  }
+  function jcInfoSpecialCue(title){
+    var t = String(title || '');
+    var m = t.match(/특수학급\s*[\(（]\s*(초등|중등|고등|유치원)[^\)）]*[\)）]/);
+    if(m) return '특수학급(' + m[1] + ')';
+    if(/특수학급\s*포함/.test(t)) return '특수학급 포함';
+    if(/특수학급/.test(t)) return '특수학급';
+    return '';
+  }
+  function jcInfoTitleSubjects(title){
+    var t = String(title || '');
+    var re = /[\(（\[【]([^\(\)（）\[\]【】]{2,70})[\)）\]】]/g, m;
+    while((m = re.exec(t))){
+      var raw = m[1];
+      if(/학년|년도|포함|공고|차시|시간|월|일|~|∼|급여|원/.test(raw)) continue;
+      var items = raw.split(/[,，·ㆍ\/]/).map(function(x){ return x.replace(/\s+/g, ' ').trim(); }).filter(Boolean);
+      if(items.length >= 2 && items.length <= 6 && items.every(function(x){ return x.length >= 1 && x.length <= 12 && !/\d/.test(x); })) return items;
+    }
+    return [];
+  }
+  function jcInfoSubjectNames(j){
+    var named = jobCardNamedSports(j);
+    if(named.length < 2) return [];
+    var fromTitle = jcInfoTitleSubjects(j && j.title);
+    if(fromTitle.length >= 2) return fromTitle;
+    return named.map(function(sp){ return jobSportShort(sp).replace(/·/g, '/'); });
+  }
+  function jcNoDaysInfoLine(j){
+    var title = String((j && j.title) || '');
+    var orgGeneric = jcIsGenericOrg(j) || /학교지원센터/.test(title);
+    var segs = [];
+    var lv = jcSchoolLevel(j);
+    var year = jcInfoYearCue(title), jeongsi = /정시/.test(title);
+    if(year || jeongsi) segs.push(((year || '') + (jeongsi ? ((year ? ' ' : '') + '정시') : '')).trim());
+    var special = jcInfoSpecialCue(title);
+    if(special){
+      var lvTxt = lv ? (JC_LEVEL_TXT[lv] || lv) : '';
+      segs.push((lvTxt && special.indexOf(lvTxt) === -1) ? (lvTxt + ' ' + special) : special);
+    }
+    else if(orgGeneric && lv) segs.push(JC_LEVEL_TXT[lv] || lv);
+    var named = jobCardNamedSports(j);
+    if(named.length >= 2){
+      var subj = jcInfoSubjectNames(j);
+      if(subj.length && subj.length <= 3) segs.push(subj.join(' · '));
+      else if(subj.length) segs.push(subj.length + '개 과목');
+      else segs.push(named.length + '개 과목');
+    }
+    if(!segs.length && lv === '유치원' && /재\s*공고|긴급/.test(title)) segs.push('유치원');
+    if(orgGeneric) segs.push('통합 모집');
+    else if(/개인\s*위탁/.test(title)) segs.push('개인위탁');
+    else if(/외부\s*강사/.test(title)) segs.push('외부강사');
+    else if(/위탁\s*강사/.test(title)) segs.push('위탁강사');
+    if(/재\s*공고/.test(title)) segs.push('재공고');
+    else if(/긴급/.test(title)) segs.push('긴급');
+    // 연도나 'N개 과목' 하나만 남는 줄은 카드에 띄우지 않는다
+    if(segs.length === 1 && /^(?:20\d{2}|\d+개 과목)$/.test(segs[0])) return '';
+    return segs.join(' · ');
+  }
   function jobCardInfoLine(j){
+    var rawDays = String((j && j.days != null) ? j.days : '').trim();
     var lvl = jcSchoolLevel(j);
     var sel = jcSelectSchedule(j);
     var clause = sel.text || '';
@@ -4531,8 +4685,17 @@
     if(middle) segs.push(middle);
     if(info.time) segs.push(info.time);
     // 학교급(초등/중등…)만 덩그러니 남는 경우는 줄을 띄우지 않는다 (카드 컴팩트 유지)
-    if(!gr && !weekly && !middle && !info.time) return '';
-    return segs.join(' | ');
+    var curLine = (!gr && !weekly && !middle && !info.time) ? '' : segs.join(' | ');
+    // 운영 요일·시간(days)이 있는 공고는 기존 줄을 그대로 둔다 (v1.0.12 파싱 유지)
+    if(rawDays || weekly || middle || info.time) return curLine;
+    // days가 없는 공고는 제목·종목·기관의 사실 단서로 요약 줄을 만든다
+    var fb = jcNoDaysInfoLine(j);
+    if(fb){
+      var sp = jcInfoSpecialCue(String((j && j.title) || ''));
+      if(curLine && /학년|전학년/.test(curLine) && !sp) return curLine + ' · ' + fb;
+      return fb;
+    }
+    return curLine;
   }
 
 
