@@ -1382,13 +1382,172 @@
     .job-subline{color:var(--fj-sub2)}
   }
 
+  /* ══════════════════════════════════════════════════════════════════
+     v1.0.14 — 완전 강제 로그인 게이트 (#authGate) · 세션 확인 스플래시
+     · 로그인 전 html.fj-auth-gate → body 의 게이트·스플래시·script 말고 전부 숨김
+     · 저장된 세션(fj_auth_v1)이 있으면 첫 페인트부터 html.fj-auth-ok → 앱 바로 표시
+     · OAuth 콜백으로 돌아오는 순간(#access_token= / ?code=)은 html.fj-auth-boot → 스플래시
+     ══════════════════════════════════════════════════════════════════ */
+  .auth-gate,.auth-splash{display:none}
+  html.fj-auth-gate .auth-gate{display:flex}
+  html.fj-auth-boot .auth-splash{display:flex}
+  html.fj-auth-gate body > *:not(#authGate):not(#authSplash):not(script),
+  html.fj-auth-boot body > *:not(#authGate):not(#authSplash):not(script){display:none !important}
+
+  .auth-gate{
+    position:fixed;inset:0;z-index:300;flex-direction:column;align-items:center;
+    overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+    background:radial-gradient(120% 58% at 50% -8%,#BFDCFF 0%,rgba(191,220,255,0) 62%),linear-gradient(180deg,#D7E8FF 0%,#E6F1FF 26%,#F5F9FF 48%,#FFFFFF 72%);
+    padding:calc(26px + env(safe-area-inset-top)) 18px calc(22px + env(safe-area-inset-bottom));
+    color:#0F1B2D;
+  }
+  .ag-wrap{width:100%;max-width:400px;margin:auto;display:flex;flex-direction:column;gap:16px}
+  .ag-brand{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:4px 0 0}
+  .ag-logo{
+    width:64px;height:64px;border-radius:20px;background:#3182F6;color:#FFFFFF;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-family:"Pretendard","Noto Sans CJK KR","Noto Sans",Roboto,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    font-size:25px;font-weight:900;letter-spacing:-1.4px;line-height:1;
+    box-shadow:0 10px 24px rgba(49,130,246,.30);
+  }
+  .ag-title{margin:8px 0 0;font-size:27px;font-weight:900;letter-spacing:-.9px;line-height:1.15;color:#0F1B2D}
+  .ag-sub{margin:0;font-size:13.5px;font-weight:600;letter-spacing:-.25px;color:#5A6B82;line-height:1.45;word-break:keep-all}
+  .ag-card{
+    background:#FFFFFF;border:1px solid #E2EBF6;border-radius:22px;
+    box-shadow:0 12px 34px rgba(33,86,160,.10);
+    padding:16px 16px 15px;display:flex;flex-direction:column;gap:11px;min-width:0;
+  }
+  .ag-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#EFF4FA;border-radius:13px;padding:4px}
+  .ag-seg-btn{appearance:none;border:0;background:transparent;border-radius:10px;padding:10px 4px;font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.2px;color:#7B8798;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .ag-seg-btn.on{background:#FFFFFF;color:#191F28;box-shadow:0 2px 6px rgba(33,86,160,.10)}
+  .ag-form{display:flex;flex-direction:column;gap:6px;margin:0;min-width:0}
+  .ag-form[hidden]{display:none !important}
+  .ag-lbl{font-size:12px;font-weight:800;color:#7B8798;margin-top:3px;letter-spacing:-.1px}
+  .ag-inp{background:#F3F7FC;border:1.5px solid #E4ECF6;border-radius:13px;padding:13px 14px;font-size:14.5px;font-weight:700;color:#191F28}
+  .ag-inp::placeholder{color:#9AA6B6;font-weight:600}
+  .ag-inp:focus{border-color:#3182F6;background:#FFFFFF}
+  .ag-submit{margin-top:8px;border-radius:14px;padding:15px;font-size:15px;font-weight:800;background:#3182F6;box-shadow:0 8px 18px rgba(49,130,246,.26)}
+  .ag-submit:disabled{opacity:.62;box-shadow:none;cursor:default}
+  .ag-or{display:flex;align-items:center;gap:10px;color:#7B8798;font-size:12px;font-weight:700;margin:0}
+  .ag-or[hidden]{display:none !important}
+  .ag-or::before,.ag-or::after{content:"";flex:1 1 auto;height:1px;background:#E1E9F3}
+  .ag-oauth{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .ag-oauth[hidden]{display:none !important}
+  .ag-oauth .oauth-btn{height:50px;border-radius:13px;font-size:14.5px;font-weight:800}
+  .ag-oauth .oauth-btn.kakao{background:#FEE500;border-color:#FEE500;color:#191600}
+  .ag-oauth .oauth-btn.google{background:#FFFFFF;border:1px solid #DCE3EC;color:#191F28}
+  .ag-oauth .oauth-btn.google .oi{background:#FFFFFF;border:1px solid #DADCE0;color:#4285F4}
+  .ag-oauth .oauth-btn:disabled{opacity:.6;cursor:default}
+  .ag-agrees{display:flex;flex-direction:column;gap:1px;margin-top:5px;padding:7px 10px;border:1px solid #E4ECF6;border-radius:13px;background:#F7FAFE}
+  .ag-agrees .me-agree{font-size:13px;padding:4px 2px;line-height:1.3}
+  .ag-agrees .me-agree-all{font-weight:800;border-bottom:1px solid #E4ECF6;padding-bottom:6px;margin-bottom:2px}
+  .ag-msg{margin:0;border-radius:11px;padding:10px 12px;font-size:12.5px;font-weight:700;line-height:1.5;letter-spacing:-.15px;word-break:keep-all}
+  .ag-msg[hidden]{display:none !important}
+  .ag-msg.error{background:#FFF1F1;border:1px solid #FBD5D5;color:#DC2626}
+  .ag-msg.ok{background:#EBF3FF;border:1px solid #CFE0F7;color:#1B64DA}
+  .ag-foot{margin:0;text-align:center;font-size:11.5px;font-weight:600;color:#7B8798;line-height:1.5;word-break:keep-all}
+  .auth-splash{
+    position:fixed;inset:0;z-index:310;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    background:linear-gradient(180deg,#D7E8FF 0%,#E9F3FF 42%,#FFFFFF 100%);color:#0F1B2D;
+  }
+  .auth-splash .ag-logo{width:56px;height:56px;font-size:22px;border-radius:18px}
+  .auth-splash strong{font-size:13.5px;font-weight:700;color:#5A6B82}
+  @media (min-width:431px){
+    .ag-logo{width:70px;height:70px;font-size:27px;border-radius:22px}
+    .ag-title{font-size:29px}
+  }
+  @media (prefers-color-scheme: dark){
+    .auth-gate{background:radial-gradient(120% 58% at 50% -8%,#17304f 0%,rgba(23,48,79,0) 62%),linear-gradient(180deg,#11213a 0%,#101a2b 34%,#101214 76%);color:#f2f4f6}
+    .ag-title{color:#f2f4f6}
+    .ag-sub{color:#9db6d8}
+    .ag-card{background:#171a1e;border-color:#26303c;box-shadow:0 12px 34px rgba(0,0,0,.35)}
+    .ag-seg{background:#1d2229}
+    .ag-seg-btn{color:#8f9aa8}
+    .ag-seg-btn.on{background:#2a313b;color:#f2f4f6;box-shadow:none}
+    .ag-lbl{color:#8f9aa8}
+    .ag-inp{background:#1d2229;border-color:#2a3038;color:#f2f4f6}
+    .ag-inp:focus{background:#171a1e;border-color:#4593fc}
+    .ag-or::before,.ag-or::after{background:#2a3038}
+    .ag-oauth .oauth-btn.google{background:#1c222a;border-color:#2a3038;color:#f2f4f6}
+    .ag-agrees{background:#1b222c;border-color:#2a3038}
+    .ag-agrees .me-agree-all{border-bottom-color:#2a3038}
+    .ag-msg.error{background:#3a1d22;border-color:#5b2a31;color:#ff8a8a}
+    .ag-msg.ok{background:#162742;border-color:#274a7a;color:#7db4ff}
+    .ag-foot{color:#8f9aa8}
+    .auth-splash{background:linear-gradient(180deg,#11213a 0%,#101a2b 42%,#101214 100%);color:#f2f4f6}
+    .auth-splash strong{color:#9db6d8}
+  }
+
 </style>
 <!-- v1.0.11: Supabase / OAuth 키 자리 (기본은 비어 있음 → 로컬 데모 모드) -->
 <!-- window.FREEJOBS_SUPABASE = { url, anonKey } — anonKey 에는 sb_publishable_... (Publishable key) 만. sb_secret_... 절대 금지 -->
 <script src="supabase-config.js"></script>
 <script>window.FREEJOBS_SUPABASE = window.FREEJOBS_SUPABASE || { url: '', anonKey: '' };</script>
+<!-- v1.0.14: 첫 페인트 전에 로그인 상태 판정 — 로그인 전 fj-auth-gate(게이트) · OAuth 콜백 순간 fj-auth-boot(스플래시) · 저장된 세션이면 fj-auth-ok(앱 바로 표시) -->
+<script>
+(function(){
+  var c = 'fj-auth-gate';
+  try {
+    var a = JSON.parse(localStorage.getItem('fj_auth_v1') || 'null');
+    var h = String(location.hash || ''), q = String(location.search || '');
+    var cb = h.indexOf('access_token=') !== -1 || h.indexOf('error_description=') !== -1 || q.indexOf('code=') !== -1;
+    if(a && a.user) c = 'fj-auth-ok';
+    else if(cb) c = 'fj-auth-boot';
+  } catch(e){ c = 'fj-auth-gate'; }
+  document.documentElement.classList.add(c);
+})();
+</script>
 </head>
 <body>
+<!-- v1.0.14: 완전 강제 로그인 게이트 — 로그인 전에는 앱 본문을 볼 수 없다(닫기·건너뛰기·둘러보기 없음) -->
+<div class="auth-gate" id="authGate" role="dialog" aria-modal="true" aria-labelledby="authGateTitle" aria-describedby="authGateSub">
+  <div class="ag-wrap">
+    <div class="ag-brand">
+      <span class="ag-logo" aria-hidden="true">FJ</span>
+      <h1 class="ag-title" id="authGateTitle">프리잡스</h1>
+      <p class="ag-sub" id="authGateSub">방과후·강사 공고, 시간표, 정산을 한 곳에서</p>
+    </div>
+    <div class="ag-card">
+      <div class="ag-seg" role="tablist" aria-label="로그인 또는 회원가입">
+        <button type="button" class="ag-seg-btn on" id="agTabLogin" role="tab" aria-selected="true">로그인</button>
+        <button type="button" class="ag-seg-btn" id="agTabSignup" role="tab" aria-selected="false">회원가입</button>
+      </div>
+      <form class="ag-form" id="agLoginForm" novalidate>
+        <label class="ag-lbl" for="agLoginId">아이디 또는 이메일</label>
+        <input class="inp ag-inp" id="agLoginId" type="text" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="아이디 또는 이메일">
+        <label class="ag-lbl" for="agLoginPw">비밀번호</label>
+        <input class="inp ag-inp" id="agLoginPw" type="password" autocomplete="current-password" placeholder="비밀번호">
+        <button class="submit ag-submit" id="agLoginBtn" type="submit">로그인</button>
+      </form>
+      <form class="ag-form" id="agSignupForm" hidden novalidate>
+        <label class="ag-lbl" for="agSignupId">아이디</label>
+        <input class="inp ag-inp" id="agSignupId" type="text" maxlength="20" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="사용할 아이디 (6~20자)">
+        <label class="ag-lbl" for="agSignupPw">비밀번호</label>
+        <input class="inp ag-inp" id="agSignupPw" type="password" autocomplete="new-password" placeholder="영문, 숫자, 특수문자 포함 8자 이상">
+        <label class="ag-lbl" for="agSignupName">이름/활동명</label>
+        <input class="inp ag-inp" id="agSignupName" type="text" maxlength="20" placeholder="이름 또는 활동명">
+        <div class="ag-agrees">
+          <label class="me-agree ag-agree-all"><input type="checkbox" id="agAgreeAll"><span>전체 동의하기</span></label>
+          <label class="me-agree"><input type="checkbox" class="ag-agree-item"><span>서비스 이용약관 동의 <em>(필수)</em></span></label>
+          <label class="me-agree"><input type="checkbox" class="ag-agree-item"><span>개인정보 수집 및 이용 동의 <em>(필수)</em></span></label>
+        </div>
+        <button class="submit ag-submit" id="agSignupBtn" type="submit">가입하고 시작하기</button>
+      </form>
+      <p class="ag-msg" id="agMsg" role="alert" aria-live="assertive" hidden></p>
+      <div class="ag-or" id="agSocialOr"><span>간편 로그인</span></div>
+      <div class="ag-oauth" id="agSocial">
+        <button type="button" class="oauth-btn kakao" id="agKakaoBtn" data-gate-oauth="kakao"><span class="oi" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="#191600" d="M12 3.2C6.7 3.2 2.4 6.6 2.4 10.8c0 2.7 1.8 5.1 4.5 6.5l-.9 2.9c-.1.4.2.5.5.3l3.4-2.2c.7.1 1.4.2 2.1.2 5.3 0 9.6-3.4 9.6-7.7S17.3 3.2 12 3.2z"/><circle cx="8" cy="10.8" r="1.15" fill="#FEE500"/><circle cx="12" cy="10.8" r="1.15" fill="#FEE500"/><circle cx="16" cy="10.8" r="1.15" fill="#FEE500"/></svg></span>카카오로 시작하기</button>
+        <button type="button" class="oauth-btn google" id="agGoogleBtn" data-gate-oauth="google"><span class="oi" aria-hidden="true">G</span>Google로 계속하기</button>
+      </div>
+    </div>
+    <p class="ag-foot">로그인하면 시간표·정산·찜한 공고가 기기끼리 자동으로 동기화돼요.</p>
+  </div>
+</div>
+<!-- v1.0.14: OAuth 콜백으로 돌아온 순간 잠깐 보여 주는 세션 확인 스플래시 -->
+<div class="auth-splash" id="authSplash" aria-hidden="true">
+  <span class="ag-logo" aria-hidden="true">FJ</span>
+  <strong>로그인 확인 중…</strong>
+</div>
 <div class="app">
   <!-- v1.0.11 10안: 하늘색 물결 헤더 (≡ 햄버거 없음) — 왼쪽 FJ 프리잡스 · 오른쪽 ⭐(찜)·🔔(알림) -->
   <header class="fj-header" id="fjMainHeader">
@@ -1967,7 +2126,7 @@
         <button type="button" class="oauth-btn kakao" data-oauth="kakao"><span class="oi" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="#191600" d="M12 3.2C6.7 3.2 2.4 6.6 2.4 10.8c0 2.7 1.8 5.1 4.5 6.5l-.9 2.9c-.1.4.2.5.5.3l3.4-2.2c.7.1 1.4.2 2.1.2 5.3 0 9.6-3.4 9.6-7.7S17.3 3.2 12 3.2z"/><circle cx="8" cy="10.8" r="1.15" fill="#FEE500"/><circle cx="12" cy="10.8" r="1.15" fill="#FEE500"/><circle cx="16" cy="10.8" r="1.15" fill="#FEE500"/></svg></span>카카오로 3초 시작</button>
         <button type="button" class="oauth-btn google" data-oauth="google"><span class="oi" aria-hidden="true">G</span>Google로 계속하기</button>
       </div>
-      <p class="me-note">로그인하면 시간표·정산·찜한 공고가 기기끼리 자동으로 동기화돼요. 로그인 없이도 이 기기에만 저장해 쓸 수 있어요.</p>
+      <p class="me-note">로그인하면 시간표·정산·찜한 공고가 기기끼리 자동으로 동기화돼요. 프리잡스는 로그인 후 이용할 수 있어요.</p>
     </section>
 
     <section id="meSignupPane" class="me-pane" hidden>
@@ -5117,6 +5276,7 @@
       document.documentElement.scrollTop || 0, document.body.scrollTop || 0);
   }
   function ptfBlocked(){
+    if(document.documentElement.classList.contains('fj-auth-gate') || document.documentElement.classList.contains('fj-auth-boot')) return true;   // v1.0.14: 게이트 화면에서는 당겨서 새로고침 금지
     var v = document.getElementById('viewJobs');
     if(!v || !v.classList.contains('on')) return true;
     if(ptfScrollTop() > 2) return true;
@@ -7332,6 +7492,9 @@
     }).then(function(r){
       return r.json().catch(function(){ return {}; }).then(function(d){
         if(!r.ok || !d || !d.access_token){
+          // v1.0.14: refresh_token 이 서버에서 명확히 거부(400·401)되면 세션을 지우고 강제 로그인 게이트로 보낸다.
+          //   · 네트워크 오류·5xx 는 기존 규칙대로 로그아웃하지 않는다(로그아웃 버튼을 누르기 전까지 세션 유지).
+          if((r.status === 400 || r.status === 401) && fjAuth && fjAuth.refreshToken === rt){ fjForceReauth('로그인이 만료됐어요. 다시 로그인해 주세요'); }
           var e = new Error((d && (d.error_description || d.msg || d.message)) || '세션을 갱신하지 못했어요');
           e.status = r.status; throw e;
         }
@@ -7365,6 +7528,19 @@
       profile: { uid: u.id || '', id: u.email || u.id || '', email: u.email || '', name: meta.nickname || meta.full_name || meta.name || (u.email || '내 계정'), provider: prov }
     };
   }
+  // v1.0.14: Supabase(GoTrue) 영문 오류를 화면용 한국어로 바꾼다.
+  function fjAuthErrKo(msg){
+    var m = String(msg || '').trim();
+    if(!m) return '로그인에 실패했어요';
+    if(/invalid login credentials|invalid_credentials|invalid grant/i.test(m)) return '아이디 또는 비밀번호가 맞지 않아요';
+    if(/email not confirmed/i.test(m)) return '가입 확인 메일의 인증을 먼저 완료해 주세요';
+    if(/user already registered|already been registered|already exists/i.test(m)) return '이미 가입된 아이디예요';
+    if(/password.*(at least|short|characters)/i.test(m)) return '비밀번호는 8자 이상이어야 해요';
+    if(/unable to validate email|invalid email/i.test(m)) return '아이디 형식을 확인해 주세요';
+    if(/rate limit|too many/i.test(m)) return '잠시 후 다시 시도해 주세요';
+    if(/failed to fetch|network|load failed/i.test(m)) return '인터넷 연결을 확인해 주세요';
+    return m;
+  }
   var FJAuth = {
     config: fjSupaCfg,
     ready: fjSupaReady,
@@ -7388,7 +7564,7 @@
         body: JSON.stringify({ email: fjIdToEmail(id), password: pw })
       }).then(function(r){
         return r.json().catch(function(){ return {}; }).then(function(d){
-          if(!r.ok) throw new Error((d && (d.error_description || d.msg || d.message)) || '아이디 또는 비밀번호가 맞지 않아요');
+          if(!r.ok){ var eId = new Error(fjAuthErrKo((d && (d.error_description || d.msg || d.message)) || '아이디 또는 비밀번호가 맞지 않아요')); eId.status = r.status; throw eId; }
           var res = fjSessionFromToken(d); res.profile.id = id; res.profile.provider = 'id';
           res.ok = true; return res;
         });
@@ -7406,7 +7582,7 @@
         body: JSON.stringify({ email: fjIdToEmail(id), password: pw, data:{ nickname: name || id } })
       }).then(function(r){
         return r.json().catch(function(){ return {}; }).then(function(d){
-          if(!r.ok) throw new Error((d && (d.error_description || d.msg || d.message)) || '회원가입에 실패했어요');
+          if(!r.ok){ var eUp = new Error(fjAuthErrKo((d && (d.error_description || d.msg || d.message)) || '회원가입에 실패했어요')); eUp.status = r.status; eUp.code = (d && (d.error_code || d.error)) || ''; throw eUp; }
           if(d.access_token){
             var res = fjSessionFromToken(d); res.profile.id = id; res.profile.provider = 'id'; res.ok = true; return res;
           }
@@ -7453,6 +7629,7 @@
         syncFavBadges();
         renderJobs();   // 관리자 삭제 버튼 등 로그인 전용 UI를 즉시 걷어낸다
         if(document.getElementById('subScreen') && !document.getElementById('subScreen').hidden) renderSubList();
+        try { fjGateResetToLogin(''); fjGateSync(); } catch(e){}   // v1.0.14: 로그아웃 즉시 강제 로그인 게이트로
       });
     },
     // user_sync_data 행 모양 (동기화 예시 그대로): timetable{activeTable,tables[],items[]} · settlements{records,schools} · fav_jobs · fav_subs · settings
@@ -7555,18 +7732,18 @@
       try {
         var p = fjParseOAuthUrl(url);
         var errDesc = p.error_description || p.error || '';
-        if(errDesc){ toast('로그인에 실패했어요: ' + errDesc, 2800); return 'error'; }
+        if(errDesc){ fjAuthNotify('로그인에 실패했어요: ' + errDesc, 2800); return 'error'; }
         var at = p.access_token || '';
         var rt = p.refresh_token || '';
         var exp = parseInt(p.expires_in, 10) || 3600;
         if(!at && p.code){
           // PKCE 코드 흐름으로 돌아온 경우 — 저장해 둔 code_verifier 가 있으면 토큰 교환
           var ver = ''; try { ver = localStorage.getItem('fj_pkce_verifier') || ''; } catch(e){}
-          if(!ver){ toast('로그인 정보를 받지 못했어요. 다시 시도해 주세요', 2600); return 'error'; }
+          if(!ver){ fjAuthNotify('로그인 정보를 받지 못했어요. 다시 시도해 주세요', 2600); return 'error'; }
           fjExchangePkceCode(p.code, ver);
           return 'ok';
         }
-        if(!at){ toast('로그인 정보를 받지 못했어요. 다시 시도해 주세요', 2600); return 'error'; }
+        if(!at){ fjAuthNotify('로그인 정보를 받지 못했어요. 다시 시도해 주세요', 2600); return 'error'; }
         fjApplySessionTokens(at, rt, exp, p.provider || 'oauth');
         return 'ok';
       } catch(e){ return 'error'; }
@@ -7575,6 +7752,164 @@
     refreshSession: fjAuthRefresh
   };
   window.FJAuth = FJAuth;   // 콘솔·연동 테스트용
+
+  // ── 10) v1.0.14 완전 강제 로그인 게이트 ──────────────────────────────
+  //   · html.fj-auth-gate  = 로그인 전: 게이트만 보이고 앱 본문(.app·하단 4탭·모달)은 숨김(+inert)
+  //   · html.fj-auth-boot  = OAuth 콜백으로 돌아온 직후: 세션 확인 스플래시
+  //   · html.fj-auth-ok    = 인증됨: 게이트가 즉시 사라지고 앱 표시
+  //   닫기(×)·건너뛰기·둘러보기 없음. 로그아웃하면 다시 게이트.
+  var fjGateBusy = false;
+  function fjGateActive(){
+    var cl = document.documentElement.classList;
+    return cl.contains('fj-auth-gate') || cl.contains('fj-auth-boot');
+  }
+  function fjGateMsg(msg, kind){
+    var el = document.getElementById('agMsg');
+    if(!el) return;
+    if(!msg){ el.hidden = true; el.textContent = ''; el.className = 'ag-msg'; return; }
+    el.textContent = msg;
+    el.className = 'ag-msg ' + (kind === 'ok' ? 'ok' : 'error');
+    el.hidden = false;
+  }
+  function fjAuthNotify(msg, ms){
+    try { toast(msg, ms || 2600); } catch(e){}
+    if(fjGateActive()) fjGateMsg(msg, 'error');
+  }
+  function fjGateSetMode(mode){
+    var isSignup = mode === 'signup';
+    var lf = document.getElementById('agLoginForm'), sf = document.getElementById('agSignupForm');
+    var lb = document.getElementById('agTabLogin'), sb = document.getElementById('agTabSignup');
+    var soc = document.getElementById('agSocial'), so = document.getElementById('agSocialOr');
+    if(lf) lf.hidden = isSignup;
+    if(sf) sf.hidden = !isSignup;
+    if(soc) soc.hidden = isSignup;
+    if(so) so.hidden = isSignup;
+    if(lb){ lb.classList.toggle('on', !isSignup); lb.setAttribute('aria-selected', !isSignup ? 'true' : 'false'); }
+    if(sb){ sb.classList.toggle('on', isSignup); sb.setAttribute('aria-selected', isSignup ? 'true' : 'false'); }
+    fjGateMsg('');
+  }
+  function fjGateSetBusy(busy, which){
+    fjGateBusy = !!busy;
+    var lb = document.getElementById('agLoginBtn'), sb = document.getElementById('agSignupBtn');
+    var kk = document.getElementById('agKakaoBtn'), gg = document.getElementById('agGoogleBtn');
+    if(lb){ lb.disabled = !!busy && which === 'login'; lb.textContent = (!busy || which !== 'login') ? '로그인' : '로그인 중…'; }
+    if(sb){ sb.disabled = !!busy && which === 'signup'; sb.textContent = (!busy || which !== 'signup') ? '가입하고 시작하기' : '가입 중…'; }
+    if(kk) kk.disabled = !!busy;
+    if(gg) gg.disabled = !!busy;
+  }
+  function fjGateResetToLogin(msg){
+    try {
+      fjGateSetMode('login');
+      ['agLoginId','agLoginPw','agSignupId','agSignupPw','agSignupName'].forEach(function(id){ var el = document.getElementById(id); if(el) el.value = ''; });
+      var all = document.getElementById('agAgreeAll'); if(all) all.checked = false;
+      document.querySelectorAll('#agSignupForm .ag-agree-item').forEach(function(c){ c.checked = false; });
+      fjGateSetBusy(false);
+      fjGateMsg(msg || '');
+    } catch(e){}
+  }
+  // 세션 상태에 맞춰 게이트·스플래시·앱을 전환한다(부팅·로그인·로그아웃·OAuth 콜백 모두 여기로).
+  function fjGateSync(){
+    var root = document.documentElement;
+    var ok = !!(fjAuth && fjAuth.user);
+    root.classList.remove('fj-auth-gate', 'fj-auth-boot', 'fj-auth-ok');
+    root.classList.add(ok ? 'fj-auth-ok' : 'fj-auth-gate');
+    var gate = document.getElementById('authGate');
+    if(gate) gate.setAttribute('aria-hidden', ok ? 'true' : 'false');
+    try {
+      document.querySelectorAll('.app, #fjBottomNav, .modal-bg, .toast').forEach(function(el){
+        if(ok) el.removeAttribute('inert'); else el.setAttribute('inert', '');
+      });
+    } catch(e){}
+    if(ok){ fjGateResetToLogin(''); fjGateSetBusy(false); }
+  }
+  // refresh_token 이 서버에서 명시적으로 거부됐을 때(만료·회수) — 로컬 세션을 지우고 게이트로 보낸다.
+  function fjForceReauth(msg){
+    if(!fjAuth) return;
+    fjAuth = null;
+    try { localStorage.removeItem(AUTH_KEY); } catch(e){}
+    fjRemote = { posts: [], profiles: [], loaded: false, loading: false, error: '' };
+    try { syncFavBadges(); renderJobs(); } catch(e){}
+    fjGateResetToLogin(msg || '다시 로그인해 주세요');
+    fjGateSync();
+  }
+  function doGateLogin(){
+    if(fjGateBusy) return;
+    var idEl = document.getElementById('agLoginId'), pwEl = document.getElementById('agLoginPw');
+    var id = String((idEl && idEl.value) || '').trim();
+    var pw = String((pwEl && pwEl.value) || '');
+    if(!id){ fjGateMsg('아이디 또는 이메일을 입력해 주세요'); if(idEl){ try { idEl.focus(); } catch(e){} } return; }
+    if(!pw){ fjGateMsg('비밀번호를 입력해 주세요'); if(pwEl){ try { pwEl.focus(); } catch(e){} } return; }
+    fjGateMsg('');
+    fjGateSetBusy(true, 'login');
+    FJAuth.signInWithId(id, pw).then(function(res){
+      fjGateSetBusy(false);
+      fjAfterLogin(res, { fromGate: true });
+    }).catch(function(err){
+      fjGateSetBusy(false);
+      fjGateMsg(fjAuthErrKo((err && err.message) || '아이디 또는 비밀번호가 맞지 않아요'));
+    });
+  }
+  function doGateSignup(){
+    if(fjGateBusy) return;
+    var id = String((document.getElementById('agSignupId') || {}).value || '').trim();
+    var pw = String((document.getElementById('agSignupPw') || {}).value || '');
+    var name = String((document.getElementById('agSignupName') || {}).value || '').trim();
+    var items = Array.prototype.slice.call(document.querySelectorAll('#agSignupForm .ag-agree-item'));
+    if(id.length < 6 || id.length > 20){ fjGateMsg('아이디는 6~20자로 입력해 주세요'); return; }
+    if(pw.length < 8){ fjGateMsg('비밀번호는 8자 이상 입력해 주세요'); return; }
+    if(!name){ fjGateMsg('이름 또는 활동명을 입력해 주세요'); return; }
+    if(!items.length || !items.every(function(c){ return c.checked; })){ fjGateMsg('이용약관·개인정보 동의를 확인해 주세요'); return; }
+    fjGateMsg('');
+    fjGateSetBusy(true, 'signup');
+    FJAuth.signUpWithId(id, pw, name).then(function(res){
+      fjGateSetBusy(false);
+      fjAfterLogin(res, { fromGate: true });
+    }).catch(function(err){
+      fjGateSetBusy(false);
+      if(err && err.code === 'confirm_email'){ fjGateSetMode('login'); fjGateMsg(err.message, 'ok'); }
+      else fjGateMsg(fjAuthErrKo((err && err.message) || '회원가입에 실패했어요'));
+    });
+  }
+  function doGateOAuth(provider){
+    if(fjGateBusy) return;
+    fjGateMsg('');
+    fjGateSetBusy(true);
+    FJAuth.signInWithOAuth(provider).then(function(res){
+      fjGateSetBusy(false);
+      if(res && res.demo) fjAfterLogin(res, { fromGate: true });
+    }).catch(function(err){
+      fjGateSetBusy(false);
+      fjGateMsg(fjAuthErrKo((err && err.message) || '소셜 로그인을 시작하지 못했어요'));
+    });
+  }
+  function fjBindAuthGate(){
+    try {
+      var tl = document.getElementById('agTabLogin'), ts = document.getElementById('agTabSignup');
+      if(tl) tl.addEventListener('click', function(){ fjGateSetMode('login'); });
+      if(ts) ts.addEventListener('click', function(){ fjGateSetMode('signup'); });
+      var lf = document.getElementById('agLoginForm'), sf = document.getElementById('agSignupForm');
+      if(lf) lf.addEventListener('submit', function(e){ e.preventDefault(); doGateLogin(); });
+      if(sf) sf.addEventListener('submit', function(e){ e.preventDefault(); doGateSignup(); });
+      document.querySelectorAll('#authGate [data-gate-oauth]').forEach(function(b){
+        b.addEventListener('click', function(){ doGateOAuth(b.getAttribute('data-gate-oauth')); });
+      });
+      var all = document.getElementById('agAgreeAll');
+      if(all) all.addEventListener('change', function(){
+        document.querySelectorAll('#agSignupForm .ag-agree-item').forEach(function(c){ c.checked = all.checked; });
+        fjGateClearErrorOnFix();
+      });
+      // 입력·체크를 고치면 이전 오류 문구는 바로 지운다
+      ['agLoginId','agLoginPw','agSignupId','agSignupPw','agSignupName'].forEach(function(id){
+        var el = document.getElementById(id);
+        if(el) el.addEventListener('input', fjGateClearErrorOnFix);
+      });
+      document.querySelectorAll('#agSignupForm .ag-agree-item').forEach(function(c){ c.addEventListener('change', fjGateClearErrorOnFix); });
+    } catch(e){}
+  }
+  function fjGateClearErrorOnFix(){
+    var el = document.getElementById('agMsg');
+    if(el && !el.hidden && el.className.indexOf('error') !== -1) fjGateMsg('');
+  }
 
   // URL 의 hash(#access_token=...) 와 query(?code=...) 를 모두 읽어 하나의 맵으로
   function fjParseOAuthUrl(url){
@@ -7602,6 +7937,7 @@
   function fjApplySessionTokens(at, rt, exp, providerHint){
     fjAuth = { demo:false, user:{ uid:'', id:'', email:'', name:'', provider: providerHint || 'oauth' }, token: at, refreshToken: rt || '', expiresAt: Date.now() + (exp || 3600) * 1000, ts: Date.now() };
     fjAuthSave();
+    try { fjGateSync(); } catch(e){}   // v1.0.14: 인증되면 즉시 게이트·스플래시 해제
     try { if(typeof switchView === 'function') switchView('viewMe'); } catch(e){}
     fjMeShow('account');
     return fApiOnce('GET', '/auth/v1/user').then(function(u){
@@ -7643,7 +7979,7 @@
       if(!r.ok || !d.access_token) throw new Error((d && (d.error_description || d.msg || d.message)) || '로그인에 실패했어요');
       try { localStorage.removeItem('fj_pkce_verifier'); } catch(e){}
       return fjApplySessionTokens(d.access_token, d.refresh_token || '', parseInt(d.expires_in, 10) || 3600, 'oauth');
-    }); }).catch(function(err){ toast((err && err.message) || '로그인에 실패했어요', 2600); });
+    }); }).catch(function(err){ fjAuthNotify((err && err.message) || '로그인에 실패했어요', 2600); });
   }
 
   // OAuth 리다이렉트 복귀(웹 브라우저): URL 해시(#access_token=...) → handleOAuthCallback 으로 처리
@@ -7667,7 +8003,7 @@
       toast(fjErrMsg(err, '동기화에 실패했어요'));
     });
   }
-  function fjAfterLogin(res){
+  function fjAfterLogin(res, opts){
     fjAuth = {
       demo: !!res.demo,
       user: res.profile,
@@ -7677,10 +8013,12 @@
       ts: Date.now()
     };
     fjAuthSave();
+    try { fjGateSync(); } catch(e){}   // v1.0.14: 인증되면 즉시 게이트 해제
     fjMeShow('account');
     renderMePane();
     if(fjRemoteActive()){ fjAfterRemoteLogin(); }
     else { try { FJAuth.push(); } catch(e){} }
+    if(opts && opts.fromGate){ try { switchView('viewJobs'); } catch(e){} }   // 게이트 로그인 후에는 채용공고 메인(최신순)으로
     toast(res.demo ? '로컬 데모 모드로 로그인했어요 (이 기기에만 저장)' : '로그인하고 동기화를 시작했어요', 2200);
   }
   function fjMeShow(pane){
@@ -8185,6 +8523,9 @@
     if(docBg) docBg.addEventListener('click', function(e){ if(e.target === docBg) pjOverlayClose('meDocSheetBg'); });
     var logoutBtn = document.getElementById('meLogoutBtn');
     if(logoutBtn) logoutBtn.addEventListener('click', doMeLogout);
+
+    // v1.0.14: 강제 로그인 게이트 이벤트 연결
+    fjBindAuthGate();
   })();
 
   // 첫 화면 상태 반영
@@ -8195,8 +8536,13 @@
   schSyncWidget();
   document.addEventListener('visibilitychange', function(){ if(!document.hidden){ schSyncWidget(); fjKickSession(); } });
   renderJobs();
+  // v1.0.14: 저장된 세션이면 앱 바로 표시 · 없으면 강제 로그인 게이트(첫 페인트 클래스와 동기화)
+  try { fjGateSync(); } catch(e){}
   // v1.0.12: 웹 브라우저 OAuth 복귀(#access_token=... / ?code=...) 처리 — 앱 딥링크 복귀는 MainActivity 가 handleOAuthCallback 을 호출한다.
   try { fjConsumeAuthRedirect(); } catch(e){}
+  try { fjGateSync(); } catch(e){}
+  // v1.0.14: OAuth 이동 후 뒤로가기(bfcache)로 돌아오면 버튼 잠금을 풀고 게이트 상태를 다시 맞춘다.
+  window.addEventListener('pageshow', function(e){ try { fjGateSetBusy(false); if(e && e.persisted) fjGateSync(); } catch(err){} });
   // v1.0.12: 자동 로그인 유지 — refresh_token 으로 만료 전 세션을 계속 갱신한다(로그아웃 전까지 유지).
   fjKickSession();
   setInterval(fjKickSession, 60 * 1000);
