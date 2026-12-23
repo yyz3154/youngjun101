@@ -14,8 +14,8 @@ android {
         applicationId 'io.github.yyz3154.freejobs'
         minSdk 24
         targetSdk 36
-        versionCode 14
-        versionName '1.0.13'
+        versionCode 15
+        versionName '1.0.14'
         resourceConfigurations += ['ko', 'en']
     }
 
