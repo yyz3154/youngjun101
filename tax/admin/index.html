@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="same-origin">
+<meta name="theme-color" content="#3182f6">
+<title>프리잡스 관리자</title>
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<style>
+  :root{
+    color-scheme: light;
+    --bg:#f2f4f6; --card:#ffffff; --line:#e5e8eb; --line-2:#eef1f4; --line-3:#d1d6db;
+    --text:#191f28; --sub:#4e5968; --muted:#8b95a1;
+    --blue:#3182f6; --blue-dark:#1b64da; --blue-soft:#e8f3ff;
+    --red:#e0374a; --red-soft:#feecee; --red-line:#f3c2c7;
+    --green:#0a8f65; --green-soft:#e6f9f3;
+    --amber:#8a5600; --amber-soft:#fff4d6; --amber-line:#f0d58a;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:"Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui, sans-serif;
+    font-size:13px; line-height:1.45; font-feature-settings:"tnum" 1;
+    -webkit-font-smoothing:antialiased;
+  }
+  button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+  button{cursor:pointer}
+  a{color:inherit}
+  code{font-family:var(--mono);font-size:11.5px;background:rgba(0,27,55,.055);padding:1px 4px;border-radius:4px}
+  [hidden]{display:none !important}
+  .muted{color:var(--muted)}
+  .small{font-size:12px}
+
+  /* ── 버튼 · 칩 ─────────────────────────────── */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--line-3);background:#fff;color:#333d4b;font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap;flex:0 0 auto;line-height:1}
+  .btn:hover{background:#f9fafb}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn.primary:hover{background:var(--blue-dark)}
+  .btn.sm{height:30px;padding:0 10px;font-size:12px;border-radius:7px}
+  .btn.danger{background:#fff;border-color:var(--red-line);color:var(--red)}
+  .btn.danger:hover{background:#fff6f7}
+  .btn.danger-solid{background:#f04452;border-color:#f04452;color:#fff}
+  .btn:disabled{opacity:.5;cursor:default}
+  .link-btn{background:none;border:0;padding:0;color:var(--blue);font-weight:700;font-size:12px}
+  .link-btn:hover{text-decoration:underline;text-underline-offset:2px}
+  .chip{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:5px;font-size:11px;font-weight:700;background:#f2f4f6;color:var(--sub);white-space:nowrap;flex:0 0 auto;line-height:1}
+  .chip.blue{background:var(--blue-soft);color:var(--blue-dark)}
+  .chip.red{background:var(--red-soft);color:#c92a3c}
+  .chip.green{background:var(--green-soft);color:var(--green)}
+  .chip.amber{background:var(--amber-soft);color:var(--amber)}
+  .chip.gray{background:#f2f4f6;color:var(--muted)}
+  .chip.line{background:#fff;border:1px solid var(--line);color:var(--sub)}
+
+  /* ── 입력 ─────────────────────────────────── */
+  .inp{height:36px;width:100%;border:1px solid var(--line-3);border-radius:8px;padding:0 10px;background:#fff;font-size:13px;outline:none;min-width:0}
+  .inp:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(49,130,246,.12)}
+  textarea.inp{height:auto;padding:8px 10px;resize:vertical}
+  select.inp,select.sel{height:36px;border:1px solid var(--line-3);border-radius:8px;background:#fff;padding:0 6px;font-size:12.5px;font-weight:600;color:#333d4b;min-width:0;outline:none}
+  select.inp:focus,select.sel:focus{border-color:var(--blue)}
+
+  /* ── 로고 · 게이트(로그인/권한없음) ─────────── */
+  .logo{width:38px;height:38px;border-radius:11px;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;letter-spacing:-.5px;flex:0 0 auto;line-height:1}
+  .logo.sm{width:28px;height:28px;border-radius:8px;font-size:14px}
+  .gate{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+  .gate-card{width:100%;max-width:380px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px 24px 22px;box-shadow:0 2px 16px rgba(0,27,55,.045)}
+  .gate-brand{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+  .gate-brand h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.3px}
+  .gate-brand p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+  .field{margin-top:12px}
+  .field label{display:block;font-size:12px;font-weight:700;color:var(--sub);margin-bottom:5px}
+  .login-submit{width:100%;height:42px;margin-top:16px;font-size:14px;border-radius:10px}
+  .err{display:none;margin-top:12px;padding:9px 11px;border-radius:8px;background:var(--red-soft);color:#c92a3c;font-size:12.5px;font-weight:600;line-height:1.45}
+  .err.on{display:block}
+  .or{display:flex;align-items:center;gap:10px;margin:16px 0 12px;color:var(--muted);font-size:11.5px}
+  .or:before,.or:after{content:"";height:1px;background:var(--line);flex:1}
+  .oauth{width:100%;height:42px;border-radius:10px;font-size:13.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:#fff;margin-top:8px}
+  .oauth.kakao{background:#fee500;border-color:#fee500;color:#191600}
+  .oauth .oi{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;font-weight:800;font-size:15px;line-height:1}
+  .oauth .oi.g{color:#4285f4}
+  .gate-foot{margin:16px 0 0;font-size:11.5px;color:var(--muted);line-height:1.55;overflow-wrap:anywhere}
+
+  .denied{text-align:center;padding:32px 24px 24px}
+  .denied-ic{width:56px;height:56px;border-radius:50%;background:#f2f4f6;color:#6b7684;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+  .denied h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.2px}
+  .denied-who{margin:10px 0 0;font-size:13px;font-weight:700;color:var(--sub);overflow-wrap:anywhere}
+  .denied-sub{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55;overflow-wrap:anywhere}
+
+  /* ── 스플래시 ──────────────────────────────── */
+  .splash{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--muted);font-size:12.5px;font-weight:600}
+
+  /* ── 앱 셸 ────────────────────────────────── */
+  .shell{display:flex;min-height:100dvh}
+  .side{width:216px;flex:0 0 216px;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;position:sticky;top:0;height:100dvh;padding:16px 12px}
+  .side-brand{display:flex;align-items:center;gap:7px;padding:2px 6px 14px}
+  .side-brand strong{font-size:15px;font-weight:800;letter-spacing:-.3px}
+  .side-brand .tag,.tb-brand-m .tag{font-size:10.5px;font-weight:700;color:var(--blue-dark);background:var(--blue-soft);padding:2px 6px;border-radius:5px;line-height:1.2}
+  .snav{display:flex;flex-direction:column;gap:2px}
+  .snav button{display:flex;align-items:center;gap:9px;height:36px;padding:0 10px;border-radius:8px;border:0;background:transparent;font-size:13px;font-weight:700;color:var(--sub);text-align:left;width:100%}
+  .snav button:hover{background:#f2f4f6}
+  .snav button.on{background:var(--blue-soft);color:var(--blue-dark)}
+  .snav .ico{width:17px;height:17px;flex:0 0 auto;display:inline-flex}
+  .snav .ico svg{width:17px;height:17px;display:block}
+  .snav .badge{margin-left:auto;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#f2f4f6;color:var(--sub);font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+  .snav button.on .badge{background:#fff;color:var(--blue-dark)}
+  .side-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:12px}
+  .acct{display:flex;align-items:center;gap:8px;padding:0 4px 10px;min-width:0}
+  .acct .av{width:28px;height:28px;border-radius:50%;background:var(--blue-soft);color:var(--blue-dark);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .acct .who{min-width:0}
+  .acct .who strong{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .acct .who span{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .side-foot .btn{width:100%}
+
+  .main{flex:1;min-width:0;display:flex;flex-direction:column}
+  .topbar{position:sticky;top:0;z-index:20;background:rgba(242,244,246,.95);border-bottom:1px solid var(--line);padding:10px 24px;display:flex;align-items:center;gap:12px}
+  .tb-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+  .tb-brand-m{display:none}
+  .tb-title{display:flex;align-items:baseline;gap:8px;min-width:0}
+  .tb-title h1{margin:0;font-size:18px;font-weight:800;letter-spacing:-.3px;white-space:nowrap}
+  .tb-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .tb-actions{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+  .m-only{display:none !important}
+  .mnav{display:none}
+  .content{padding:18px 24px 48px;width:100%;max-width:1240px}
+
+  /* ── 카드 · 대시보드 ───────────────────────── */
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;min-width:0}
+  .card-head h2{margin:0;font-size:14px;font-weight:800;letter-spacing:-.2px}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px 12px;min-width:0;display:block;text-align:left}
+  .stat.click{cursor:pointer}
+  .stat.click:hover{border-color:#bcd3f5}
+  .stat .k{font-size:12px;font-weight:700;color:var(--muted)}
+  .stat .v{margin-top:5px;display:flex;align-items:baseline;gap:3px;min-width:0}
+  .stat .v b{font-size:23px;font-weight:800;letter-spacing:-.5px;line-height:1.15}
+  .stat .v i{font-style:normal;font-size:12px;font-weight:600;color:var(--muted)}
+  .stat .s{margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
+  .stat .s.warn{color:var(--amber)}
+  .dash-cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px;margin-top:12px;align-items:start}
+  .dash-foot{margin-top:12px;font-size:11.5px;line-height:1.6}
+  .hrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line-2)}
+  .hrow:first-child{border-top:0}
+  .hrow-main{min-width:0;flex:1}
+  .hrow-main strong{display:block;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hrow-main span{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .conn{list-style:none;margin:0;padding:0}
+  .conn li{display:flex;align-items:center;gap:7px;padding:8px 0;border-top:1px solid var(--line-2);min-width:0}
+  .conn li:first-child{border-top:0}
+  .conn code{flex:0 0 auto}
+  .conn .desc{font-size:12px;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 auto}
+  .conn .st{margin-left:auto;flex:0 0 auto}
+
+  /* ── 목록 공통 ─────────────────────────────── */
+  .list{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .list-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:2px 2px 8px;line-height:1.5}
+  .list-meta b{color:var(--text);font-weight:700}
+  .empty{padding:28px 14px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.6}
+  .toolbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+  .toolbar .search{flex:1 1 190px;min-width:0;position:relative}
+  .toolbar .search .inp{padding-left:31px}
+  .toolbar .search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+  .toolbar select.sel{flex:1 1 92px;max-width:168px}
+  .chk{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--sub);white-space:nowrap;cursor:pointer;height:36px}
+  .chk input{width:15px;height:15px;margin:0;accent-color:var(--blue)}
+  .more-wrap{display:flex;justify-content:center;margin-top:10px}
+
+  /* ── 채용공고 행 ───────────────────────────── */
+  .job-row{display:grid;grid-template-columns:minmax(0,1fr) 126px 70px;gap:12px;align-items:center;padding:11px 14px;border-top:1px solid var(--line-2)}
+  .job-row:first-child{border-top:0}
+  .job-row:hover{background:#fafbfc}
+  .job-row.is-hidden .job-title{color:var(--muted)}
+  .job-main{min-width:0}
+  .job-line1{display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap;min-width:0}
+  .job-line1 .chip{margin-top:2px}
+  .job-title{background:none;border:0;padding:0;font-size:13.5px;font-weight:700;color:var(--text);text-align:left;letter-spacing:-.1px;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere;min-width:0;flex:1 1 130px}
+  .job-title:hover{color:var(--blue-dark);text-decoration:underline;text-underline-offset:2px}
+  .job-title-static{font-size:13.5px;font-weight:700;color:var(--text);letter-spacing:-.1px;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere;min-width:0;flex:1 1 120px}
+  .job-ext{font-size:11.5px;font-weight:700;color:var(--blue);text-decoration:none;white-space:nowrap;margin-top:2px;flex:0 0 auto}
+  .job-ext:hover{text-decoration:underline;text-underline-offset:2px}
+  .job-meta{margin-top:3px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+  .job-meta .sp{color:var(--sub);font-weight:600}
+  .job-detail{margin-top:8px;padding:9px 10px;border-radius:8px;background:#f9fafb;border:1px solid var(--line-2);font-size:12px;color:var(--sub);line-height:1.65;overflow-wrap:anywhere}
+  .job-detail b{color:#333d4b;font-weight:700}
+  .job-dl{font-size:12px;color:var(--sub);font-weight:600;white-space:nowrap;line-height:1.4}
+  .job-dl .dlb{display:block;font-size:11px;color:var(--muted);font-weight:600}
+  .job-dl .dd{display:inline-block;margin-left:2px;font-size:11px;font-weight:700;color:var(--blue)}
+  .job-dl.closed .dd{color:var(--muted)}
+  .job-act{display:flex;justify-content:flex-end;min-width:0}
+  .hnote{margin-top:4px;font-size:12px;color:var(--sub);overflow-wrap:anywhere}
+  .hnote b{font-weight:700;color:#333d4b}
+
+  /* ── 회원 ─────────────────────────────────── */
+  .mrow{display:flex;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid var(--line-2);min-width:0}
+  .mrow:first-child{border-top:0}
+  .m-av{width:32px;height:32px;border-radius:50%;background:var(--blue-soft);color:var(--blue-dark);font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .m-main{min-width:0;flex:1}
+  .m-name{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:13px;font-weight:700;min-width:0}
+  .m-sub{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+
+  /* ── 안내 박스 · SQL ───────────────────────── */
+  .notice{background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:10px;padding:11px 13px;font-size:12.5px;color:#5e4300;line-height:1.6;margin-bottom:10px;overflow-wrap:anywhere}
+  .notice.info{background:#eef5ff;border-color:#cfe0fb;color:#1d4f91}
+  .notice b{font-weight:700}
+  .notice details{margin-top:8px}
+  .notice summary{cursor:pointer;font-weight:700;color:var(--blue-dark);font-size:12px}
+  .notice pre{margin:8px 0 6px;padding:10px;background:#fff;border:1px solid var(--line);border-radius:8px;font-size:11px;line-height:1.5;color:#333d4b;overflow-x:auto;max-width:100%;white-space:pre;font-family:var(--mono)}
+
+  /* ── 대타·구직 · 신고 카드 ─────────────────── */
+  .seg{display:inline-flex;background:#e9edf1;border-radius:9px;padding:3px;gap:2px;margin-bottom:10px;max-width:100%}
+  .seg button{border:0;background:transparent;height:30px;padding:0 12px;border-radius:7px;font-size:12.5px;font-weight:700;color:var(--sub);white-space:nowrap}
+  .seg button.on{background:#fff;color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+  .seg button b{font-weight:700;color:var(--muted);margin-left:3px}
+  .seg button.on b{color:var(--blue-dark)}
+  .ucard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px;min-width:0}
+  .ucard + .ucard{margin-top:8px}
+  .ucard-head{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px;min-width:0}
+  .ucard-title{margin-top:6px;font-size:14px;font-weight:800;letter-spacing:-.2px;word-break:keep-all;overflow-wrap:anywhere}
+  .ucard-desc{margin-top:4px;font-size:12.5px;color:var(--sub);white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+  .ucard-desc.open{display:block}
+  .ucard-meta{margin-top:7px;font-size:12px;color:var(--muted);overflow-wrap:anywhere;line-height:1.55}
+  .ucard-meta .chip{margin:1px 2px 1px 0}
+  .ucard-foot{margin-top:9px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .rcard-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+
+  /* ── 모달 · 토스트 ─────────────────────────── */
+  .modal-bg{position:fixed;inset:0;z-index:60;background:rgba(17,24,39,.48);display:flex;align-items:center;justify-content:center;padding:16px}
+  .modal{width:100%;max-width:420px;background:#fff;border-radius:14px;padding:20px;box-shadow:0 12px 40px rgba(0,0,0,.2);max-height:88dvh;overflow-y:auto}
+  .modal h3{margin:0;font-size:16px;font-weight:800;letter-spacing:-.2px}
+  .mdesc{margin:6px 0 0;font-size:12.5px;color:var(--sub);line-height:1.55}
+  .mjob{margin-top:10px;padding:9px 10px;background:#f9fafb;border:1px solid var(--line-2);border-radius:8px;font-size:12px;color:var(--sub);overflow-wrap:anywhere;line-height:1.5}
+  .mjob b{color:var(--text);font-size:12.5px}
+  .modal textarea{width:100%;min-height:62px;border:1px solid var(--line-3);border-radius:8px;padding:8px 10px;font-size:13px;resize:vertical;outline:none}
+  .modal textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(49,130,246,.12)}
+  .reasons{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+  .reason{border:1px solid var(--line-3);background:#fff;border-radius:999px;height:28px;padding:0 10px;font-size:12px;font-weight:600;color:var(--sub)}
+  .reason.on{border-color:var(--blue);background:var(--blue-soft);color:var(--blue-dark)}
+  .modal-foot{display:flex;justify-content:flex-end;gap:6px;margin-top:16px}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%, 10px);background:#191f28;color:#fff;font-size:12.5px;font-weight:600;padding:10px 14px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .16s, transform .16s;z-index:80;max-width:calc(100vw - 32px);text-align:center;line-height:1.45}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* ── 모바일 (≤900px) ───────────────────────── */
+  @media (max-width: 900px){
+    .side{display:none}
+    .m-only{display:inline-flex !important}
+    .topbar{position:static;flex-wrap:wrap;padding:10px 12px 8px;gap:8px}
+    .tb-brand-m{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800;letter-spacing:-.2px}
+    .tb-title{display:none}
+    .tb-actions{flex-wrap:wrap;width:100%;justify-content:flex-start;gap:5px}
+    .tb-actions .btn{height:28px;padding:0 8px;font-size:11.5px}
+    .mnav{display:flex;gap:4px;overflow-x:auto;padding:8px 12px;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:19;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .mnav::-webkit-scrollbar{display:none}
+    .mnav button{flex:0 0 auto;height:32px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:700;color:var(--sub);white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+    .mnav button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+    .mnav .badge{min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#f2f4f6;color:var(--sub);font-size:10.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+    .mnav button.on .badge{background:rgba(255,255,255,.25);color:#fff}
+    .content{padding:12px 12px 40px}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .stat{padding:12px 12px 11px}
+    .stat .v b{font-size:21px}
+    .stats .stat:last-child:nth-child(odd){grid-column:1 / -1}
+    .dash-cols{grid-template-columns:minmax(0,1fr);gap:10px}
+    .card{padding:13px}
+    .job-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"main main" "dl act";gap:6px 8px;padding:11px 12px}
+    .job-main{grid-area:main}
+    .job-dl{grid-area:dl;display:flex;align-items:center;gap:5px}
+    .job-dl .dlb{display:inline}
+    .job-act{grid-area:act}
+    .ucard{padding:12px}
+    .toolbar .search{flex:1 1 100%}
+    .toolbar select.sel{max-width:none}
+    .chk{height:30px}
+    .modal-bg{align-items:flex-end;padding:0}
+    .modal{border-radius:16px 16px 0 0;max-width:100%;padding:18px 16px calc(16px + env(safe-area-inset-bottom))}
+    .gate-card{padding:24px 18px 20px}
+  }
+</style>
+</head>
+<body>
+
+<!-- 부팅: 저장된 세션·관리자 권한 확인 중 -->
+<div id="bootSplash" class="splash">
+  <span class="logo">F</span>
+  <span>관리자 권한을 확인하는 중…</span>
+</div>
+
+<!-- 로그인 게이트 -->
+<div id="loginView" class="gate" hidden>
+  <div class="gate-card">
+    <div class="gate-brand">
+      <span class="logo" aria-hidden="true">F</span>
+      <div>
+        <h1>프리잡스 관리자</h1>
+        <p>운영자 전용 페이지예요</p>
+      </div>
+    </div>
+    <form id="loginForm" novalidate autocomplete="on">
+      <div class="field">
+        <label for="loginId">아이디 또는 이메일</label>
+        <input class="inp" id="loginId" name="username" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="예: yyz3154">
+      </div>
+      <div class="field">
+        <label for="loginPw">비밀번호</label>
+        <input class="inp" id="loginPw" name="password" type="password" autocomplete="current-password" placeholder="비밀번호 입력">
+      </div>
+      <div class="err" id="loginError" role="alert"></div>
+      <button class="btn primary login-submit" id="loginBtn" type="submit">로그인</button>
+    </form>
+    <div class="or"><span>간편 로그인</span></div>
+    <button class="oauth kakao" id="btnKakao" type="button"><span class="oi" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="#191600" d="M12 3.2C6.7 3.2 2.4 6.6 2.4 10.8c0 2.7 1.8 5.1 4.5 6.5l-.9 2.9c-.1.4.2.5.5.3l3.4-2.2c.7.1 1.4.2 2.1.2 5.3 0 9.6-3.4 9.6-7.7S17.3 3.2 12 3.2z"/><circle cx="8" cy="10.8" r="1.15" fill="#FEE500"/><circle cx="12" cy="10.8" r="1.15" fill="#FEE500"/><circle cx="16" cy="10.8" r="1.15" fill="#FEE500"/></svg></span>카카오로 시작하기</button>
+    <button class="oauth google" id="btnGoogle" type="button"><span class="oi g" aria-hidden="true">G</span>Google로 계속하기</button>
+    <p class="gate-foot">관리자로 등록된 계정(<code>profiles.is_admin</code>)만 들어올 수 있어요. 자체 아이디는 <code>@freejobs.local</code>로 자동 변환되고, 이 페이지는 검색엔진에 노출되지 않아요.</p>
+  </div>
+</div>
+
+<!-- 관리자 권한 없음 -->
+<div id="deniedView" class="gate" hidden>
+  <div class="gate-card denied">
+    <div class="denied-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7"/><circle cx="12" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></svg></div>
+    <h2>관리자 권한이 없는 계정이에요</h2>
+    <p class="denied-who" id="deniedWho"></p>
+    <p class="denied-sub" id="deniedSub"></p>
+    <button class="btn primary login-submit" id="deniedLogout" type="button">로그아웃</button>
+  </div>
+</div>
+
+<!-- 관리자 셸 -->
+<div id="app" class="shell" hidden>
+  <aside class="side">
+    <div class="side-brand"><span class="logo sm" aria-hidden="true">F</span><strong>프리잡스</strong><span class="tag">관리자</span></div>
+    <nav class="snav" id="sideNav" aria-label="관리자 메뉴"></nav>
+    <div class="side-foot">
+      <div class="acct"><span class="av" id="acctAv">A</span><div class="who"><strong id="acctName">관리자</strong><span id="acctMail"></span></div></div>
+      <button type="button" class="btn" id="sideLogout">로그아웃</button>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="tb-left">
+        <div class="tb-brand-m"><span class="logo sm" aria-hidden="true">F</span>프리잡스 <span class="tag">관리자</span></div>
+        <div class="tb-title"><h1 id="pageTitle">대시보드</h1><span class="tb-sub" id="pageSub"></span></div>
+      </div>
+      <div class="tb-actions">
+        <a class="btn sm" href="https://yyz3154.github.io/youngjun101/tax/index.html" target="_blank" rel="noopener">프리잡스 앱 열기 ↗</a>
+        <a class="btn sm" href="https://supabase.com/dashboard/project/ljmkpaxavnolymwcomjv" target="_blank" rel="noopener">Supabase 대시보드 ↗</a>
+        <a class="btn sm" href="https://play.google.com/console" target="_blank" rel="noopener">Play Console ↗</a>
+        <button type="button" class="btn primary sm" id="refreshBtn">새로고침</button>
+        <button type="button" class="btn sm m-only" id="mobileLogout">로그아웃</button>
+      </div>
+    </header>
+    <nav class="mnav" id="mobileNav" aria-label="관리자 메뉴"></nav>
+    <main class="content">
+
+      <section id="tab-dashboard" class="tab" hidden>
+        <div class="stats" id="statsGrid"></div>
+        <div class="dash-cols">
+          <div class="card">
+            <div class="card-head"><h2>최근 숨긴 공고</h2><button type="button" class="link-btn" data-act="tab" data-tab="hidden">숨긴 공고 전체 보기</button></div>
+            <div id="recentHidden"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>데이터 연결 상태</h2><span class="muted small">현재 RLS 기준</span></div>
+            <ul class="conn" id="connList"></ul>
+          </div>
+        </div>
+        <div class="dash-foot muted" id="dashFoot"></div>
+      </section>
+
+      <section id="tab-jobs" class="tab" hidden>
+        <div class="toolbar">
+          <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="inp" id="jobQ" type="search" placeholder="제목·학교·지역·종목 검색" autocomplete="off"></div>
+          <select class="sel" id="jobRegion" aria-label="지역 필터"><option value="">지역 전체</option></select>
+          <select class="sel" id="jobSport" aria-label="과목 필터"><option value="">과목 전체</option></select>
+          <select class="sel" id="jobStatus" aria-label="상태 필터">
+            <option value="open">진행 중</option>
+            <option value="all">전체</option>
+            <option value="closed">마감</option>
+          </select>
+          <label class="chk"><input type="checkbox" id="jobIncludeHidden"> 숨긴 공고 포함</label>
+        </div>
+        <div class="list-meta" id="jobsMeta"></div>
+        <div class="list" id="jobsList"></div>
+        <div class="more-wrap"><button type="button" class="btn" id="jobsMore" hidden>더 보기</button></div>
+      </section>
+
+      <section id="tab-hidden" class="tab" hidden>
+        <div class="list-meta" id="hiddenMeta"></div>
+        <div class="list" id="hiddenList"></div>
+      </section>
+
+      <section id="tab-members" class="tab" hidden>
+        <div class="toolbar">
+          <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="inp" id="memberQ" type="search" placeholder="닉네임·이메일 검색" autocomplete="off"></div>
+        </div>
+        <div id="memberNotice"></div>
+        <div class="list-meta" id="memberMeta"></div>
+        <div class="list" id="memberList"></div>
+      </section>
+
+      <section id="tab-ugc" class="tab" hidden>
+        <div class="seg" id="ugcSeg" role="tablist"></div>
+        <div id="ugcBody"></div>
+      </section>
+
+      <section id="tab-reports" class="tab" hidden>
+        <div id="reportNotice"></div>
+        <div id="reportList"></div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- 확인 모달 -->
+<div id="modalBg" class="modal-bg" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle"></h3>
+    <p class="mdesc" id="modalDesc"></p>
+    <div id="modalBody"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn" id="modalCancel">취소</button>
+      <button type="button" class="btn primary" id="modalConfirm">확인</button>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- 선택적 SQL 안내에 그대로 보여 주는 마이그레이션 원문 (DB에 실행한 적 없음) -->
+<textarea id="migrationSql" hidden readonly aria-hidden="true" style="display:none">-- ============================================================================
+-- 프리잡스 관리자 웹페이지(tax/admin/)용 선택적 마이그레이션 (2026-12-23)
+-- ----------------------------------------------------------------------------
+-- 대상: Supabase 프로젝트 ljmkpaxavnolymwcomjv (freejobs)
+-- 목적: 2026-12-22 관리자 마이그레이션(admin_hidden_jobs · admin_add_yyz3154)만으로는
+--       RLS 때문에 관리자도 볼 수 없는 항목을 켠다.
+--   [이미 됨 · 이 파일 불필요] hidden_jobs 조회·숨김·복구 / substitute_posts 조회(뷰)·삭제 /
+--                              instructor_profiles 공개 목록·삭제 / 본인 profiles(is_admin) 확인
+--   [이 파일로 열림]
+--     1) public.is_admin()                 — 관리자 판정 헬퍼(SECURITY DEFINER, profiles 정책 재귀 방지)
+--     2) profiles            SELECT        — 관리자는 전체 회원 목록 조회
+--     3) instructor_profiles SELECT        — 관리자는 비공개(is_public = false) 프로필도 조회
+--     4) ugc_reports         SELECT·UPDATE — 관리자는 전체 신고 조회 + 상태/처리일 변경
+--     5) hidden_jobs         note 컬럼     — 공고를 숨긴 사유·메모 저장(선택)
+-- 실행: Supabase Dashboard → SQL Editor → 전체 붙여넣고 Run (여러 번 실행해도 안전)
+--       ※ DB에 직접 실행하지 않은 파일입니다. 관리자 웹페이지가 'SQL 필요'로
+--         표시하는 항목이 있을 때만 실행하세요.
+-- ============================================================================
+
+-- 1) 관리자 판정 헬퍼
+--    profiles 정책 안에서 profiles 를 그대로 조회하면 RLS 재귀(infinite recursion)가 나므로
+--    SECURITY DEFINER 함수로 분리한다. (hidden_jobs · substitute_posts · instructor_profiles
+--    관리자 정책들이 쓰는 exists(...) 와 같은 판정을 함수 하나로 모은 것)
+create or replace function public.is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1
+      from public.profiles p
+     where p.id = (select auth.uid())
+       and p.is_admin = true
+  );
+$$;
+
+comment on function public.is_admin() is
+  '로그인 사용자가 프리잡스 관리자(profiles.is_admin = true)인지. RLS 정책 전용 헬퍼.';
+
+revoke all on function public.is_admin() from public, anon;
+grant execute on function public.is_admin() to authenticated;
+
+-- 2) profiles : 관리자는 전체 회원 조회 가능 (기존 profiles_select_own 은 그대로 → 정책 OR)
+drop policy if exists profiles_select_admin on public.profiles;
+create policy profiles_select_admin
+  on public.profiles for select to authenticated
+  using (public.is_admin());
+
+-- 3) instructor_profiles : 관리자는 비공개 프로필까지 조회 가능 (삭제 정책은 12-22 파일에 이미 있음)
+drop policy if exists instructor_profiles_select_admin on public.instructor_profiles;
+create policy instructor_profiles_select_admin
+  on public.instructor_profiles for select to authenticated
+  using (public.is_admin());
+
+-- 4) ugc_reports : 관리자는 전체 신고 조회 + 상태 변경(검토 중 · 처리 완료 · 기각)
+--    (schema.sql 은 authenticated 에게 select, insert, delete 만 줬고 update 권한이 없다)
+grant update on public.ugc_reports to authenticated;
+
+drop policy if exists ugc_reports_select_admin on public.ugc_reports;
+create policy ugc_reports_select_admin
+  on public.ugc_reports for select to authenticated
+  using (public.is_admin());
+
+drop policy if exists ugc_reports_update_admin on public.ugc_reports;
+create policy ugc_reports_update_admin
+  on public.ugc_reports for update to authenticated
+  using (public.is_admin())
+  with check (public.is_admin());
+
+-- 5) hidden_jobs : 숨긴 사유·메모 저장 컬럼 (관리자 웹페이지가 자동 감지해서 사용)
+alter table public.hidden_jobs add column if not exists note text;
+comment on column public.hidden_jobs.note is
+  '관리자가 공고를 숨긴 사유·메모(선택). 예: "[원인] 중복 공고 · 메모: ..."';
+
+-- 6) PostgREST 스키마 캐시 새로고침
+notify pgrst, 'reload schema';
+
+-- ============================================================================
+-- 적용 확인 (참고용 · 실행 후 직접 돌려 보세요)
+--   select tablename, policyname, cmd from pg_policies
+--    where schemaname = 'public'
+--      and policyname in ('profiles_select_admin','instructor_profiles_select_admin',
+--                         'ugc_reports_select_admin','ugc_reports_update_admin');
+--   select column_name from information_schema.columns
+--    where table_schema = 'public' and table_name = 'hidden_jobs' and column_name = 'note';
+-- ============================================================================</textarea>
+<!-- 공개 설정 재사용: 실패하면(htmlpreview 등) 아래 스크립트의 공개 기본값을 쓴다 -->
+<script src="../supabase-config.js"></script>
+<script>
+(function(){
+'use strict';
+
+// ── 공개 설정(비밀 아님) ────────────────────────────────────────────────
+//  · supabase-config.js 와 같은 값. 여기에는 공개 키(sb_publishable_...)만 둔다.
+//  · 비밀 키(secret key) · DB 비밀번호는 절대 넣지 않는다. 실제 권한은 Supabase RLS가 강제한다.
+var DEFAULTS = { url: 'https://ljmkpaxavnolymwcomjv.supabase.co', anonKey: 'sb_publishable_aPW-LiFeVkfNaGEbHCbOuA_qEEnBdOE' };
+var APP_URL = 'https://yyz3154.github.io/youngjun101/tax/index.html';
+var PROJECT_URL = 'https://supabase.com/dashboard/project/ljmkpaxavnolymwcomjv';
+var PLAY_URL = 'https://play.google.com/console';
+// ../jobs.json 이 없을 때(htmlpreview 미리보기)만 쓰는 대체 주소
+var JOBS_URLS = ['../jobs.json', 'https://raw.githubusercontent.com/yyz3154/youngjun101/main/tax/jobs.json'];
+var AUTH_KEY = 'fj_admin_auth_v1';       // 관리자 페이지 세션
+var APP_AUTH_KEY = 'fj_auth_v1';         // 프리잡스 앱 세션(같은 주소면 로그인 공유용)
+var MEMO_KEY = 'fj_admin_hidden_meta_v1';// 숨김 사유·메모(브라우저 로컬, DB note 컬럼이 없을 때)
+var MIGRATION_FILE = 'documents/freejobs-supabase/migration_2026-12-23_admin_select_policies.sql';
+var MIGRATION_SQL = (document.getElementById('migrationSql') || {}).value || '';
+var PAGE_LIMIT = 40;
+
+var TABS = [
+  { id:'dashboard', label:'대시보드' },
+  { id:'jobs',      label:'채용공고' },
+  { id:'hidden',    label:'숨긴 공고', badge:function(){ return Object.keys(S.hidden).length; } },
+  { id:'members',   label:'회원' },
+  { id:'ugc',       label:'대타·구직' },
+  { id:'reports',   label:'신고', badge:function(){ return (S.reports || []).filter(function(r){ return r.status === 'pending'; }).length; } }
+];
+var TAB_META = {
+  dashboard: { t:'대시보드',  s:function(){ return S.jobsLoaded ? ('공고 기준 ' + ((S.jobsMeta && S.jobsMeta.updatedAt) || '-')) : ''; } },
+  jobs:      { t:'채용공고',  s:function(){ return S.jobsLoaded ? ('전체 ' + fmtNum(S.jobs.length) + '건') : ''; } },
+  hidden:    { t:'숨긴 공고', s:function(){ return S.hiddenLoaded ? (fmtNum(Object.keys(S.hidden).length) + '건') : ''; } },
+  members:   { t:'회원',      s:function(){ return S.profilesLoaded ? (fmtNum(S.profiles.length) + '명') : ''; } },
+  ugc:       { t:'대타·구직', s:function(){ return '대타 ' + fmtNum(S.posts.length) + ' · 구직 ' + fmtNum(S.profs.length); } },
+  reports:   { t:'신고',      s:function(){ var p = (S.reports || []).filter(function(r){ return r.status === 'pending'; }).length; return S.reportsLoaded ? ('대기 ' + fmtNum(p) + '건') : ''; } }
+};
+var ICONS = {
+  dashboard:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>',
+  jobs:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9.5"/></svg>',
+  hidden:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 3.5l17 17"/><path d="M10.4 6.2A9.4 9.4 0 0 1 12 6c4.4 0 7.8 3.3 8.8 6a11 11 0 0 1-3 3.8"/><path d="M6.4 7.8A11.2 11.2 0 0 0 3.2 12c1 2.7 4.4 6 8.8 6a9.4 9.4 0 0 0 4-.9"/><circle cx="12" cy="12" r="2.3"/></svg>',
+  members:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.2" cy="8.2" r="3.2"/><path d="M3.6 19.4c.6-3 2.8-4.6 5.6-4.6s5 1.6 5.6 4.6"/><path d="M15.6 5.6a2.7 2.7 0 0 1 0 5.2"/><path d="M16.8 14.9c1.9.4 3.1 1.8 3.5 3.8"/></svg>',
+  ugc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l5 4V6l-5 4H4z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M18 6.6a8 8 0 0 1 0 10.8"/></svg>',
+  reports:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 21V4"/><path d="M5.5 5h11l-2 3.5 2 3.5h-11"/></svg>'
+};
+
+var S = {
+  session: null,
+  tab: 'dashboard',
+  jobs: [], jobsMeta: null, jobsLoaded: false, jobsError: '',
+  hidden: {}, hiddenMeta: {}, hiddenNoteCol: false, hiddenLoaded: false, hiddenError: '',
+  posts: [], postsLoaded: false, postsError: '',
+  profs: [], profsLoaded: false, profsError: '',
+  profiles: [], profilesLoaded: false, profilesError: '',
+  reports: [], reportsLoaded: false, reportsError: '',
+  jobFilter: { q:'', region:'', sport:'', status:'open', includeHidden:false, limit:PAGE_LIMIT },
+  postPane: 'posts',
+  memberQ: '',
+  expandedJob: null,
+  pickedReason: '',
+  loading: false,
+  lastLoadedAt: 0
+};
+
+// ── 작은 유틸 ────────────────────────────────────────────────────────────
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+function cfg(){ var c = window.FREEJOBS_SUPABASE || {}; return { url: String(c.url || DEFAULTS.url).replace(/\/+$/, ''), key: String(c.anonKey || DEFAULTS.anonKey) }; }
+function idToEmail(v){ v = String(v || '').trim(); return v.indexOf('@') !== -1 ? v : (v + '@freejobs.local'); }
+function emailShort(e){ e = String(e || ''); return /@freejobs\.local$/i.test(e) ? e.replace(/@freejobs\.local$/i, '') : e; }
+function pad2(n){ return n < 10 ? '0' + n : '' + n; }
+function fmtNum(n){ return (Number(n) || 0).toLocaleString('ko-KR'); }
+function fmtWon(n){ return fmtNum(n) + '원'; }
+function fmtDate(v){ if(!v) return '-'; var d = new Date(v); if(isNaN(d.getTime())) return String(v).slice(0, 10); return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()); }
+function fmtDateTime(v){ if(!v) return '-'; var d = new Date(v); if(isNaN(d.getTime())) return String(v); return pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+function shortId(id){ id = String(id || ''); return id.length > 10 ? (id.slice(0, 8) + '…') : id; }
+function provLabel(p){ return ({ id:'아이디', email:'아이디', google:'Google', kakao:'카카오', naver:'네이버', apple:'Apple', other:'기타' })[p] || '로그인'; }
+function contactLabel(m){ return ({ sms:'문자', phone:'전화', kakao_openchat:'오픈카톡', email:'이메일', app:'앱', other:'연락처' })[m] || '연락처'; }
+function reasonLabel(r){ return ({ spam:'스팸', ad:'광고', fraud:'사기·사칭', abuse:'욕설·비방', sexual:'성적 콘텐츠', illegal:'불법', personal_info:'개인정보 노출', impersonation:'사칭', other:'기타' })[r] || r || '기타'; }
+function statusLabel(s){ return ({ pending:'대기', reviewing:'검토 중', resolved:'처리 완료', dismissed:'기각' })[s] || s || ''; }
+function msgOf(err, fallback){
+  if(!err) return fallback;
+  if(err.status === 401) return '다시 로그인해 주세요';
+  return err.message || fallback;
+}
+
+// ── 토스트 ──────────────────────────────────────────────────────────────
+var toastTimer = null;
+function toast(msg){
+  var t = $('toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 2600);
+}
+
+// ── 세션 저장 ────────────────────────────────────────────────────────────
+function saveSession(){ try{ localStorage.setItem(AUTH_KEY, JSON.stringify(S.session)); }catch(e){} }
+function clearSession(){ try{ localStorage.removeItem(AUTH_KEY); }catch(e){} S.session = null; }
+function loadStoredSession(){
+  try{ var s = JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'); if(s && s.token && s.user) return s; }catch(e){}
+  return null;
+}
+// 같은 주소(GitHub Pages)에서 프리잡스 앱에 로그인해 둔 세션이 있으면 그대로 확인해 본다.
+function loadAppSession(){
+  try{
+    var a = JSON.parse(localStorage.getItem(APP_AUTH_KEY) || 'null');
+    if(!a || a.demo || !a.token || !a.user || !a.user.uid) return null;
+    return { token:a.token, refreshToken:a.refreshToken || '', expiresAt:Number(a.expiresAt) || 0,
+             user:{ uid:a.user.uid, email:a.user.email || a.user.id || '', name:a.user.name || '', provider:a.user.provider || 'id', isAdmin:false } };
+  }catch(e){ return null; }
+}
+function loadMemo(){ try{ var m = JSON.parse(localStorage.getItem(MEMO_KEY) || '{}'); S.hiddenMeta = (m && typeof m === 'object') ? m : {}; }catch(e){ S.hiddenMeta = {}; } }
+function saveMemo(){ try{ localStorage.setItem(MEMO_KEY, JSON.stringify(S.hiddenMeta || {})); }catch(e){} }
+
+// ── Supabase REST / GoTrue (공개 키만 사용, RLS가 권한을 강제) ─────────────
+var refreshing = null;
+function refreshSession(){
+  if(refreshing) return refreshing;
+  var s = S.session;
+  if(!s || !s.refreshToken) return Promise.resolve(false);
+  var c = cfg(), rt = s.refreshToken;
+  refreshing = fetch(c.url + '/auth/v1/token?grant_type=refresh_token', {
+    method:'POST', headers:{ 'apikey': c.key, 'Content-Type':'application/json' }, body: JSON.stringify({ refresh_token: rt })
+  }).then(function(r){
+    return r.json().catch(function(){ return {}; }).then(function(d){
+      if(!r.ok || !d.access_token) throw new Error((d && (d.error_description || d.msg || d.message)) || '세션을 갱신하지 못했어요');
+      if(!S.session || S.session.refreshToken !== rt) return true;
+      S.session.token = d.access_token;
+      if(d.refresh_token) S.session.refreshToken = d.refresh_token;
+      S.session.expiresAt = Date.now() + (parseInt(d.expires_in, 10) || 3600) * 1000;
+      saveSession();
+      return true;
+    });
+  }).catch(function(){ return false; }).then(function(ok){ refreshing = null; return ok; });
+  return refreshing;
+}
+function ensureFresh(){
+  if(!S.session || !S.session.refreshToken) return Promise.resolve(false);
+  if(Date.now() > (S.session.expiresAt || 0) - 60000) return refreshSession();
+  return Promise.resolve(true);
+}
+function rawFetch(method, path, body, prefer, token){
+  var c = cfg();
+  var headers = { 'apikey': c.key, 'Content-Type': 'application/json' };
+  if(token) headers['Authorization'] = 'Bearer ' + token;
+  if(prefer) headers['Prefer'] = prefer;
+  var opt = { method: method, headers: headers };
+  if(body !== undefined && body !== null) opt.body = JSON.stringify(body);
+  return fetch(c.url + path, opt);
+}
+function api(method, path, body, prefer){
+  return ensureFresh().then(function(){
+    return rawFetch(method, path, body, prefer, S.session && S.session.token);
+  }).then(function(r){
+    if(r.status === 401 && S.session && S.session.refreshToken){
+      return refreshSession().then(function(ok){
+        if(!ok) return r;
+        return rawFetch(method, path, body, prefer, S.session.token);
+      });
+    }
+    return r;
+  }).then(function(r){
+    return r.text().then(function(t){
+      var d = null; try{ d = t ? JSON.parse(t) : null; }catch(e){ d = t; }
+      if(!r.ok){
+        var msg = (d && (d.message || d.error_description || d.msg || d.error)) || ('요청 실패 (' + r.status + ')');
+        var err = new Error(msg); err.status = r.status; err.code = d && (d.code || d.error_code); err.body = d;
+        throw err;
+      }
+      return d;
+    });
+  });
+}
+
+// ── 인증: 로그인 게이트 → 관리자 확인 ─────────────────────────────────────
+function applyToken(d){
+  var u = d.user || {}, meta = u.user_metadata || {};
+  var prov = (u.app_metadata && u.app_metadata.provider) || 'email';
+  if(prov === 'email') prov = 'id';
+  S.session = {
+    token: d.access_token, refreshToken: d.refresh_token || '',
+    expiresAt: Date.now() + (parseInt(d.expires_in, 10) || 3600) * 1000,
+    user: { uid: u.id || '', email: u.email || '', name: meta.nickname || meta.full_name || meta.name || u.email || '', provider: prov, isAdmin: false }
+  };
+  saveSession();
+}
+function loginWithPassword(identifier, password){
+  var c = cfg();
+  return fetch(c.url + '/auth/v1/token?grant_type=password', {
+    method:'POST', headers:{ 'apikey': c.key, 'Content-Type':'application/json' },
+    body: JSON.stringify({ email: idToEmail(identifier), password: password })
+  }).then(function(r){
+    return r.json().catch(function(){ return {}; }).then(function(d){
+      if(!r.ok || !d.access_token){
+        var err = new Error((d && (d.error_description || d.msg || d.message)) || '아이디 또는 비밀번호가 맞지 않아요');
+        err.status = r.status; err.code = d && (d.error_code || d.code || d.error);
+        throw err;
+      }
+      applyToken(d);
+    });
+  });
+}
+function loginErrMsg(err){
+  if(err && (err.code === 'invalid_credentials' || err.code === 'invalid_grant')) return '아이디 또는 비밀번호가 맞지 않아요.';
+  if(err && err.status === 400) return '아이디 또는 비밀번호가 맞지 않아요.';
+  if(err && err.status === 401) return '로그인이 만료됐어요. 다시 시도해 주세요.';
+  return '로그인하지 못했어요: ' + ((err && err.message) || '잠시 후 다시 시도해 주세요');
+}
+function consumeOAuthHash(){
+  var s = String(location.href || '');
+  var h = String(location.hash || ''), q = String(location.search || '');
+  if(h.indexOf('access_token=') === -1 && h.indexOf('error_description=') === -1 && h.indexOf('error=') === -1 && q.indexOf('code=') === -1) return false;
+  var parsed = {};
+  function parse(str){
+    String(str || '').split('&').forEach(function(kv){
+      if(!kv) return;
+      var i = kv.indexOf('='), k = i >= 0 ? kv.slice(0, i) : kv, v = i >= 0 ? kv.slice(i + 1) : '';
+      try{ parsed[decodeURIComponent(k)] = decodeURIComponent(v.replace(/\+/g, ' ')); }catch(e){}
+    });
+  }
+  parse(q.indexOf('?') === 0 ? q.slice(1) : q);
+  if(h.indexOf('#') === 0) parse(h.slice(1));
+  try{ history.replaceState(null, '', location.pathname); }catch(e){}
+  if(parsed.error_description || parsed.error){ bootError = '로그인에 실패했어요: ' + (parsed.error_description || parsed.error); return false; }
+  if(!parsed.access_token){
+    if(parsed.code) bootError = '코드 로그인은 지원하지 않아요. 아이디·비밀번호로 다시 시도해 주세요.';
+    return false;
+  }
+  var prov = parsed.provider || 'oauth';
+  S.session = {
+    token: parsed.access_token, refreshToken: parsed.refresh_token || '',
+    expiresAt: Date.now() + (parseInt(parsed.expires_in, 10) || 3600) * 1000,
+    user: { uid:'', email:'', name:'', provider: prov, isAdmin:false }
+  };
+  saveSession();
+  return true;
+}
+var bootError = '';
+
+function verifyAdmin(){
+  var p = Promise.resolve();
+  if(S.session && !S.session.user.uid){
+    p = api('GET', '/auth/v1/user').then(function(res){
+      var u = (res && res.user) || res || {};
+      var meta = u.user_metadata || {};
+      var prov = (u.app_metadata && u.app_metadata.provider) || 'email';
+      if(prov === 'email') prov = 'id';
+      S.session.user.uid = u.id || '';
+      S.session.user.email = u.email || S.session.user.email || '';
+      S.session.user.name = meta.nickname || meta.full_name || meta.name || S.session.user.name || u.email || '';
+      S.session.user.provider = prov;
+      saveSession();
+    });
+  }
+  return p.then(function(){
+    var uid = S.session && S.session.user && S.session.user.uid;
+    if(!uid) throw new Error('사용자 정보를 확인하지 못했어요');
+    return api('GET', '/rest/v1/profiles?id=eq.' + encodeURIComponent(uid) + '&select=id,email,nickname,display_name,login_provider,is_admin,created_at');
+  }).then(function(rows){
+    var row = (Array.isArray(rows) && rows[0]) || null;
+    if(row){
+      S.session.user.isAdmin = row.is_admin === true;
+      if(row.email) S.session.user.email = row.email;
+      if(row.nickname || row.display_name) S.session.user.name = row.nickname || row.display_name;
+      if(row.login_provider) S.session.user.provider = row.login_provider;
+    } else {
+      S.session.user.isAdmin = false;
+    }
+    saveSession();
+    if(S.session.user.isAdmin){ showApp(); return loadAll(); }
+    showDenied(row);
+  });
+}
+function authFail(err){
+  clearSession();
+  if(err && err.status === 401) showLogin('로그인이 만료됐어요. 다시 로그인해 주세요.');
+  else showLogin('권한을 확인하지 못했어요: ' + ((err && err.message) || '다시 시도해 주세요'));
+}
+
+// ── 화면 전환 ────────────────────────────────────────────────────────────
+function setView(v){
+  $('bootSplash').hidden = v !== 'splash';
+  $('loginView').hidden = v !== 'login';
+  $('deniedView').hidden = v !== 'denied';
+  $('app').hidden = v !== 'app';
+}
+function showLogin(msg){
+  setView('login');
+  var e = $('loginError');
+  if(msg){ e.textContent = msg; e.classList.add('on'); } else { e.textContent = ''; e.classList.remove('on'); }
+  $('loginBtn').disabled = false; $('loginBtn').textContent = '로그인';
+  try{ $('loginPw').value = ''; }catch(err){}
+  setTimeout(function(){ try{ $(($('loginId').value.trim()) ? 'loginPw' : 'loginId').focus(); }catch(err){} }, 30);
+}
+function showDenied(row){
+  setView('denied');
+  var u = (S.session && S.session.user) || {};
+  var mail = emailShort(u.email || '');
+  $('deniedWho').textContent = (mail || u.uid || '') + (u.provider ? ' · ' + provLabel(u.provider) + ' 로그인' : '');
+  $('deniedSub').textContent = row
+    ? '이 페이지는 프리잡스 관리자(대표 계정)만 사용할 수 있어요.'
+    : '프로필 정보를 찾지 못했어요. 잠시 후 다시 로그인해 주세요.';
+}
+function showApp(){
+  setView('app');
+  var u = S.session.user;
+  $('acctName').textContent = u.name || emailShort(u.email) || '관리자';
+  $('acctMail').textContent = emailShort(u.email) || emailShort(u.name);
+  $('acctAv').textContent = String(u.name || emailShort(u.email) || 'A').charAt(0).toUpperCase();
+  switchTab(S.tab || 'dashboard');
+  renderAll();
+}
+function resetData(){
+  S.jobs = []; S.jobsMeta = null; S.jobsLoaded = false; S.jobsError = '';
+  S.hidden = {}; S.hiddenLoaded = false; S.hiddenError = ''; S.hiddenNoteCol = false;
+  S.posts = []; S.postsLoaded = false; S.postsError = '';
+  S.profs = []; S.profsLoaded = false; S.profsError = '';
+  S.profiles = []; S.profilesLoaded = false; S.profilesError = '';
+  S.reports = []; S.reportsLoaded = false; S.reportsError = '';
+  S.expandedJob = null; S.lastLoadedAt = 0; S.jobFilter.limit = PAGE_LIMIT;
+  var r = $('jobRegion'); if(r) r.innerHTML = '<option value="">지역 전체</option>';
+  var sp = $('jobSport'); if(sp) sp.innerHTML = '<option value="">과목 전체</option>';
+}
+function doLogout(){
+  var tok = S.session && S.session.token;
+  var p = tok ? fetch(cfg().url + '/auth/v1/logout', { method:'POST', headers:{ 'apikey': cfg().key, 'Authorization': 'Bearer ' + tok } }).catch(function(){}) : Promise.resolve();
+  return p.then(function(){
+    clearSession();
+    try{ localStorage.removeItem(APP_AUTH_KEY); }catch(e){}   // 같은 브라우저의 앱 로그인 세션도 함께 정리
+    resetData();
+    showLogin();
+  });
+}
+
+// ── 데이터 불러오기 ──────────────────────────────────────────────────────
+function loadJobs(){
+  var urls = JOBS_URLS.slice();
+  var chain = Promise.reject(new Error('start'));
+  urls.forEach(function(u){
+    chain = chain.catch(function(){
+      return fetch(u, { cache:'no-store' }).then(function(r){
+        if(!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).then(function(d){
+        if(!d || !Array.isArray(d.jobs)) throw new Error('형식이 달라요');
+        return d;
+      });
+    });
+  });
+  return chain.then(function(d){
+    S.jobs = d.jobs;
+    S.jobsMeta = { updatedAt: d.updatedAt || '', latestAppVersion: d.latestAppVersion || '' };
+    S.jobsLoaded = true; S.jobsError = '';
+  }).catch(function(err){
+    S.jobsError = '공고 데이터를 불러오지 못했어요 (' + ((err && err.message) || '오류') + ')';
+  });
+}
+function loadHidden(){
+  return api('GET', '/rest/v1/hidden_jobs?select=job_id,note,deleted_by,created_at&order=created_at.desc')
+    .then(function(rows){ S.hiddenNoteCol = true; return rows; })
+    .catch(function(err){
+      if(err && (err.status === 400 || err.code === '42703' || err.code === 'PGRST204')){
+        S.hiddenNoteCol = false;
+        return api('GET', '/rest/v1/hidden_jobs?select=job_id,deleted_by,created_at&order=created_at.desc');
+      }
+      throw err;
+    })
+    .then(function(rows){
+      var map = {};
+      (Array.isArray(rows) ? rows : []).forEach(function(r){
+        if(!r || !r.job_id) return;
+        map[String(r.job_id)] = { job_id:String(r.job_id), created_at:r.created_at || '', deleted_by:r.deleted_by || '', note:r.note || '' };
+      });
+      S.hidden = map; S.hiddenLoaded = true; S.hiddenError = '';
+    }).catch(function(err){
+      S.hiddenError = msgOf(err, '숨긴 공고를 불러오지 못했어요'); S.hiddenLoaded = false;
+    });
+}
+function loadPosts(){
+  return api('GET', '/rest/v1/substitute_posts_public?select=*&order=created_at.desc&limit=200')
+    .then(function(rows){ S.posts = Array.isArray(rows) ? rows : []; S.postsLoaded = true; S.postsError = ''; })
+    .catch(function(err){ S.postsError = msgOf(err, '대타 글을 불러오지 못했어요'); S.postsLoaded = false; });
+}
+function loadProfs(){
+  return api('GET', '/rest/v1/instructor_profiles?select=*&order=updated_at.desc&limit=200')
+    .then(function(rows){ S.profs = Array.isArray(rows) ? rows : []; S.profsLoaded = true; S.profsError = ''; })
+    .catch(function(err){ S.profsError = msgOf(err, '강사 구직 프로필을 불러오지 못했어요'); S.profsLoaded = false; });
+}
+function loadProfiles(){
+  return api('GET', '/rest/v1/profiles?select=id,email,nickname,display_name,login_provider,is_admin,created_at,last_seen_at&order=created_at.desc&limit=500')
+    .then(function(rows){ S.profiles = Array.isArray(rows) ? rows : []; S.profilesLoaded = true; S.profilesError = ''; })
+    .catch(function(err){ S.profilesError = msgOf(err, '회원 목록을 불러오지 못했어요'); S.profilesLoaded = false; });
+}
+function loadReports(){
+  return api('GET', '/rest/v1/ugc_reports?select=*&order=created_at.desc&limit=200')
+    .then(function(rows){ S.reports = Array.isArray(rows) ? rows : []; S.reportsLoaded = true; S.reportsError = ''; })
+    .catch(function(err){ S.reportsError = msgOf(err, '신고 목록을 불러오지 못했어요'); S.reportsLoaded = false; });
+}
+function updateRefreshBtn(){
+  var b = $('refreshBtn');
+  b.disabled = !!S.loading;
+  b.textContent = S.loading ? '불러오는 중…' : '새로고침';
+}
+function loadAll(manual){
+  if(!S.session || !S.session.user || !S.session.user.isAdmin) return Promise.resolve();
+  S.loading = true; updateRefreshBtn();
+  return Promise.all([loadJobs(), loadHidden(), loadPosts(), loadProfs(), loadProfiles(), loadReports()]).then(function(){
+    S.loading = false; S.lastLoadedAt = Date.now(); updateRefreshBtn();
+    renderAll();
+    if(manual) toast('새로고침했어요');
+  });
+}
+
+// ── 공고 데이터 헬퍼 ─────────────────────────────────────────────────────
+function jobById(id){
+  id = String(id);
+  for(var i = 0; i < S.jobs.length; i++){ if(String(S.jobs[i].id) === id) return S.jobs[i]; }
+  return null;
+}
+function deadlineInfo(j){
+  var s = String(j && j.deadline != null ? j.deadline : '').trim();
+  if(!s || /상시|채용시|수시|미정|기한\s*없|무기한/.test(s)) return { closed:false, label:'상시', ts:null };
+  var m = s.match(/(\d{4})\s*[-/.년]\s*(\d{1,2})\s*[-/.월]\s*(\d{1,2})/);
+  if(!m) return { closed:false, label:'', ts:null };
+  var y = +m[1], mo = +m[2], d = +m[3];
+  var ts = new Date(y, mo - 1, d, 23, 59, 59).getTime();
+  var closed = ts < Date.now();
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var dd = Math.round((new Date(y, mo - 1, d).getTime() - today.getTime()) / 86400000);
+  return { closed:closed, label: closed ? '마감됨' : (dd <= 0 ? 'D-day' : 'D-' + dd), ts:ts };
+}
+function isClosed(j){ return deadlineInfo(j).closed; }
+function jobStats(){
+  var st = { total:S.jobs.length, closed:0, open:0, badminton:0, badmintonOpen:0 };
+  S.jobs.forEach(function(j){
+    var c = isClosed(j);
+    if(c) st.closed++;
+    if((j.sports || []).indexOf('배드민턴') !== -1){
+      st.badminton++;
+      if(!c) st.badmintonOpen++;
+    }
+  });
+  st.open = st.total - st.closed;
+  return st;
+}
+function hiddenRows(){
+  return Object.keys(S.hidden).map(function(k){ return S.hidden[k]; })
+    .sort(function(a, b){ return String(b.created_at || '').localeCompare(String(a.created_at || '')); });
+}
+function buildNote(reason, memo){
+  if(!reason && !memo) return '';
+  return (reason ? '[' + reason + ']' : '') + (memo ? (reason ? ' ' : '') + memo : '');
+}
+function noteFromDb(note){
+  var s = String(note || '').trim();
+  if(!s) return null;
+  var m = s.match(/^\[(.+?)\]\s*([\s\S]*)$/);
+  if(m) return { reason:m[1], memo:m[2] };
+  return { reason:'', memo:s };
+}
+function filteredJobs(){
+  var f = S.jobFilter;
+  var terms = String(f.q || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+  return S.jobs.filter(function(j){
+    var id = String(j.id);
+    if(!f.includeHidden && S.hidden[id]) return false;
+    var closed = isClosed(j);
+    if(f.status === 'open' && closed) return false;
+    if(f.status === 'closed' && !closed) return false;
+    if(f.region && j.region !== f.region) return false;
+    if(f.sport && (j.sports || []).indexOf(f.sport) === -1) return false;
+    if(terms.length){
+      var hay = [j.title, j.org, j.area, j.region, j.type, j.pay, (j.sports || []).join(' ')].join(' ').toLowerCase();
+      for(var i = 0; i < terms.length; i++){ if(hay.indexOf(terms[i]) === -1) return false; }
+    }
+    return true;
+  });
+}
+
+// ── 내비게이션 ───────────────────────────────────────────────────────────
+function navHtml(kind){
+  return TABS.map(function(t){
+    var on = S.tab === t.id;
+    var n = t.badge ? t.badge() : 0;
+    var badge = n > 0 ? '<span class="badge">' + fmtNum(n) + '</span>' : '';
+    var ic = kind === 'side' ? '<span class="ico" aria-hidden="true">' + (ICONS[t.id] || '') + '</span>' : '';
+    return '<button type="button" class="' + (on ? 'on' : '') + '" data-act="tab" data-tab="' + t.id + '">' + ic + '<span>' + t.label + '</span>' + badge + '</button>';
+  }).join('');
+}
+function renderNav(){
+  $('sideNav').innerHTML = navHtml('side');
+  $('mobileNav').innerHTML = navHtml('m');
+}
+function switchTab(tab){
+  if(!TAB_META[tab]) tab = 'dashboard';
+  S.tab = tab;
+  ['dashboard','jobs','hidden','members','ugc','reports'].forEach(function(id){ $('tab-' + id).hidden = id !== tab; });
+  renderNav();
+  $('pageTitle').textContent = TAB_META[tab].t;
+  renderCurrent();
+  try{ window.scrollTo(0, 0); }catch(e){}
+}
+function renderPageSub(){
+  var f = TAB_META[S.tab] && TAB_META[S.tab].s;
+  $('pageSub').textContent = f ? (f() || '') : '';
+}
+function renderCurrent(){
+  if(S.tab === 'dashboard') renderDashboard();
+  else if(S.tab === 'jobs') renderJobs();
+  else if(S.tab === 'hidden') renderHidden();
+  else if(S.tab === 'members') renderMembers();
+  else if(S.tab === 'ugc') renderUgc();
+  else if(S.tab === 'reports') renderReports();
+  renderPageSub();
+}
+function renderAll(){ if(!S.session || !S.session.user || !S.session.user.isAdmin) return; renderNav(); renderCurrent(); }
+
+// ── 대시보드 ─────────────────────────────────────────────────────────────
+function statCard(k, v, unit, s, cls, tab){
+  return '<' + (tab ? 'button type="button"' : 'div') + ' class="stat' + (tab ? ' click' : '') + '"' + (tab ? ' data-act="tab" data-tab="' + tab + '"' : '') + '>' +
+    '<div class="k">' + esc(k) + '</div>' +
+    '<div class="v"><b>' + esc(v) + '</b><i>' + esc(unit) + '</i></div>' +
+    '<div class="s' + (cls ? ' ' + cls : '') + '">' + esc(s) + '</div>' +
+  '</' + (tab ? 'button' : 'div') + '>';
+}
+function renderDashboard(){
+  var js = jobStats();
+  var hiddenCount = Object.keys(S.hidden).length;
+  var postOpen = S.posts.filter(function(p){ return (p.status || 'open') === 'open'; }).length;
+  var postClosed = S.posts.length - postOpen;
+  var pend = S.reports.filter(function(r){ return r.status === 'pending'; }).length;
+  var rev = S.reports.filter(function(r){ return r.status === 'reviewing'; }).length;
+  var nonSelf = (S.profiles || []).filter(function(r){ return r.id !== S.session.user.uid; });
+  var profilesFull = S.profilesLoaded && nonSelf.length > 0;
+
+  var cards = [];
+  cards.push(statCard('가입자', S.profilesLoaded ? fmtNum(S.profiles.length) : '—', '명',
+    S.profilesLoaded ? (profilesFull ? '전체 회원 기준' : '본인 행만 조회 (RLS 제한)') : (S.profilesError || '불러오는 중'),
+    (S.profilesLoaded && !profilesFull) ? 'warn' : '', 'members'));
+  cards.push(statCard('채용공고', S.jobsLoaded ? fmtNum(js.total) : '—', '건',
+    S.jobsLoaded ? ('진행 중 ' + fmtNum(js.open) + ' · 마감 ' + fmtNum(js.closed)) : (S.jobsError || '불러오는 중'), '', 'jobs'));
+  cards.push(statCard('배드민턴 공고', S.jobsLoaded ? fmtNum(js.badminton) : '—', '건',
+    S.jobsLoaded ? ('진행 중 ' + fmtNum(js.badmintonOpen)) : '', '', 'jobs'));
+  cards.push(statCard('숨긴 공고', S.hiddenLoaded ? fmtNum(hiddenCount) : '—', '건',
+    S.hiddenLoaded ? (hiddenCount ? '눌러서 복구하기' : '숨긴 공고 없음') : (S.hiddenError || '불러오는 중'), '', 'hidden'));
+  cards.push(statCard('대타 글', S.postsLoaded ? fmtNum(S.posts.length) : '—', '건',
+    S.postsLoaded ? ('모집 중 ' + fmtNum(postOpen) + ' · 마감 ' + fmtNum(postClosed)) : (S.postsError || '불러오는 중'), '', 'ugc'));
+  cards.push(statCard('강사 구직', S.profsLoaded ? fmtNum(S.profs.length) : '—', '건',
+    S.profsLoaded ? '공개된 프로필' : (S.profsError || '불러오는 중'), '', 'ugc'));
+  cards.push(statCard('미처리 신고', S.reportsLoaded ? fmtNum(pend + rev) : '—', '건',
+    S.reportsLoaded ? (S.reports.length ? ('대기 ' + fmtNum(pend) + ' · 검토 중 ' + fmtNum(rev)) : '신고 0건 · 관리자 조회 SQL이 필요할 수 있어요') : (S.reportsError || '불러오는 중'),
+    (S.reportsLoaded && !S.reports.length) ? 'warn' : '', 'reports'));
+  $('statsGrid').innerHTML = cards.join('');
+
+  renderRecentHidden();
+  renderConn();
+
+  $('dashFoot').textContent = (S.lastLoadedAt ? ('마지막 불러오기 ' + fmtDateTime(S.lastLoadedAt) + ' · ') : '') +
+    '관리자 여부는 profiles.is_admin으로 확인하고, 실제 조회·숨김·삭제 권한은 Supabase RLS가 강제해요. 공개 키(sb_publishable)만 사용해요.';
+}
+function renderRecentHidden(){
+  var el = $('recentHidden');
+  if(!S.hiddenLoaded){ el.innerHTML = '<div class="empty">' + esc(S.hiddenError || '불러오는 중…') + '</div>'; return; }
+  var rows = hiddenRows().slice(0, 5);
+  if(!rows.length){ el.innerHTML = '<div class="empty">최근 숨긴 공고가 없어요.</div>'; return; }
+  el.innerHTML = rows.map(function(h){
+    var j = jobById(h.job_id);
+    var title = j ? esc(j.title || '(제목 없음)') : '<span class="muted">' + esc(h.job_id) + '</span>';
+    var sub = j ? esc((j.org || '') + ' · ' + (j.area || j.region || '')) : '공고 데이터에 없음';
+    return '<div class="hrow"><div class="hrow-main"><strong>' + title + '</strong><span>' + sub + ' · ' + esc(fmtDateTime(h.created_at)) + '</span></div>' +
+      '<button type="button" class="btn sm" data-act="restore" data-id="' + esc(h.job_id) + '">복구</button></div>';
+  }).join('');
+}
+function renderConn(){
+  var nonSelf = (S.profiles || []).filter(function(r){ return r.id !== S.session.user.uid; });
+  var profilesFull = S.profilesLoaded && nonSelf.length > 0;
+  var reportsAny = S.reportsLoaded && S.reports.length > 0;
+  var items = [
+    { tbl:'hidden_jobs', desc:'조회 · 숨김 · 복구', ok:S.hiddenLoaded, okTxt:'사용 가능', noTxt:'불러오기 실패' },
+    { tbl:'substitute_posts', desc:'목록(뷰) · 삭제', ok:S.postsLoaded, okTxt:'사용 가능', noTxt:'불러오기 실패' },
+    { tbl:'instructor_profiles', desc:'공개 목록 · 삭제', ok:S.profsLoaded, okTxt:'사용 가능 (공개만)', noTxt:'불러오기 실패' },
+    { tbl:'profiles', desc:'회원 전체 목록', ok:profilesFull, okTxt:'사용 가능', noTxt:'SQL 필요', tab:'members' },
+    { tbl:'ugc_reports', desc:'신고 목록 · 상태 처리', ok:reportsAny, okTxt:'사용 가능', noTxt:'SQL 필요 (조건부)', tab:'reports' }
+  ];
+  $('connList').innerHTML = items.map(function(it){
+    var st = it.ok ? '<span class="chip green">' + esc(it.okTxt) + '</span>' : '<span class="chip amber">' + esc(it.noTxt) + '</span>';
+    var link = (it.tab && !it.ok) ? '<button type="button" class="link-btn" data-act="tab" data-tab="' + it.tab + '">안내</button>' : '';
+    return '<li><code>' + esc(it.tbl) + '</code><span class="desc">' + esc(it.desc) + '</span>' + link + '<span class="st">' + st + '</span></li>';
+  }).join('');
+}
+
+// ── 채용공고 ─────────────────────────────────────────────────────────────
+function fillJobFilters(){
+  var regs = {}, sps = {};
+  S.jobs.forEach(function(j){
+    if(j.region) regs[j.region] = (regs[j.region] || 0) + 1;
+    (j.sports || []).forEach(function(s){ sps[s] = (sps[s] || 0) + 1; });
+  });
+  var rlist = Object.keys(regs).sort(function(a, b){ return (regs[b] - regs[a]) || a.localeCompare(b, 'ko'); });
+  var slist = Object.keys(sps).sort(function(a, b){ return (sps[b] - sps[a]) || a.localeCompare(b, 'ko'); });
+  var rsel = $('jobRegion'), ssel = $('jobSport');
+  var curR = S.jobFilter.region, curS = S.jobFilter.sport;
+  rsel.innerHTML = '<option value="">지역 전체</option>' + rlist.map(function(r){ return '<option value="' + esc(r) + '">' + esc(r) + ' (' + regs[r] + ')</option>'; }).join('');
+  ssel.innerHTML = '<option value="">과목 전체</option>' + slist.map(function(s){ return '<option value="' + esc(s) + '">' + esc(s) + ' (' + sps[s] + ')</option>'; }).join('');
+  rsel.value = regs[curR] ? curR : ''; ssel.value = sps[curS] ? curS : '';
+}
+function jobRowHtml(j){
+  var dl = deadlineInfo(j);
+  var id = String(j.id);
+  var hid = !!S.hidden[id];
+  var open = S.expandedJob === id;
+  var url = /^https?:\/\//i.test(String(j.url || '')) ? String(j.url) : '';
+  var sports = (j.sports || []).map(function(s){ return '<span class="sp">[' + esc(s) + ']</span>'; }).join(' ');
+  var chips = '<span class="chip ' + (dl.closed ? 'gray' : 'blue') + '">' + (dl.closed ? '마감' : '진행 중') + '</span>' + (hid ? ' <span class="chip red">숨김</span>' : '');
+  var detail = '';
+  if(open){
+    detail = '<div class="job-detail">' +
+      '<div><b>운영 요일·시간</b> ' + esc((j.days && String(j.days).trim()) ? j.days : '공고문 참고') + '</div>' +
+      '<div><b>접수·문의</b> ' + esc(j.apply || '공고문 참고') + '</div>' +
+      '<div><b>급여</b> ' + esc(j.pay || '공고문 참고') + ' · <b>유형</b> ' + esc(j.type || '-') + ' · <b>등록</b> ' + esc(j.posted || '-') + '</div>' +
+      '<div><b>지역</b> ' + esc(j.area || j.region || '-') + ' · <b>공고 ID</b> ' + esc(id) + '</div>' +
+      (url ? '<div><a class="job-ext" href="' + esc(url) + '" target="_blank" rel="noopener">원문 공고 열기 ↗</a> <span class="muted">' + esc(url) + '</span></div>' : '') +
+    '</div>';
+  }
+  var act = hid
+    ? '<button type="button" class="btn sm" data-act="restore" data-id="' + esc(id) + '">복구</button>'
+    : '<button type="button" class="btn danger sm" data-act="hide" data-id="' + esc(id) + '">숨기기</button>';
+  return '<div class="job-row' + (hid ? ' is-hidden' : '') + '" data-job="' + esc(id) + '">' +
+    '<div class="job-main">' +
+      '<div class="job-line1">' + chips + '<button type="button" class="job-title" data-act="job-toggle" data-id="' + esc(id) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + esc(j.title || '(제목 없음)') + '</button>' +
+      (url ? '<a class="job-ext" href="' + esc(url) + '" target="_blank" rel="noopener">원문 ↗</a>' : '') + '</div>' +
+      '<div class="job-meta">' + esc(j.org || '') + ' · ' + esc(j.area || j.region || '') + (sports ? ' · ' + sports : '') + ' · ' + esc(j.pay || '급여 공고문 참고') + '</div>' +
+      detail +
+    '</div>' +
+    '<div class="job-dl' + (dl.closed ? ' closed' : '') + '"><span class="dlb">마감</span>' + esc(j.deadline || '상시') + ' <span class="dd">' + esc(dl.label) + '</span></div>' +
+    '<div class="job-act">' + act + '</div>' +
+  '</div>';
+}
+function renderJobs(){
+  if(!S.jobsLoaded){
+    $('jobsMeta').textContent = '';
+    $('jobsList').innerHTML = '<div class="empty">' + esc(S.jobsError || '공고 데이터를 불러오는 중…') + '</div>';
+    $('jobsMore').hidden = true;
+    return;
+  }
+  if($('jobRegion').options.length <= 1 && S.jobs.length) fillJobFilters();
+  var f = S.jobFilter;
+  var list = filteredJobs();
+  var shown = list.slice(0, f.limit);
+  $('jobsMeta').innerHTML = '<span>조건에 맞는 공고 <b>' + fmtNum(list.length) + '건</b>' + (list.length > shown.length ? ' · ' + fmtNum(shown.length) + '건 표시' : '') + '</span>' +
+    '<span>공고 기준 ' + esc((S.jobsMeta && S.jobsMeta.updatedAt) || '-') + '</span>';
+  $('jobsList').innerHTML = shown.length ? shown.map(jobRowHtml).join('') : '<div class="empty">조건에 맞는 공고가 없어요.<br>검색어나 필터를 바꿔 보세요.</div>';
+  var more = $('jobsMore');
+  more.hidden = list.length <= shown.length;
+  more.textContent = '더 보기 (' + fmtNum(list.length - shown.length) + '건 남음)';
+}
+
+// ── 숨긴 공고 ────────────────────────────────────────────────────────────
+function hiddenRowHtml(h){
+  var j = jobById(h.job_id);
+  var meta = S.hiddenNoteCol ? noteFromDb(h.note) : (S.hiddenMeta[h.job_id] || null);
+  var noteLine = '';
+  if(meta && (meta.reason || meta.memo)){
+    noteLine = '<div class="hnote"><b>사유</b> ' + esc(meta.reason || '-') + (meta.memo ? ' · <b>메모</b> ' + esc(meta.memo) : '') +
+      (S.hiddenNoteCol ? '' : ' <span class="muted">(이 브라우저에만 저장)</span>') + '</div>';
+  }
+  var title = j ? esc(j.title || '(제목 없음)') : '<span class="muted">공고 데이터에 없는 공고 (이미 목록에서 빠졌어요)</span>';
+  var sub = j ? (esc(j.org || '') + ' · ' + esc(j.area || j.region || '') + ' · 마감 ' + esc(j.deadline || '상시') + ' · ' + esc(j.id)) : esc(h.job_id);
+  var url = j && /^https?:\/\//i.test(String(j.url || '')) ? String(j.url) : '';
+  return '<div class="job-row" data-hidden="' + esc(h.job_id) + '">' +
+    '<div class="job-main">' +
+      '<div class="job-line1"><span class="chip red">숨김</span><strong class="job-title-static">' + title + '</strong>' + (url ? '<a class="job-ext" href="' + esc(url) + '" target="_blank" rel="noopener">원문 ↗</a>' : '') + '</div>' +
+      '<div class="job-meta">' + sub + '</div>' + noteLine +
+    '</div>' +
+    '<div class="job-dl"><span class="dlb">숨긴 시각</span>' + esc(fmtDateTime(h.created_at)) + '</div>' +
+    '<div class="job-act"><button type="button" class="btn sm" data-act="restore" data-id="' + esc(h.job_id) + '">복구</button></div>' +
+  '</div>';
+}
+function renderHidden(){
+  var rows = hiddenRows();
+  $('hiddenMeta').innerHTML = '<span>숨긴 공고 <b>' + fmtNum(rows.length) + '건</b> · 앱의 모든 사용자 화면에서 숨겨져요</span>' +
+    (S.hiddenLoaded ? (S.hiddenNoteCol ? '<span>사유·메모는 DB에 저장돼요</span>' : '<span>사유·메모는 이 브라우저에만 저장돼요</span>') : '');
+  if(!S.hiddenLoaded){
+    $('hiddenList').innerHTML = '<div class="empty">' + esc(S.hiddenError || '불러오는 중…') + '</div>';
+    return;
+  }
+  if(!rows.length){
+    $('hiddenList').innerHTML = '<div class="empty">숨긴 공고가 없어요.<br>채용공고 탭에서 [숨기기]를 누르면 여기에 모여요.</div>';
+    return;
+  }
+  $('hiddenList').innerHTML = rows.map(hiddenRowHtml).join('');
+}
+
+// ── 회원 ─────────────────────────────────────────────────────────────────
+function sqlDetailsHtml(){
+  return '<details><summary>필요한 SQL 보기 (선택 마이그레이션)</summary>' +
+    '<pre class="js-sql">' + esc(MIGRATION_SQL) + '</pre>' +
+    '<button type="button" class="btn sm" data-act="copy-sql">SQL 복사</button> ' +
+    '<span class="muted small">Supabase Dashboard → SQL Editor → 전체 붙여넣고 Run</span></details>';
+}
+function memberRowHtml(r){
+  var own = r.id === S.session.user.uid;
+  var name = r.nickname || r.display_name || '(이름 없음)';
+  var email = r.email || '';
+  var isLocal = /@freejobs\.local$/i.test(email);
+  var prov = r.login_provider || 'email';
+  return '<div class="mrow" data-user="' + esc(r.id) + '">' +
+    '<div class="m-av">' + esc(String(name).charAt(0).toUpperCase()) + '</div>' +
+    '<div class="m-main">' +
+      '<div class="m-name">' + esc(name) + (own ? ' <span class="chip line">내 계정</span>' : '') + (r.is_admin ? ' <span class="chip blue">관리자</span>' : '') + ' <span class="chip">' + esc(provLabel(prov)) + '</span></div>' +
+      '<div class="m-sub">' + esc(emailShort(email) || '-') + (isLocal ? ' <span class="muted">(자체 ID)</span>' : '') + ' · 가입 ' + esc(fmtDate(r.created_at)) + ' · 최근 ' + esc(fmtDate(r.last_seen_at)) + '</div>' +
+    '</div>' +
+  '</div>';
+}
+function renderMembers(){
+  var rows = S.profiles || [];
+  if(!S.profilesLoaded){
+    $('memberNotice').innerHTML = '<div class="notice">' + esc(S.profilesError || '회원 목록을 불러오는 중…') + '</div>';
+    $('memberMeta').textContent = ''; $('memberList').innerHTML = '';
+    return;
+  }
+  var nonSelf = rows.filter(function(r){ return r.id !== S.session.user.uid; });
+  var limited = nonSelf.length === 0;
+  if(limited){
+    $('memberNotice').innerHTML = '<div class="notice">지금은 <b>내 계정 ' + fmtNum(rows.length) + '건</b>만 조회됐어요. 현재 Supabase RLS 정책은 <code>profiles</code>를 <b>본인 행만</b> 읽을 수 있게 막고 있어요. 전체 회원 목록을 보려면 아래 SQL을 Supabase SQL Editor에서 한 번 실행해 주세요. <span class="muted">(파일: ' + esc(MIGRATION_FILE) + ')</span>' + sqlDetailsHtml() + '</div>';
+  } else {
+    $('memberNotice').innerHTML = '';
+  }
+  var q = String(S.memberQ || '').trim().toLowerCase();
+  var list = rows.filter(function(r){
+    if(!q) return true;
+    return [r.nickname, r.display_name, r.email, r.login_provider].join(' ').toLowerCase().indexOf(q) !== -1;
+  });
+  $('memberMeta').innerHTML = '<span>회원 <b>' + fmtNum(rows.length) + '명</b>' + (q ? ' · 검색 결과 ' + fmtNum(list.length) + '명' : '') + '</span>' +
+    '<span>' + (limited ? 'RLS 제한 — 본인 행만 조회' : 'profiles 전체 조회') + '</span>';
+  $('memberList').innerHTML = list.length ? list.map(memberRowHtml).join('') : '<div class="empty">검색 결과가 없어요.</div>';
+}
+
+// ── 대타·구직 ────────────────────────────────────────────────────────────
+function postCardHtml(r){
+  var open = (r.status || 'open') === 'open';
+  var when = String(r.post_date || '') + ' ' + String(r.start_time || '').slice(0, 5) + (r.end_time ? '~' + String(r.end_time).slice(0, 5) : '');
+  var pay = (r.pay_type === 'hourly' ? '시급 ' : '회당 ') + fmtWon(r.pay_amount);
+  var org = r.org_name ? esc(r.org_name) : (r.org_name_hidden ? '지원자에게만 공개' : '-');
+  var desc = String(r.description || '').trim();
+  return '<div class="ucard" data-post="' + esc(r.id) + '">' +
+    '<div class="ucard-head"><span class="chip ' + (open ? 'green' : 'gray') + '">' + (open ? '모집 중' : '마감') + '</span>' +
+      '<span class="chip blue">' + esc(r.sport || '-') + '</span>' +
+      '<span class="muted">' + esc((r.region || '') + (r.district ? ' ' + r.district : '')) + ' · ' + esc(when) + '</span></div>' +
+    '<div class="ucard-title">' + esc(r.title || '(제목 없음)') + '</div>' +
+    (desc ? '<div class="ucard-desc" data-act="card-expand">' + esc(desc) + '</div>' : '') +
+    '<div class="ucard-meta">작성자 ' + esc(r.author_name || '작성자') + ' · 지원 ' + fmtNum(r.applicant_count || 0) + '명 · ' + esc(pay) + ' · 학교 ' + org + ' · ' + esc(contactLabel(r.contact_method)) + ' ' + esc(r.contact_value || '') + '</div>' +
+    '<div class="ucard-foot"><span class="muted">등록 ' + esc(fmtDateTime(r.created_at)) + ' · ' + esc(shortId(r.id)) + '</span>' +
+      '<button type="button" class="btn danger sm" data-act="del-post" data-id="' + esc(r.id) + '">삭제</button></div>' +
+  '</div>';
+}
+function profCardHtml(r){
+  var days = ['월','화','수','목','금','토','일'];
+  var dayTxt = (r.available_days || []).map(function(d){ return days[d] || ''; }).filter(Boolean).join('·');
+  var sports = (r.sports || []).map(function(s){ return '<span class="chip blue">' + esc(s) + '</span>'; }).join(' ');
+  var regions = (r.regions || []).slice(0, 4).join(', ') + ((r.regions || []).length > 4 ? ' 외' : '');
+  var exps = [].concat(r.experiences || [], r.certifications || []).slice(0, 6);
+  return '<div class="ucard" data-prof="' + esc(r.id) + '">' +
+    '<div class="ucard-head"><span class="chip ' + (r.is_public === false ? 'gray' : 'green') + '">' + (r.is_public === false ? '비공개' : '공개') + '</span>' + (r.urgent_available ? '<span class="chip red">긴급·대타 가능</span>' : '') + '<span class="muted">' + esc(regions || '지역 미입력') + '</span></div>' +
+    '<div class="ucard-title">' + esc(r.display_name || '강사') + (r.headline ? ' <span class="muted" style="font-weight:600;font-size:12px">' + esc(r.headline) + '</span>' : '') + '</div>' +
+    '<div class="ucard-meta">' + (sports || '<span class="muted">종목 미입력</span>') + (dayTxt ? ' · 가능 요일 ' + esc(dayTxt) : '') + (r.available_time ? ' · ' + esc(r.available_time) : '') + '</div>' +
+    (exps.length ? '<div class="ucard-meta">경력·자격 ' + exps.map(function(x){ return '<span class="chip line">' + esc(x) + '</span>'; }).join(' ') + '</div>' : '') +
+    '<div class="ucard-meta">' + esc(contactLabel(r.contact_method)) + ' ' + esc(r.contact_value || '') + '</div>' +
+    '<div class="ucard-foot"><span class="muted">등록 ' + esc(fmtDateTime(r.created_at)) + ' · ' + esc(shortId(r.id)) + '</span>' +
+      '<button type="button" class="btn danger sm" data-act="del-prof" data-id="' + esc(r.id) + '">삭제</button></div>' +
+  '</div>';
+}
+function renderUgc(){
+  var p = S.postPane;
+  $('ugcSeg').innerHTML =
+    '<button type="button" class="' + (p === 'posts' ? 'on' : '') + '" data-act="post-pane" data-pane="posts">대타 글<b>' + fmtNum(S.postsLoaded ? S.posts.length : 0) + '</b></button>' +
+    '<button type="button" class="' + (p === 'profs' ? 'on' : '') + '" data-act="post-pane" data-pane="profs">강사 구직<b>' + fmtNum(S.profsLoaded ? S.profs.length : 0) + '</b></button>';
+  var el = $('ugcBody');
+  if(p === 'posts'){
+    if(!S.postsLoaded){ el.innerHTML = '<div class="list"><div class="empty">' + esc(S.postsError || '불러오는 중…') + '</div></div>'; return; }
+    if(!S.posts.length){ el.innerHTML = '<div class="list"><div class="empty">등록된 대타 글이 없어요.</div></div>'; return; }
+    el.innerHTML = S.posts.map(postCardHtml).join('');
+  } else {
+    if(!S.profsLoaded){ el.innerHTML = '<div class="list"><div class="empty">' + esc(S.profsError || '불러오는 중…') + '</div></div>'; return; }
+    if(!S.profs.length){ el.innerHTML = '<div class="list"><div class="empty">공개된 강사 구직 프로필이 없어요.</div></div>'; return; }
+    el.innerHTML = '<div class="notice info">현재 RLS에서는 <b>공개(is_public = true)</b> 프로필만 조회돼요. 비공개 프로필은 <code>' + esc(MIGRATION_FILE) + '</code> 적용 후 보여요. 삭제는 지금도 바로 돼요.</div>' + S.profs.map(profCardHtml).join('');
+  }
+}
+
+// ── 신고 ─────────────────────────────────────────────────────────────────
+function reportCardHtml(r){
+  var st = r.status || 'pending';
+  var tt = r.target_type || '';
+  var ttLabel = ({ substitute_post:'대타 글', instructor_profile:'강사 프로필', user:'사용자' })[tt] || tt;
+  var detail = String(r.detail || '').trim();
+  var btn = function(status, label){
+    return '<button type="button" class="btn sm' + (st === status ? ' primary' : '') + '" data-act="report-status" data-id="' + esc(r.id) + '" data-status="' + status + '"' + (st === status ? ' disabled' : '') + '>' + label + '</button>';
+  };
+  var delTarget = '';
+  if(tt === 'substitute_post' || tt === 'instructor_profile'){
+    delTarget = '<button type="button" class="btn danger sm" data-act="report-target-del" data-type="' + esc(tt) + '" data-id="' + esc(r.target_id) + '">대상 ' + (tt === 'substitute_post' ? '대타 글' : '프로필') + ' 삭제</button>';
+  }
+  return '<div class="ucard" data-report="' + esc(r.id) + '">' +
+    '<div class="ucard-head"><span class="chip">' + esc(ttLabel) + '</span><span class="chip red">' + esc(reasonLabel(r.reason)) + '</span>' +
+      '<span class="chip ' + (st === 'pending' ? 'amber' : st === 'reviewing' ? 'blue' : st === 'resolved' ? 'green' : 'gray') + '">' + esc(statusLabel(st)) + '</span>' +
+      '<span class="muted">' + esc(fmtDateTime(r.created_at)) + '</span></div>' +
+    '<div class="ucard-desc open" style="margin-top:6px">' + (detail ? esc(detail) : '<span class="muted">신고 상세 내용이 없어요.</span>') + '</div>' +
+    '<div class="ucard-meta">대상 ' + esc(tt) + ' · ' + esc(shortId(r.target_id)) + ' · 신고자 ' + esc(shortId(r.reporter_id)) + (r.reviewed_at ? ' · 처리 ' + esc(fmtDateTime(r.reviewed_at)) : '') + '</div>' +
+    '<div class="rcard-actions">' + btn('reviewing', '검토 중') + btn('resolved', '처리 완료') + btn('dismissed', '기각') + delTarget + '</div>' +
+  '</div>';
+}
+function renderReports(){
+  var rows = S.reports || [];
+  var notice = '<div class="notice ' + (rows.length ? 'info' : '') + '">' +
+    (rows.length
+      ? '신고 목록이 보여요. 상태 변경(검토 중·처리 완료·기각)은 관리자 UPDATE 정책이 있어야 저장돼요.'
+      : '지금 보이는 신고가 없어요. 다른 사용자가 넣은 신고는 <b>관리자 전체 조회 정책</b>이 있어야 보여요. 아래 SQL을 Supabase SQL Editor에서 한 번 실행한 뒤 새로고침해 주세요.') +
+    ' <span class="muted">(파일: ' + esc(MIGRATION_FILE) + ')</span>' + sqlDetailsHtml() + '</div>';
+  $('reportNotice').innerHTML = notice;
+  if(!S.reportsLoaded){
+    $('reportList').innerHTML = '<div class="list"><div class="empty">' + esc(S.reportsError || '불러오는 중…') + '</div></div>';
+    return;
+  }
+  $('reportList').innerHTML = rows.length ? rows.map(reportCardHtml).join('') : '';
+}
+
+// ── 모달 ─────────────────────────────────────────────────────────────────
+var modalConfirmFn = null;
+function openModal(opts){
+  $('modalTitle').textContent = opts.title || '';
+  $('modalDesc').textContent = opts.desc || '';
+  $('modalDesc').hidden = !opts.desc;
+  $('modalBody').innerHTML = opts.body || '';
+  var btn = $('modalConfirm');
+  btn.textContent = opts.confirm || '확인';
+  btn.className = 'btn ' + (opts.danger ? 'danger-solid' : 'primary');
+  btn.disabled = false;
+  modalConfirmFn = opts.onConfirm || null;
+  $('modalBg').hidden = false;
+  setTimeout(function(){ try{ var f = $('modalBody').querySelector('textarea, input'); if(f) f.focus(); }catch(e){} }, 30);
+}
+function closeModal(){ $('modalBg').hidden = true; modalConfirmFn = null; }
+function openHideModal(id){
+  var j = jobById(id);
+  if(!j) return;
+  var reasons = ['마감된 공고', '중복 공고', '허위·부적합', '오류·깨진 링크', '기타'];
+  var body = '<div class="field"><label>숨기는 원인 <span class="muted" style="font-weight:600">(선택)</span></label><div class="reasons" id="hideReasons">' +
+    reasons.map(function(r){ return '<button type="button" class="reason" data-act="pick-reason" data-r="' + esc(r) + '">' + esc(r) + '</button>'; }).join('') + '</div></div>' +
+    '<div class="field"><label for="hideMemo">메모 <span class="muted" style="font-weight:600">(선택)</span></label><textarea class="inp" id="hideMemo" placeholder="예: 같은 학교 공고가 두 번 올라와 있어요"></textarea></div>' +
+    '<div class="mjob"><b>' + esc(j.title || '(제목 없음)') + '</b><br>' + esc((j.org || '') + ' · ' + (j.area || j.region || '') + ' · 마감 ' + (j.deadline || '상시')) + '</div>' +
+    (S.hiddenNoteCol ? '' : '<div class="muted" style="margin-top:7px;font-size:11.5px;line-height:1.5">지금 DB(hidden_jobs)에는 메모 컬럼이 없어서 원인·메모는 <b>이 브라우저에만</b> 저장돼요.</div>');
+  S.pickedReason = '';
+  openModal({
+    title: '공고 숨기기',
+    desc: '숨기면 앱의 모든 사용자 화면에서 바로 사라져요. 숨긴 공고 탭에서 언제든 복구할 수 있어요.',
+    body: body, confirm: '숨기기', danger: true,
+    onConfirm: function(){
+      var memo = String(($('hideMemo') && $('hideMemo').value) || '').trim();
+      return doHide(id, S.pickedReason || '', memo).then(function(){ return true; });
+    }
+  });
+}
+function openDeleteModal(kind, id){
+  var isPost = kind === 'post';
+  var list = isPost ? S.posts : S.profs;
+  var item = list.filter(function(x){ return String(x.id) === String(id); })[0];
+  var name = item ? (isPost ? (item.title || '') : (item.display_name || '')) : '';
+  openModal({
+    title: isPost ? '대타 글 삭제' : '강사 프로필 삭제',
+    desc: '삭제하면 앱의 모든 사용자 화면에서 바로 사라져요. 되돌릴 수 없어요.',
+    body: name ? '<div class="mjob"><b>' + esc(name) + '</b></div>' : '',
+    confirm: '삭제', danger: true,
+    onConfirm: function(){ return doDelete(kind, id).then(function(){ return true; }); }
+  });
+}
+
+// ── 동작: 숨김 · 복구 · 삭제 · 신고 상태 ─────────────────────────────────
+function doHide(id, reason, memo){
+  id = String(id);
+  var uid = S.session.user.uid;
+  var note = buildNote(reason, memo);
+  var payload = { job_id: id, deleted_by: uid };
+  if(S.hiddenNoteCol && note) payload.note = note;
+  return api('POST', '/rest/v1/hidden_jobs', payload, 'return=minimal').catch(function(err){
+    if(err && (err.status === 409 || err.code === '23505')) return null;   // 이미 숨긴 공고
+    throw err;
+  }).then(function(){
+    S.hidden[id] = { job_id:id, deleted_by:uid, created_at:new Date().toISOString(), note: S.hiddenNoteCol ? note : '' };
+    if(!S.hiddenNoteCol && (reason || memo)){
+      S.hiddenMeta[id] = { reason:reason, memo:memo, at:new Date().toISOString() };
+      saveMemo();
+    }
+    renderAll();
+    toast('공고를 숨겼어요 · 숨긴 공고 탭에서 복구할 수 있어요');
+  });
+}
+function doRestore(id){
+  id = String(id);
+  return api('DELETE', '/rest/v1/hidden_jobs?job_id=eq.' + encodeURIComponent(id), null, 'return=minimal').then(function(){
+    delete S.hidden[id];
+    if(S.hiddenMeta[id]){ delete S.hiddenMeta[id]; saveMemo(); }
+    renderAll();
+    toast('숨김을 풀었어요');
+  });
+}
+function doDelete(kind, id){
+  id = String(id);
+  var ep = kind === 'post' ? '/rest/v1/substitute_posts' : '/rest/v1/instructor_profiles';
+  return api('DELETE', ep + '?id=eq.' + encodeURIComponent(id), null, 'return=minimal').then(function(){
+    if(kind === 'post') S.posts = S.posts.filter(function(x){ return String(x.id) !== id; });
+    else S.profs = S.profs.filter(function(x){ return String(x.id) !== id; });
+    renderAll();
+    toast(kind === 'post' ? '대타 글을 삭제했어요' : '강사 프로필을 삭제했어요');
+  });
+}
+function setReportStatus(id, status){
+  id = String(id);
+  var patch = { status: status, reviewed_at: (status === 'resolved' || status === 'dismissed') ? new Date().toISOString() : null };
+  return api('PATCH', '/rest/v1/ugc_reports?id=eq.' + encodeURIComponent(id), patch, 'return=representation').then(function(rows){
+    if(Array.isArray(rows) && rows.length){
+      S.reports = S.reports.map(function(r){ return String(r.id) === id ? Object.assign({}, r, rows[0]) : r; });
+      renderAll();
+      toast('신고 상태를 "' + statusLabel(status) + '"(으)로 바꿨어요');
+      return true;
+    }
+    toast('상태가 저장되지 않았어요 · 관리자 UPDATE 정책이 필요해요 (신고 탭 SQL 확인)');
+    return false;
+  }).catch(function(err){
+    toast('상태를 바꾸지 못했어요: ' + ((err && err.message) || '권한 없음') + ' — 신고 탭의 SQL을 확인해 주세요');
+    return false;
+  });
+}
+function copyText(text){
+  function fallback(){
+    try{
+      var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px'; document.body.appendChild(ta);
+      ta.select(); var ok = document.execCommand('copy'); document.body.removeChild(ta);
+      toast(ok ? 'SQL을 복사했어요' : '복사하지 못했어요 — 길게 눌러 선택해 주세요');
+    }catch(e){ toast('복사하지 못했어요 — 길게 눌러 선택해 주세요'); }
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast('SQL을 복사했어요'); }, fallback);
+  } else fallback();
+}
+
+// ── 이벤트 ───────────────────────────────────────────────────────────────
+function startOAuth(provider){
+  var c = cfg();
+  var redirect = location.origin + location.pathname;
+  var url = c.url + '/auth/v1/authorize?provider=' + encodeURIComponent(provider) + '&redirect_to=' + encodeURIComponent(redirect);
+  if(provider === 'kakao') url += '&scopes=' + encodeURIComponent('profile_nickname profile_image');
+  location.href = url;
+}
+function bindEvents(){
+  document.addEventListener('click', function(ev){
+    var t = ev.target && ev.target.closest ? ev.target.closest('[data-act]') : null;
+    if(!t) return;
+    var act = t.getAttribute('data-act');
+    var id = t.getAttribute('data-id');
+    if(act === 'tab'){ switchTab(t.getAttribute('data-tab')); }
+    else if(act === 'job-toggle'){ S.expandedJob = (S.expandedJob === String(id)) ? null : String(id); renderJobs(); }
+    else if(act === 'hide'){ ev.preventDefault(); openHideModal(id); }
+    else if(act === 'restore'){
+      ev.preventDefault();
+      if(t.disabled) return;
+      t.disabled = true;
+      doRestore(id).catch(function(err){ t.disabled = false; toast(msgOf(err, '복구하지 못했어요')); });
+    }
+    else if(act === 'del-post'){ openDeleteModal('post', id); }
+    else if(act === 'del-prof'){ openDeleteModal('profile', id); }
+    else if(act === 'post-pane'){ S.postPane = t.getAttribute('data-pane'); renderUgc(); }
+    else if(act === 'report-status'){ setReportStatus(id, t.getAttribute('data-status')); }
+    else if(act === 'report-target-del'){ openDeleteModal(t.getAttribute('data-type') === 'substitute_post' ? 'post' : 'profile', id); }
+    else if(act === 'pick-reason'){
+      var wasOn = t.classList.contains('on');
+      Array.prototype.forEach.call(document.querySelectorAll('#hideReasons .reason'), function(b){ b.classList.remove('on'); });
+      if(!wasOn){ t.classList.add('on'); S.pickedReason = t.getAttribute('data-r'); } else { S.pickedReason = ''; }
+    }
+    else if(act === 'card-expand'){ t.classList.toggle('open'); }
+    else if(act === 'copy-sql'){ copyText(MIGRATION_SQL); }
+  });
+
+  // 로그인
+  $('loginForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var id = $('loginId').value.trim(), pw = $('loginPw').value;
+    var e = $('loginError');
+    if(!id || !pw){ e.textContent = '아이디와 비밀번호를 모두 입력해 주세요.'; e.classList.add('on'); return; }
+    e.classList.remove('on');
+    var btn = $('loginBtn'); btn.disabled = true; btn.textContent = '로그인 중…';
+    loginWithPassword(id, pw).then(function(){
+      return verifyAdmin();
+    }).catch(function(err){
+      btn.disabled = false; btn.textContent = '로그인';
+      e.textContent = loginErrMsg(err); e.classList.add('on');
+    });
+  });
+  $('btnKakao').addEventListener('click', function(){ startOAuth('kakao'); });
+  $('btnGoogle').addEventListener('click', function(){ startOAuth('google'); });
+
+  // 로그아웃
+  ['sideLogout', 'mobileLogout', 'deniedLogout'].forEach(function(id){
+    $(id).addEventListener('click', function(){ doLogout(); });
+  });
+
+  // 새로고침
+  $('refreshBtn').addEventListener('click', function(){ loadAll(true); });
+
+  // 채용공고 필터
+  var qTimer = null;
+  $('jobQ').addEventListener('input', function(){
+    var v = this.value; clearTimeout(qTimer);
+    qTimer = setTimeout(function(){ S.jobFilter.q = v; S.jobFilter.limit = PAGE_LIMIT; renderJobs(); }, 120);
+  });
+  $('jobRegion').addEventListener('change', function(){ S.jobFilter.region = this.value; S.jobFilter.limit = PAGE_LIMIT; renderJobs(); });
+  $('jobSport').addEventListener('change', function(){ S.jobFilter.sport = this.value; S.jobFilter.limit = PAGE_LIMIT; renderJobs(); });
+  $('jobStatus').addEventListener('change', function(){ S.jobFilter.status = this.value; S.jobFilter.limit = PAGE_LIMIT; renderJobs(); });
+  $('jobIncludeHidden').addEventListener('change', function(){ S.jobFilter.includeHidden = this.checked; S.jobFilter.limit = PAGE_LIMIT; renderJobs(); });
+  $('jobsMore').addEventListener('click', function(){ S.jobFilter.limit += PAGE_LIMIT; renderJobs(); });
+
+  // 회원 검색
+  $('memberQ').addEventListener('input', function(){ S.memberQ = this.value; renderMembers(); });
+
+  // 모달
+  $('modalCancel').addEventListener('click', closeModal);
+  $('modalBg').addEventListener('click', function(ev){ if(ev.target === $('modalBg')) closeModal(); });
+  $('modalConfirm').addEventListener('click', function(){
+    if(!modalConfirmFn) return;
+    var btn = $('modalConfirm');
+    if(btn.disabled) return;
+    btn.disabled = true;
+    Promise.resolve().then(modalConfirmFn).then(function(ok){
+      if(ok === false){ btn.disabled = false; return; }
+      closeModal();
+    }).catch(function(err){
+      btn.disabled = false;
+      toast(msgOf(err, '처리하지 못했어요'));
+    });
+  });
+  document.addEventListener('keydown', function(ev){ if(ev.key === 'Escape' && !$('modalBg').hidden) closeModal(); });
+}
+
+// ── 시작 ─────────────────────────────────────────────────────────────────
+function boot(){
+  bindEvents();
+  loadMemo();
+  if(consumeOAuthHash()){ verifyAdmin().catch(authFail); return; }
+  if(bootError){ showLogin(bootError); bootError = ''; return; }
+  var saved = loadStoredSession();
+  if(saved){ S.session = saved; verifyAdmin().catch(authFail); return; }
+  var adopted = loadAppSession();
+  if(adopted){ S.session = adopted; verifyAdmin().catch(authFail); return; }
+  showLogin();
+}
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+else boot();
+
+})();
+</script>
+</body>
+</html>
