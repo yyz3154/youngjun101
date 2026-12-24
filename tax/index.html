@@ -1240,6 +1240,38 @@
   .noti-row:last-child{border-bottom:0}
   .noti-row .nb{flex:0 0 auto;font-size:11px;font-weight:800;padding:2px 7px;border-radius:7px;background:#FFE9EB;color:#F04452;white-space:nowrap}
   .noti-row .nb.blue{background:#E8F1FF;color:#2F7BE8}
+  /* ── v1.0.15: 관심 지역 새 공고 알림 시트 ── */
+  .alarm-sheet{gap:10px}
+  .alarm-scroll{display:flex;flex-direction:column;gap:10px;padding:2px 2px 6px}
+  .alert-card{display:flex;flex-direction:column;gap:9px;border:1px solid var(--fj-line);border-radius:18px;background:var(--fj-pill);padding:13px 13px 11px;transition:background .15s,border-color .15s}
+  .alert-card.on{background:#EEF6FF;border-color:#CFE2FB}
+  .alert-card-top{display:flex;align-items:center;gap:10px}
+  .alert-card-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .alert-card-title{font-size:15.5px;font-weight:900;color:var(--fj-ink);letter-spacing:-.3px}
+  .alert-card-sub{margin:0;font-size:12px;font-weight:600;color:var(--fj-sub2);line-height:1.45;word-break:keep-all}
+  .alert-region-btn{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;border:1px solid var(--fj-line);background:var(--card);border-radius:13px;padding:9px 11px;font-family:inherit;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+  .alert-region-btn:active{background:var(--fj-pill)}
+  .alert-region-lbl{flex:0 0 auto;font-size:12.5px;font-weight:800;color:var(--fj-sub2)}
+  .alert-region-val{flex:1 1 auto;min-width:0;font-size:13.5px;font-weight:800;color:var(--fj-sub2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+  .alert-region-val.has{color:#2F7BE8}
+  .alert-perm-note{margin:0;font-size:11.5px;font-weight:700;color:#C26A00;line-height:1.45;word-break:keep-all}
+  .alert-sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 2px -2px}
+  .alert-sec-head strong{font-size:13px;font-weight:900;color:var(--fj-ink);letter-spacing:-.2px}
+  .alert-read-all{border:0;background:transparent;font-family:inherit;font-size:12px;font-weight:800;color:#2F7BE8;cursor:pointer;padding:4px 2px}
+  .alert-read-all[hidden]{display:none}
+  .alert-inbox{display:flex;flex-direction:column;gap:8px}
+  .alert-item{position:relative;display:flex;align-items:flex-start;gap:9px;width:100%;border:1px solid var(--fj-line);background:var(--card);border-radius:14px;padding:12px 12px 11px;font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .alert-item:active{background:var(--fj-pill)}
+  .alert-item.unread{background:#F4F9FF;border-color:#CFE2FB}
+  .alert-dot{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:#2F7BE8;margin-top:6px}
+  .alert-item:not(.unread) .alert-dot{background:#D5DEE9}
+  .alert-item-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .alert-item-title{font-size:14px;font-weight:800;color:var(--fj-ink);line-height:1.4;letter-spacing:-.25px;word-break:keep-all}
+  .alert-item-sub{font-size:11.5px;font-weight:600;color:var(--fj-sub2);line-height:1.4}
+  .alert-empty{text-align:center;padding:22px 12px;font-size:12.5px;color:var(--fj-sub2);font-weight:600;line-height:1.6;white-space:pre-line}
+  .alarm-scroll .sub-empty{padding:14px 8px;font-size:12.5px}
+  /* 알림 시트 위에서 연 관심 지역 선택 시트는 알림 시트보다 위에 뜬다 */
+  #jobRegionSheetBg.alert-mode{z-index:70}
   .fj-detail-rows{display:flex;flex-direction:column;gap:8px}
   .fj-detail-row{display:flex;gap:8px;font-size:13px;line-height:1.5;color:var(--fj-ink)}
   .fj-detail-row small{flex:0 0 74px;font-size:12px;font-weight:800;color:var(--fj-sub2)}
@@ -1625,6 +1657,7 @@
         </button>
         <button type="button" class="fj-icon-btn" id="notiBtn" aria-label="알림" title="알림">
           <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+          <span class="fj-icon-badge js-alert-badge" id="notiBadge" hidden>0</span>
         </button>
       </div>
     </div>
@@ -1991,6 +2024,7 @@
             </button>
             <button type="button" class="fj-icon-btn js-noti-open" aria-label="알림">
               <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+              <span class="fj-icon-badge js-alert-badge" hidden>0</span>
             </button>
           </div>
         </div>
@@ -2241,11 +2275,7 @@
         <button class="me-row" type="button" data-me-go="fav"><span class="me-row-ico" aria-hidden="true">⭐</span><span class="me-row-txt"><strong>찜한 공고</strong><small id="meRowFav">찜한 공고 0건 · 대체강사 0건</small></span><span class="me-row-arrow" aria-hidden="true">›</span></button>
       </div>
       <div class="me-list">
-        <div class="me-row me-row-static">
-          <span class="me-row-ico" aria-hidden="true">🔔</span>
-          <span class="me-row-txt"><strong>알림 설정</strong><small>마감 D-1 임박 알림</small></span>
-          <label class="fj-switch"><input type="checkbox" id="meNotiToggle" checked aria-label="마감 D-1 임박 알림"><i></i></label>
-        </div>
+        <button class="me-row" type="button" id="meAlertRow"><span class="me-row-ico" aria-hidden="true">🔔</span><span class="me-row-txt"><strong>알림 설정</strong><small id="meAlertRowSub">관심 지역을 고르면 새 공고를 알려드려요</small></span><span class="me-row-arrow" aria-hidden="true">›</span></button>
         <button class="me-row" type="button" id="meSyncManage"><span class="me-row-ico" aria-hidden="true">🔄</span><span class="me-row-txt"><strong>동기화 설정 관리</strong><small>지금 바로 동기화 · 수동 백업·불러오기</small></span><span class="me-row-arrow" aria-hidden="true">›</span></button>
       </div>
       <div class="me-info-card" aria-label="앱 정보">
@@ -2287,12 +2317,12 @@
 <div class="modal-bg" id="jobRegionSheetBg">
   <div class="modal sheet" role="dialog" aria-modal="true" aria-label="지역 선택">
     <div class="modal-head">
-      <strong>지역 선택</strong>
+      <strong id="jrsTitle">지역 선택</strong>
       <button class="close-x" id="jrsCloseBtn" type="button" aria-label="닫기">✕</button>
     </div>
     <div class="sheet-scroll">
       <div class="sel-tags" id="jobRegionSelSummary" hidden></div>
-      <div class="sheet-lbl">시·도 <span class="sheet-note" style="font-weight:700">· 다른 시·도도 함께 고를 수 있어요</span></div>
+      <div class="sheet-lbl"><span id="jrsLbl">시·도</span> <span class="sheet-note" id="jrsNote" style="font-weight:700">· 다른 시·도도 함께 고를 수 있어요</span></div>
       <div class="chip-row" id="jobRegionChips"></div>
       <div id="jobSubRegionBox" hidden>
         <div class="sheet-lbl" id="jobSubRegionLbl">시·군·구</div>
@@ -2373,17 +2403,42 @@
   </div>
 </div>
 
-<!-- 알림 (🔔) -->
+<!-- 알림 (🔔) — v1.0.15: 관심 지역 새 공고 알림 설정·알림함(맨 위) + 찜한 공고 마감 임박 -->
 <div class="modal-bg" id="notiModalBg">
-  <div class="modal" role="dialog" aria-modal="true" aria-label="알림">
+  <div class="modal sheet alarm-sheet" role="dialog" aria-modal="true" aria-labelledby="notiSheetTitle">
     <div class="fj-modal-head">
-      <strong>알림</strong>
+      <strong id="notiSheetTitle">알림</strong>
       <button class="del" id="notiCloseBtn" type="button" aria-label="닫기">✕</button>
     </div>
-    <p class="fj-note">찜한 공고·대체강사 중 <b>오늘 마감 · D-1 임박</b>인 글만 모았어요.</p>
-    <div id="notiList"></div>
-    <label class="fj-check"><input type="checkbox" id="notiPref" checked><span>마감 임박 알림 받기</span></label>
-    <button class="qbtn sel" id="notiGoFav" type="button" style="padding:12px;border-radius:12px">찜한 목록 열기</button>
+    <div class="sheet-scroll alarm-scroll">
+      <!-- 관심 지역 알림 설정 (맨 위) -->
+      <section class="alert-card" id="alertCard" aria-label="관심 지역 알림 설정">
+        <div class="alert-card-top">
+          <div class="alert-card-txt">
+            <strong class="alert-card-title">관심 지역 알림</strong>
+            <p class="alert-card-sub" id="alertCardSub">꺼져 있어요. 켜면 관심 지역 새 공고를 모아서 알려드려요</p>
+          </div>
+          <label class="fj-switch"><input type="checkbox" id="alertToggle" aria-label="관심 지역 알림 켜기·끄기"><i></i></label>
+        </div>
+        <button type="button" class="alert-region-btn" id="alertRegionBtn" aria-label="알림 받을 관심 지역 선택">
+          <span class="alert-region-lbl">지역 선택</span>
+          <span class="alert-region-val" id="alertRegionVal">지역을 선택해 주세요</span>
+          <span class="me-row-arrow" aria-hidden="true">›</span>
+        </button>
+        <p class="alert-perm-note" id="alertPermNote" hidden>폰 설정에서 알림 권한을 허용하면 알림이 표시돼요.</p>
+      </section>
+
+      <!-- 최근 받은 알림(관심 지역 새 공고) — 지역 + 건수만 -->
+      <div class="alert-sec-head"><strong>최근 알림</strong><button type="button" class="alert-read-all" id="alertReadAllBtn" hidden>모두 읽음</button></div>
+      <div class="alert-inbox" id="alertInbox"></div>
+
+      <!-- 찜한 공고·대체강사 마감 임박 -->
+      <div class="alert-sec-head"><strong>찜한 공고 마감 임박</strong></div>
+      <p class="fj-note">찜한 공고·대체강사 중 <b>오늘 마감 · D-1 임박</b>인 글만 모았어요.</p>
+      <div id="notiList"></div>
+      <label class="fj-check"><input type="checkbox" id="notiPref" checked><span>마감 임박 알림 받기</span></label>
+      <button class="qbtn sel" id="notiGoFav" type="button" style="padding:12px;border-radius:12px">찜한 목록 열기</button>
+    </div>
   </div>
 </div>
 
@@ -5016,6 +5071,7 @@
         buildJobOriginOptions();
         if(document.getElementById('viewJobs').classList.contains('on')) renderJobs();
         checkAppUpdate(d);
+        fjAlertAfterJobsLoad();
       }
     }).catch(function(){});
   }
@@ -5394,10 +5450,18 @@
 
   // ---- 필터 바텀시트 열기·적용·초기화 ----
   function openJobSheet(id){ pjOverlayOpen(id); }
-  function closeJobSheet(id){ pjOverlayClose(id); }
+  function closeJobSheet(id){
+    var el = document.getElementById(id);
+    if(el) el.classList.remove('alert-mode');
+    pjOverlayClose(id);
+  }
   var jobRegionBtnEl = document.getElementById('jobRegionBtn');
   if(jobRegionBtnEl){
     jobRegionBtnEl.addEventListener('click', function(){
+      jobRegionSheetMode = 'filter';
+      fjRegionSheetLook(false);
+      var rBox = document.getElementById('jobRegionSheetBg');
+      if(rBox) rBox.classList.remove('alert-mode');
       jobDraftSelected = jobSelectedRegions.slice();
       jobDraftRegion = jobDraftSelected.length ? jobKeyRegion(jobDraftSelected[0]) : '전체';
       renderRegionSheet();
@@ -5411,6 +5475,7 @@
   var jrsApplyEl = document.getElementById('jrsApplyBtn');
   if(jrsApplyEl){
     jrsApplyEl.addEventListener('click', function(){
+      if(jobRegionSheetMode === 'alert'){ fjAlertApplyRegionDraft(); return; }
       jobSelectedRegions = jobDraftSelected.slice();
       closeJobSheet('jobRegionSheetBg');
       renderJobs();
@@ -5419,6 +5484,12 @@
   var jrsResetEl = document.getElementById('jrsResetBtn');
   if(jrsResetEl){
     jrsResetEl.addEventListener('click', function(){
+      if(jobRegionSheetMode === 'alert'){
+        // 관심 지역 모드의 초기화는 '고른 지역 비우기'만 — 시트는 그대로 두고 다시 고를 수 있게
+        jobDraftSelected = []; jobDraftRegion = '전체';
+        renderRegionSheet();
+        return;
+      }
       jobDraftSelected = []; jobDraftRegion = '전체';
       jobSelectedRegions = [];
       closeJobSheet('jobRegionSheetBg');
@@ -5557,6 +5628,7 @@
       buildJobOriginOptions();
       renderJobs();                    // jobsUpdatedSub 시각·건수·목록을 다시 그린다
       checkAppUpdate(d);
+      fjAlertAfterJobsLoad();          // v1.0.15: 새 공고 중 관심 지역만 알림함에 묶어서 쌓는다
       once(true);
     }).catch(function(){
       clearTimeout(timer);
@@ -7482,7 +7554,432 @@
     }
     var pref = document.getElementById('notiPref');
     if(pref){ try { pref.checked = localStorage.getItem('fj_noti_pref') !== 'off'; } catch(e2){} }
+    fjAlertRenderSheet();
   }
+
+  // ── 6-2) v1.0.15: 관심 지역 새 공고 알림 ──────────────────────────────
+  //  · 설정: 관심 지역만(종목 X — 무슨 과목이 올라왔는지 궁금해서 앱을 열게) · 기본 OFF · 스위치 한 번으로 ON/OFF
+  //  · 최대 하루 3번(08:30·12:30·18:30 업데이트) 묶어서 알림 1건 — 공고 1건마다 울리지 않는다
+  //  · 문구: "서울 도봉구 · 노원구에 새 공고 4건이 올라왔어요!" (지역+건수만, 종목·학교명 없음)
+  //  · 안드로이드 앱은 FreeJobsAndroid 브리지로 같은 상태를 넘긴다 → WorkManager(JobAlertWorker)가 백그라운드에서 확인
+  var ALERT_CFG_KEY = 'fj_alert_cfg_v1';
+  var ALERT_INBOX_KEY = 'fj_alert_inbox_v1';
+  var ALERT_SEEN_KEY = 'fj_alert_seen_v1';
+  var ALERT_MAX_INBOX = 30;
+  var ALERT_DAILY_CAP = 3;
+  var jobRegionSheetMode = 'filter';   // 'filter' = 메인 지역 필터 / 'alert' = 관심 지역 알림
+
+  function fjAlertIsKey(k){ return typeof k === 'string' && k.indexOf('::') > 0; }
+  function fjAlertCleanRegions(arr){
+    var out = [];
+    (Object.prototype.toString.call(arr) === '[object Array]' ? arr : []).forEach(function(k){ if(fjAlertIsKey(k) && out.indexOf(k) === -1) out.push(k); });
+    return out;
+  }
+  var alertCfg = (function(){
+    try {
+      var o = JSON.parse(localStorage.getItem(ALERT_CFG_KEY) || 'null');
+      if(o && typeof o === 'object') return { on: !!o.on, regions: fjAlertCleanRegions(o.regions) };
+    } catch(e){}
+    return { on: false, regions: [] };
+  })();
+  function fjAlertSaveCfg(){ try { localStorage.setItem(ALERT_CFG_KEY, JSON.stringify({ on: !!alertCfg.on, regions: fjAlertCleanRegions(alertCfg.regions) })); } catch(e){} }
+
+  var alertInbox = (function(){
+    try {
+      var a = JSON.parse(localStorage.getItem(ALERT_INBOX_KEY) || '[]');
+      if(Object.prototype.toString.call(a) !== '[object Array]') return [];
+      return a.filter(function(it){ return it && typeof it.id === 'string' && typeof it.count === 'number'; }).map(function(it){
+        return { id: String(it.id), ts: Number(it.ts) || 0, updatedAt: String(it.updatedAt || ''), count: Number(it.count) || 0, regions: fjAlertCleanRegions(it.regions), read: !!it.read };
+      }).sort(function(x, y){ return y.ts - x.ts; }).slice(0, ALERT_MAX_INBOX);
+    } catch(e){ return []; }
+  })();
+  function fjAlertSaveInbox(){ try { localStorage.setItem(ALERT_INBOX_KEY, JSON.stringify(alertInbox.slice(0, ALERT_MAX_INBOX))); } catch(e){} }
+  function fjAlertLoadSeen(){
+    try {
+      var s = JSON.parse(localStorage.getItem(ALERT_SEEN_KEY) || 'null');
+      if(s && typeof s === 'object' && Object.prototype.toString.call(s.ids) === '[object Array]') return { updatedAt: String(s.updatedAt || ''), ids: s.ids.map(String) };
+    } catch(e){}
+    return null;
+  }
+  function fjAlertSaveSeen(s){ try { localStorage.setItem(ALERT_SEEN_KEY, JSON.stringify({ updatedAt: String(s.updatedAt || ''), ids: s.ids })); } catch(e){} }
+
+  function fjAlertDayKey(ts){
+    try { return new Date(ts + 9 * 3600 * 1000).toISOString().slice(0, 10); } catch(e){ return ''; }
+  }
+  // 관심 지역 키 → 알림 문구용 요약: '서울 도봉구 · 노원구' / '서울 도봉구 · 경기 수원시' / '서울 도봉구 · 노원구 외 1곳'
+  // (JobAlert.java 의 regionSummary 와 같은 규칙을 쓴다)
+  function fjAlertRegionSummary(keys){
+    var groups = [], idx = {};
+    fjAlertCleanRegions(keys).forEach(function(k){
+      var r = jobKeyRegion(k), sub = jobKeySub(k);
+      if(!idx[r]){ idx[r] = { region: r, subs: [] }; groups.push(idx[r]); }
+      if(idx[r].subs.indexOf(sub) === -1) idx[r].subs.push(sub);
+    });
+    if(!groups.length) return '';
+    function subName(s){ return s === '*' ? '전체' : (s.charAt(0) === '-' ? s.slice(1) + ' 제외' : s); }
+    if(groups.length === 1){
+      var g = groups[0], names = g.subs.map(subName);
+      if(names.length <= 3) return g.region + ' ' + names.join(' · ');
+      return g.region + ' ' + names.slice(0, 2).join(' · ') + ' 외 ' + (names.length - 2) + '곳';
+    }
+    // 시·도가 여러 개면 시·도끼리 묶어서: '서울 도봉구 · 노원구 · 경기 수원시'
+    var phrases = groups.map(function(gr){
+      var names = gr.subs.map(subName);
+      if(names.length <= 2) return gr.region + ' ' + names.join(' · ');
+      return gr.region + ' ' + names[0] + ' 외 ' + (names.length - 1) + '곳';
+    });
+    if(phrases.length <= 3) return phrases.join(' · ');
+    return phrases.slice(0, 3).join(' · ') + ' 외 ' + (phrases.length - 3) + '곳';
+  }
+  function fjAlertCopy(count, keys){
+    return fjAlertRegionSummary(keys) + '에 새 공고 ' + count + '건이 올라왔어요!';
+  }
+  function fjAlertUnreadCount(){ var n = 0; alertInbox.forEach(function(it){ if(!it.read) n++; }); return n; }
+  function fjAlertSameRegions(a, b){
+    var x = fjAlertCleanRegions(a).slice().sort(), y = fjAlertCleanRegions(b).slice().sort();
+    if(x.length !== y.length) return false;
+    for(var i = 0; i < x.length; i++){ if(x[i] !== y[i]) return false; }
+    return true;
+  }
+  function fjAlertFmtUpdated(updatedAt){
+    var s = String(updatedAt || '').trim();
+    return s ? s.replace(/^\d{4}-/, '') + ' 업데이트' : '';
+  }
+
+  // 🔔 아이콘의 읽지 않은 알림 배지
+  function fjAlertSyncBadge(){
+    var n = fjAlertUnreadCount();
+    document.querySelectorAll('.js-alert-badge').forEach(function(b){
+      if(n > 0){ b.hidden = false; b.textContent = n > 9 ? '9+' : String(n); }
+      else { b.hidden = true; b.textContent = '0'; }
+    });
+    var btn = document.getElementById('notiBtn');
+    if(btn) btn.setAttribute('aria-label', n > 0 ? ('알림 · 읽지 않은 알림 ' + n + '개') : '알림');
+  }
+
+  // 내 정보 → 알림 설정 행의 요약 문구
+  function fjAlertRenderMeRow(){
+    var el = document.getElementById('meAlertRowSub');
+    if(!el) return;
+    if(alertCfg.on && alertCfg.regions.length) el.textContent = '켜짐 · ' + fjAlertRegionSummary(alertCfg.regions);
+    else if(alertCfg.regions.length) el.textContent = '꺼짐 · ' + fjAlertRegionSummary(alertCfg.regions);
+    else el.textContent = '관심 지역을 고르면 새 공고를 알려드려요';
+  }
+
+  // 알림 시트 본문 — 설정 카드 + 최근 알림(지역+건수만)
+  function fjAlertRenderSheet(){
+    var tg = document.getElementById('alertToggle');
+    if(tg) tg.checked = !!alertCfg.on;
+    var card = document.getElementById('alertCard');
+    if(card) card.classList.toggle('on', !!alertCfg.on);
+    var sub = document.getElementById('alertCardSub');
+    if(sub) sub.textContent = alertCfg.on
+      ? '관심 지역에 새 공고가 올라오면 하루 3번(08:30·12:30·18:30) 묶어서 알려드려요'
+      : '꺼져 있어요. 켜면 관심 지역 새 공고를 모아서 알려드려요';
+    var rv = document.getElementById('alertRegionVal');
+    if(rv){
+      if(alertCfg.regions.length){ rv.textContent = fjAlertRegionSummary(alertCfg.regions); rv.classList.add('has'); }
+      else { rv.textContent = '지역을 선택해 주세요'; rv.classList.remove('has'); }
+    }
+    var pn = document.getElementById('alertPermNote');
+    if(pn){
+      var showPerm = false;
+      var A = fjAlertNative();
+      try { if(alertCfg.on && A && typeof A.notificationsAllowed === 'function') showPerm = !A.notificationsAllowed(); } catch(e){}
+      pn.hidden = !showPerm;
+    }
+    var box = document.getElementById('alertInbox');
+    if(box){
+      box.innerHTML = '';
+      if(!alertInbox.length){
+        var e = document.createElement('div'); e.className = 'alert-empty';
+        e.textContent = '아직 받은 알림이 없어요.\n관심 지역을 고르고 알림을 켜면 새 공고가 올라올 때 여기에 쌓여요.';
+        box.appendChild(e);
+      } else {
+        alertInbox.forEach(function(it){
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'alert-item' + (it.read ? '' : ' unread');
+          b.setAttribute('data-alert-id', it.id);
+          var dot = document.createElement('span'); dot.className = 'alert-dot'; dot.setAttribute('aria-hidden', 'true');
+          var txt = document.createElement('span'); txt.className = 'alert-item-txt';
+          var t1 = document.createElement('span'); t1.className = 'alert-item-title'; t1.textContent = fjAlertCopy(it.count, it.regions);
+          var t2 = document.createElement('span'); t2.className = 'alert-item-sub';
+          var up = fjAlertFmtUpdated(it.updatedAt);
+          t2.textContent = (up ? up + ' · ' : '') + (it.read ? '읽음 · ' : '') + '탭해서 이 지역 공고 보기';
+          txt.appendChild(t1); txt.appendChild(t2);
+          b.appendChild(dot); b.appendChild(txt);
+          b.addEventListener('click', function(){ fjAlertOpenItem(it.id); });
+          box.appendChild(b);
+        });
+      }
+    }
+    var ra = document.getElementById('alertReadAllBtn');
+    if(ra) ra.hidden = fjAlertUnreadCount() === 0;
+  }
+  function fjAlertRender(){ fjAlertSyncBadge(); fjAlertRenderSheet(); fjAlertRenderMeRow(); }
+
+  // 지금 목록을 '이미 본 공고' 기준선으로 저장 — 켜는 순간 기존 공고로 알리지 않는다
+  function fjAlertSetBaseline(){
+    var jobs = (jobsStore && jobsStore.jobs) ? jobsStore.jobs : [];
+    fjAlertSaveSeen({ updatedAt: String((jobsStore && jobsStore.updatedAt) || ''), ids: jobs.map(function(j){ return String(j.id); }) });
+  }
+
+  // 공고 데이터가 갱신됐을 때: 처음 보는 공고 중 (진행 중 + 관심 지역)만 하루 최대 3번 묶어 알림 1건으로 쌓는다
+  function fjAlertOnJobsUpdated(){
+    var jobs = (jobsStore && jobsStore.jobs) ? jobsStore.jobs : [];
+    var updatedAt = String((jobsStore && jobsStore.updatedAt) || '');
+    var seen = fjAlertLoadSeen();
+    if(!seen){ fjAlertSetBaseline(); return 0; }
+    if(updatedAt && seen.updatedAt && updatedAt < seen.updatedAt) return 0;   // 더 오래된 사본(오프라인·번들)은 무시
+    var seenMap = {};
+    (seen.ids || []).forEach(function(id){ seenMap[String(id)] = 1; });
+    var newJobs = jobs.filter(function(j){ return j && j.id != null && !seenMap[String(j.id)]; });
+    if(updatedAt === seen.updatedAt && !newJobs.length) return 0;
+    var ids = jobs.map(function(j){ return String(j.id); });
+    fjAlertSaveSeen({ updatedAt: updatedAt, ids: ids });   // 알림이 꺼져 있어도 기준선은 갱신
+    if(!alertCfg.on || !alertCfg.regions.length || !newJobs.length) return 0;
+    var fresh = newJobs.filter(function(j){ return !isJobClosed(j); });    // 진행 중인 공고만
+    if(!fresh.length) return 0;
+    var matchedKeys = alertCfg.regions.filter(function(key){
+      return fresh.some(function(j){ return jobMatchesRegion(j, [key]); });
+    });
+    if(!matchedKeys.length) return 0;
+    var count = fresh.filter(function(j){ return jobMatchesRegion(j, matchedKeys); }).length;
+    if(count <= 0) return 0;
+    return fjAlertPush(count, matchedKeys, updatedAt);
+  }
+  function fjAlertPush(count, keys, updatedAt){
+    var ts = Date.now(), day = fjAlertDayKey(ts);
+    var todayN = 0;
+    alertInbox.forEach(function(it){ if(fjAlertDayKey(it.ts) === day) todayN++; });
+    if(todayN >= ALERT_DAILY_CAP) return 0;            // 하루 최대 3번(업데이트 3회)
+    var item = { id: 'a-' + ts, ts: ts, updatedAt: String(updatedAt || ''), count: count, regions: fjAlertCleanRegions(keys), read: false };
+    if(alertInbox.some(function(it){ return it.id === item.id; })) item.id = item.id + '-' + alertInbox.length;
+    alertInbox.unshift(item);
+    if(alertInbox.length > ALERT_MAX_INBOX) alertInbox = alertInbox.slice(0, ALERT_MAX_INBOX);
+    fjAlertSaveInbox();
+    fjAlertRender();
+    fjAlertSyncNative();
+    return count;
+  }
+
+  // 알림을 누르면 그 지역으로 필터를 걸고 채용공고 목록을 연다
+  function fjAlertApplyRegions(regions){
+    var keys = fjAlertCleanRegions(regions);
+    if(!keys.length) return false;
+    var inp = document.getElementById('jobSearchInp');
+    if(inp) inp.value = '';
+    try { syncSearchClear(); } catch(e){}
+    jobSelectedRegions = keys;
+    jobSports = [];
+    favOnly = false;
+    try { if(typeof fjCloseSubScreens === 'function') fjCloseSubScreens(); } catch(e){}
+    switchView('viewJobs');
+    renderJobs();
+    try { window.scrollTo(0, 0); } catch(e){}
+    return true;
+  }
+  function fjAlertOpenItem(id){
+    var it = null;
+    for(var i = 0; i < alertInbox.length; i++){ if(alertInbox[i].id === id){ it = alertInbox[i]; break; } }
+    if(!it) return false;
+    var wasUnread = !it.read;
+    if(wasUnread){ it.read = true; fjAlertSaveInbox(); }
+    try { pjOverlayClose('notiModalBg'); } catch(e){}
+    fjAlertApplyRegions(it.regions);
+    fjAlertRender();
+    if(wasUnread) fjAlertSyncNative();
+    toast(fjAlertRegionSummary(it.regions) + ' 공고만 보고 있어요');
+    return true;
+  }
+
+  // 관심 지역 선택 시트 — 메인 필터와 같은 교차 시·도 선택 UI(SUB_REGIONS)를 그대로 쓴다
+  function fjRegionSheetLook(alertMode){
+    var t = document.getElementById('jrsTitle'), n = document.getElementById('jrsNote'), l = document.getElementById('jrsLbl');
+    if(t) t.textContent = alertMode ? '관심 지역 선택' : '지역 선택';
+    if(l) l.textContent = alertMode ? '알림 받을 시·도' : '시·도';
+    if(n) n.textContent = alertMode ? '· 여러 개를 함께 고를 수 있어요' : '· 다른 시·도도 함께 고를 수 있어요';
+    var box = document.getElementById('jobRegionSheetBg');
+    if(box){
+      box.classList.toggle('alert-mode', !!alertMode);
+      var dlg = box.querySelector('[role="dialog"]'); if(dlg) dlg.setAttribute('aria-label', alertMode ? '관심 지역 선택' : '지역 선택');
+    }
+  }
+  function fjAlertOpenRegionSheet(){
+    jobRegionSheetMode = 'alert';
+    jobDraftSelected = alertCfg.regions.slice();
+    jobDraftRegion = jobDraftSelected.length ? jobKeyRegion(jobDraftSelected[0]) : '전체';
+    fjRegionSheetLook(true);
+    var box = document.getElementById('jobRegionSheetBg');
+    if(box) box.classList.add('alert-mode');
+    renderRegionSheet();
+    openJobSheet('jobRegionSheetBg');
+  }
+  // 관심 지역 시트에서 [적용하기]
+  function fjAlertApplyRegionDraft(){
+    var before = alertCfg.regions.length;
+    alertCfg.regions = fjAlertCleanRegions(jobDraftSelected);
+    var emptied = before > 0 && alertCfg.regions.length === 0 && alertCfg.on;
+    if(emptied) alertCfg.on = false;
+    fjAlertSaveCfg();
+    closeJobSheet('jobRegionSheetBg');
+    fjAlertRender();
+    fjAlertSyncNative();
+    if(emptied) toast('관심 지역을 모두 지워 알림을 껐어요');
+    else if(alertCfg.regions.length) toast(alertCfg.on ? '관심 지역을 저장했어요' : '관심 지역을 저장했어요. 알림을 켜면 새 공고가 올라올 때 알려드려요');
+    else toast('관심 지역을 비웠어요');
+  }
+
+  // ── 안드로이드 브리지(FreeJobsAndroid)와 상태 주고받기 ──
+  function fjAlertNative(){ try { return window.FreeJobsAndroid || null; } catch(e){ return null; } }
+  function fjAlertSyncNative(){
+    var A = fjAlertNative();
+    if(!A) return;
+    var seen = fjAlertLoadSeen();
+    try {
+      if(typeof A.setAlertConfig === 'function') A.setAlertConfig(!!alertCfg.on, JSON.stringify(fjAlertCleanRegions(alertCfg.regions)));
+      if(typeof A.setAlertState === 'function') A.setAlertState(JSON.stringify({
+        on: !!alertCfg.on,
+        regions: fjAlertCleanRegions(alertCfg.regions),
+        alerts: alertInbox.slice(0, ALERT_MAX_INBOX),
+        unread: fjAlertUnreadCount(),
+        seenUpdatedAt: seen ? String(seen.updatedAt || '') : '',
+        seenIds: seen ? seen.ids : []
+      }));
+    } catch(e){}
+  }
+  // 앱이 백그라운드에서 만든 알림(JobAlertWorker)을 알림함·기준선에 합친다
+  function fjAlertPullNative(){
+    var A = fjAlertNative();
+    if(!A || typeof A.getAlertState !== 'function') return false;
+    var st = null;
+    try { st = JSON.parse(A.getAlertState() || 'null'); } catch(e){ st = null; }
+    if(!st || typeof st !== 'object') return false;
+    var changed = false;
+    var hasLocalCfg = false;
+    try { hasLocalCfg = !!localStorage.getItem(ALERT_CFG_KEY); } catch(e){}
+    if(!hasLocalCfg && typeof st.on === 'boolean'){
+      alertCfg = { on: !!st.on, regions: fjAlertCleanRegions(st.regions) };
+      fjAlertSaveCfg(); changed = true;
+    }
+    if(st.seenUpdatedAt && Object.prototype.toString.call(st.seenIds) === '[object Array]' && st.seenIds.length){
+      var seen = fjAlertLoadSeen();
+      if(!seen || String(st.seenUpdatedAt) >= String(seen.updatedAt || '')){
+        if(!seen || seen.updatedAt !== String(st.seenUpdatedAt) || seen.ids.length !== st.seenIds.length){
+          fjAlertSaveSeen({ updatedAt: String(st.seenUpdatedAt), ids: st.seenIds.map(String) });
+        }
+      }
+    }
+    var nativeAlerts = (Object.prototype.toString.call(st.alerts) === '[object Array]') ? st.alerts : [];
+    var byId = {};
+    alertInbox.forEach(function(it){ byId[it.id] = it; });
+    var added = 0;
+    nativeAlerts.forEach(function(na){
+      if(!na || typeof na.id !== 'string' || typeof na.count !== 'number') return;
+      if(!byId[na.id]){
+        var it = { id: String(na.id), ts: Number(na.ts) || 0, updatedAt: String(na.updatedAt || ''), count: Number(na.count) || 0, regions: fjAlertCleanRegions(na.regions), read: !!na.read };
+        alertInbox.push(it); byId[it.id] = it; added++;
+      } else if(na.read && !byId[na.id].read){ byId[na.id].read = true; changed = true; }
+    });
+    if(added){
+      alertInbox.sort(function(x, y){ return (Number(y.ts) || 0) - (Number(x.ts) || 0); });
+      alertInbox = alertInbox.slice(0, ALERT_MAX_INBOX);
+    }
+    if(added || changed) fjAlertSaveInbox();
+    if(added || changed) fjAlertSyncNative();
+    return true;
+  }
+  // 공고 목록이 새로 들어온 뒤: 네이티브 알림 합치기 → 새 공고 확인 → 배지·시트 갱신
+  function fjAlertAfterJobsLoad(){
+    fjAlertPullNative();
+    fjAlertOnJobsUpdated();
+    fjAlertRender();
+  }
+
+  // 앱이 다시 앞으로 나올 때 조용히 jobs.json을 다시 받아온다(5분 안에 받았으면 건너뜀)
+  var fjJobsQuietAt = 0;
+  function fjRefreshJobsQuietly(force){
+    if(typeof fetch !== 'function' || location.protocol.indexOf('http') !== 0) return Promise.resolve(false);
+    var now = Date.now();
+    if(!force && now - fjJobsQuietAt < 2 * 60 * 1000) return Promise.resolve(false);
+    fjJobsQuietAt = now;
+    return fetch('./jobs.json?t=' + now, { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+      if(!d || !Array.isArray(d.jobs)) return false;
+      jobsStore = d;
+      var dBadge = document.getElementById('drawerJobCount');
+      if(dBadge) dBadge.textContent = d.jobs.length;
+      buildJobOriginOptions();
+      if(document.getElementById('viewJobs').classList.contains('on')) renderJobs();
+      checkAppUpdate(d);
+      fjAlertAfterJobsLoad();
+      return true;
+    }).catch(function(){ return false; });
+  }
+  window.__fjJobsCheckNow = function(){ return fjRefreshJobsQuietly(true); };
+  // 안드로이드 알림 탭 → MainActivity 가 이 함수로 알림 지역을 넘긴다. 결과: 'ok' | 'pending' | 'err'
+  window.__fjOpenAlertRegions = function(raw){
+    try {
+      var keys = raw;
+      if(typeof keys === 'string'){
+        var s = keys.trim();
+        try { keys = JSON.parse(s); } catch(e){
+          try { keys = JSON.parse(decodeURIComponent(s)); } catch(e2){ keys = s.split(','); }
+        }
+      }
+      if(!keys || typeof keys.length !== 'number') return 'pending';
+      keys = fjAlertCleanRegions(Array.prototype.slice.call(keys));
+      if(!keys.length) return 'err';
+      try { fjAlertPullNative(); } catch(e){}
+      var changed = false;
+      alertInbox.forEach(function(it){ if(!it.read && fjAlertSameRegions(it.regions, keys)){ it.read = true; changed = true; } });
+      if(changed) fjAlertSaveInbox();
+      try { pjOverlayClose('notiModalBg'); } catch(e){}
+      fjAlertApplyRegions(keys);
+      fjAlertRender();
+      if(changed) fjAlertSyncNative();
+      return 'ok';
+    } catch(e){ return 'err'; }
+  };
+  window.__fjAlertPermChanged = function(){ fjAlertRenderSheet(); };
+
+  // 알림 시트 이벤트 연결
+  (function fjAlertBind(){
+    var tg = document.getElementById('alertToggle');
+    if(tg) tg.addEventListener('change', function(){
+      if(tg.checked){
+        if(!alertCfg.regions.length){
+          tg.checked = false;
+          toast('관심 지역을 먼저 선택해 주세요');
+          fjAlertOpenRegionSheet();
+          return;
+        }
+        alertCfg.on = true;
+        fjAlertSaveCfg();
+        fjAlertSetBaseline();          // 지금 있는 공고는 '새 공고'로 알리지 않는다
+        fjAlertRender();
+        fjAlertSyncNative();
+        toast('관심 지역 알림을 켰어요');
+      } else {
+        alertCfg.on = false;
+        fjAlertSaveCfg();
+        fjAlertRender();
+        fjAlertSyncNative();
+        toast('관심 지역 알림을 껐어요');
+      }
+    });
+    var rb = document.getElementById('alertRegionBtn');
+    if(rb) rb.addEventListener('click', function(){ fjAlertOpenRegionSheet(); });
+    var ra = document.getElementById('alertReadAllBtn');
+    if(ra) ra.addEventListener('click', function(){
+      var any = false;
+      alertInbox.forEach(function(it){ if(!it.read){ it.read = true; any = true; } });
+      if(any){ fjAlertSaveInbox(); fjAlertRender(); fjAlertSyncNative(); toast('알림을 모두 읽음 처리했어요'); }
+    });
+    var mr = document.getElementById('meAlertRow');
+    if(mr) mr.addEventListener('click', function(){ renderNotiModal(); pjOverlayOpen('notiModalBg'); });
+    fjAlertRender();
+  })();
 
   // ── 7) 대체강사 구해요 글쓰기 폼 ─────────────────────────────────────
   var FJ_TARGET_CHIPS = ['초등 1~4학년','초등 5~6학년','초등 전학년','중등','교구 있음','라켓 지참','주차 가능','체육관','급식실','노트북 있음'];
@@ -8559,6 +9056,7 @@
     }
     var nt = document.getElementById('meNotiToggle');
     if(nt){ try { nt.checked = localStorage.getItem('fj_noti_pref') !== 'off'; } catch(e){} }
+    try { fjAlertRenderMeRow(); } catch(e){}   // v1.0.15: 알림 설정 행 요약(관심 지역 알림 켜짐/꺼짐·지역)
     renderMeHiddenCount();
   }
   function doMeLogin(){
@@ -8928,14 +9426,7 @@
         switchView(go2);
       });
     });
-    // 알림 설정 토글 (마감 D-1 임박 알림 ON/OFF — localStorage 'fj_noti_pref')
-    var meNoti = document.getElementById('meNotiToggle');
-    if(meNoti) meNoti.addEventListener('change', function(){
-      try { localStorage.setItem('fj_noti_pref', meNoti.checked ? 'on' : 'off'); } catch(e){}
-      var np = document.getElementById('notiPref');
-      if(np) np.checked = meNoti.checked;
-      toast(meNoti.checked ? '마감 D-1 임박 알림을 켰어요' : '마감 D-1 임박 알림을 껐어요');
-    });
+    // v1.0.15: 내 정보의 '알림 설정' 행은 알림 시트(관심 지역 알림 + 마감 임박)를 연다 — 행 이벤트는 fjAlertBind 에서 연결
     var syncManage = document.getElementById('meSyncManage');
     if(syncManage) syncManage.addEventListener('click', openMeSyncSheet);
     var syncClose = document.getElementById('meSyncClose');
@@ -9002,8 +9493,9 @@
 
   renderSchedule();
   schSyncWidget();
-  document.addEventListener('visibilitychange', function(){ if(!document.hidden){ schSyncWidget(); fjKickSession(); } });
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden){ schSyncWidget(); fjKickSession(); fjRefreshJobsQuietly(); } });
   renderJobs();
+  try { fjAlertPullNative(); fjAlertRender(); } catch(e){}   // v1.0.15: 네이티브 알림함 합치기 + 🔔 읽지 않은 배지
   // v1.0.14: 저장된 세션이면 앱 바로 표시 · 없으면 강제 로그인 게이트(첫 페인트 클래스와 동기화)
   try { fjGateSync(); } catch(e){}
   // v1.0.12: 웹 브라우저 OAuth 복귀(#access_token=... / ?code=...) 처리 — 앱 딥링크 복귀는 MainActivity 가 handleOAuthCallback 을 호출한다.

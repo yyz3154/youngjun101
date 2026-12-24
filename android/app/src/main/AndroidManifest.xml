@@ -7,6 +7,8 @@
     <!-- 거리순 정렬용 현재 위치 (선택 권한) -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- v1.0.15: 관심 지역 새 공고 알림 (Android 13+ 는 사용자가 알림 스위치를 켤 때 요청) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <!-- Android 11+ 패키지 가시성: 위젯 고해상도 PNG URI 권한을 줄 홈 런처 목록 조회용 -->
     <queries>
@@ -46,6 +48,13 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="freejobs" android:host="auth" android:pathPrefix="/callback" />
+            </intent-filter>
+            <!-- v1.0.15: 관심 지역 새 공고 알림 딥링크 (freejobs://jobs?alert_regions=[...]) — 알림 탭 시 그 지역으로 필터 -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="freejobs" android:host="jobs" />
             </intent-filter>
         </activity>
 

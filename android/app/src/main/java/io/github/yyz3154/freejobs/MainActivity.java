@@ -81,6 +81,10 @@ public class MainActivity extends Activity {
     private static final int REMOTE_JOBS_TIMEOUT_MS = 5000;
     private static final int REQ_LOCATION = 4101;
     private static final int REQ_PICK_FILE = 4102;
+    private static final int REQ_NOTIF = 4103;
+    /** v1.0.15: 관심 지역 새 공고 알림을 눌러 열 때 필터로 걸 지역 키 JSON 배열(예: ["서울::도봉구","서울::노원구"]) */
+    static final String EXTRA_ALERT_REGIONS = "alert_regions";
+    static final String EXTRA_ALERT_ID = "alert_id";
     private static final int BG_COLOR = 0xFFF2F4F6;
     /** 뒤로가기를 두 번 눌러 종료할 때의 간격 */
     private static final long BACK_EXIT_WINDOW_MS = 2000;
@@ -137,6 +141,11 @@ public class MainActivity extends Activity {
     /** v1.0.12: OAuth 딥링크(freejobs://auth/callback...) 복귀 URL — 페이지 로드 전이면 onPageFinished 에서 전달한다. */
     private String pendingOAuthUrl;
     private int oauthRetryCount;
+    /** v1.0.15: 알림을 눌러 열었을 때 적용할 관심 지역 키 — 페이지 로드 전이면 onPageFinished 에서 전달한다. */
+    private String pendingAlertRegions;
+    private int alertRetryCount;
+    /** 알림 스위치가 꺼짐→켜짐으로 바뀔 때만 Android 13+ 알림 권한을 요청하기 위한 직전 상태 */
+    private volatile boolean alertWasOn;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -158,13 +167,19 @@ public class MainActivity extends Activity {
         setupWebView();
         // v1.0.12: OAuth 딥링크(freejobs://auth/callback#access_token=... 또는 ?code=...)로 앱이 열린 경우
         boolean authCallback = consumeAuthDeepLink(getIntent());
+        // v1.0.15: 관심 지역 새 공고 알림을 눌러 열린 경우 — 그 지역 필터를 걸도록 페이지에 전달한다
+        pendingAlertRegions = authCallback ? null : consumeAlertIntent(getIntent());
         pendingOpenScheduleSettings = !authCallback && wantsOpenScheduleSettings(getIntent());
         pendingOpenSchedule = !authCallback && !pendingOpenScheduleSettings && wantsOpenSchedule(getIntent());
+        alertWasOn = JobAlert.prefs(this).getBoolean("on", false);
 
         if (savedInstanceState != null && webView.restoreState(savedInstanceState) != null) {
             // 이전 상태 복원됨 — 복원 직후에는 onPageFinished 가 다시 오지 않을 수 있어 잠시 뒤 OAuth 복귀를 전달한다.
             if (authCallback) {
                 webView.postDelayed(() -> { pageLoaded = true; flushPendingOAuth(); }, 600);
+            }
+            if (pendingAlertRegions != null) {
+                webView.postDelayed(() -> { pageLoaded = true; flushPendingAlert(); }, 600);
             }
         } else {
             webView.loadUrl(START_URL);
@@ -176,6 +191,12 @@ public class MainActivity extends Activity {
         super.onResume();
         // 앱을 다시 열면 날짜(요일)가 바뀌었을 수 있으니 홈 화면 시간표 위젯을 최신 상태로 다시 그린다.
         ScheduleWidgetProvider.refreshAll(this);
+        // v1.0.15: 앱이 다시 앞으로 나오면 관심 지역 새 공고가 있는지 조용히 확인한다(2분 스로틀·실패 시 무시).
+        if (webView != null && pageLoaded) {
+            webView.evaluateJavascript(
+                    "(function(){try{if(typeof window.__fjJobsCheckNow==='function'){window.__fjJobsCheckNow();return 'ok';}return 'no';}catch(e){return 'err';}})()",
+                    null);
+        }
     }
 
     @Override
@@ -185,6 +206,17 @@ public class MainActivity extends Activity {
         // v1.0.12: Chrome Custom Tab 에서 OAuth 로그인을 마치고 freejobs://auth/callback 으로 돌아오면
         //   기존 앱(WebView)을 그대로 둔 채 JS(FJAuth.handleOAuthCallback)로 URL 을 넘긴다.
         if (consumeAuthDeepLink(intent)) {
+            return;
+        }
+        // v1.0.15: 관심 지역 알림을 누르면(이미 열려 있는 앱) 그 지역으로 필터를 건다
+        String alertRegions = consumeAlertIntent(intent);
+        if (alertRegions != null) {
+            pendingAlertRegions = alertRegions;
+            pendingOpenSchedule = false;
+            pendingOpenScheduleSettings = false;
+            if (pageLoaded) {
+                flushPendingAlert();
+            }
             return;
         }
         if (wantsOpenScheduleSettings(intent)) {
@@ -239,6 +271,76 @@ public class MainActivity extends Activity {
             flushPendingOAuth();
         }
         return true;
+    }
+
+    /**
+     * v1.0.15: 관심 지역 알림 Intent 에서 지역 키 JSON 을 꺼낸다.
+     * 알림 PendingIntent 는 extra(EXTRA_ALERT_REGIONS)로, freejobs://jobs?alert_regions=... 딥링크는 data 로 넘어온다.
+     * 같은 인텐트로 두 번 적용되지 않도록 extra/data 를 비운다.
+     */
+    private static String consumeAlertIntent(Intent intent) {
+        if (intent == null) {
+            return null;
+        }
+        String extra = intent.getStringExtra(EXTRA_ALERT_REGIONS);
+        if (extra != null && !extra.trim().isEmpty()) {
+            intent.removeExtra(EXTRA_ALERT_REGIONS);
+            return extra.trim();
+        }
+        Uri data = intent.getData();
+        if (data == null) {
+            return null;
+        }
+        String scheme = data.getScheme() == null ? "" : data.getScheme().toLowerCase();
+        String host = data.getHost() == null ? "" : data.getHost().toLowerCase();
+        if (!"freejobs".equals(scheme) || !"jobs".equals(host)) {
+            return null;
+        }
+        String q = data.getQueryParameter(EXTRA_ALERT_REGIONS);
+        intent.setData(null);
+        if (q != null && !q.trim().isEmpty()) {
+            return q.trim();
+        }
+        return null;
+    }
+
+    /** pendingAlertRegions 를 페이지의 window.__fjOpenAlertRegions(...) 로 전달한다. 페이지 JS 가 아직 없으면 잠시 뒤 재시도. */
+    private void flushPendingAlert() {
+        if (pendingAlertRegions == null || webView == null) {
+            return;
+        }
+        final String regions = pendingAlertRegions;
+        String js = "(function(){try{"
+                + "if(typeof window.__fjOpenAlertRegions==='function'){"
+                + "return String(window.__fjOpenAlertRegions(" + JSONObject.quote(regions) + "));"
+                + "}return 'pending';}catch(e){return 'err';}})()";
+        webView.evaluateJavascript(js, value -> {
+            String r = normalizeJsResult(value);
+            if (("pending".equals(r) || "err".equals(r)) && alertRetryCount < 8 && webView != null) {
+                alertRetryCount++;
+                pendingAlertRegions = regions;
+                webView.postDelayed(MainActivity.this::flushPendingAlert, 500);
+            } else {
+                alertRetryCount = 0;
+                pendingAlertRegions = null;
+                Log.i(TAG, "Alert regions delivered: " + r);
+            }
+        });
+    }
+
+    /** 사용자가 알림 스위치를 껐다 켰을 때(꺼짐→켜짐) Android 13+ 알림 권한을 정중히 요청한다. */
+    private void maybeRequestNotifPermission(boolean on) {
+        boolean was = alertWasOn;
+        alertWasOn = on;
+        if (!on || was) {
+            return;
+        }
+        runOnUiThread(() -> {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                    && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NOTIF);
+            }
+        });
     }
 
     /** pendingOAuthUrl 을 WebView 의 window.FJAuth.handleOAuthCallback(url) 로 전달한다. 페이지 JS 가 아직 없으면 잠시 뒤 재시도. */
@@ -409,6 +511,9 @@ public class MainActivity extends Activity {
             if (pendingOAuthUrl != null) {
                 flushPendingOAuth();
             }
+            if (pendingAlertRegions != null) {
+                flushPendingAlert();
+            }
             if (pendingOpenScheduleSettings) {
                 openScheduleSettingsView();
             } else if (pendingOpenSchedule) {
@@ -520,6 +625,14 @@ public class MainActivity extends Activity {
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == REQ_NOTIF) {
+            // 알림 권한 결과를 알림 시트의 안내 문구에 바로 반영한다
+            if (webView != null) {
+                webView.evaluateJavascript(
+                        "(function(){try{if(typeof window.__fjAlertPermChanged==='function')window.__fjAlertPermChanged();}catch(e){}})()", null);
+            }
+            return;
+        }
         if (requestCode == REQ_LOCATION && pendingGeoCallback != null) {
             boolean granted = hasLocationPermission();
             pendingGeoCallback.invoke(pendingGeoOrigin, granted, false);
@@ -664,8 +777,36 @@ public class MainActivity extends Activity {
         }
     }
 
-    /** JS에서 넘어온 파일(CSV·백업 JSON)을 다운로드 폴더에 저장한다. */
+    /** JS에서 넘어온 파일(CSV·백업 JSON)을 다운로드 폴더에 저장한다. + v1.0.15 관심 지역 알림 상태 브리지. */
     public class AndroidBridge {
+
+        /** v1.0.15: 관심 지역 알림 전체 상태(켜짐·지역·알림함·읽지 않음·이미 본 공고 기준선)를 저장한다. */
+        @JavascriptInterface
+        public String setAlertState(final String stateJson) {
+            boolean on = JobAlert.applyState(MainActivity.this, stateJson);
+            maybeRequestNotifPermission(on);
+            return "ok";
+        }
+
+        /** v1.0.15: 알림 켜짐/끄기와 관심 지역 목록만 저장하고 백그라운드 확인(WorkManager)을 켜고 끈다. */
+        @JavascriptInterface
+        public String setAlertConfig(final boolean enabled, final String regionsJson) {
+            boolean on = JobAlert.applyConfig(MainActivity.this, enabled, regionsJson);
+            maybeRequestNotifPermission(on);
+            return "ok";
+        }
+
+        /** v1.0.15: 앱이 백그라운드에서 만든 알림함·기준선을 웹이 읽어 간다. */
+        @JavascriptInterface
+        public String getAlertState() {
+            return JobAlert.readState(MainActivity.this);
+        }
+
+        /** v1.0.15: 휴대폰 설정에서 알림이 허용돼 있는지 */
+        @JavascriptInterface
+        public boolean notificationsAllowed() {
+            return JobAlert.notificationsAllowed(MainActivity.this);
+        }
 
         @JavascriptInterface
         public void saveFile(String fileName, String mimeType, String dataUrl) {

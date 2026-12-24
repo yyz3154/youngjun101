@@ -54,6 +54,10 @@ android {
         checkReleaseBuilds false
     }
 
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+
     buildFeatures {
         buildConfig true
     }
@@ -61,6 +65,11 @@ android {
 
 dependencies {
     implementation 'androidx.webkit:webkit:1.11.0'
+    // v1.0.15: 관심 지역 새 공고 알림 — 15분 주기 백그라운드 확인(서버·Firebase 비용 0원)
+    implementation 'androidx.work:work-runtime:2.10.1'
+
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20231013'
 }
 
 // 웹 앱(tax/)을 그대로 번들링한다. 저장소에 사본을 두지 않아 화면이 바뀌어도 항상 최신이 들어간다.

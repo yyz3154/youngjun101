@@ -210,7 +210,7 @@
   .notice summary{cursor:pointer;font-weight:700;color:var(--blue-dark);font-size:12px}
   .notice pre{margin:8px 0 6px;padding:10px;background:#fff;border:1px solid var(--line);border-radius:8px;font-size:11px;line-height:1.5;color:#333d4b;overflow-x:auto;max-width:100%;white-space:pre;font-family:var(--mono)}
 
-  /* ── 대타·구직 · 신고 카드 ─────────────────── */
+  /* ── 대체강사·구직 · 신고 카드 ─────────────────── */
   .seg{display:inline-flex;background:#e9edf1;border-radius:9px;padding:3px;gap:2px;margin-bottom:10px;max-width:100%}
   .seg button{border:0;background:transparent;height:30px;padding:0 12px;border-radius:7px;font-size:12.5px;font-weight:700;color:var(--sub);white-space:nowrap}
   .seg button.on{background:#fff;color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.06)}
@@ -545,7 +545,7 @@ var TABS = [
   { id:'jobs',      label:'채용공고' },
   { id:'hidden',    label:'숨긴 공고', badge:function(){ return Object.keys(S.hidden).length; } },
   { id:'members',   label:'회원' },
-  { id:'ugc',       label:'대타·구직' },
+  { id:'ugc',       label:'대체강사·구직' },
   { id:'reports',   label:'신고', badge:function(){ return (S.reports || []).filter(function(r){ return r.status === 'pending'; }).length; } }
 ];
 var TAB_META = {
@@ -553,7 +553,7 @@ var TAB_META = {
   jobs:      { t:'채용공고',  s:function(){ return S.jobsLoaded ? ('전체 ' + fmtNum(S.jobs.length) + '건') : ''; } },
   hidden:    { t:'숨긴 공고', s:function(){ return S.hiddenLoaded ? (fmtNum(Object.keys(S.hidden).length) + '건') : ''; } },
   members:   { t:'회원',      s:function(){ return S.profilesLoaded ? (fmtNum(S.profiles.length) + '명') : ''; } },
-  ugc:       { t:'대타·구직', s:function(){ return '대타 ' + fmtNum(S.posts.length) + ' · 구직 ' + fmtNum(S.profs.length); } },
+  ugc:       { t:'대체강사·구직', s:function(){ return '대체강사 ' + fmtNum(S.posts.length) + ' · 구직 ' + fmtNum(S.profs.length); } },
   reports:   { t:'신고',      s:function(){ var p = (S.reports || []).filter(function(r){ return r.status === 'pending'; }).length; return S.reportsLoaded ? ('대기 ' + fmtNum(p) + '건') : ''; } }
 };
 var ICONS = {
@@ -899,7 +899,7 @@ function loadHidden(){
 function loadPosts(){
   return api('GET', '/rest/v1/substitute_posts_public?select=*&order=created_at.desc&limit=200')
     .then(function(rows){ S.posts = Array.isArray(rows) ? rows : []; S.postsLoaded = true; S.postsError = ''; })
-    .catch(function(err){ S.postsError = msgOf(err, '대타 글을 불러오지 못했어요'); S.postsLoaded = false; });
+    .catch(function(err){ S.postsError = msgOf(err, '대체강사 글을 불러오지 못했어요'); S.postsLoaded = false; });
 }
 function loadProfs(){
   return api('GET', '/rest/v1/instructor_profiles?select=*&order=updated_at.desc&limit=200')
@@ -1063,7 +1063,7 @@ function renderDashboard(){
     S.jobsLoaded ? ('진행 중 ' + fmtNum(js.badmintonOpen)) : '', '', 'jobs'));
   cards.push(statCard('숨긴 공고', S.hiddenLoaded ? fmtNum(hiddenCount) : '—', '건',
     S.hiddenLoaded ? (hiddenCount ? '눌러서 복구하기' : '숨긴 공고 없음') : (S.hiddenError || '불러오는 중'), '', 'hidden'));
-  cards.push(statCard('대타 글', S.postsLoaded ? fmtNum(S.posts.length) : '—', '건',
+  cards.push(statCard('대체강사 글', S.postsLoaded ? fmtNum(S.posts.length) : '—', '건',
     S.postsLoaded ? ('모집 중 ' + fmtNum(postOpen) + ' · 마감 ' + fmtNum(postClosed)) : (S.postsError || '불러오는 중'), '', 'ugc'));
   cards.push(statCard('강사 구직', S.profsLoaded ? fmtNum(S.profs.length) : '—', '건',
     S.profsLoaded ? '공개된 프로필' : (S.profsError || '불러오는 중'), '', 'ugc'));
@@ -1256,7 +1256,7 @@ function renderMembers(){
   $('memberList').innerHTML = list.length ? list.map(memberRowHtml).join('') : '<div class="empty">검색 결과가 없어요.</div>';
 }
 
-// ── 대타·구직 ────────────────────────────────────────────────────────────
+// ── 대체강사·구직 ────────────────────────────────────────────────────────────
 function postCardHtml(r){
   var open = (r.status || 'open') === 'open';
   var when = String(r.post_date || '') + ' ' + String(r.start_time || '').slice(0, 5) + (r.end_time ? '~' + String(r.end_time).slice(0, 5) : '');
@@ -1281,7 +1281,7 @@ function profCardHtml(r){
   var regions = (r.regions || []).slice(0, 4).join(', ') + ((r.regions || []).length > 4 ? ' 외' : '');
   var exps = [].concat(r.experiences || [], r.certifications || []).slice(0, 6);
   return '<div class="ucard" data-prof="' + esc(r.id) + '">' +
-    '<div class="ucard-head"><span class="chip ' + (r.is_public === false ? 'gray' : 'green') + '">' + (r.is_public === false ? '비공개' : '공개') + '</span>' + (r.urgent_available ? '<span class="chip red">긴급·대타 가능</span>' : '') + '<span class="muted">' + esc(regions || '지역 미입력') + '</span></div>' +
+    '<div class="ucard-head"><span class="chip ' + (r.is_public === false ? 'gray' : 'green') + '">' + (r.is_public === false ? '비공개' : '공개') + '</span>' + (r.urgent_available ? '<span class="chip red">긴급·대체강사 가능</span>' : '') + '<span class="muted">' + esc(regions || '지역 미입력') + '</span></div>' +
     '<div class="ucard-title">' + esc(r.display_name || '강사') + (r.headline ? ' <span class="muted" style="font-weight:600;font-size:12px">' + esc(r.headline) + '</span>' : '') + '</div>' +
     '<div class="ucard-meta">' + (sports || '<span class="muted">종목 미입력</span>') + (dayTxt ? ' · 가능 요일 ' + esc(dayTxt) : '') + (r.available_time ? ' · ' + esc(r.available_time) : '') + '</div>' +
     (exps.length ? '<div class="ucard-meta">경력·자격 ' + exps.map(function(x){ return '<span class="chip line">' + esc(x) + '</span>'; }).join(' ') + '</div>' : '') +
@@ -1293,12 +1293,12 @@ function profCardHtml(r){
 function renderUgc(){
   var p = S.postPane;
   $('ugcSeg').innerHTML =
-    '<button type="button" class="' + (p === 'posts' ? 'on' : '') + '" data-act="post-pane" data-pane="posts">대타 글<b>' + fmtNum(S.postsLoaded ? S.posts.length : 0) + '</b></button>' +
+    '<button type="button" class="' + (p === 'posts' ? 'on' : '') + '" data-act="post-pane" data-pane="posts">대체강사 글<b>' + fmtNum(S.postsLoaded ? S.posts.length : 0) + '</b></button>' +
     '<button type="button" class="' + (p === 'profs' ? 'on' : '') + '" data-act="post-pane" data-pane="profs">강사 구직<b>' + fmtNum(S.profsLoaded ? S.profs.length : 0) + '</b></button>';
   var el = $('ugcBody');
   if(p === 'posts'){
     if(!S.postsLoaded){ el.innerHTML = '<div class="list"><div class="empty">' + esc(S.postsError || '불러오는 중…') + '</div></div>'; return; }
-    if(!S.posts.length){ el.innerHTML = '<div class="list"><div class="empty">등록된 대타 글이 없어요.</div></div>'; return; }
+    if(!S.posts.length){ el.innerHTML = '<div class="list"><div class="empty">등록된 대체강사 글이 없어요.</div></div>'; return; }
     el.innerHTML = S.posts.map(postCardHtml).join('');
   } else {
     if(!S.profsLoaded){ el.innerHTML = '<div class="list"><div class="empty">' + esc(S.profsError || '불러오는 중…') + '</div></div>'; return; }
@@ -1311,14 +1311,14 @@ function renderUgc(){
 function reportCardHtml(r){
   var st = r.status || 'pending';
   var tt = r.target_type || '';
-  var ttLabel = ({ substitute_post:'대타 글', instructor_profile:'강사 프로필', user:'사용자' })[tt] || tt;
+  var ttLabel = ({ substitute_post:'대체강사 글', instructor_profile:'강사 프로필', user:'사용자' })[tt] || tt;
   var detail = String(r.detail || '').trim();
   var btn = function(status, label){
     return '<button type="button" class="btn sm' + (st === status ? ' primary' : '') + '" data-act="report-status" data-id="' + esc(r.id) + '" data-status="' + status + '"' + (st === status ? ' disabled' : '') + '>' + label + '</button>';
   };
   var delTarget = '';
   if(tt === 'substitute_post' || tt === 'instructor_profile'){
-    delTarget = '<button type="button" class="btn danger sm" data-act="report-target-del" data-type="' + esc(tt) + '" data-id="' + esc(r.target_id) + '">대상 ' + (tt === 'substitute_post' ? '대타 글' : '프로필') + ' 삭제</button>';
+    delTarget = '<button type="button" class="btn danger sm" data-act="report-target-del" data-type="' + esc(tt) + '" data-id="' + esc(r.target_id) + '">대상 ' + (tt === 'substitute_post' ? '대체강사 글' : '프로필') + ' 삭제</button>';
   }
   return '<div class="ucard" data-report="' + esc(r.id) + '">' +
     '<div class="ucard-head"><span class="chip">' + esc(ttLabel) + '</span><span class="chip red">' + esc(reasonLabel(r.reason)) + '</span>' +
@@ -1386,7 +1386,7 @@ function openDeleteModal(kind, id){
   var item = list.filter(function(x){ return String(x.id) === String(id); })[0];
   var name = item ? (isPost ? (item.title || '') : (item.display_name || '')) : '';
   openModal({
-    title: isPost ? '대타 글 삭제' : '강사 프로필 삭제',
+    title: isPost ? '대체강사 글 삭제' : '강사 프로필 삭제',
     desc: '삭제하면 앱의 모든 사용자 화면에서 바로 사라져요. 되돌릴 수 없어요.',
     body: name ? '<div class="mjob"><b>' + esc(name) + '</b></div>' : '',
     confirm: '삭제', danger: true,
@@ -1430,7 +1430,7 @@ function doDelete(kind, id){
     if(kind === 'post') S.posts = S.posts.filter(function(x){ return String(x.id) !== id; });
     else S.profs = S.profs.filter(function(x){ return String(x.id) !== id; });
     renderAll();
-    toast(kind === 'post' ? '대타 글을 삭제했어요' : '강사 프로필을 삭제했어요');
+    toast(kind === 'post' ? '대체강사 글을 삭제했어요' : '강사 프로필을 삭제했어요');
   });
 }
 function setReportStatus(id, status){
