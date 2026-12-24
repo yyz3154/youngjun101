@@ -932,7 +932,7 @@
   .sch-save{flex:1 1 auto;padding:14px;border-radius:14px;min-height:48px}
 
   /* ══════════════════════════════════════════════════════════════════
-     v1.0.11 · 10안 1단계 UI — 하늘색 물결 헤더 · 4탭 · 찜 · 대타·구직 · 로그인
+     v1.0.11 · 10안 1단계 UI — 하늘색 물결 헤더 · 4탭 · 찜 · 대체강사·구직 · 로그인
      ══════════════════════════════════════════════════════════════════ */
   :root{
     --sky-1:#D7E8FF; --sky-2:#E3F0FF; --sky-3:#EAF4FF;
@@ -1000,7 +1000,7 @@
     #fjHeaderSearch .fj-search-box .inp::placeholder{color:#7f8a99}
   }
 
-  /* 필터 줄 · 대타·구직 버튼 (시안 10안: 지역 전체 · 종목 전체 | 대타·구직 →) */
+  /* 필터 줄 · 대체강사·구직 버튼 (시안 10안: 지역 전체 · 종목 전체 | 대체강사·구직 →) */
   .fj-filter-row{display:flex;align-items:center;gap:7px;margin-top:12px;min-width:0}
   #jobMainPane > .fj-filter-row{margin-top:10px}
   .fj-filter-btn{display:inline-flex;align-items:center;gap:3px;flex:0 1 auto;min-width:0;max-width:46%;border:1px solid #DCE3EC;background:#fff;color:#334155;border-radius:9px;padding:7px 10px;font-family:inherit;font-size:12.5px;line-height:1.3;font-weight:700;letter-spacing:-.3px;white-space:nowrap;cursor:pointer;box-shadow:none}
@@ -1089,7 +1089,7 @@
   /* ── 시간표 FAB 바: 4탭 위로 ── */
   .sch-fab-bar{bottom:calc(var(--fj-nav-h) + var(--safe-b));padding:8px 16px 10px}
 
-  /* ── 대타·구직 화면 ── */
+  /* ── 대체강사·구직 화면 ── */
   body.sub-on .fj-header{display:none}
   body.sub-on #paySubnav{display:none}
   .fj-pane[hidden]{display:none !important}
@@ -1117,18 +1117,29 @@
   .sub-badge.week{background:#E8F1FF;color:#2F7BE8}
   .sub-badge.plain{background:var(--fj-pill);color:var(--fj-sub2)}
   .sub-badge.fire{background:#FFEAE6;color:#E5452F}
+  .sub-badge.closed{background:#F1F5F9;color:#8B95A1}
   .sub-title{font-size:15.5px;font-weight:800;color:var(--fj-ink);letter-spacing:-.3px;line-height:1.36}
+  .sub-card.is-closed{background:#F8FAFC;border-color:#E7ECF2;box-shadow:none}
+  .sub-card.is-closed .sub-title{color:#6B7684}
+  .sub-card.is-closed .sub-meta-l,.sub-card.is-closed .sub-pay{color:#8B95A1}
+  .sub-card.is-closed .sub-mini-chip{background:#EEF2F6;color:#8B95A1}
+  .sub-card.is-closed .job-fav{opacity:.72}
   .sub-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
   .sub-meta-l{font-size:12.5px;font-weight:600;color:#5B6B80;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
   .sub-pay{flex:0 0 auto;font-size:13.5px;font-weight:800;color:#1B64DA;white-space:nowrap}
-  .sub-actions{display:flex;justify-content:flex-end;margin-top:2px}
+  .sub-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px;margin-top:2px}
+  .sub-status-btn{flex:0 0 auto;border:1px solid #BBD8FF;background:#EAF3FF;color:#1B64DA;border-radius:10px;padding:8px 11px;font-family:inherit;font-size:12.5px;font-weight:800;line-height:1.25;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+  .sub-status-btn.reopen{border-color:var(--fj-line);background:var(--card);color:var(--fj-ink)}
+  .sub-status-btn:active{transform:scale(.98)}
+  .sub-expired-hint{margin-right:auto;font-size:11px;font-weight:700;line-height:1.35;color:var(--fj-sub2);letter-spacing:-.2px}
   .sub-contact-btn{border:0;background:#2F7BE8;color:#fff;border-radius:10px;padding:9px 14px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
   .sub-contact-btn:active{background:var(--blue-dark)}
+  .sub-contact-btn.is-closed,.sub-contact-btn:disabled{background:#E5EAF0;color:#8B95A1;cursor:default;pointer-events:none}
   .sub-profile-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
   .sub-mini-chip{font-size:11px;font-weight:700;color:#4E5968;background:var(--fj-pill);border-radius:8px;padding:4px 7px}
   .sub-empty{text-align:center;padding:34px 12px;font-size:13px;color:var(--fj-sub2);font-weight:600;line-height:1.6;white-space:pre-line}
 
-  /* 플로팅 + 대타 구해요 */
+  /* 플로팅 + 대체강사 구해요 */
   .fj-fab{position:fixed;z-index:24;right:max(16px, calc((100vw - 720px)/2 + 16px));bottom:calc(var(--fj-nav-h) + 16px + var(--safe-b));display:inline-flex;align-items:center;gap:4px;border:0;border-radius:999px;background:#2F7BE8;color:#fff;padding:14px 18px;font-family:inherit;font-size:14.5px;font-weight:800;letter-spacing:-.3px;box-shadow:0 8px 20px rgba(47,123,232,.38);cursor:pointer}
   .fj-fab[hidden]{display:none}
   .fj-fab:active{transform:scale(.97)}
@@ -1211,13 +1222,16 @@
   .fj-sheet-body .fj-seg2{background:var(--card);border:1px solid var(--fj-line);box-shadow:none}
   .fav-row{position:relative;display:flex;align-items:flex-start;gap:10px;background:var(--card);border:1px solid var(--fj-line);border-radius:14px;padding:12px 12px 12px 14px}
   .fav-row.is-urgent{border-left:4px solid #F04452;padding-left:11px}
+  .fav-row.is-closed{background:#F8FAFC;border-color:#E7ECF2}
+  .fav-row.is-closed .fav-row-title{color:#6B7684}
+  .fav-row.is-closed .fav-row-sub{color:#8B95A1}
   .fav-row-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:4px;cursor:pointer;text-align:left;border:0;background:transparent;padding:0;font-family:inherit}
   .fav-row-title{font-size:14.5px;font-weight:800;color:var(--fj-ink);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .fav-row-sub{font-size:12px;font-weight:600;color:var(--fj-sub2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .fav-row .job-fav{position:static;flex:0 0 auto;width:32px;height:32px;color:var(--fj-star);font-size:20px}
   .fav-empty{text-align:center;padding:36px 12px;font-size:13px;color:var(--fj-sub2);font-weight:600;line-height:1.6;white-space:pre-line}
 
-  /* ── 알림 시트 · 대타 상세 시트 · 공용 ── */
+  /* ── 알림 시트 · 대체강사 상세 시트 · 공용 ── */
   .fj-modal-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .fj-modal-head strong{font-size:17px;font-weight:800;color:var(--fj-ink)}
   .fj-note{font-size:12px;color:var(--fj-sub2);font-weight:600;line-height:1.55;margin:0}
@@ -1233,6 +1247,16 @@
   .fj-detail-btns{display:flex;gap:8px}
   .fj-detail-btns .submit,.fj-detail-btns .qbtn{padding:13px;border-radius:13px;font-size:14px;flex:1 1 0;min-height:46px}
   .fj-detail-tools{display:flex;justify-content:center;gap:14px}
+  .sub-nudge-modal{gap:10px}
+  .sub-nudge-title{margin:0;font-size:19px;font-weight:900;color:var(--fj-ink);letter-spacing:-.4px;line-height:1.35}
+  .sub-nudge-sub{margin:0;font-size:13px;font-weight:600;color:var(--fj-sub2);line-height:1.55;word-break:keep-all}
+  .sub-nudge-card{display:flex;flex-direction:column;gap:3px;background:var(--fj-pill);border-radius:13px;padding:11px 13px}
+  .sub-nudge-card strong{font-size:14px;font-weight:800;color:var(--fj-ink);line-height:1.4;word-break:keep-all}
+  .sub-nudge-card span{font-size:12.5px;font-weight:700;color:var(--fj-sub2);line-height:1.4}
+  .sub-nudge-actions{display:flex;gap:8px;margin-top:4px}
+  .sub-nudge-actions button{flex:1 1 0;min-height:46px;border-radius:13px;border:1px solid var(--fj-line);background:var(--card);color:var(--fj-ink);font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}
+  .sub-nudge-actions .sub-nudge-close{background:#2F7BE8;border-color:#2F7BE8;color:#fff}
+  .sub-nudge-actions button:active{transform:scale(.98)}
 
   /* ── 내 정보 · 로그인/동기화 ── */
   #viewMe{gap:12px}
@@ -1371,7 +1395,7 @@
   .admin-del-btn{flex:0 0 auto;margin-left:auto;border:1px solid #FBD5D5;background:#FFF1F1;color:#DC2626;border-radius:8px;padding:3px 8px;font-family:inherit;font-size:11px;font-weight:800;line-height:1.25;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
   .admin-del-btn:active{background:#FFE1E1}
   .sub-actions .admin-del-btn{margin-left:0}
-  /* 대타·구직 목록 아래 여백 — 하단 플로팅 버튼(+ 대타 구해요)이 마지막 카드·버튼을 가리지 않게 */
+  /* 대체강사·구직 목록 아래 여백 — 하단 플로팅 버튼(+ 대체강사 구해요)이 마지막 카드·버튼을 가리지 않게 */
   #subList{padding-bottom:120px}
   #subPostForm,#subProfileForm{padding-bottom:110px}
   /* 빈 상태: 아직 등록된 글이 없어요 + 작성 버튼 */
@@ -1385,6 +1409,14 @@
   @media (prefers-color-scheme: dark){
     .admin-del-btn{background:#3a1d22;border-color:#5b2a31;color:#ff8a8a}
     .job-subline{color:var(--fj-sub2)}
+    .sub-badge.closed{background:#2a3038;color:#a8b3c0}
+    .sub-card.is-closed,.fav-row.is-closed{background:#1c222a;border-color:#2a323d}
+    .sub-card.is-closed .sub-title,.fav-row.is-closed .fav-row-title{color:#a8b3c0}
+    .sub-card.is-closed .sub-meta-l,.sub-card.is-closed .sub-pay,.sub-card.is-closed .sub-mini-chip,.fav-row.is-closed .fav-row-sub{color:#8B95A1}
+    .sub-status-btn{background:#162742;border-color:#274a7a;color:#7db4ff}
+    .sub-status-btn.reopen{background:#1c222a;border-color:#303945;color:#d7dde5}
+    .sub-contact-btn.is-closed,.sub-contact-btn:disabled{background:#2a3038;color:#8B95A1}
+    .sub-nudge-card{background:#1c222a}
   }
 
   /* ══════════════════════════════════════════════════════════════════
@@ -1901,7 +1933,7 @@
     </div>
   </main>
 
-  <!-- VIEW 4: JOBS (10안 1단계 — 채용공고 · 대타·구직 · 글쓰기 · 프로필 등록) -->
+  <!-- VIEW 4: JOBS (10안 1단계 — 채용공고 · 대체강사·구직 · 글쓰기 · 프로필 등록) -->
   <main class="view on" id="viewJobs">
     <!-- ① 채용공고 메인 -->
     <div id="jobMainPane">
@@ -1916,7 +1948,7 @@
           <span class="fb-v" id="jobSportBtnVal">전체</span>
           <svg class="fb-chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </button>
-        <button type="button" class="fj-sub-btn" id="goSubBtn">대타·구직 <span aria-hidden="true">→</span></button>
+        <button type="button" class="fj-sub-btn" id="goSubBtn">대체강사·구직 <span aria-hidden="true">→</span></button>
       </div>
       <div class="sel-tags" id="jobSelTags" hidden></div>
       <div class="jobs-meta-row">
@@ -1944,16 +1976,16 @@
       <div id="jobsList" style="display:flex;flex-direction:column;gap:10px"></div>
     </div>
 
-    <!-- ② 대타·구직 목록 -->
+    <!-- ② 대체강사·구직 목록 -->
     <div id="subScreen" class="fj-pane" hidden>
       <div class="fj-sub-header">
         <div class="fj-head">
           <button type="button" class="fj-back" id="subBackBtn" aria-label="채용공고로 돌아가기">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg>
           </button>
-          <h1>대타·구직</h1>
+          <h1>대체강사·구직</h1>
           <div class="fj-head-actions">
-            <button type="button" class="fj-icon-btn js-fav-open" aria-label="찜한 대타·구직 보기">
+            <button type="button" class="fj-icon-btn js-fav-open" aria-label="찜한 대체강사·구직 보기">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFC53D" stroke="#F2A900" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9z"/></svg>
               <span class="fj-icon-badge js-fav-badge" hidden>0</span>
             </button>
@@ -1962,7 +1994,7 @@
             </button>
           </div>
         </div>
-        <div class="fj-seg2" role="tablist" aria-label="대타·구직 종류">
+        <div class="fj-seg2" role="tablist" aria-label="대체강사·구직 종류">
           <button type="button" class="on" id="subTabSubs" role="tab" aria-selected="true">대체강사</button>
           <button type="button" id="subTabProfs" role="tab" aria-selected="false">강사 구직</button>
         </div>
@@ -1977,7 +2009,7 @@
       <div class="sub-filter-row">
         <button type="button" class="fj-sub-chip-btn" id="subRegionBtn"><span id="subRegionVal">지역 전체</span> <span aria-hidden="true">▾</span></button>
         <div class="sort-box">
-          <select class="sort-select" id="subSortSel" aria-label="대타·구직 정렬">
+          <select class="sort-select" id="subSortSel" aria-label="대체강사·구직 정렬">
             <option value="newest">최신순</option>
             <option value="urgent">마감임박순</option>
           </select>
@@ -1989,14 +2021,14 @@
       <div id="subList" class="sub-list"></div>
     </div>
 
-    <!-- ③ 대타 구해요 글쓰기 (design_10_post_forms 왼쪽) -->
+    <!-- ③ 대체강사 구해요 글쓰기 (design_10_post_forms 왼쪽) -->
     <div id="subPostForm" class="fj-pane" hidden>
       <div class="fj-sub-header fj-form-header">
         <div class="fj-head">
           <button type="button" class="fj-back" id="subPostBack" aria-label="뒤로">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg>
           </button>
-          <h1>대타 구해요 글쓰기</h1>
+          <h1>대체강사 구해요 글쓰기</h1>
         </div>
       </div>
       <div class="fj-card">
@@ -2077,8 +2109,8 @@
       </div>
       <div class="fj-card">
         <div class="fj-toggle-card">
-          <strong>🔥 긴급·대타 가능</strong>
-          <label class="fj-switch"><input type="checkbox" id="pfUrgent" checked aria-label="긴급·대타 가능"><i></i></label>
+          <strong>🔥 긴급·대체강사 가능</strong>
+          <label class="fj-switch"><input type="checkbox" id="pfUrgent" checked aria-label="긴급·대체강사 가능"><i></i></label>
         </div>
         <div class="fj-field">
           <span class="fj-lbl">이름 · 활동명 (선택)</span>
@@ -2127,7 +2159,7 @@
         </div>
         <div class="fj-field">
           <span class="fj-lbl">한 줄 소개 (선택)</span>
-          <input class="fj-inp" id="pfMemo" type="text" maxlength="120" placeholder="예: 초등 방과후 5년 지도, 대타 가능해요">
+          <input class="fj-inp" id="pfMemo" type="text" maxlength="120" placeholder="예: 초등 방과후 5년 지도, 대체강사 가능해요">
         </div>
       </div>
       <div class="fj-form-foot">
@@ -2139,8 +2171,8 @@
       </div>
     </div>
 
-    <!-- 우측 하단 + 대타 구해요 (대타·구직 목록에서만 표시) -->
-    <button type="button" class="fj-fab" id="subFab" hidden>+ 대타 구해요</button>
+    <!-- 우측 하단 + 대체강사 구해요 (대체강사·구직 목록에서만 표시) -->
+    <button type="button" class="fj-fab" id="subFab" hidden>+ 대체강사 구해요</button>
   </main>
 
   <!-- VIEW 5: 내 정보 (로그인·회원가입·동기화 — freejobs_login_preview 3화면) -->
@@ -2206,7 +2238,7 @@
       <div class="me-list">
         <button class="me-row" type="button" data-me-go="viewSchedule"><span class="me-row-ico" aria-hidden="true">📅</span><span class="me-row-txt"><strong>내 시간표 1·2·3</strong><small id="meRowSched">최근 업데이트: 방금 전</small></span><span class="me-row-arrow" aria-hidden="true">›</span></button>
         <button class="me-row" type="button" data-me-go="viewReport"><span class="me-row-ico" aria-hidden="true">📊</span><span class="me-row-txt"><strong>정산 가계부</strong><small id="meRowPay">이번 달 정산 내역</small></span><span class="me-row-arrow" aria-hidden="true">›</span></button>
-        <button class="me-row" type="button" data-me-go="fav"><span class="me-row-ico" aria-hidden="true">⭐</span><span class="me-row-txt"><strong>찜한 공고</strong><small id="meRowFav">찜한 공고 0건 · 대타 0건</small></span><span class="me-row-arrow" aria-hidden="true">›</span></button>
+        <button class="me-row" type="button" data-me-go="fav"><span class="me-row-ico" aria-hidden="true">⭐</span><span class="me-row-txt"><strong>찜한 공고</strong><small id="meRowFav">찜한 공고 0건 · 대체강사 0건</small></span><span class="me-row-arrow" aria-hidden="true">›</span></button>
       </div>
       <div class="me-list">
         <div class="me-row me-row-static">
@@ -2318,7 +2350,7 @@
   </div>
 </div>
 
-<!-- 찜한 목록 (⭐) — [채용공고 | 대타·구직] 전환 · 마감 임박 순 정렬 -->
+<!-- 찜한 목록 (⭐) — [채용공고 | 대체강사·구직] 전환 · 마감 임박 순 정렬 -->
 <div class="fj-sheet-full" id="favModalBg" role="dialog" aria-modal="true" aria-label="찜한 목록">
   <div class="fj-sheet-head">
     <button type="button" class="fj-back" id="favBackBtn" aria-label="뒤로">
@@ -2334,7 +2366,7 @@
   <div class="fj-sheet-body">
     <div class="fj-seg2" id="favSeg" role="tablist" aria-label="찜한 목록 종류">
       <button type="button" class="on" data-favtab="jobs" role="tab">채용공고 <em id="favTabJobsN">0</em></button>
-      <button type="button" data-favtab="subs" role="tab">대타·구직 <em id="favTabSubsN">0</em></button>
+      <button type="button" data-favtab="subs" role="tab">대체강사·구직 <em id="favTabSubsN">0</em></button>
     </div>
     <div class="sub-list" id="favJobList"></div>
     <div class="sub-list" id="favSubList" hidden></div>
@@ -2348,18 +2380,18 @@
       <strong>알림</strong>
       <button class="del" id="notiCloseBtn" type="button" aria-label="닫기">✕</button>
     </div>
-    <p class="fj-note">찜한 공고·대타 중 <b>오늘 마감 · D-1 임박</b>인 글만 모았어요.</p>
+    <p class="fj-note">찜한 공고·대체강사 중 <b>오늘 마감 · D-1 임박</b>인 글만 모았어요.</p>
     <div id="notiList"></div>
     <label class="fj-check"><input type="checkbox" id="notiPref" checked><span>마감 임박 알림 받기</span></label>
     <button class="qbtn sel" id="notiGoFav" type="button" style="padding:12px;border-radius:12px">찜한 목록 열기</button>
   </div>
 </div>
 
-<!-- 대타·구직 상세 · 지원 연락 -->
+<!-- 대체강사·구직 상세 · 지원 연락 -->
 <div class="modal-bg" id="subDetailBg">
-  <div class="modal" role="dialog" aria-modal="true" aria-label="대타·구직 상세">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="대체강사·구직 상세">
     <div class="fj-modal-head">
-      <strong id="subDetailTitle">대타·구직</strong>
+      <strong id="subDetailTitle">대체강사·구직</strong>
       <button class="del" id="subDetailClose" type="button" aria-label="닫기">✕</button>
     </div>
     <div class="fj-detail-rows" id="subDetailBody"></div>
@@ -2368,9 +2400,25 @@
       <button class="submit" id="subDetailContact" type="button">지원·연락</button>
     </div>
     <div class="fj-detail-tools">
-      <button type="button" class="fj-report-btn" id="subDetailClosePost" hidden>마감하기</button>
+      <button type="button" class="fj-report-btn" id="subDetailClosePost" hidden>모집 마감</button>
       <button type="button" class="fj-report-btn" id="subDetailReport">신고하기</button>
       <button type="button" class="fj-report-btn" id="subDetailBlock">차단하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 24시간 지난 내 대체강사 모집글 마감 확인 (하루에 한 번, 글 하나만) -->
+<div class="modal-bg" id="subNudgeBg">
+  <div class="modal sub-nudge-modal" role="dialog" aria-modal="true" aria-labelledby="subNudgeTitle">
+    <strong class="sub-nudge-title" id="subNudgeTitle">대체강사 구하셨나요?</strong>
+    <p class="sub-nudge-sub" id="subNudgeLead">올린 지 하루가 지났어요. 아직 구하는 중인지 알려 주세요.</p>
+    <div class="sub-nudge-card">
+      <strong id="subNudgeSummary"></strong>
+      <span id="subNudgeDate"></span>
+    </div>
+    <div class="sub-nudge-actions">
+      <button type="button" class="sub-nudge-later" id="subNudgeLater">아직 구하는 중</button>
+      <button type="button" class="sub-nudge-close" id="subNudgeClose">모집 마감</button>
     </div>
   </div>
 </div>
@@ -2733,8 +2781,9 @@
     document.body.classList.toggle('sched-on', isSched);
     document.body.classList.toggle('tab-jobs', isJobs);
     if(isJobs){
-      if(typeof fjCloseSubScreens === 'function') fjCloseSubScreens();   // 탭을 누르면 대타 화면에서 바로 복귀
+      if(typeof fjCloseSubScreens === 'function') fjCloseSubScreens();   // 탭을 누르면 대체강사 화면에서 바로 복귀
       renderJobs();
+      if(typeof fjMaybeShowSubNudge === 'function') setTimeout(fjMaybeShowSubNudge, 80);   // 로그인 후 메인으로 돌아오면 24시간 확인 팝업(세션당 1회)
     }
     if(isSched){ renderSchedule(); }
     if(viewId === 'viewMe' && typeof renderMePane === 'function'){ renderMePane(); }
@@ -5174,7 +5223,7 @@
       return;
     }
     if(document.getElementById('viewJobs').classList.contains('on') && typeof fjSubBack === 'function' && fjSubState && fjSubState.pane !== 'main'){
-      fjSubBack();                          // 1.5순위: 대타 글쓰기 → 대타 목록 → 채용공고 메인
+      fjSubBack();                          // 1.5순위: 대체강사 글쓰기 → 대체강사 목록 → 채용공고 메인
       return;
     }
     if(pjFilterPushed){                     // 2순위: 걸린 검색어·필터 해제
@@ -5202,7 +5251,7 @@
       return 'closed';
     }
     if(document.getElementById('viewJobs').classList.contains('on') && typeof fjSubBack === 'function' && fjSubState && fjSubState.pane !== 'main'){
-      fjSubBack();                                   // 대타 글쓰기/프로필 → 대타 목록 → 채용공고 메인
+      fjSubBack();                                   // 대체강사 글쓰기/프로필 → 대체강사 목록 → 채용공고 메인
       return 'closed';
     }
     if(pjFilterPushed){                              // 2순위: 걸린 검색어·필터 해제
@@ -6349,12 +6398,12 @@
   })();
 
   // ════════════════════════════════════════════════════════════════════════
-  // v1.0.11 · 10안 1단계 UI — 찜(⭐)·마감 D-1 배지·대타·구직·로그인/동기화
+  // v1.0.11 · 10안 1단계 UI — 찜(⭐)·마감 D-1 배지·대체강사·구직·로그인/동기화
   //   · 기존 jobsStore·필터·상세 모달·시간표·정산은 그대로 두고 그 위에 얹는다.
   //   · Supabase 계약은 documents/freejobs-supabase/schema.sql (2026-12-22, PostgreSQL 16.2 검증) 기준.
   //       - 개인 동기화        : user_sync_data (fav_jobs, fav_subs, timetable, settlements, settings)
-  //       - 대타 목록 조회     : substitute_posts_public 뷰 (학교명 마스킹·차단 숨김 적용)
-  //       - 대타 글쓰기·수정·마감: substitute_posts 기본 테이블
+  //       - 대체강사 목록 조회     : substitute_posts_public 뷰 (학교명 마스킹·차단 숨김 적용)
+  //       - 대체강사 글쓰기·수정·마감: substitute_posts 기본 테이블
   //       - 강사 구직 프로필   : instructor_profiles (user_id unique → upsert)
   //       - 신고 / 차단        : ugc_reports / ugc_blocks
   //       - 지원(학교명 공개)  : substitute_applications
@@ -6362,9 +6411,9 @@
   //   · ❌ sb_secret_... (service_role) 키는 절대 클라이언트에 넣지 않는다.
   // ════════════════════════════════════════════════════════════════════════
 
-  // ── 1) 찜한 공고·대타 (localStorage) ───────────────────────────────
+  // ── 1) 찜한 공고·대체강사 (localStorage) ───────────────────────────────
   //  favJobs : 기존 'pj_fav_jobs_v1' (관심공고) 그대로 사용
-  //  favSubs : 'pj_fav_subs_v1' (대타·구직 글 찜) — 스키마의 user_sync_data.fav_subs 와 같은 ID 배열
+  //  favSubs : 'pj_fav_subs_v1' (대체강사·구직 글 찜) — 스키마의 user_sync_data.fav_subs 와 같은 ID 배열
   var FAV_SUBS_KEY = 'pj_fav_subs_v1';
   var favSubs = (function(){
     try {
@@ -6383,7 +6432,7 @@
     return added;
   }
 
-  // 달력 날짜 기준 차이(오늘 0, 내일 1) — 공고 마감·대타 날짜 배지에 같이 쓴다.
+  // 달력 날짜 기준 차이(오늘 0, 내일 1) — 공고 마감·대체강사 날짜 배지에 같이 쓴다.
   function fjCalendarDiff(ts){
     var now = new Date();
     var d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
@@ -6407,7 +6456,7 @@
   }
   // v1.0.12: 즐겨찾기 집계는 항상 '실제로 보이는 찜 목록'에서만 센다 (배지 = 목록 건수).
   //   · 공고: jobsStore에 있고 관리자가 삭제(hidden_jobs)하지 않은 공고만
-  //   · 대타·구직: fjFindSub로 실제 찾을 수 있는 글만 (중복 id는 한 번만)
+  //   · 대체강사·구직: fjFindSub로 실제 찾을 수 있는 글만 (중복 id는 한 번만)
   //   → 상단 ⭐ 배지 · 찜 탭 숫자 · 찜한 목록 · 내 정보 문구가 모두 같은 수를 쓴다.
   function fjFavJobList(){
     var jobs = (jobsStore && jobsStore.jobs) ? jobsStore.jobs : [];
@@ -6434,7 +6483,7 @@
     });
     return out;
   }
-  // 우상단 ⭐ 빨간 숫자 = 찜한 공고 + 대타·구직 전체 개수 (목록·탭 숫자와 항상 동일)
+  // 우상단 ⭐ 빨간 숫자 = 찜한 공고 + 대체강사·구직 전체 개수 (목록·탭 숫자와 항상 동일)
   function favUrgentCount(){
     return fjFavJobList().length + fjFavSubList().length;
   }
@@ -6453,7 +6502,7 @@
     if(favModal && favModal.classList.contains('open')) renderFavModal();
   }
 
-  // ── 2) 대타·구직 데이터 ─────────────────────────────────────────────
+  // ── 2) 대체강사·구직 데이터 ─────────────────────────────────────────────
   //  키가 없을 때(로컬 데모 모드): localStorage에 저장하고 첫 실행에만 예시 글을 채운다.
   //  키가 있고 로그인했을 때: substitute_posts_public 뷰 / instructor_profiles 를 읽는다.
   var SUB_POSTS_KEY = 'fj_sub_posts_v1';
@@ -6510,20 +6559,85 @@
     var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
     return isNaN(d.getTime()) ? null : d;
   }
-  function fjSubDateDiff(s){ var d = fjParseISO(s && s.date); return d ? fjCalendarDiff(d.getTime()) : 99; }
+  function fjSubDateDiff(s){
+    var dp = fjSubDateParts(s && s.date), t = fjKstDatePartsNow();
+    if(!dp) return 99;
+    return Math.round((Date.UTC(dp.y, dp.m - 1, dp.d) - Date.UTC(t.y, t.m - 1, t.d)) / 86400000);
+  }
+  // v1.0.15: 모집 마감 두 가지 — ① 작성자·관리자가 누른 수동 마감(status='closed') ② 수업 일시가 지난 자동 마감
+  //   · 날짜·시간은 한국시간(KST=UTC+9) 기준으로 비교한다. 해석할 수 없는 날짜는 자동 마감하지 않는다.
+  //   · 자동 마감은 DB 상태를 바꾸지 않고 화면에서만 '모집 마감'으로 보여 준다(과거 글을 다시 열 수 없음).
+  function fjKstEpoch(y, mo, d, h, mi){ return Date.UTC(y, mo - 1, d, h - 9, mi || 0, 0); }
+  function fjKstDatePartsNow(){ var t = new Date(Date.now() + 9 * 3600000); return { y:t.getUTCFullYear(), m:t.getUTCMonth() + 1, d:t.getUTCDate() }; }
+  function fjValidYmd(y, mo, d){
+    if(!(y >= 2000 && y <= 2100 && mo >= 1 && mo <= 12 && d >= 1 && d <= 31)) return false;
+    var dt = new Date(Date.UTC(y, mo - 1, d));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === d;
+  }
+  // '2026-12-25', '2026.12.25', '2026/12/25', '12/25', '12.25', '2026-12-24~2026-12-26' 같은 날짜에서 (범위면 끝) 날짜를 읽는다.
+  function fjSubDateParts(raw){
+    var s = String(raw == null ? '' : raw).trim();
+    if(!s) return null;
+    var reFull = /(\d{4})\s*[.\-\/]\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})/g, m, last = null;
+    while((m = reFull.exec(s))){ last = { y:+m[1], m:+m[2], d:+m[3] }; }
+    if(last && fjValidYmd(last.y, last.m, last.d)) return last;
+    var reMd = /(\d{1,2})\s*[\/.]\s*(\d{1,2})/g; last = null;
+    while((m = reMd.exec(s))){ last = { m:+m[1], d:+m[2] }; }
+    if(last){
+      var y = fjKstDatePartsNow().y;
+      var cand = Date.UTC(y, last.m - 1, last.d);
+      var diff = cand - (Date.now() + 9 * 3600000);
+      if(diff < -183 * 86400000) y += 1;
+      else if(diff > 183 * 86400000) y -= 1;
+      if(fjValidYmd(y, last.m, last.d)) return { y:y, m:last.m, d:last.d };
+    }
+    return null;
+  }
+  // '15:30', '15:30:00', '15시 30분', '14:00~15:30' 에서 (범위면 끝) 시간을 읽는다.
+  function fjSubTimeParts(raw){
+    var s = String(raw == null ? '' : raw).trim();
+    if(!s) return null;
+    var re = /(\d{1,2})\s*(?:[:시])\s*(\d{1,2})?/g, m, last = null;
+    while((m = re.exec(s))){ last = { h:+m[1], m:m[2] ? +m[2] : 0 }; }
+    if(!last || last.h < 0 || last.h > 23 || last.m < 0 || last.m > 59) return null;
+    return last;
+  }
+  function fjSubEndMs(s){
+    if(!s || s.kind === 'profile') return null;
+    var dp = fjSubDateParts(s.date || s.post_date || s.sub_date || s.subDate);
+    if(!dp) return null;
+    var d0 = fjKstEpoch(dp.y, dp.m, dp.d, 0, 0);
+    if(!isFinite(d0)) return null;
+    var sp = fjSubTimeParts(s.start || s.start_time || s.startTime);
+    var tp = fjSubTimeParts(s.end || s.end_time || s.endTime) || sp;
+    var endMs = tp ? fjKstEpoch(dp.y, dp.m, dp.d, tp.h, tp.m) : (d0 + 86400000);
+    // 종료 시간이 시작 시간보다 이르면 자정을 넘긴 수업으로 본다.
+    if(tp && sp && (tp.h * 60 + tp.m) < (sp.h * 60 + sp.m)) endMs += 86400000;
+    return endMs;
+  }
+  function fjSubExpired(s){ var endMs = fjSubEndMs(s); return endMs !== null && Date.now() >= endMs; }
+  function fjSubIsClosed(s){ return !!(s && s.kind !== 'profile' && (s.status === 'closed' || fjSubExpired(s))); }
+  function fjSubOwned(s){
+    return !!(s && s.kind !== 'profile' && (s.mine || (fjAuth && fjAuth.user && s.author_id && s.author_id === fjAuth.user.uid)));
+  }
+  function fjSubManageable(s){ return !!(fjSubOwned(s) || (s && s.kind !== 'profile' && fjIsAdmin())); }
   function fjSubBadge(s){
+    if(fjSubIsClosed(s)) return { text:'모집 마감', cls:'closed', urgent:false, closed:true };
     var diff = fjSubDateDiff(s);
-    if(diff < 0) return { text:'마감', cls:'plain', urgent:false };
+    if(diff < 0) return { text:'모집 마감', cls:'closed', urgent:false, closed:true };
     if(diff === 0) return { text:'급구·오늘', cls:'urgent', urgent:true };
     if(diff === 1) return { text:'내일', cls:'soon', urgent:true };
     if(diff <= 6) return { text:'이번 주', cls:'week', urgent:false };
     return { text:'D-' + diff, cls:'plain', urgent:false };
   }
   function fjSubDateText(s){
-    var d = fjParseISO(s && s.date);
-    if(!d) return (s && s.date) || '';
-    var mm = String(d.getMonth()+1).padStart(2,'0'), dd = String(d.getDate()).padStart(2,'0');
-    return mm + '/' + dd + '(' + fjWeekdayKo(s.date) + ') ' + (s.start || '') + '–' + (s.end || '');
+    var dp = fjSubDateParts(s && s.date);
+    if(!dp) return (s && s.date) || '';
+    var mm = String(dp.m).padStart(2,'0'), dd = String(dp.d).padStart(2,'0');
+    var iso = dp.y + '-' + mm + '-' + dd;
+    var st = s.start || s.start_time || s.startTime || '';
+    var en = s.end || s.end_time || s.endTime || '';
+    return mm + '/' + dd + '(' + fjWeekdayKo(iso) + ') ' + String(st).slice(0,5) + '–' + String(en).slice(0,5);
   }
   function fjSubPayText(s){
     var p = Number(s && s.pay) || 0;
@@ -6547,7 +6661,7 @@
     for(var k = 0; k < profs.length; k++){ if(String(profs[k].id) === id){ profs[k].kind = profs[k].kind || 'profile'; return profs[k]; } }
     return null;
   }
-  function fjSubTitlePost(s){ return (s.region || '') + ' · ' + (s.sport || '') + ' 대타'; }
+  function fjSubTitlePost(s){ return (s.region || '') + ' · ' + (s.sport || '') + ' 대체강사'; }
 
   // ── 3) Supabase REST 어댑터 (공개 키만 사용) ────────────────────────
   //  설정 자리: tax/supabase-config.js → window.FREEJOBS_SUPABASE = { url, anonKey }
@@ -6653,7 +6767,9 @@
   function fjRefreshRemoteLists(){
     if(!fjRemoteActive()) return Promise.resolve(false);
     fjRemote.loading = true;
-    return fApi('GET', '/rest/v1/substitute_posts_public?select=*&status=eq.open&order=created_at.desc&limit=100')
+    // v1.0.15: 모집 마감된 글도 목록·찜에서 '모집 마감' 배지로 보여 주고 작성자가 다시 열 수 있도록
+    //   open(모집 중) 글을 먼저, closed(마감) 글을 뒤에 받는다. (정렬은 화면에서도 다시 보장)
+    return fApi('GET', '/rest/v1/substitute_posts_public?select=*&order=status.desc,created_at.desc&limit=100')
       .then(function(rows){
         fjRemote.posts = (Array.isArray(rows) ? rows : []).map(fjMapRemotePost);
         return fApi('GET', '/rest/v1/instructor_profiles?select=*&is_public=eq.true&order=updated_at.desc&limit=100');
@@ -6675,7 +6791,7 @@
   // ── 3-2) 관리자(대표 계정) 권한 · 삭제한 공고(hidden_jobs) ───────────
   //  · profiles.is_admin = true 인 로그인 사용자에게만 카드에 [삭제] 버튼이 보인다.
   //  · 일반 채용공고 삭제 → hidden_jobs INSERT → hidden_jobs 를 받은 모든 사용자 화면에서 숨김
-  //  · 대타 글·강사 구직 프로필 삭제 → substitute_posts / instructor_profiles DELETE
+  //  · 대체강사 글·강사 구직 프로필 삭제 → substitute_posts / instructor_profiles DELETE
   //  · 실제 차단은 Supabase RLS(is_admin = true 만 INSERT/DELETE 가능)가 강제한다.
   var hiddenJobs = {};
   var fjHiddenLoaded = false;
@@ -6736,7 +6852,7 @@
   function fjAdminDeleteSub(s){
     if(!fjIsAdmin()) return;
     var isPost = (s.kind !== 'profile');
-    if(!window.confirm((isPost ? '이 대타 글' : '이 강사 프로필') + '을(를) 삭제할까요?\n모든 사용자 화면에서 사라집니다.')) return;
+    if(!window.confirm((isPost ? '이 대체강사 글' : '이 강사 프로필') + '을(를) 삭제할까요?\n모든 사용자 화면에서 사라집니다.')) return;
     if(s.remote && fjRemoteActive()){
       var ep = isPost ? '/rest/v1/substitute_posts' : '/rest/v1/instructor_profiles';
       fApi('DELETE', ep + '?id=eq.' + encodeURIComponent(s.id), null, 'return=minimal')
@@ -6745,7 +6861,7 @@
           else fjRemote.profiles = fjRemote.profiles.filter(function(x){ return String(x.id) !== String(s.id); });
           pjOverlayClose('subDetailBg');
           renderSubList(); syncFavBadges();
-          toast(isPost ? '대타 글을 삭제했어요' : '강사 프로필을 삭제했어요');
+          toast(isPost ? '대체강사 글을 삭제했어요' : '강사 프로필을 삭제했어요');
         })
         .catch(function(err){ toast(fjErrMsg(err, '삭제하지 못했어요')); });
       return;
@@ -6757,10 +6873,10 @@
     }
     pjOverlayClose('subDetailBg');
     renderSubList(); syncFavBadges();
-    toast(isPost ? '대타 글을 삭제했어요' : '강사 프로필을 삭제했어요');
+    toast(isPost ? '대체강사 글을 삭제했어요' : '강사 프로필을 삭제했어요');
   }
 
-  // ── 4) 대타·구직 화면 상태 & 렌더 ─────────────────────────────────
+  // ── 4) 대체강사·구직 화면 상태 & 렌더 ─────────────────────────────────
   var fjSubState = { pane:'main', tab:'subs', region:'전체', sort:'newest', q:'' };
 
   function syncHeaderState(){
@@ -6771,7 +6887,7 @@
     if(fab){
       var showFab = jobsOn && fjSubState.pane === 'screen';
       fab.hidden = !showFab;
-      if(showFab) fab.textContent = (fjSubState.tab === 'profs') ? '+ 프로필 등록' : '+ 대타 구해요';
+      if(showFab) fab.textContent = (fjSubState.tab === 'profs') ? '+ 프로필 등록' : '+ 대체강사 구해요';
     }
     document.body.classList.toggle('sub-on', jobsOn && fjSubState.pane !== 'main');
     document.body.classList.toggle('tab-jobs', jobsOn);
@@ -6827,12 +6943,14 @@
         var hay = fjSubSearchText(s);
         if(!q.every(function(t){ return hay.indexOf(t) !== -1; })) return false;
       }
-      return !!(s.status === undefined || s.status === 'open');
+      return true;   // v1.0.15: 마감된 글도 아래에 표시(모집 중 글은 정렬에서 먼저)
     });
   }
   function fjSubSortPosts(list){
     var arr = list.slice();
     arr.sort(function(a, b){
+      var ca = fjSubIsClosed(a) ? 1 : 0, cb = fjSubIsClosed(b) ? 1 : 0;
+      if(ca !== cb) return ca - cb;   // 모집 중 → 모집 마감 순
       if(fjSubState.sort === 'urgent'){
         var da = a.date || '9999-12-31', db = b.date || '9999-12-31';
         if(da !== db) return da < db ? -1 : 1;
@@ -6866,7 +6984,7 @@
     var sel = document.getElementById('subSortSel');
     if(sel) sel.value = fjSubState.sort;
     var fab = document.getElementById('subFab');
-    if(fab){ fab.textContent = isSubs ? '+ 대타 구해요' : '+ 프로필 등록'; }
+    if(fab){ fab.textContent = isSubs ? '+ 대체강사 구해요' : '+ 프로필 등록'; }
     var clearBtn = document.getElementById('subSearchClear');
     var sInp = document.getElementById('subSearchInp');
     if(clearBtn) clearBtn.hidden = !(sInp && sInp.value.length > 0);
@@ -6875,12 +6993,12 @@
     if(!items.length){
       var em = document.createElement('div');
       em.className = 'sub-empty';
-      if(fjRemoteActive() && fjRemote.loading){ em.textContent = '대타·구직 글을 불러오는 중...'; listEl.appendChild(em); return; }
+      if(fjRemoteActive() && fjRemote.loading){ em.textContent = '대체강사·구직 글을 불러오는 중...'; listEl.appendChild(em); return; }
       if(fjRemoteActive() && fjRemote.error){ em.textContent = '글을 불러오지 못했어요.\n' + fjRemote.error; listEl.appendChild(em); return; }
       // v1.0.12: 예시 글을 없앤 뒤에는 깔끔한 빈 상태 + 작성 버튼만 보여 준다.
       var et = document.createElement('strong'); et.className = 'sub-empty-title'; et.textContent = '아직 등록된 글이 없어요';
-      var es = document.createElement('p'); es.className = 'sub-empty-sub'; es.textContent = isSubs ? '첫 대타 글을 올려 보세요.' : '첫 강사 프로필을 올려 보세요.';
-      var eb = document.createElement('button'); eb.type = 'button'; eb.className = 'sub-empty-btn'; eb.textContent = isSubs ? '+ 대타 구해요' : '+ 프로필 등록';
+      var es = document.createElement('p'); es.className = 'sub-empty-sub'; es.textContent = isSubs ? '첫 대체강사 글을 올려 보세요.' : '첫 강사 프로필을 올려 보세요.';
+      var eb = document.createElement('button'); eb.type = 'button'; eb.className = 'sub-empty-btn'; eb.textContent = isSubs ? '+ 대체강사 구해요' : '+ 프로필 등록';
       eb.addEventListener('click', function(){ fjSetSubPane(isSubs ? 'post' : 'profile'); });
       em.appendChild(et); em.appendChild(es); em.appendChild(eb);
       listEl.appendChild(em);
@@ -6888,7 +7006,8 @@
     }
     items.forEach(function(s){
       var card = document.createElement('div');
-      card.className = 'sub-card';
+      var cardClosed = fjSubIsClosed(s);
+      card.className = 'sub-card' + (cardClosed ? ' is-closed' : '');
       var fav = document.createElement('button');
       fav.type = 'button';
       fav.className = 'job-fav' + (favSubHas(s.id) ? ' on' : '');
@@ -6913,13 +7032,26 @@
         var mp = document.createElement('span'); mp.className = 'sub-pay'; mp.textContent = fjSubPayText(s);
         meta.appendChild(ml); meta.appendChild(mp);
         var act = document.createElement('div'); act.className = 'sub-actions';
+        var canManage = fjSubManageable(s);
+        if(canManage && fjSubExpired(s)){
+          var expHint = document.createElement('span'); expHint.className = 'sub-expired-hint'; expHint.textContent = '수업일이 지나 다시 열 수 없어요'; act.appendChild(expHint);
+        } else if(canManage){
+          var sbtn = document.createElement('button'); sbtn.type = 'button';
+          sbtn.className = 'sub-status-btn' + (cardClosed ? ' reopen' : '');
+          sbtn.textContent = cardClosed ? '다시 열기' : '모집 마감';
+          (function(item){ sbtn.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); fjSetSubStatus(item, fjSubIsClosed(item) ? 'open' : 'closed'); }); })(s);
+          act.appendChild(sbtn);
+        }
         if(fjIsAdmin()){
-          var ad1 = document.createElement('button'); ad1.type = 'button'; ad1.className = 'admin-del-btn'; ad1.textContent = '삭제'; ad1.setAttribute('aria-label', '대타 글 삭제(관리자)');
+          var ad1 = document.createElement('button'); ad1.type = 'button'; ad1.className = 'admin-del-btn'; ad1.textContent = '삭제'; ad1.setAttribute('aria-label', '대체강사 글 삭제(관리자)');
           (function(item){ ad1.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); fjAdminDeleteSub(item); }); })(s);
           act.appendChild(ad1);
         }
-        var cbtn = document.createElement('button'); cbtn.type = 'button'; cbtn.className = 'sub-contact-btn'; cbtn.textContent = '지원·연락';
-        cbtn.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); openSubDetail(s); });
+        var cbtn = document.createElement('button'); cbtn.type = 'button';
+        cbtn.className = 'sub-contact-btn' + (cardClosed ? ' is-closed' : '');
+        cbtn.textContent = cardClosed ? '모집 마감됨' : '지원·연락';
+        if(cardClosed){ cbtn.disabled = true; cbtn.setAttribute('aria-disabled', 'true'); }
+        else { cbtn.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); openSubDetail(s); }); }
         act.appendChild(cbtn);
         card.appendChild(top); card.appendChild(title);
         if((s.target || []).length){
@@ -6929,7 +7061,7 @@
         }
         card.appendChild(meta); card.appendChild(act);
       } else {
-        var b2 = document.createElement('span'); b2.className = 'sub-badge ' + (s.urgent ? 'fire' : 'week'); b2.textContent = s.urgent ? '🔥 긴급·대타 가능' : '강사 구직'; top.appendChild(b2);
+        var b2 = document.createElement('span'); b2.className = 'sub-badge ' + (s.urgent ? 'fire' : 'week'); b2.textContent = s.urgent ? '🔥 긴급·대체강사 가능' : '강사 구직'; top.appendChild(b2);
         if(s.mine){ var mb2 = document.createElement('span'); mb2.className = 'sub-badge plain'; mb2.textContent = '내 프로필'; top.appendChild(mb2); }
         var title2 = document.createElement('div'); title2.className = 'sub-title'; title2.textContent = (s.name || '강사') + ' · ' + ((s.sports || []).slice(0, 3).join(', ') || '종목 협의');
         var chips = document.createElement('div'); chips.className = 'sub-profile-chips';
@@ -6958,6 +7090,8 @@
     var bg = document.getElementById('subDetailBg');
     if(!bg) return;
     var isPost = s.kind !== 'profile';
+    var detailClosed = isPost && fjSubIsClosed(s);
+    var detailExpired = isPost && fjSubExpired(s);
     document.getElementById('subDetailTitle').textContent = isPost ? fjSubTitlePost(s) : ((s.name || '강사') + ' 프로필');
     var body = document.getElementById('subDetailBody');
     body.innerHTML = '';
@@ -6970,7 +7104,8 @@
     }
     if(isPost){
       var b = fjSubBadge(s);
-      row('날짜·시간', fjSubDateText(s) + ' (' + b.text + ')');
+      if(detailClosed) row('모집 상태', detailExpired ? '모집 마감 (수업일이 지나 자동 마감)' : '모집 마감');
+      row('날짜·시간', fjSubDateText(s) + (detailClosed ? '' : (' (' + b.text + ')')));
       row('지역·종목', (s.region || '') + ' · ' + (s.sport || ''));
       row('급여', fjSubPayText(s));
       row('대상·준비물', (s.target || []).join(' · '));
@@ -6993,8 +7128,12 @@
       row('소개', s.memo || '');
     }
     var contactBtn = document.getElementById('subDetailContact');
-    contactBtn.textContent = isPost ? '지원·연락' : '연락하기';
+    contactBtn.textContent = isPost ? (detailClosed ? '모집 마감됨' : '지원·연락') : '연락하기';
+    contactBtn.disabled = !!detailClosed;
+    contactBtn.classList.toggle('is-closed', !!detailClosed);
+    contactBtn.setAttribute('aria-disabled', detailClosed ? 'true' : 'false');
     contactBtn.onclick = function(){
+      if(detailClosed){ toast('모집이 마감된 글이에요', 1800); return; }
       if(isPost && s.remote){
         if(!fjRemoteActive()){ toast('로그인 후 지원할 수 있어요', 2200); return; }
         if(s.mine){ toast(s.contact + '로 직접 연락할 수 있어요' + (s.contactVal ? (' · ' + s.contactVal) : ''), 2200); return; }
@@ -7015,24 +7154,17 @@
       // [로컬 데모 모드] 연락 방법만 안내한다.
       toast(how + '로 연락해 주세요' + val, 2400);
     };
-    // 내 글 마감하기 (substitute_posts.status: open → closed, closed_at 기록)
+    // 모집 마감 / 다시 열기 (작성자·관리자, substitute_posts.status: open ↔ closed + closed_at)
+    //   · 수업일이 지난 글은 자동 마감이라 다시 열 수 없다(버튼 숨김 + 위 '모집 상태' 줄에 안내).
     var closeBtn = document.getElementById('subDetailClosePost');
     if(closeBtn){
-      var canClose = isPost && (s.mine || (!s.remote && s.mine));
-      closeBtn.hidden = !canClose;
+      var canManage = isPost && fjSubManageable(s);
+      closeBtn.hidden = !canManage || detailExpired;
+      closeBtn.disabled = false;
+      closeBtn.textContent = detailClosed ? '다시 열기' : '모집 마감';
       closeBtn.onclick = function(){
-        if(s.remote){
-          fApi('PATCH', '/rest/v1/substitute_posts?id=eq.' + encodeURIComponent(s.id), { status: 'closed', closed_at: new Date().toISOString() }, 'return=minimal')
-            .then(function(){ pjOverlayClose('subDetailBg'); toast('글을 마감했어요'); return fjRefreshRemoteLists(); })
-            .catch(function(err){ toast(fjErrMsg(err, '마감하지 못했어요')); });
-        } else {
-          var list = fjLoadSubPosts();
-          list = list.filter(function(x){ return String(x.id) !== String(s.id); });
-          fjSaveSubPosts(list);
-          pjOverlayClose('subDetailBg');
-          renderSubList();
-          toast('글을 내렸어요');
-        }
+        if(fjSubExpired(s)){ toast('수업일이 지나 다시 열 수 없어요', 2200); return; }
+        fjSetSubStatus(s, fjSubIsClosed(s) ? 'open' : 'closed');
       };
     }
     document.getElementById('subDetailReport').onclick = function(){
@@ -7085,6 +7217,154 @@
     }, 'return=minimal');
   }
 
+  // v1.0.15: 모집 마감 / 다시 열기 — 작성자 본인(그리고 관리자)만. Supabase 면 substitute_posts PATCH,
+  //   로컬 데모 모드면 localStorage(fj_sub_posts_v1)에 status·closed_at 을 저장한다.
+  function fjSubSyncStatusUI(s){
+    if(document.getElementById('subScreen') && !document.getElementById('subScreen').hidden) renderSubList();
+    var fm = document.getElementById('favModalBg');
+    if(fm && fm.classList.contains('open')) renderFavModal();
+    var det = document.getElementById('subDetailBg');
+    if(s && det && det.classList.contains('open')){
+      var fresh = null, posts = fjSubSourcePosts();
+      for(var i = 0; i < posts.length; i++){ if(String(posts[i].id) === String(s.id)){ fresh = posts[i]; break; } }
+      openSubDetail(fresh || s);
+    }
+    try { syncFavBadges(); } catch(e){}
+  }
+  function fjSetSubStatus(s, status){
+    if(!s || s.kind === 'profile') return Promise.resolve(false);
+    var toClosed = status === 'closed';
+    if(!toClosed && fjSubExpired(s)){
+      toast('수업일이 지나 다시 열 수 없어요', 2200);
+      return Promise.resolve(false);
+    }
+    var payload = { status: toClosed ? 'closed' : 'open', closed_at: toClosed ? new Date().toISOString() : null };
+    function applyObj(x){ if(x){ x.status = payload.status; x.closed_at = payload.closed_at; } }
+    function applyLocal(){
+      var list = fjLoadSubPosts();
+      list.forEach(function(x){ if(String(x.id) === String(s.id)) applyObj(x); });
+      fjSaveSubPosts(list);
+    }
+    if(s.remote){
+      if(!fjRemoteActive()){ toast('로그인 후 변경할 수 있어요', 2200); return Promise.resolve(false); }
+      return fApi('PATCH', '/rest/v1/substitute_posts?id=eq.' + encodeURIComponent(s.id), payload, 'return=minimal')
+        .then(function(){
+          applyObj(s);
+          fjRemote.posts.forEach(function(x){ if(String(x.id) === String(s.id)) applyObj(x); });
+          fjSubSyncStatusUI(s);
+          return fjRefreshRemoteLists().then(function(ok){
+            var fresh = null;
+            if(ok){
+              var posts = fjSubSourcePosts();
+              for(var i = 0; i < posts.length; i++){ if(String(posts[i].id) === String(s.id)){ fresh = posts[i]; break; } }
+              // RLS 등으로 실제로 저장되지 않았으면(예: 관리자 UPDATE 정책 미적용) 성공이라고 하지 않는다.
+              if(fresh && fresh.status !== payload.status){
+                toast('변경 권한이 없거나 저장되지 않았어요', 2400);
+                fjSubSyncStatusUI(fresh);
+                return false;
+              }
+            }
+            fjSubSyncStatusUI(fresh || s);
+            toast(toClosed ? '모집을 마감했어요' : '모집을 다시 열었어요');
+            return true;
+          });
+        })
+        .catch(function(err){
+          toast(fjErrMsg(err, toClosed ? '마감하지 못했어요' : '다시 열지 못했어요'));
+          return false;
+        });
+    }
+    applyLocal();
+    applyObj(s);
+    fjSubSyncStatusUI(s);
+    toast(toClosed ? '모집을 마감했어요' : '모집을 다시 열었어요');
+    return Promise.resolve(true);
+  }
+
+  // v1.0.15: 작성자 24시간 확인 팝업 — 하루 지난 모집 중 글 하나만 "대체강사 구하셨나요?" 로 물어본다.
+  //   · [아직 구하는 중] → 이 글을 24시간 잠시 숨김(localStorage)
+  //   · [모집 마감] → 바로 status='closed' 저장
+  //   · 한 번 연 세션에서는 다시 띄우지 않는다(sessionStorage).
+  var SUB_NUDGE_SEEN_KEY = 'fj_sub_nudge_seen_session_v1';
+  var SUB_NUDGE_SNOOZE_KEY = 'fj_sub_nudge_snooze_v1';
+  var SUB_NUDGE_DELAY = 24 * 3600 * 1000;
+  var fjSubNudgeShown = false;
+  function fjSubNudgeSeen(){
+    if(fjSubNudgeShown) return true;
+    try { return sessionStorage.getItem(SUB_NUDGE_SEEN_KEY) === '1'; } catch(e){ return false; }
+  }
+  function fjSubNudgeMarkSeen(){ fjSubNudgeShown = true; try { sessionStorage.setItem(SUB_NUDGE_SEEN_KEY, '1'); } catch(e){} }
+  function fjSubNudgeSnoozeMap(){
+    try {
+      var m = JSON.parse(localStorage.getItem(SUB_NUDGE_SNOOZE_KEY) || '{}');
+      return (m && typeof m === 'object' && !Array.isArray(m)) ? m : {};
+    } catch(e){ return {}; }
+  }
+  function fjSubNudgeSnooze(id){
+    var m = fjSubNudgeSnoozeMap(); m[String(id)] = Date.now() + SUB_NUDGE_DELAY;
+    try { localStorage.setItem(SUB_NUDGE_SNOOZE_KEY, JSON.stringify(m)); } catch(e){}
+  }
+  function fjSubNudgeIsSnoozed(id){
+    var m = fjSubNudgeSnoozeMap(); return Number(m[String(id)] || 0) > Date.now();
+  }
+  function fjSubCreatedMs(s){
+    var v = s && (s.createdAt || s.created_at || s.postedAt || 0);
+    if(typeof v === 'number') return v;
+    var t = Date.parse(v); return isNaN(t) ? 0 : t;
+  }
+  function fjSubNudgeCandidate(){
+    if(!fjAuth || !fjAuth.user || fjGateActive()) return null;
+    var list = fjSubSourcePosts(), now = Date.now(), out = null;
+    list.forEach(function(s){
+      if(!s || s.kind === 'profile' || !fjSubOwned(s)) return;
+      if(s.status === 'closed' || fjSubExpired(s)) return;
+      var created = fjSubCreatedMs(s);
+      if(!(created > 0 && (now - created) >= 24 * 3600 * 1000)) return;
+      if(fjSubNudgeIsSnoozed(s.id)) return;
+      if(!out || created < fjSubCreatedMs(out)) out = s;   // 가장 오래 기다린 글 하나만
+    });
+    return out;
+  }
+  function fjSubNudgeSummary(s){
+    var place = s.school || ((s.region || '') + (s.sport ? ' · ' + s.sport + ' 대체강사' : '')) || s.title || '등록한 글';
+    return { title: String(place).trim(), date: fjSubDateText(s) };
+  }
+  function fjMaybeShowSubNudge(){
+    if(fjGateActive() || fjSubNudgeSeen()) return false;
+    var jobsView = document.getElementById('viewJobs');
+    if(!jobsView || !jobsView.classList.contains('on')) return false;
+    if(document.querySelector('.modal-bg.open, .drawer-bg.open, .fj-sheet-full.open')) return false;
+    var s = fjSubNudgeCandidate();
+    if(!s) return false;
+    var bg = document.getElementById('subNudgeBg');
+    if(!bg) return false;
+    var sum = fjSubNudgeSummary(s);
+    var sm = document.getElementById('subNudgeSummary'); if(sm) sm.textContent = sum.title;
+    var sd = document.getElementById('subNudgeDate'); if(sd) sd.textContent = sum.date;
+    fjSubNudgeMarkSeen();
+    var later = document.getElementById('subNudgeLater');
+    if(later) later.onclick = function(){
+      fjSubNudgeSnooze(s.id);
+      pjOverlayClose('subNudgeBg');
+      toast('24시간 뒤에 다시 여쭤볼게요', 1800);
+    };
+    var closeBtn = document.getElementById('subNudgeClose');
+    if(closeBtn) closeBtn.onclick = function(){
+      pjOverlayClose('subNudgeBg');
+      fjSetSubStatus(s, 'closed');
+    };
+    pjOverlayOpen('subNudgeBg');
+    return true;
+  }
+  function fjSubNudgeWaitAndShow(){
+    if(fjRemoteActive() && !fjRemote.loaded){
+      if(fjRemote.loading){ setTimeout(fjSubNudgeWaitAndShow, 250); return; }
+      fjRefreshRemoteLists().then(function(){ setTimeout(fjMaybeShowSubNudge, 80); });
+      return;
+    }
+    fjMaybeShowSubNudge();
+  }
+
   // ── 5) 찜한 목록 (⭐ 탭) ──────────────────────────────────────────
   var fjFavTab = 'jobs';
   function renderFavModal(){
@@ -7124,24 +7404,27 @@
     } else {
       var subs = _favSubs.slice();
       subs.sort(function(a, b){
+        var ca = (a.kind === 'post' && fjSubIsClosed(a)) ? 1 : 0, cb = (b.kind === 'post' && fjSubIsClosed(b)) ? 1 : 0;
+        if(ca !== cb) return ca - cb;   // 모집 중 → 모집 마감 순
         var pa = a.kind === 'post' ? fjSubDateDiff(a) : 999, pb = b.kind === 'post' ? fjSubDateDiff(b) : 999;
         if(pa !== pb) return pa - pb;
         return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);
       });
       if(!subs.length){
         var e2 = document.createElement('div'); e2.className = 'fav-empty';
-        e2.textContent = '아직 찜한 대타·구직 글이 없어요.\n대타·구직 카드 오른쪽 위 ☆를 누르면 여기에 모아 볼 수 있어요.';
+        e2.textContent = '아직 찜한 대체강사·구직 글이 없어요.\n대체강사·구직 카드 오른쪽 위 ☆를 누르면 여기에 모아 볼 수 있어요.';
         sl.appendChild(e2); return;
       }
       subs.forEach(function(s){
         var isPost = s.kind === 'post';
+        var closed = isPost && fjSubIsClosed(s);
         var urgent = isPost && fjSubBadge(s).urgent;
-        var rowEl = document.createElement('div'); rowEl.className = 'fav-row' + (urgent ? ' is-urgent' : '');
+        var rowEl = document.createElement('div'); rowEl.className = 'fav-row' + (urgent ? ' is-urgent' : '') + (closed ? ' is-closed' : '');
         var main = document.createElement('button'); main.type = 'button'; main.className = 'fav-row-main';
         var top = document.createElement('div'); top.style.display = 'flex'; top.style.gap = '5px'; top.style.flexWrap = 'wrap';
         var bd = document.createElement('span');
         if(isPost){ var b = fjSubBadge(s); bd.className = 'sub-badge ' + b.cls; bd.textContent = b.text; }
-        else { bd.className = 'sub-badge ' + (s.urgent ? 'fire' : 'week'); bd.textContent = s.urgent ? '🔥 긴급·대타 가능' : '강사 구직'; }
+        else { bd.className = 'sub-badge ' + (s.urgent ? 'fire' : 'week'); bd.textContent = s.urgent ? '🔥 긴급·대체강사 가능' : '강사 구직'; }
         top.appendChild(bd);
         var t = document.createElement('div'); t.className = 'fav-row-title'; t.textContent = isPost ? fjSubTitlePost(s) : ((s.name || '강사') + ' · ' + ((s.sports || []).slice(0, 2).join(', ') || '종목 협의'));
         var sub = document.createElement('div'); sub.className = 'fav-row-sub'; sub.textContent = isPost ? (fjSubDateText(s) + ' · ' + fjSubPayText(s)) : ((s.regions || []).join('·') + ' | ' + (s.times || []).join(', '));
@@ -7177,7 +7460,7 @@
         n++;
         var r = document.createElement('div'); r.className = 'noti-row';
         var b = document.createElement('span'); b.className = 'nb'; b.textContent = fjSubBadge(s).text;
-        var tx = document.createElement('span'); tx.textContent = '찜한 대타 · ' + fjSubTitlePost(s) + ' (' + fjSubDateText(s) + ')';
+        var tx = document.createElement('span'); tx.textContent = '찜한 대체강사 · ' + fjSubTitlePost(s) + ' (' + fjSubDateText(s) + ')';
         r.appendChild(b); r.appendChild(tx); box.appendChild(r);
       }
     });
@@ -7194,14 +7477,14 @@
     });
     if(!n){
       var e = document.createElement('div'); e.className = 'sub-empty';
-      e.textContent = '지금은 임박한 알림이 없어요.\n찜한 공고·대타 중 오늘·내일 마감인 글이 생기면 여기에 모여요.';
+      e.textContent = '지금은 임박한 알림이 없어요.\n찜한 공고·대체강사 중 오늘·내일 마감인 글이 생기면 여기에 모여요.';
       box.appendChild(e);
     }
     var pref = document.getElementById('notiPref');
     if(pref){ try { pref.checked = localStorage.getItem('fj_noti_pref') !== 'off'; } catch(e2){} }
   }
 
-  // ── 7) 대타 구해요 글쓰기 폼 ─────────────────────────────────────
+  // ── 7) 대체강사 구해요 글쓰기 폼 ─────────────────────────────────────
   var FJ_TARGET_CHIPS = ['초등 1~4학년','초등 5~6학년','초등 전학년','중등','교구 있음','라켓 지참','주차 가능','체육관','급식실','노트북 있음'];
   var FJ_CONTACT_CHIPS = ['문자','전화','오픈카톡'];
   var FJ_PROFILE_SPORTS = ['배드민턴','컴퓨터·코딩','미술·클레이','음악줄넘기','체육·뉴스포츠','방송댄스·피아노','악기·오케스트라','과학·레고·로봇','영어','논술·독서','주산·수학','바둑·체스','보드게임·창의','요리·제과','한자·한국사','맞춤형·늘봄','기타 방과후'];
@@ -7220,7 +7503,7 @@
   var FJ_SPORT_CUSTOM_VAL = '__custom';
   var FJ_SPORT_NAME_MAX = 30;   // DB: substitute_posts.sport check <= 30
   var FJ_SPORT_MAX = 10;        // 프로필 종목 최대 10개(프리셋 + 직접 입력 합산)
-  var FJ_SPORT_CUSTOM_MAX = 10; // 대타 폼에 기억해 두는 직접 입력 종목 수
+  var FJ_SPORT_CUSTOM_MAX = 10; // 대체강사 폼에 기억해 두는 직접 입력 종목 수
   var fjPostState = { payType:'회당', target:[], contact:'문자', customSports:[] };
   var fjProfState = { sports:[], regions:[], times:[], careers:[], career:'', certs:[], contact:'오픈카톡' };
   // 공백 정리(앞뒤·연속 공백 하나로) + 30자 제한
@@ -7307,7 +7590,7 @@
     if(b) b.classList.toggle('on', t === '시급');
     if(u) u.textContent = t === '시급' ? '원/시급' : '원/회당';
   }
-  // 대타 폼 종목 드롭다운: 프리셋 + 직접 추가한 종목 + '직접 입력…' 항목
+  // 대체강사 폼 종목 드롭다운: 프리셋 + 직접 추가한 종목 + '직접 입력…' 항목
   function renderPostSportOptions(selected){
     var sel = document.getElementById('spSport');
     if(!sel) return;
@@ -7353,13 +7636,13 @@
     setPostPayType(fjPostState.payType);
     updatePostDatePreview();
   }
-  // 대타 글 → substitute_posts 테이블 컬럼 (pay_type: per_session/hourly, target_audience[], prep_items[], hide_org_until_apply ...)
+  // 대체강사 글 → substitute_posts 테이블 컬럼 (pay_type: per_session/hourly, target_audience[], prep_items[], hide_org_until_apply ...)
   function fjPostPayload(post){
     var audience = [], prep = [];
     (post.target || []).forEach(function(t){
       if(/교구|라켓|주차|체육관|급식실|노트북/.test(t)) prep.push(t); else audience.push(t);
     });
-    var title = post.region + ' · ' + post.sport + ' 대타';
+    var title = post.region + ' · ' + post.sport + ' 대체강사';
     if(title.length > 80) title = title.slice(0, 80);
     return {
       author_id: fjAuth.user.uid,
@@ -7432,7 +7715,7 @@
     if(fjRemoteActive()){
       // [substitute_posts] 글쓰기 INSERT — 로그인한 본인(author_id = auth.uid()) 명의로만 가능(RLS).
       fApi('POST', '/rest/v1/substitute_posts', fjPostPayload(post), 'return=minimal')
-        .then(function(){ afterPost(); toast('대타 구하는 글을 올렸어요'); return fjRefreshRemoteLists(); })
+        .then(function(){ afterPost(); toast('대체강사 구하는 글을 올렸어요'); return fjRefreshRemoteLists(); })
         .catch(function(err){ toast(fjErrMsg(err, '글을 올리지 못했어요')); });
       return;
     }
@@ -7441,7 +7724,7 @@
     list.unshift(post);
     fjSaveSubPosts(list);
     afterPost();
-    toast('대타 구하는 글을 올렸어요');
+    toast('대체강사 구하는 글을 올렸어요');
   }
 
   // ── 8) 강사 구직 프로필 등록 폼 ───────────────────────────────────
@@ -7805,6 +8088,8 @@
       return p.then(function(){
         fjAuth = null;
         try { localStorage.removeItem(AUTH_KEY); } catch(e){}
+        try { sessionStorage.removeItem(SUB_NUDGE_SEEN_KEY); } catch(e){}
+        fjSubNudgeShown = false;
         fjRemote = { posts: [], profiles: [], loaded: false, loading: false, error: '' };
         syncFavBadges();
         renderJobs();   // 관리자 삭제 버튼 등 로그인 전용 UI를 즉시 걷어낸다
@@ -8006,6 +8291,8 @@
     if(!fjAuth) return;
     fjAuth = null;
     try { localStorage.removeItem(AUTH_KEY); } catch(e){}
+    try { sessionStorage.removeItem(SUB_NUDGE_SEEN_KEY); } catch(e){}
+    fjSubNudgeShown = false;
     fjRemote = { posts: [], profiles: [], loaded: false, loading: false, error: '' };
     try { syncFavBadges(); renderJobs(); } catch(e){}
     fjGateResetToLogin(msg || '다시 로그인해 주세요');
@@ -8169,7 +8456,7 @@
     try { history.replaceState(null, '', location.pathname); } catch(e){}
     return FJAuth.handleOAuthCallback(s) !== 'error';
   }
-  // 로그인 직후(원격 모드): 서버 user_sync_data 가 있으면 복원, 비어 있으면 이 기기 데이터를 올린다 → 대타·구직 목록 새로고침
+  // 로그인 직후(원격 모드): 서버 user_sync_data 가 있으면 복원, 비어 있으면 이 기기 데이터를 올린다 → 대체강사·구직 목록 새로고침
   function fjAfterRemoteLogin(){
     FJAuth.pull().then(function(row){
       var has = !!(row && ((row.timetable && row.timetable.items && row.timetable.items.length) || (row.settlements && row.settlements.records && row.settlements.records.length) || (row.fav_jobs && row.fav_jobs.length) || (row.fav_subs && row.fav_subs.length)));
@@ -8177,7 +8464,7 @@
       else { return FJAuth.push(); }
     }).then(function(){
       fjRefreshAdmin();
-      return fjRefreshRemoteLists();
+      return fjRefreshRemoteLists().then(function(){ try { fjMaybeShowSubNudge(); } catch(e){} });
     }).catch(function(err){
       toast(fjErrMsg(err, '동기화에 실패했어요'));
     });
@@ -8196,7 +8483,7 @@
     fjMeShow('account');
     renderMePane();
     if(fjRemoteActive()){ fjAfterRemoteLogin(); }
-    else { try { FJAuth.push(); } catch(e){} }
+    else { try { FJAuth.push(); } catch(e){} setTimeout(function(){ try { fjMaybeShowSubNudge(); } catch(e){} }, 160); }
     if(opts && opts.fromGate){ try { switchView('viewJobs'); } catch(e){} }   // 게이트 로그인 후에는 채용공고 메인(최신순)으로
     toast(res.demo ? '로컬 데모 모드로 로그인했어요 (이 기기에만 저장)' : '로그인하고 동기화를 시작했어요', 2200);
   }
@@ -8249,7 +8536,7 @@
     if(av) av.textContent = name.charAt(0).toUpperCase();
     fjMeAdminVisible();
     var rowFav = document.getElementById('meRowFav');
-    if(rowFav) rowFav.textContent = '찜한 공고 ' + fjFavJobList().length + '건 · 대타 ' + fjFavSubList().length + '건';
+    if(rowFav) rowFav.textContent = '찜한 공고 ' + fjFavJobList().length + '건 · 대체강사 ' + fjFavSubList().length + '건';
     var rowSched = document.getElementById('meRowSched');
     if(rowSched){
       var cnt = 0; try { for(var t = 1; t <= SCH_TBL_COUNT; t++) cnt += schLoadItems(t).length; } catch(e){}
@@ -8390,14 +8677,14 @@
       titleEl.textContent = '이용약관';
       para('프리잡스는 전국 방과후·강사·프리랜서 채용공고를 모아 보여 주고, 시간표·정산·찜을 기록할 수 있는 무료 서비스예요.');
       para('채용공고의 내용·마감일·급여는 각 기관이 공개한 원문을 그대로 옮긴 것으로, 최종 확인과 지원은 공고 원문에서 해 주세요.');
-      para('대타·구직 글과 강사 프로필은 이용자가 직접 올리는 정보이며, 허위·광고·불쾌한 내용은 신고·차단될 수 있어요.');
+      para('대체강사·구직 글과 강사 프로필은 이용자가 직접 올리는 정보이며, 허위·광고·불쾌한 내용은 신고·차단될 수 있어요.');
       para('로그인 정보와 시간표·정산·찜 기록은 내 계정 동기화를 위해서만 사용하고, 다른 곳에 판매하거나 공개하지 않아요.');
       act('확인', '', function(){ pjOverlayClose('meDocSheetBg'); });
     } else if(kind === 'privacy'){
       titleEl.textContent = '개인정보처리방침';
       para('프리잡스는 서비스 제공에 꼭 필요한 정보만 수집해요. 시간표·정산·찜 기록은 내 계정 동기화에만 쓰이고, 로그인하지 않으면 이 기기에만 저장돼요.');
       para('로그인 시 이메일·닉네임·로그인 방식 등 계정 식별 정보를 저장하며, 광고·분석 도구로 개인정보를 넘기지 않아요.');
-      para('대타·구직 글에 적은 연락처는 지원자에게만 공개되고, 언제든 글을 내리거나 로그아웃해 동기화를 멈출 수 있어요.');
+      para('대체강사·구직 글에 적은 연락처는 지원자에게만 공개되고, 언제든 글을 내리거나 로그아웃해 동기화를 멈출 수 있어요.');
       act('전체 방침 보기', 'sub', null, 'privacy.html');
       act('확인', '', function(){ pjOverlayClose('meDocSheetBg'); });
     } else {
@@ -8464,7 +8751,7 @@
       b.addEventListener('click', function(){ switchView(b.getAttribute('data-pview')); });
     });
 
-    // 10-4. 대타·구직 화면
+    // 10-4. 대체강사·구직 화면
     var go = document.getElementById('goSubBtn');
     if(go) go.addEventListener('click', function(){ fjSetSubPane('screen'); });
     var back = document.getElementById('subBackBtn');
@@ -8503,15 +8790,17 @@
     if(detBg) detBg.addEventListener('click', function(e){ if(e.target === detBg) pjOverlayClose('subDetailBg'); });
     var detClose = document.getElementById('subDetailClose');
     if(detClose) detClose.addEventListener('click', function(){ pjOverlayClose('subDetailBg'); });
+    var nudgeBg = document.getElementById('subNudgeBg');
+    if(nudgeBg) nudgeBg.addEventListener('click', function(e){ if(e.target === nudgeBg) pjOverlayClose('subNudgeBg'); });
 
-    // 10-5. 대타 구해요 글쓰기 폼
+    // 10-5. 대체강사 구해요 글쓰기 폼
     ['spDate','spStart','spEnd'].forEach(function(id){
       var el = document.getElementById(id);
       if(el){ el.addEventListener('change', updatePostDatePreview); el.addEventListener('input', updatePostDatePreview); }
     });
     var sido = document.getElementById('spSido');
     if(sido) sido.addEventListener('change', onSidoChange);
-    // v1.0.12: 대타 폼 종목 직접 입력 — Enter 또는 [+ 추가] 로 드롭다운에 더하고 선택
+    // v1.0.12: 대체강사 폼 종목 직접 입력 — Enter 또는 [+ 추가] 로 드롭다운에 더하고 선택
     var spSportSel = document.getElementById('spSport');
     var spSportCustom = document.getElementById('spSportCustom');
     if(spSportSel) spSportSel.addEventListener('change', function(){
@@ -8728,6 +9017,7 @@
   // v1.0.12: 관리자가 삭제한 공고 목록(hidden_jobs)은 로그인 전에도 받아 모든 사용자 화면에서 숨긴다.
   fjLoadHiddenJobs();
   if(fjAuth && !fjAuth.demo){ fjRefreshAdmin(); if(fjRemoteActive()) fjRefreshRemoteLists(); }
+  setTimeout(fjSubNudgeWaitAndShow, 350);   // v1.0.15: 앱을 열면 하루 지난 내 모집글 마감 확인(세션당 1회)
 
 })();
 </script>
