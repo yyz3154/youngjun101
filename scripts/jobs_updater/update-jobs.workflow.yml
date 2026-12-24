@@ -1,0 +1,115 @@
+# ⚠️ 이 파일은 GitHub Actions 워크플로 원본입니다.
+#    Pickle 의 GitHub 연결 앱에는 workflows 권한이 없어 .github/workflows/ 에 직접 커밋하지 못했습니다.
+#    GitHub 웹(Add file → Create new file)에서 경로를 .github/workflows/update-jobs.yml 로 지정해
+#    이 파일 내용을 그대로 붙여넣고 커밋하면 자동 실행(schedule)·수동 실행 버튼이 켜집니다.
+name: 채용공고 자동 업데이트 (프리잡스)
+
+# 프리잡스(tax/jobs.json)를 Pickle 없이 GitHub Actions 만으로 하루 3번 갱신한다.
+#   · 자동 실행: 매일 KST 08:30 · 12:30 · 18:30 (UTC 23:30 · 03:30 · 09:30)
+#   · 수동 실행: Actions 탭 → 이 워크플로 → Run workflow (dry_run 을 켜면 커밋 없이 결과만 확인)
+#   · 6개 포털(서울·경기·경남·대전·충북·제주) 중 한 곳이 막혀도 나머지는 계속 진행한다.
+#   · 신규·정리 건이 있을 때만 github-actions[bot] 이름으로 tax/jobs.json 을 커밋한다.
+
+on:
+  schedule:
+    - cron: '30 23 * * *'   # 08:30 KST
+    - cron: '30 3 * * *'    # 12:30 KST
+    - cron: '30 9 * * *'    # 18:30 KST
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: '테스트 실행 (jobs.json 커밋 없이 요약·새 공고 목록만 아티팩트로 남김)'
+        type: boolean
+        required: false
+        default: false
+
+# jobs.json 커밋·푸시에 필요
+permissions:
+  contents: write
+
+# 자동 실행이 겹치지 않게 (사람이 올린 커밋과 겹쳐도 rebase 로 다시 시도)
+concurrency:
+  group: update-jobs
+  cancel-in-progress: false
+
+jobs:
+  update-jobs:
+    name: 채용공고 수집 · tax/jobs.json 갱신
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      TZ: Asia/Seoul
+    steps:
+      - name: 저장소 체크아웃
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 파이썬 설치
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/jobs_updater/requirements.txt
+
+      - name: 의존성 설치
+        run: pip install -r scripts/jobs_updater/requirements.txt
+
+      - name: 공고 수집 실행
+        id: collect
+        env:
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+        run: |
+          ARGS="--summary-json update-summary.json --summary-md update-summary.md --rows-out new-rows.json --workers 6"
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "::notice::dry_run=true — jobs.json 에 쓰지 않고 결과만 확인합니다."
+            ARGS="$ARGS --dry-run"
+          fi
+          python scripts/jobs_updater/update_jobs.py $ARGS
+
+      - name: 실행 요약 (Step Summary)
+        if: always()
+        run: |
+          if [ -f update-summary.md ]; then
+            cat update-summary.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "요약 파일이 없습니다 (수집 단계가 시작되기 전에 실패)." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: 요약·신규 공고 아티팩트 업로드
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: update-jobs-summary-${{ github.run_number }}
+          path: |
+            update-summary.json
+            update-summary.md
+            new-rows.json
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: tax/jobs.json 변경 커밋 · 푸시
+        if: success() && !(github.event_name == 'workflow_dispatch' && inputs.dry_run)
+        run: |
+          if git diff --quiet -- tax/jobs.json; then
+            echo "tax/jobs.json 변경 없음 — 커밋하지 않습니다."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tax/jobs.json
+          MSG=$(python3 -c "import json; s=json.load(open('update-summary.json', encoding='utf-8')); print(s.get('commit_message') or 'jobs: 자동 업데이트')")
+          git commit -m "$MSG"
+          for i in 1 2 3; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}"; then
+              if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+                echo "푸시 완료: $MSG"
+                exit 0
+              fi
+            else
+              git rebase --abort || true
+            fi
+            sleep 5
+          done
+          echo "::error::jobs.json 푸시에 실패했습니다."
+          exit 1

@@ -11,3 +11,11 @@ android/app/src/main/assets/privacy.html
 *.jks
 *.keystore
 keystore_info.txt
+
+# 자동 수집기 실행 산출물 (워크플로가 아티팩트로만 올림)
+update-summary.json
+update-summary.md
+new-rows.json
+update-summary*.md
+__pycache__/
+*.pyc
