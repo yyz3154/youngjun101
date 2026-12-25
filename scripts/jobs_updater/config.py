@@ -18,7 +18,7 @@ ALLOWED_TYPES = {"방과후", "기간제", "시간강사", "협력강사", "코�
 FORBIDDEN_URL_RE = r"cafe\.naver\.com|cafe\.daum\.net|blog\.naver\.com"
 
 # 마감이 지난 공고는 이 일수가 지나면 목록에서 삭제
-PRUNE_AFTER_DAYS = 14
+PRUNE_AFTER_DAYS = 5
 
 # 이 실행에서 한 번에 추가할 수 있는 최대 신규 공고 수 (형식이 깨졌을 때 대량 오염 방지)
 MAX_NEW_ROWS = 400
