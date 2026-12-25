@@ -1381,6 +1381,19 @@
   .me-admin-sec[hidden]{display:none}
   .me-admin-sec .me-sec-title{color:#B45309}
   .me-admin-sec .me-row-ico{background:#FFF3DC}
+  /* v1.0.16: 계정 탈퇴 행(빨간 글자) + 확인 모달 */
+  .me-row.me-row-danger .me-row-txt strong{color:#D92D20}
+  .me-row.me-row-danger .me-row-txt small{color:#B42318}
+  .me-list-danger .me-row-ico{background:#FEECEC}
+  .me-delete-body{display:flex;flex-direction:column;gap:0}
+  .me-delete-lead{margin:0 0 8px;font-size:14px;font-weight:600;color:#191F28;line-height:1.5}
+  .me-delete-list{margin:0 0 10px;padding-left:18px;font-size:13px;color:#4E5968;line-height:1.75}
+  .me-delete-note{margin:0 0 8px;font-size:12px;color:#6B7684;line-height:1.6;word-break:keep-all}
+  .me-delete-agree{margin-top:6px}
+  .me-delete-actions{display:flex;gap:10px;margin-top:16px}
+  .me-del-cancel{flex:1;height:48px;border-radius:12px;border:1px solid #E2E6EC;background:#fff;color:#191F28;font-weight:700;font-size:15px}
+  .me-del-confirm{flex:1;height:48px;border-radius:12px;border:0;background:#D92D20;color:#fff;font-weight:700;font-size:15px}
+  .me-del-confirm:disabled{opacity:.4;cursor:default}
   .me-hidden-list{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow-y:auto}
   .me-hidden-row{display:flex;align-items:center;gap:10px;border:1px solid var(--fj-line);border-radius:12px;padding:10px 12px;background:var(--card)}
   .me-hidden-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -1403,6 +1416,11 @@
     .me-sync-pill{background:#123b29;color:#6fe3a8}
     .me-admin-sec .me-row-ico{background:#3a2a12}
     .me-info-link{background:#1c222a}
+    .me-row.me-row-danger .me-row-txt strong{color:#ff8a8a}
+    .me-row.me-row-danger .me-row-txt small{color:#f97066}
+    .me-list-danger .me-row-ico{background:#3a1a1a}
+    .me-delete-lead{color:var(--fj-ink)}
+    .me-del-cancel{background:var(--card);color:var(--fj-ink);border-color:var(--fj-line)}
   }
 
   /* ══════════════════════════════════════════════════════════════════
@@ -1528,6 +1546,12 @@
   .ag-oauth .oauth-btn.kakao .oi{background:transparent;border:0;width:24px;height:24px}
   .ag-oauth .oauth-btn.google .oi{background:transparent;border:0;width:22px;height:22px}
   .ag-oauth .oauth-btn .oi svg{display:block}
+  /* v1.0.16: Apple 로그인 — 로고만 있는 원형 버튼(검정 바탕·흰 로고). iOS 네이티브 앱(html.fj-ios-native)에서만 표시 */
+  .ag-oauth .oauth-btn.apple{display:none;background:#000000;border:0;color:#FFFFFF;overflow:hidden}
+  html.fj-ios-native .ag-oauth .oauth-btn.apple{display:inline-flex}
+  .ag-oauth .oauth-btn.apple .oi{background:transparent;border:0;width:50px;height:50px}
+  .ag-oauth .oauth-btn.apple .oi svg{width:50px;height:50px;display:block}
+  .ag-oauth .oauth-btn.apple:disabled{opacity:.5;cursor:default}
   .ag-agrees{display:flex;flex-direction:column;gap:9px;margin-top:2px;padding:0;border:0;background:transparent}
   .ag-agrees .me-agree{display:flex;align-items:center;gap:9px;padding:2px 0;font-size:13px;font-weight:500;line-height:1.4;letter-spacing:-.15px;color:#4E5968;cursor:pointer}
   .ag-agrees .me-agree-all{font-weight:700;color:#191F28;padding:0 0 10px;margin-bottom:1px;border-bottom:1px solid #F2F4F6}
@@ -1584,6 +1608,14 @@
   } catch(e){}
 })();
 </script>
+<script>
+(function(){
+  // v1.0.16: iOS 설치 앱(WKWebView + window.FreeJobsIOS 브리지)에서만 Apple 로그인 버튼을 보여 준다
+  try {
+    if (window.FreeJobsIOS) document.documentElement.classList.add('fj-ios-native');
+  } catch(e){}
+})();
+</script>
 </head>
 <body>
 <!-- v1.0.14: 완전 강제 로그인 게이트 — 로그인 전에는 앱 본문을 볼 수 없다(닫기·건너뛰기·둘러보기 없음) · 순백·여유 리디자인 -->
@@ -1628,6 +1660,8 @@
       </form>
       <p class="ag-msg" id="agMsg" role="alert" aria-live="assertive" hidden></p>
       <div class="ag-oauth" id="agSocial" role="group" aria-label="간편 로그인">
+        <!-- v1.0.16: Apple 로그인 — iOS 네이티브 앱에서만 표시(html.fj-ios-native) -->
+        <button type="button" class="oauth-btn apple" id="agAppleBtn" data-gate-oauth="apple" aria-label="Apple로 로그인" title="Apple로 로그인"><span class="oi" aria-hidden="true"><svg width="56" height="56" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><rect fill="#000000" x="6" y="6" width="44" height="44"></rect><path d="M28.2226562,20.3846154 C29.0546875,20.3846154 30.0976562,19.8048315 30.71875,19.0317864 C31.28125,18.3312142 31.6914062,17.352829 31.6914062,16.3744437 C31.6914062,16.2415766 31.6796875,16.1087095 31.65625,16 C30.7304687,16.0362365 29.6171875,16.640178 28.9492187,17.4494596 C28.421875,18.06548 27.9414062,19.0317864 27.9414062,20.0222505 C27.9414062,20.1671964 27.9648438,20.3121424 27.9765625,20.3604577 C28.0351562,20.3725366 28.1289062,20.3846154 28.2226562,20.3846154 Z M25.2929688,35 C26.4296875,35 26.9335938,34.214876 28.3515625,34.214876 C29.7929688,34.214876 30.109375,34.9758423 31.375,34.9758423 C32.6171875,34.9758423 33.4492188,33.792117 34.234375,32.6325493 C35.1132812,31.3038779 35.4765625,29.9993643 35.5,29.9389701 C35.4179688,29.9148125 33.0390625,28.9122695 33.0390625,26.0979021 C33.0390625,23.6579784 34.9140625,22.5588048 35.0195312,22.474253 C33.7773438,20.6382708 31.890625,20.5899555 31.375,20.5899555 C29.9804688,20.5899555 28.84375,21.4596313 28.1289062,21.4596313 C27.3554688,21.4596313 26.3359375,20.6382708 25.1289062,20.6382708 C22.8320312,20.6382708 20.5,22.5950413 20.5,26.2911634 C20.5,28.5861411 21.3671875,31.013986 22.4335938,32.5842339 C23.3476562,33.9129053 24.1445312,35 25.2929688,35 Z" fill="#FFFFFF" fill-rule="nonzero"></path></g></svg></span></button>
         <button type="button" class="oauth-btn kakao" id="agKakaoBtn" data-gate-oauth="kakao" aria-label="카카오로 시작하기" title="카카오로 시작하기"><span class="oi" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="#191600" d="M12 3.2C6.7 3.2 2.4 6.6 2.4 10.8c0 2.7 1.8 5.1 4.5 6.5l-.9 2.9c-.1.4.2.5.5.3l3.4-2.2c.7.1 1.4.2 2.1.2 5.3 0 9.6-3.4 9.6-7.7S17.3 3.2 12 3.2z"/><circle cx="8" cy="10.8" r="1.15" fill="#FEE500"/><circle cx="12" cy="10.8" r="1.15" fill="#FEE500"/><circle cx="16" cy="10.8" r="1.15" fill="#FEE500"/></svg></span></button>
         <button type="button" class="oauth-btn google" id="agGoogleBtn" data-gate-oauth="google" aria-label="Google로 계속하기" title="Google로 계속하기"><span class="oi" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.205c0-.638-.057-1.252-.164-1.841H9v3.482h4.844a4.14 4.14 0 0 1-1.797 2.716v2.258h2.909c1.702-1.567 2.684-3.874 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.909-2.258c-.806.54-1.835.86-3.047.86-2.344 0-4.328-1.584-5.037-3.71H.957v2.332A8.997 8.997 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.963 10.712A5.41 5.41 0 0 1 3.682 9c0-.594.102-1.17.281-1.712V4.956H.957A8.997 8.997 0 0 0 0 9c0 1.452.347 2.827.957 4.044l3.006-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.507.454 3.441 1.346l2.581-2.581C13.463.892 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.956l3.006 2.332C4.672 5.162 6.656 3.58 9 3.58z"/></svg></span></button>
       </div>
@@ -2289,6 +2323,14 @@
           <button type="button" class="me-info-link primary" id="meContactBtn">문의하기</button>
         </div>
       </div>
+      <!-- v1.0.16: 계정 탈퇴 (App Store Guideline 5.1.1(v)) -->
+      <div class="me-list me-list-danger">
+        <button class="me-row me-row-danger" type="button" id="meDeleteAccountBtn">
+          <span class="me-row-ico" aria-hidden="true">⚠️</span>
+          <span class="me-row-txt"><strong>계정 탈퇴</strong><small>계정과 모든 데이터를 영구히 삭제해요</small></span>
+          <span class="me-row-arrow" aria-hidden="true">›</span>
+        </button>
+      </div>
       <div class="me-admin-sec" id="meAdminSection" hidden>
         <div class="me-sec-title">관리자 전용</div>
         <div class="me-list">
@@ -2522,6 +2564,31 @@
     </div>
     <div class="me-doc-body" id="meDocBody"></div>
     <div class="me-doc-actions" id="meDocActions"></div>
+  </div>
+</div>
+
+<!-- v1.0.16: 계정 탈퇴 확인 -->
+<div class="modal-bg" id="meDeleteSheetBg">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="meDeleteTitle">
+    <div class="fj-modal-head">
+      <strong id="meDeleteTitle">정말 탈퇴하시겠어요?</strong>
+      <button class="del" id="meDeleteClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="me-delete-body">
+      <p class="me-delete-lead">탈퇴하면 아래 내용이 <b>즉시 삭제</b>되고 <b>되돌릴 수 없어요.</b></p>
+      <ul class="me-delete-list">
+        <li>시간표 · 정산 기록 · 찜한 공고 · 알림 설정</li>
+        <li>대체강사 모집 글 · 지원 내역 · 강사 구직 프로필</li>
+        <li>프로필과 로그인 계정 (카카오 · Google · Apple 연결 포함)</li>
+      </ul>
+      <p class="me-delete-note" id="meDeleteAppleNote" hidden>Apple로 로그인한 계정은 Apple 연결도 함께 해제해요. 나중에 같은 Apple 계정으로 다시 가입하면 새 계정으로 시작해요.</p>
+      <p class="me-delete-note">운영자가 숨긴 채용공고 기록(hidden_jobs)은 특정 계정과 연결하지 않고 그대로 남아요.</p>
+      <label class="me-agree me-delete-agree"><input type="checkbox" id="meDeleteAgree"><span>위 내용을 확인했고, 탈퇴에 동의해요</span></label>
+    </div>
+    <div class="me-delete-actions">
+      <button class="me-del-cancel" type="button" id="meDeleteCancel">취소</button>
+      <button class="me-del-confirm" type="button" id="meDeleteConfirm" disabled>탈퇴하기</button>
+    </div>
   </div>
 </div>
 
@@ -8456,6 +8523,14 @@
       return / FreeJobs\//.test(String(navigator.userAgent || ''));
     } catch(e){ return false; }
   }
+  // v1.0.16: iOS 설치 앱(WKWebView + window.FreeJobsIOS 브리지) — Apple 로그인·Apple 재인증(탈퇴)은 이 앱에서만
+  function fjIsIOSApp(){
+    try { return !!(window.FreeJobsIOS && typeof window.FreeJobsIOS.signInWithApple === 'function'); } catch(e){ return false; }
+  }
+  function fjUserIsApple(){
+    var u = (fjAuth && fjAuth.user) || {};
+    return !!(u.appleLinked || u.provider === 'apple');
+  }
   // access_token 만료가 5분 이내로 다가오면 true
   function fjAuthExpiredSoon(){
     return !!(fjAuth && !fjAuth.demo && fjAuth.refreshToken && fjAuth.expiresAt && (fjAuth.expiresAt - Date.now() < 5 * 60 * 1000));
@@ -8513,7 +8588,7 @@
     return {
       demo: false,
       session: { accessToken: d.access_token, refreshToken: d.refresh_token, expiresIn: d.expires_in || 3600 },
-      profile: { uid: u.id || '', id: u.email || u.id || '', email: u.email || '', name: meta.nickname || meta.full_name || meta.name || (u.email || '내 계정'), provider: prov }
+      profile: { uid: u.id || '', id: u.email || u.id || '', email: u.email || '', name: meta.nickname || meta.full_name || meta.name || (u.email || '내 계정'), provider: prov, appleLinked: Array.isArray(u.identities) && u.identities.some(function(it){ return it && it.provider === 'apple'; }) }
     };
   }
   // v1.0.14: Supabase(GoTrue) 영문 오류를 화면용 한국어로 바꾼다.
@@ -8535,7 +8610,7 @@
     isDemo: function(){ return !!(fjAuth && fjAuth.demo); },
     isLoggedIn: function(){ return !!(fjAuth && fjAuth.user); },
     providerLabel: function(p){
-      var m = { id:'아이디 로그인', google:'Google 로그인', kakao:'카카오 로그인', naver:'네이버 로그인', email:'아이디 로그인', oauth:'소셜 로그인' };
+      var m = { id:'아이디 로그인', apple:'Apple 로그인', google:'Google 로그인', kakao:'카카오 로그인', naver:'네이버 로그인', email:'아이디 로그인', oauth:'소셜 로그인' };
       return m[p] || '로그인';
     },
     // 자체 아이디 로그인 — Supabase Auth(GoTrue) 이메일+비밀번호. 아이디 문자열은 'id@freejobs.local' 로 매핑.
@@ -8593,6 +8668,10 @@
         // 2단계: Custom OAuth2 프록시(Edge Function naver-userinfo) 설정 후 provider 'custom:naver' 로 열 수 있다.
         return Promise.reject(new Error('네이버 로그인은 Custom OAuth2(프록시) 설정 후 2단계에서 열려요'));
       }
+      if(provider === 'apple'){
+        // v1.0.16: Apple 로그인은 iOS 네이티브(FreeJobsIOS 브리지 → signInWithIdToken)에서만. 웹 OAuth 로 내보내지 않는다.
+        return Promise.reject(new Error('Apple 로그인은 iPhone 앱에서만 지원해요'));
+      }
       var c = fjSupaCfg();
       // v1.0.12: 안드로이드 앱 WebView 에서는 딥링크(freejobs://auth/callback)로 돌려받고, 일반 웹 브라우저는 기존 URL 유지
       var isApp = fjIsAndroidApp();
@@ -8604,6 +8683,31 @@
       if(provider === 'kakao') authUrl += '&scopes=' + encodeURIComponent('profile_nickname profile_image');
       location.href = authUrl + '&redirect_to=' + encodeURIComponent(cfgRedirect);
       return new Promise(function(){});
+    },
+    // v1.0.16: Apple 로그인(iOS 네이티브) — Swift 가 ASAuthorizationAppleIDProvider 로 받은 identityToken+nonce 를
+    //   Supabase signInWithIdToken(grant_type=id_token, provider=apple) 으로 교환한다.
+    signInWithApple: function(){
+      if(!fjIsIOSApp()) return Promise.reject(new Error('Apple 로그인은 iPhone 앱에서만 쓸 수 있어요'));
+      if(!fjSupaReady()) return Promise.reject(new Error('서버 설정을 확인해 주세요'));
+      return window.FreeJobsIOS.signInWithApple().then(function(res){
+        if(!res || !res.identityToken || !res.nonce) throw new Error('Apple 로그인 정보를 받지 못했어요');
+        var c = fjSupaCfg();
+        return fetch(c.url + '/auth/v1/token?grant_type=id_token', {
+          method:'POST',
+          headers:{ 'apikey': c.anonKey, 'Content-Type':'application/json' },
+          body: JSON.stringify({ provider:'apple', id_token: res.identityToken, nonce: res.nonce })
+        }).then(function(r){
+          return r.json().catch(function(){ return {}; }).then(function(d){
+            if(!r.ok || !d.access_token) throw new Error(fjAuthErrKo((d && (d.error_description || d.msg || d.message)) || 'Apple 로그인에 실패했어요'));
+            var out = fjSessionFromToken(d);
+            out.profile.provider = 'apple';
+            out.profile.appleLinked = true;
+            out.ok = true;
+            out.appleName = String(res.fullName || '').trim();   // 첫 로그인에만 Apple 이 보내 줌
+            return out;
+          });
+        });
+      });
     },
     signOut: function(){
       var wasRemote = fjRemoteActive();
@@ -8780,11 +8884,12 @@
   function fjGateSetBusy(busy, which){
     fjGateBusy = !!busy;
     var lb = document.getElementById('agLoginBtn'), sb = document.getElementById('agSignupBtn');
-    var kk = document.getElementById('agKakaoBtn'), gg = document.getElementById('agGoogleBtn');
+    var kk = document.getElementById('agKakaoBtn'), gg = document.getElementById('agGoogleBtn'), aa = document.getElementById('agAppleBtn');
     if(lb){ lb.disabled = !!busy && which === 'login'; lb.textContent = (!busy || which !== 'login') ? '로그인' : '로그인 중…'; }
     if(sb){ sb.disabled = !!busy && which === 'signup'; sb.textContent = (!busy || which !== 'signup') ? '가입하고 시작하기' : '가입 중…'; }
     if(kk) kk.disabled = !!busy;
     if(gg) gg.disabled = !!busy;
+    if(aa) aa.disabled = !!busy;
   }
   function fjGateResetToLogin(msg){
     try {
@@ -8800,6 +8905,7 @@
   function fjGateSync(){
     var root = document.documentElement;
     var ok = !!(fjAuth && fjAuth.user);
+    try { if (window.FreeJobsIOS) root.classList.add('fj-ios-native'); } catch(e){}
     root.classList.remove('fj-auth-gate', 'fj-auth-boot', 'fj-auth-ok');
     root.classList.add(ok ? 'fj-auth-ok' : 'fj-auth-gate');
     var gate = document.getElementById('authGate');
@@ -8865,6 +8971,17 @@
     if(fjGateBusy) return;
     fjGateMsg('');
     fjGateSetBusy(true);
+    if(provider === 'apple'){
+      // v1.0.16: iOS 네이티브 Apple 로그인 — Swift 시스템 시트 → id_token → Supabase signInWithIdToken
+      FJAuth.signInWithApple().then(function(res){
+        fjGateSetBusy(false);
+        if(res && res.ok){ fjAfterLogin(res, { fromGate: true }); fjStoreAppleName(res); }
+      }).catch(function(err){
+        fjGateSetBusy(false);
+        fjGateMsg(fjAuthErrKo((err && err.message) || 'Apple 로그인을 시작하지 못했어요'));
+      });
+      return;
+    }
     FJAuth.signInWithOAuth(provider).then(function(res){
       fjGateSetBusy(false);
       if(res && res.demo) fjAfterLogin(res, { fromGate: true });
@@ -8942,7 +9059,8 @@
         id: user.email || user.id || '',
         email: user.email || '',
         name: meta.nickname || meta.full_name || meta.name || meta.preferred_username || (user.email || '내 계정'),
-        provider: prov
+        provider: prov,
+        appleLinked: Array.isArray(user.identities) && user.identities.some(function(it){ return it && it.provider === 'apple'; })
       };
       fjAuthSave();
       renderMePane();
@@ -9012,6 +9130,19 @@
     if(opts && opts.fromGate){ try { switchView('viewJobs'); } catch(e){} }   // 게이트 로그인 후에는 채용공고 메인(최신순)으로
     toast(res.demo ? '로컬 데모 모드로 로그인했어요 (이 기기에만 저장)' : '로그인하고 동기화를 시작했어요', 2200);
   }
+  // v1.0.16: Apple 은 첫 로그인에만 이름(fullName)을 보내 준다 — 받은 이름을 계정 메타·프로필에 저장
+  function fjStoreAppleName(res){
+    var name = String((res && res.appleName) || '').trim();
+    if(!name || !fjAuth || fjAuth.demo || !fjAuth.user || !fjAuth.user.uid) return;
+    fjAuth.user.name = name;
+    try { fjAuthSave(); } catch(e){}
+    try { renderMePane(); } catch(e){}
+    fApi('PUT', '/auth/v1/user', { data: { full_name: name, nickname: name, name: name } })
+      .then(function(){
+        return fApi('PATCH', '/rest/v1/profiles?id=eq.' + encodeURIComponent(fjAuth.user.uid), { nickname: name.slice(0, 30), display_name: name.slice(0, 60) });
+      })
+      .catch(function(){});
+  }
   function fjMeShow(pane){
     var a = document.getElementById('meLoginPane'), b = document.getElementById('meSignupPane'), c = document.getElementById('meAccountPane');
     if(!a) return;
@@ -9053,6 +9184,8 @@
     var name = String(u.name || u.id || '내 계정').trim() || '내 계정';
     var prov = document.getElementById('meAcctProvider');
     if(prov) prov.textContent = FJAuth.providerLabel(u.provider) + (fjAuth.demo ? ' · 데모' : '');
+    var delNote = document.getElementById('meDeleteAppleNote');
+    if(delNote) delNote.hidden = !fjUserIsApple();
     var nameEl = document.getElementById('meProfileName');
     if(nameEl) nameEl.textContent = name;
     var emailEl = document.getElementById('meProfileEmail');
@@ -9510,6 +9643,64 @@
     if(docBg) docBg.addEventListener('click', function(e){ if(e.target === docBg) pjOverlayClose('meDocSheetBg'); });
     var logoutBtn = document.getElementById('meLogoutBtn');
     if(logoutBtn) logoutBtn.addEventListener('click', doMeLogout);
+
+    // ── v1.0.16: 계정 탈퇴 ───────────────────────────────────────────────
+    //   · Apple 로그인 계정: Apple 재인증 시트 → EDGE FUNCTION delete-account (Apple 토큰 회수 후 계정 삭제)
+    //   · 그 밖(아이디·카카오·Google): public.delete_my_account RPC 로 바로 삭제
+    //   · 성공하면 기기의 로컬 사본까지 지우고 강제 로그인 게이트로 되돌린다
+    var meDeleteOpen = function(){
+      if(!fjAuth) return;
+      var isApple = fjUserIsApple();
+      var note = document.getElementById('meDeleteAppleNote'); if(note) note.hidden = !isApple;
+      var ck = document.getElementById('meDeleteAgree'); if(ck) ck.checked = false;
+      var cf = document.getElementById('meDeleteConfirm'); if(cf){ cf.disabled = true; cf.textContent = '탈퇴하기'; }
+      pjOverlayOpen('meDeleteSheetBg');
+    };
+    var fjDeleteLocalWipe = function(){
+      try { localStorage.clear(); sessionStorage.clear(); } catch(e){}
+      try { location.href = location.pathname; } catch(e){ location.reload(); }   // 강제 로그인 게이트부터 다시 시작
+    };
+    var fjDeleteMyAccount = function(){
+      var cf = document.getElementById('meDeleteConfirm');
+      if(!fjAuth || (cf && cf.disabled)) return;
+      var isApple = fjUserIsApple();
+      var wasDemo = !!fjAuth.demo;
+      if(cf){ cf.disabled = true; cf.textContent = '탈퇴 처리 중…'; }
+      var go = function(code){
+        if(wasDemo){ fjDeleteLocalWipe(); return; }
+        var p;
+        if(isApple){
+          if(!code){ toast('Apple 인증이 필요해요. 다시 시도해 주세요'); if(cf){ cf.disabled=false; cf.textContent='탈퇴하기'; } return; }
+          p = fetch(fjSupaCfg().url + '/functions/v1/delete-account', {
+            method:'POST',
+            headers:{ 'apikey': fjSupaCfg().anonKey, 'Authorization': 'Bearer ' + fjAuth.token, 'Content-Type':'application/json' },
+            body: JSON.stringify({ apple_authorization_code: code })
+          }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){
+            if(!r.ok || !d.ok) throw new Error((d && (d.apple_error || d.error)) || '계정을 삭제하지 못했어요');
+          }); });
+        } else {
+          p = fApi('POST', '/rest/v1/rpc/delete_my_account', {}).catch(function(err){
+            // RPC 가 이미 탈퇴된 계정(P0002)이라고 답하면 성공과 같다. (그 밖의 오류 — 미적용 404·401 등 — 는 실패로 처리해 로컬 데이터를 지우지 않는다)
+            if(err && err.code === 'P0002') return; throw err;
+          });
+        }
+        p.then(function(){ fjDeleteLocalWipe(); })
+         .catch(function(err){ toast(fjErrMsg(err, '계정을 삭제하지 못했어요. 잠시 후 다시 시도해 주세요')); if(cf){ cf.disabled=false; cf.textContent='탈퇴하기'; } });
+      };
+      if(isApple && !wasDemo){
+        if(!(window.FreeJobsIOS && window.FreeJobsIOS.reauthorizeApple)){ go(''); return; }
+        window.FreeJobsIOS.reauthorizeApple().then(function(res){ go(res && res.ok ? res.authorizationCode : ''); })
+          .catch(function(){ if(cf){ cf.disabled=false; cf.textContent='탈퇴하기'; } });
+      } else { go(''); }
+    };
+    (function(){
+      var b = document.getElementById('meDeleteAccountBtn'); if(b) b.addEventListener('click', meDeleteOpen);
+      var cl = document.getElementById('meDeleteClose'); if(cl) cl.addEventListener('click', function(){ pjOverlayClose('meDeleteSheetBg'); });
+      var ca = document.getElementById('meDeleteCancel'); if(ca) ca.addEventListener('click', function(){ pjOverlayClose('meDeleteSheetBg'); });
+      var bg = document.getElementById('meDeleteSheetBg'); if(bg) bg.addEventListener('click', function(e){ if(e.target === bg) pjOverlayClose('meDeleteSheetBg'); });
+      var ck = document.getElementById('meDeleteAgree'); if(ck) ck.addEventListener('change', function(){ var cf = document.getElementById('meDeleteConfirm'); if(cf) cf.disabled = !ck.checked; });
+      var cf = document.getElementById('meDeleteConfirm'); if(cf) cf.addEventListener('click', fjDeleteMyAccount);
+    })();
 
     // v1.0.14: 강제 로그인 게이트 이벤트 연결
     fjBindAuthGate();
