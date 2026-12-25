@@ -1583,6 +1583,48 @@
   }
   .auth-splash .ag-logo{width:48px;height:48px;font-size:20px;border-radius:15px}
   .auth-splash strong{font-size:13.5px;font-weight:500;color:#6B7684}
+  /* v1.0.17: 복구용 이메일(선택) · 비밀번호 찾기 시트 */
+  .ag-help{margin:-6px 4px 0;padding:0;font-size:12px;font-weight:500;line-height:1.45;letter-spacing:-.1px;color:#8B95A1;word-break:keep-all}
+  .ag-forgot-link{
+    align-self:center;appearance:none;-webkit-appearance:none;border:0;background:transparent;
+    padding:6px 10px;margin:-4px 0 0;font-family:inherit;font-size:13px;font-weight:600;letter-spacing:-.2px;line-height:18px;color:#6B7684;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#CFD5DC;
+  }
+  .ag-forgot-link:hover{color:#3182F6}
+  .ag-forgot-link:focus-visible{outline:2px solid #3182F6;outline-offset:2px;border-radius:6px}
+  .ag-sheet{position:fixed;inset:0;z-index:320;display:none;align-items:flex-end;justify-content:center;background:rgba(25,31,40,.44)}
+  .ag-sheet.open{display:flex}
+  .ag-sheet-card{width:100%;max-width:460px;background:#FFFFFF;border-radius:22px 22px 0 0;padding:18px 22px calc(20px + var(--safe-b));display:flex;flex-direction:column;gap:12px;min-width:0;box-sizing:border-box}
+  .ag-sheet-head{display:flex;align-items:center;justify-content:space-between}
+  .ag-sheet-head strong{font-size:17px;font-weight:800;letter-spacing:-.4px;color:#191F28}
+  .ag-sheet-close{width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#6B7684;font-size:16px;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .ag-sheet-close:active{background:#F2F4F6}
+  .ag-sheet-body{display:flex;flex-direction:column;gap:11px;min-width:0}
+  .ag-note{margin:0;padding:11px 13px;border-radius:12px;background:#F7F8FA;font-size:12.5px;font-weight:500;line-height:1.55;letter-spacing:-.15px;color:#4E5968;word-break:keep-all}
+  .ag-note b{font-weight:700;color:#191F28}
+  .ag-sheet-lbl{font-size:12.5px;font-weight:700;color:#4E5968;margin:2px 0 -5px}
+  .ag-inp-plain{padding-left:16px}
+  .ag-sheet-err{margin:-4px 4px 0;font-size:12px;font-weight:600;line-height:1.45;color:#D92D20;word-break:keep-all}
+  .ag-sheet-err[hidden]{display:none !important}
+  .ag-sheet-actions{display:flex;gap:8px;margin-top:2px}
+  .ag-sheet-btn{flex:1 1 0;min-width:0;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid #DFE4EA;background:#FFFFFF;color:#191F28;font-family:inherit;font-size:14px;font-weight:700;letter-spacing:-.2px;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;box-sizing:border-box;white-space:nowrap}
+  .ag-sheet-btn.primary{background:#3182F6;border-color:#3182F6;color:#FFFFFF}
+  .ag-sheet-btn:active{opacity:.85}
+  .ag-sheet-btn:focus-visible{outline:2px solid #3182F6;outline-offset:2px}
+  .ag-sheet-foot{margin:0;font-size:11.5px;font-weight:500;line-height:1.5;color:#8B95A1;word-break:keep-all;text-align:center}
+  .ag-sheet-foot b{color:#6B7684;font-weight:700}
+  /* v1.0.17: 내 계정 — 복구용 이메일 모달 */
+  .me-row[hidden]{display:none !important}
+  .me-rec-lead{margin:0;font-size:12.5px;font-weight:500;line-height:1.55;color:#4E5968;word-break:keep-all}
+  .me-rec-msg{margin:-6px 2px 0;font-size:12px;font-weight:600;line-height:1.45;word-break:keep-all}
+  .me-rec-msg.err{color:#D92D20}
+  .me-rec-msg.ok{color:#1B64DA}
+  .me-rec-msg[hidden]{display:none !important}
+  .me-rec-save{flex:1;height:48px;border-radius:12px;border:0;background:#2F7BE8;color:#fff;font-weight:700;font-size:15px;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .me-rec-save:disabled{opacity:.5;cursor:default}
+  @media (prefers-color-scheme: dark){
+    .me-rec-lead{color:#9db6d8}
+  }
 
 </style>
 <!-- v1.0.11: Supabase / OAuth 키 자리 (기본은 비어 있음 → 로컬 데모 모드) -->
@@ -1640,6 +1682,7 @@
           <input class="inp ag-inp" id="agLoginPw" type="password" autocomplete="current-password" placeholder="비밀번호" aria-label="비밀번호">
         </div>
         <button class="submit ag-submit" id="agLoginBtn" type="submit">로그인</button>
+        <button type="button" class="ag-forgot-link" id="agForgotBtn">비밀번호를 잊으셨나요?</button>
       </form>
       <form class="ag-form" id="agSignupForm" hidden novalidate>
         <div class="ag-field">
@@ -1654,6 +1697,12 @@
           <span class="ag-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="11.5" r="2"/><path d="M5.8 16.2c.5-1.4 1.7-2.2 3.2-2.2s2.7.8 3.2 2.2"/><path d="M15 10h3M15 13.5h2.3"/></svg></span>
           <input class="inp ag-inp" id="agSignupName" type="text" maxlength="20" placeholder="이름 또는 활동명" aria-label="이름 또는 활동명">
         </div>
+        <!-- v1.0.17: 복구용 이메일(선택) — 비밀번호를 잊었을 때 재설정 안내를 받을 주소 -->
+        <div class="ag-field">
+          <span class="ag-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.4"/><path d="M4.5 7.6 12 13l7.5-5.4"/></svg></span>
+          <input class="inp ag-inp" id="agSignupEmail" type="email" inputmode="email" maxlength="254" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="복구용 이메일 (선택)" aria-label="복구용 이메일 (선택)" aria-describedby="agSignupEmailHelp">
+        </div>
+        <p class="ag-help" id="agSignupEmailHelp">비밀번호를 잊어버렸을 때 찾을 수 있어요. (비워 둬도 가입 가능)</p>
         <div class="ag-agrees">
           <label class="me-agree ag-agree-all"><input type="checkbox" id="agAgreeAll"><span>전체 동의</span></label>
           <label class="me-agree"><input type="checkbox" class="ag-agree-item"><span>이용약관 <em>(필수)</em></span></label>
@@ -1673,6 +1722,27 @@
       <div class="ag-links">
         <button type="button" class="ag-text-link" id="agTabSignup">회원가입</button>
         <button type="button" class="ag-text-link ag-back-link" id="agTabLogin" hidden>← 로그인으로 돌아가기</button>
+      </div>
+    </div>
+  </div>
+  <!-- v1.0.17: 비밀번호 찾기 시트 — 소셜 안내 + 자체 아이디는 관리자 문의 메일(1탭)·주소 복사 -->
+  <div class="ag-sheet" id="agForgotSheet" role="dialog" aria-modal="true" aria-labelledby="agForgotTitle">
+    <div class="ag-sheet-card">
+      <div class="ag-sheet-head">
+        <strong id="agForgotTitle">비밀번호 찾기</strong>
+        <button type="button" class="ag-sheet-close" id="agForgotClose" aria-label="닫기">✕</button>
+      </div>
+      <div class="ag-sheet-body">
+        <p class="ag-note"><b>카카오 · 네이버 · Google · Apple</b>로 시작하셨다면 비밀번호가 따로 없어요. 로그인 화면에서 <b>같은 버튼</b>을 다시 눌러 주세요.</p>
+        <p class="ag-note"><b>프리잡스 아이디</b>로 가입하셨다면, 가입할 때 적어 둔 <b>복구용 이메일</b>로 재설정 안내를 받을 수 있어요. 아이디를 적고 <b>[메일로 재설정 요청]</b>을 눌러 주세요.</p>
+        <label class="ag-sheet-lbl" for="agForgotId">아이디</label>
+        <input class="inp ag-inp ag-inp-plain" id="agForgotId" type="text" maxlength="40" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="가입할 때 쓴 아이디">
+        <p class="ag-sheet-err" id="agForgotErr" role="alert" hidden></p>
+        <div class="ag-sheet-actions">
+          <a class="ag-sheet-btn primary" id="agForgotMail" href="mailto:yyz3154@daum.net">메일로 재설정 요청</a>
+          <button type="button" class="ag-sheet-btn" id="agForgotCopy">주소 복사</button>
+        </div>
+        <p class="ag-sheet-foot">문의 메일 <b>yyz3154@daum.net</b> · 복구용 이메일은 <b>내 정보 → 복구용 이메일</b>에서 등록·변경할 수 있어요.</p>
       </div>
     </div>
   </div>
@@ -2317,6 +2387,8 @@
       <div class="me-list">
         <button class="me-row" type="button" id="meAlertRow"><span class="me-row-ico" aria-hidden="true">🔔</span><span class="me-row-txt"><strong>알림 설정</strong><small id="meAlertRowSub">관심 지역을 고르면 새 공고를 알려드려요</small></span><span class="me-row-arrow" aria-hidden="true">›</span></button>
         <button class="me-row" type="button" id="meSyncManage"><span class="me-row-ico" aria-hidden="true">🔄</span><span class="me-row-txt"><strong>동기화 설정 관리</strong><small>지금 바로 동기화 · 수동 백업·불러오기</small></span><span class="me-row-arrow" aria-hidden="true">›</span></button>
+        <!-- v1.0.17: 복구용 이메일(자체 아이디 계정 전용) -->
+        <button class="me-row" type="button" id="meRecoveryRow" hidden><span class="me-row-ico" aria-hidden="true">✉️</span><span class="me-row-txt"><strong>복구용 이메일</strong><small id="meRecoverySub">등록 안 됨 · 비밀번호를 잊었을 때 사용</small></span><span class="me-row-arrow" aria-hidden="true">›</span></button>
       </div>
       <div class="me-info-card" aria-label="앱 정보">
         <div class="me-info-title">앱 정보</div>
@@ -2589,6 +2661,23 @@
     <div class="me-delete-actions">
       <button class="me-del-cancel" type="button" id="meDeleteCancel">취소</button>
       <button class="me-del-confirm" type="button" id="meDeleteConfirm" disabled>탈퇴하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- v1.0.17: 복구용 이메일 등록·변경 -->
+<div class="modal-bg" id="meRecoverySheetBg">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="meRecoveryTitle">
+    <div class="fj-modal-head">
+      <strong id="meRecoveryTitle">복구용 이메일</strong>
+      <button class="del" id="meRecoveryClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <p class="me-rec-lead">비밀번호를 잊어버렸을 때 재설정 안내를 받을 이메일이에요. 비워 두어도 괜찮아요.</p>
+    <input class="inp me-inp" id="meRecoveryInput" type="email" inputmode="email" maxlength="254" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="복구용 이메일 (선택)">
+    <p class="me-rec-msg" id="meRecoveryMsg" role="alert" hidden></p>
+    <div class="me-delete-actions">
+      <button class="me-del-cancel" type="button" id="meRecoveryCancel">취소</button>
+      <button class="me-rec-save" type="button" id="meRecoverySave">저장</button>
     </div>
   </div>
 </div>
@@ -6984,12 +7073,26 @@
       .catch(function(){ return false; });
   }
   function fjRefreshAdmin(){
-    if(!fjRemoteActive()){ if(fjAuth) fjAuth.isAdmin = false; return Promise.resolve(false); }
-    return fApi('GET', '/rest/v1/profiles?id=eq.' + encodeURIComponent(fjAuth.user.uid) + '&select=is_admin')
+    if(!fjRemoteActive()){ if(fjAuth) fjAuth.isAdmin = false; try { renderMeRecoveryRow(); } catch(e){} return Promise.resolve(false); }
+    var fjuid = encodeURIComponent(fjAuth.user.uid);
+    // v1.0.17: is_admin 과 함께 recovery_email(복구용 이메일)도 읽어 내 계정 행에 보여 준다.
+    //   recovery_email 컬럼이 아직 없을 때(마이그레이션 전)는 is_admin 만 다시 조회해 그대로 동작하게 둔다.
+    return fApi('GET', '/rest/v1/profiles?id=eq.' + fjuid + '&select=is_admin,recovery_email')
       .then(function(rows){
         fjAuth.isAdmin = !!(Array.isArray(rows) && rows[0] && rows[0].is_admin === true);
+        fjRecoveryEmail = String((rows && rows[0] && rows[0].recovery_email) || '');
         fjAuthSave();
+        try { renderMeRecoveryRow(); } catch(e){}
         return fjAuth.isAdmin;
+      })
+      .catch(function(){
+        return fApi('GET', '/rest/v1/profiles?id=eq.' + fjuid + '&select=is_admin')
+          .then(function(rows){
+            fjAuth.isAdmin = !!(Array.isArray(rows) && rows[0] && rows[0].is_admin === true);
+            fjAuthSave();
+            try { renderMeRecoveryRow(); } catch(e){}
+            return fjAuth.isAdmin;
+          });
       })
       .catch(function(){ if(fjAuth) fjAuth.isAdmin = false; return false; })
       .then(function(isAdm){
@@ -8667,6 +8770,8 @@
     signInWithNaver: function(){
       if(!fjSupaReady()) return Promise.reject(new Error('서버 설정을 확인해 주세요'));
       var c = fjSupaCfg();
+      // v1.0.17b: /start 가 네이버 redirect_uri(짧은 주소)와 서명 state(nv1.…)를 만들고,
+      //   네이버가 이 페이지로 ?code&state 를 붙여 돌려보내면 fjNaverTakeCallbackFromQuery → /exchange 가 토큰을 교환한다.
       var startUrl = c.url + '/functions/v1/naver-auth/start?redirect_to=' + encodeURIComponent(fjNaverRedirectTarget());
       location.href = startUrl;
       return new Promise(function(){});
@@ -8727,6 +8832,7 @@
         : Promise.resolve();
       return p.then(function(){
         fjAuth = null;
+        fjRecoveryEmail = '';
         try { localStorage.removeItem(AUTH_KEY); } catch(e){}
         try { sessionStorage.removeItem(SUB_NUDGE_SEEN_KEY); } catch(e){}
         fjSubNudgeShown = false;
@@ -8909,9 +9015,10 @@
   function fjGateResetToLogin(msg){
     try {
       fjGateSetMode('login');
-      ['agLoginId','agLoginPw','agSignupId','agSignupPw','agSignupName'].forEach(function(id){ var el = document.getElementById(id); if(el) el.value = ''; });
+      ['agLoginId','agLoginPw','agSignupId','agSignupPw','agSignupName','agSignupEmail'].forEach(function(id){ var el = document.getElementById(id); if(el) el.value = ''; });
       var all = document.getElementById('agAgreeAll'); if(all) all.checked = false;
       document.querySelectorAll('#agSignupForm .ag-agree-item').forEach(function(c){ c.checked = false; });
+      try { fjCloseForgotSheet(); } catch(e2){}
       fjGateSetBusy(false);
       fjGateMsg(msg || '');
     } catch(e){}
@@ -8936,6 +9043,7 @@
   function fjForceReauth(msg){
     if(!fjAuth) return;
     fjAuth = null;
+    fjRecoveryEmail = '';
     try { localStorage.removeItem(AUTH_KEY); } catch(e){}
     try { sessionStorage.removeItem(SUB_NUDGE_SEEN_KEY); } catch(e){}
     fjSubNudgeShown = false;
@@ -8966,16 +9074,28 @@
     var id = String((document.getElementById('agSignupId') || {}).value || '').trim();
     var pw = String((document.getElementById('agSignupPw') || {}).value || '');
     var name = String((document.getElementById('agSignupName') || {}).value || '').trim();
+    var rec = String((document.getElementById('agSignupEmail') || {}).value || '').trim();   // v1.0.17: 복구용 이메일(선택)
     var items = Array.prototype.slice.call(document.querySelectorAll('#agSignupForm .ag-agree-item'));
     if(id.length < 6 || id.length > 20){ fjGateMsg('아이디는 6~20자로 입력해 주세요'); return; }
     if(pw.length < 8){ fjGateMsg('비밀번호는 8자 이상 입력해 주세요'); return; }
     if(!name){ fjGateMsg('이름 또는 활동명을 입력해 주세요'); return; }
+    if(rec && !fjEmailLooksValid(rec)){ fjGateMsg('복구용 이메일 형식을 확인해 주세요'); return; }
     if(!items.length || !items.every(function(c){ return c.checked; })){ fjGateMsg('이용약관·개인정보 동의를 확인해 주세요'); return; }
     fjGateMsg('');
     fjGateSetBusy(true, 'signup');
     FJAuth.signUpWithId(id, pw, name).then(function(res){
-      fjGateSetBusy(false);
-      fjAfterLogin(res, { fromGate: true });
+      // v1.0.17: 복구용 이메일을 적었으면 가입 직후 profiles 에 저장한다(저장 실패해도 가입은 그대로 진행).
+      var saveP = (rec && res && !res.demo && res.session) ? fjSaveRecoveryWithToken(res.profile.uid, res.session.accessToken, rec) : Promise.resolve(false);
+      return saveP.then(function(saved){
+        fjGateSetBusy(false);
+        if(saved) fjRecoveryEmail = rec;
+        fjAfterLogin(res, { fromGate: true });
+        if(rec){
+          if(saved){ try { toast('복구용 이메일을 저장했어요'); } catch(e){} }
+          else if(res && !res.demo){ try { toast('복구용 이메일은 내 정보에서 다시 등록할 수 있어요', 2600); } catch(e){} }
+        }
+        try { renderMeRecoveryRow(); } catch(e){}
+      });
     }).catch(function(err){
       fjGateSetBusy(false);
       if(err && err.code === 'confirm_email'){ fjGateSetMode('login'); fjGateMsg(err.message, 'ok'); }
@@ -9005,6 +9125,80 @@
       fjGateMsg(fjAuthErrKo((err && err.message) || '소셜 로그인을 시작하지 못했어요'));
     });
   }
+  // ── v1.0.17: 복구용 이메일(선택) · 비밀번호 찾기 시트 ─────────────────────────
+  //   · 가입 때 적은 복구용 이메일은 profiles.recovery_email 에 저장한다(본인 행만 RLS).
+  //   · Supabase 무료 기본 메일 발신은 '조직 팀원 주소'로만 배달되고(시간당 2통),
+  //     자체 아이디 계정은 auth.users.email 이 '아이디@freejobs.local' 이라 resetPasswordForEmail 로
+  //     일반 사용자 주소에 메일을 보낼 수 없다 → 자동 발송 버튼을 만들지 않고,
+  //     관리자 문의 메일(1탭 mailto) + 주소 복사라는 실제로 동작하는 경로만 둔다.
+  var FJ_FORGOT_MAIL = 'yyz3154@daum.net';
+  function fjEmailLooksValid(email){
+    var e = String(email || '').trim();
+    return e.length >= 6 && e.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+  }
+  // 가입 직후(세션 토큰만 있는 순간) profiles.recovery_email 저장
+  function fjSaveRecoveryWithToken(uid, token, email){
+    if(!fjSupaReady() || !uid || !token) return Promise.resolve(false);
+    var c = fjSupaCfg();
+    return fetch(c.url + '/rest/v1/profiles?id=eq.' + encodeURIComponent(uid), {
+      method: 'PATCH',
+      headers: { 'apikey': c.anonKey, 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ recovery_email: email || null })
+    }).then(function(r){ return !!r.ok; }).catch(function(){ return false; });
+  }
+  function fjCopyPlainText(txt, cb){
+    try {
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(function(){ try { cb(true); } catch(e){} }).catch(function(){ fjCopyPlainTextFallback(txt, cb); });
+        return;
+      }
+    } catch(e){}
+    fjCopyPlainTextFallback(txt, cb);
+  }
+  function fjCopyPlainTextFallback(txt, cb){
+    var ok = false;
+    try {
+      var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); ok = true;
+    } catch(e){}
+    try { cb(ok); } catch(e){}
+  }
+  function fjForgotErr(t){
+    var el = document.getElementById('agForgotErr');
+    if(!el) return;
+    if(!t){ el.hidden = true; el.textContent = ''; return; }
+    el.hidden = false; el.textContent = t;
+  }
+  function fjForgotBuildMailto(id){
+    var subj = '[프리잡스] 비밀번호 재설정 요청';
+    var body = '프리잡스 비밀번호를 잊어 재설정을 요청합니다.\n\n아이디: ' + (id || '') + '\n복구용 이메일: \n\n(복구용 이메일로 답장을 받으려면 위에 적어 주세요)';
+    return 'mailto:' + FJ_FORGOT_MAIL + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+  }
+  function fjForgotSyncMailto(){
+    var inp = document.getElementById('agForgotId'), mail = document.getElementById('agForgotMail');
+    if(mail) mail.setAttribute('href', fjForgotBuildMailto(String((inp && inp.value) || '').trim()));
+  }
+  function fjOpenForgotSheet(){
+    var sh = document.getElementById('agForgotSheet');
+    if(!sh) return;
+    var inp = document.getElementById('agForgotId');
+    if(inp && !String(inp.value || '').trim()){
+      var cur = String((document.getElementById('agLoginId') || {}).value || '').trim();
+      if(cur && cur.indexOf('@') === -1) inp.value = cur;   // 로그인 칸에 적어 둔 아이디를 가져온다
+    }
+    fjForgotErr('');
+    fjForgotSyncMailto();
+    try { pjOverlayOpen('agForgotSheet'); } catch(e){ sh.classList.add('open'); }
+    try { if(inp) setTimeout(function(){ try { inp.focus(); } catch(e){} }, 80); } catch(e){}
+  }
+  function fjCloseForgotSheet(){
+    var sh = document.getElementById('agForgotSheet');
+    if(!sh) return;
+    if(sh.classList.contains('open')){
+      try { pjOverlayClose('agForgotSheet'); } catch(e){ sh.classList.remove('open'); }
+    }
+    fjForgotErr('');
+  }
   function fjBindAuthGate(){
     try {
       var tl = document.getElementById('agTabLogin'), ts = document.getElementById('agTabSignup');
@@ -9027,6 +9221,35 @@
         if(el) el.addEventListener('input', fjGateClearErrorOnFix);
       });
       document.querySelectorAll('#agSignupForm .ag-agree-item').forEach(function(c){ c.addEventListener('change', fjGateClearErrorOnFix); });
+      // v1.0.17: 비밀번호 찾기 시트 — 열기/닫기 · 아이디 입력 시 mailto 갱신 · 주소 복사
+      var fgBtn = document.getElementById('agForgotBtn');
+      if(fgBtn) fgBtn.addEventListener('click', fjOpenForgotSheet);
+      var fgClose = document.getElementById('agForgotClose');
+      if(fgClose) fgClose.addEventListener('click', fjCloseForgotSheet);
+      var fgSheet = document.getElementById('agForgotSheet');
+      if(fgSheet) fgSheet.addEventListener('click', function(e){ if(e.target === fgSheet) fjCloseForgotSheet(); });
+      var fgId = document.getElementById('agForgotId');
+      if(fgId) fgId.addEventListener('input', function(){ fjForgotErr(''); fjForgotSyncMailto(); });
+      var fgMail = document.getElementById('agForgotMail');
+      if(fgMail) fgMail.addEventListener('click', function(e){
+        var idv = String((document.getElementById('agForgotId') || {}).value || '').trim();
+        if(idv.length < 2){
+          e.preventDefault();
+          fjForgotErr('아이디를 입력해 주세요');
+          try { document.getElementById('agForgotId').focus(); } catch(er){}
+          return;
+        }
+        fgMail.setAttribute('href', fjForgotBuildMailto(idv));
+        try { document.getElementById('agForgotId').blur(); } catch(er){}
+      });
+      var fgCopy = document.getElementById('agForgotCopy');
+      if(fgCopy) fgCopy.addEventListener('click', function(){
+        var old = fgCopy.textContent;
+        fjCopyPlainText(FJ_FORGOT_MAIL, function(ok){
+          fgCopy.textContent = ok ? '복사했어요 ✓' : FJ_FORGOT_MAIL;
+          setTimeout(function(){ fgCopy.textContent = old; }, 1800);
+        });
+      });
     } catch(e){}
   }
   function fjGateClearErrorOnFix(){
@@ -9055,7 +9278,9 @@
       token_generate:'로그인 정보를 만들지 못했어요. 잠시 후 다시 시도해 주세요',
       rate_limited:'잠시 후 다시 시도해 주세요',
       server:'로그인 처리 중 문제가 생겼어요. 잠시 후 다시 시도해 주세요',
-      invalid_redirect_to:'로그인을 시작할 수 없어요'
+      invalid_redirect_to:'로그인을 시작할 수 없어요',
+      invalid_state:'로그인 정보가 만료됐어요. 다시 시도해 주세요',
+      server_not_configured:'지금은 네이버 로그인을 쓸 수 없어요'
     };
     return m[String(code || '')] || '네이버 로그인에 실패했어요. 다시 시도해 주세요';
   }
@@ -9088,6 +9313,56 @@
         fjNaverPending = false;
         try { fjGateSetBusy(false); } catch(e){}
         fjAfterLogin(res, { fromGate: true });
+      });
+    }).catch(function(err){
+      fjNaverFail((err && err.message) || '네이버 로그인에 실패했어요. 다시 시도해 주세요');
+    });
+  }
+  // v1.0.17b: 네이버 콜백(?code=...&state=nv1....)을 /exchange 로 넘긴다.
+  //   · 네이버 개발자센터 Callback URL 이 짧은 주소(https://yyz3154.github.io/youngjun101/tax/)라
+  //     네이버가 이 페이지로 ?code&state 를 붙여 돌려보낸다.
+  //   · state 가 'nv1.' 로 시작할 때만 네이버 콜백으로 본다(다른 OAuth 의 PKCE code 는 기존 처리로).
+  function fjNaverTakeCallbackFromQuery(){
+    var qs = String(location.search || '');
+    if(qs.indexOf('code=') === -1 && qs.indexOf('error=') === -1) return false;
+    var p = fjParseOAuthUrl(location.href);
+    var st = String(p.state || '');
+    if(st.indexOf('nv1.') !== 0) return false;
+    try { history.replaceState(null, '', location.pathname); } catch(e){}   // code·state 즉시 제거
+    if(p.error){
+      var ec = (p.error === 'access_denied' || p.error === 'user_cancel') ? 'canceled' : 'denied';
+      fjNaverFail(fjNaverErrText(ec));
+      return true;
+    }
+    var code = String(p.code || '');
+    if(!code){ fjNaverFail(fjNaverErrText('invalid_request')); return true; }
+    fjNaverExchange(code, st);
+    return true;
+  }
+  // POST /functions/v1/naver-auth/exchange { code, state } → { ok, token_hash, type, redirect_to }
+  function fjNaverExchange(code, state){
+    if(!fjSupaReady()){ fjNaverFail('네이버 로그인 정보를 받지 못했어요. 다시 시도해 주세요'); return; }
+    fjNaverPending = true;
+    try { fjGateMsg(''); } catch(e){}
+    try { fjGateSetBusy(true, 'naver'); } catch(e){}
+    try { fjGateSync(); } catch(e){}   // 세션 확인 스플래시(fj-auth-boot) 유지
+    var c = fjSupaCfg();
+    fetch(c.url + '/functions/v1/naver-auth/exchange', {
+      method:'POST',
+      headers:{ 'apikey': c.anonKey, 'Content-Type':'application/json' },
+      body: JSON.stringify({ code: String(code || ''), state: String(state || '') })
+    }).then(function(r){
+      return r.json().catch(function(){ return {}; }).then(function(d){
+        if(!r.ok || !d || !d.ok || !d.token_hash){
+          throw new Error(fjNaverErrText((d && d.error) || 'server'));
+        }
+        // 앱 딥링크(freejobs://...)로 돌려보내야 하면: 앱이 handleOAuthCallback 으로 받는다
+        if(d.redirect_to && /^freejobs:\/\//i.test(String(d.redirect_to))){
+          fjNaverPending = false;
+          try { location.href = String(d.redirect_to) + '#fj_naver_token_hash=' + encodeURIComponent(d.token_hash) + '&fj_naver_type=' + encodeURIComponent(d.type || 'magiclink'); } catch(e2){}
+          return;
+        }
+        fjNaverVerify(d.token_hash, d.type || 'magiclink');   // 웹: /auth/v1/verify 로 정식 세션
       });
     }).catch(function(err){
       fjNaverFail((err && err.message) || '네이버 로그인에 실패했어요. 다시 시도해 주세요');
@@ -9169,6 +9444,8 @@
   function fjConsumeAuthRedirect(){
     var s = String(location.href || '');
     var h = String(location.hash || ''), q = String(location.search || '');
+    // v1.0.17b: 네이버 로그인 — 짧은 콜백 주소(https://yyz3154.github.io/youngjun101/tax/?code=...&state=nv1....)
+    if(fjNaverTakeCallbackFromQuery()) return true;
     if(h.indexOf('access_token=') === -1 && h.indexOf('error_description=') === -1 && q.indexOf('code=') === -1 && h.indexOf('fj_naver_token_hash=') === -1 && h.indexOf('fj_naver_error=') === -1 && q.indexOf('fj_naver_token_hash=') === -1 && q.indexOf('fj_naver_error=') === -1) return false;
     try { history.replaceState(null, '', location.pathname); } catch(e){}
     return FJAuth.handleOAuthCallback(s) !== 'error';
@@ -9252,6 +9529,53 @@
     var n = Object.keys(hiddenJobs || {}).length;
     el.textContent = '숨긴 공고 ' + n + '건';
   }
+  // ── v1.0.17: 복구용 이메일 (내 계정에서 등록·변경·삭제) ─────────────
+  var fjRecoveryEmail = '';
+  function fjRecoveryMsg(t, cls){
+    var el = document.getElementById('meRecoveryMsg');
+    if(!el) return;
+    if(!t){ el.hidden = true; el.textContent = ''; el.className = 'me-rec-msg'; return; }
+    el.hidden = false; el.textContent = t; el.className = 'me-rec-msg ' + (cls || 'err');
+  }
+  function renderMeRecoveryRow(){
+    var row = document.getElementById('meRecoveryRow'), sub = document.getElementById('meRecoverySub');
+    if(!row) return;
+    var u = (fjAuth && fjAuth.user) || {};
+    var isIdAcct = !!(fjAuth && !fjAuth.demo && (u.provider === 'id' || u.provider === 'email'));
+    row.hidden = !isIdAcct;
+    if(sub) sub.textContent = fjRecoveryEmail ? ('등록됨 · ' + fjRecoveryEmail) : '등록 안 됨 · 비밀번호를 잊었을 때 사용';
+  }
+  function fjOpenRecoveryEdit(){
+    if(!fjAuth || fjAuth.demo) return;
+    var inp = document.getElementById('meRecoveryInput');
+    if(inp) inp.value = fjRecoveryEmail || '';
+    fjRecoveryMsg('');
+    pjOverlayOpen('meRecoverySheetBg');
+  }
+  function fjSaveRecoveryFromModal(){
+    var inp = document.getElementById('meRecoveryInput');
+    var val = String((inp && inp.value) || '').trim();
+    if(val && !fjEmailLooksValid(val)){ fjRecoveryMsg('이메일 형식을 확인해 주세요'); return; }
+    if(!fjRemoteActive() || !fjAuth || !fjAuth.user){ fjRecoveryMsg('지금은 저장할 수 없어요. 잠시 후 다시 시도해 주세요'); return; }
+    var btn = document.getElementById('meRecoverySave');
+    if(btn && btn.disabled) return;
+    if(btn){ btn.disabled = true; btn.textContent = '저장 중…'; }
+    fApi('PATCH', '/rest/v1/profiles?id=eq.' + encodeURIComponent(fjAuth.user.uid), { recovery_email: val || null })
+      .then(function(){
+        fjRecoveryEmail = val;
+        renderMeRecoveryRow();
+        if(btn){ btn.disabled = false; btn.textContent = '저장'; }
+        fjRecoveryMsg(val ? '복구용 이메일을 저장했어요' : '복구용 이메일을 지웠어요', 'ok');
+        setTimeout(function(){
+          try { pjOverlayClose('meRecoverySheetBg'); } catch(e){}
+          try { toast(val ? '복구용 이메일을 저장했어요' : '복구용 이메일을 지웠어요'); } catch(e){}
+        }, 420);
+      })
+      .catch(function(err){
+        if(btn){ btn.disabled = false; btn.textContent = '저장'; }
+        fjRecoveryMsg(fjErrMsg(err, '저장하지 못했어요. 잠시 후 다시 시도해 주세요'));
+      });
+  }
   function renderMePane(){
     var login = document.getElementById('meLoginPane');
     if(!login) return;
@@ -9296,6 +9620,7 @@
     if(nt){ try { nt.checked = localStorage.getItem('fj_noti_pref') !== 'off'; } catch(e){} }
     try { fjAlertRenderMeRow(); } catch(e){}   // v1.0.15: 알림 설정 행 요약(관심 지역 알림 켜짐/꺼짐·지역)
     renderMeHiddenCount();
+    try { renderMeRecoveryRow(); } catch(e){}
   }
   function doMeLogin(){
     var id = String(document.getElementById('meLoginId').value || '').trim();
@@ -9720,6 +10045,19 @@
     if(docBg) docBg.addEventListener('click', function(e){ if(e.target === docBg) pjOverlayClose('meDocSheetBg'); });
     var logoutBtn = document.getElementById('meLogoutBtn');
     if(logoutBtn) logoutBtn.addEventListener('click', doMeLogout);
+    // v1.0.17: 내 계정 — 복구용 이메일 등록·변경 모달
+    var recRow = document.getElementById('meRecoveryRow');
+    if(recRow) recRow.addEventListener('click', fjOpenRecoveryEdit);
+    var recClose = document.getElementById('meRecoveryClose');
+    if(recClose) recClose.addEventListener('click', function(){ pjOverlayClose('meRecoverySheetBg'); });
+    var recCancel = document.getElementById('meRecoveryCancel');
+    if(recCancel) recCancel.addEventListener('click', function(){ pjOverlayClose('meRecoverySheetBg'); });
+    var recBg = document.getElementById('meRecoverySheetBg');
+    if(recBg) recBg.addEventListener('click', function(e){ if(e.target === recBg) pjOverlayClose('meRecoverySheetBg'); });
+    var recSave = document.getElementById('meRecoverySave');
+    if(recSave) recSave.addEventListener('click', fjSaveRecoveryFromModal);
+    var recInp = document.getElementById('meRecoveryInput');
+    if(recInp) recInp.addEventListener('input', function(){ fjRecoveryMsg(''); });
 
     // ── v1.0.16: 계정 탈퇴 ───────────────────────────────────────────────
     //   · Apple 로그인 계정: Apple 재인증 시트 → EDGE FUNCTION delete-account (Apple 토큰 회수 후 계정 삭제)
