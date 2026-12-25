@@ -3692,7 +3692,7 @@
     var js = (jobsStore && jobsStore.jobs) ? jobsStore.jobs : [];
     js.forEach(function(j){
       if(typeof j.lat !== 'number' || typeof j.lng !== 'number') return;
-      var a = j.area || j.region;
+      var a = jobAreaDisplay(j) || j.region;
       if(!a) return;
       if(!jobAreaInfo[a]) jobAreaInfo[a] = { lat: 0, lng: 0, n: 0, region: j.region || '' };
       jobAreaInfo[a].lat += j.lat;
@@ -3838,6 +3838,17 @@
       if(official[i].replace(/\s+/g, '') === compact) return official[i];
     }
     return n;
+  }
+  // v1.0.16: 화면에 보여 주는 지역명도 공식 명칭으로 맞춘다 — '부산 진구' → '부산 부산진구'
+  function jobAreaDisplay(j){
+    var area = String((j && j.area) || '').trim();
+    if(!area) return '';
+    var reg = String((j && j.region) || '').trim();
+    if(!reg || area.indexOf(reg + ' ') !== 0) return area;
+    var rawSub = area.slice(reg.length + 1).trim();
+    if(!rawSub || rawSub === reg) return area;
+    var canon = jobCanonSubName(reg, rawSub);
+    return canon === rawSub ? area : reg + ' ' + canon;
   }
   // 세부 지역(구·시·군): 공고 area에서 앞의 시·도를 떼어낸 이름 (예: '서울 노원구' → '노원구')
   function jobAreaSubName(j){
@@ -4944,7 +4955,7 @@
       var metaLeft = document.createElement('span');
       metaLeft.className = 'job-meta-left';
       var metaTxt = [];
-      if(j.area) metaTxt.push(j.area);
+      if(j.area) metaTxt.push(jobAreaDisplay(j));
       // 유형(방과후·시간강사 등)이 제목 꼬리에 이미 붙었으면 아래 줄에서는 중복으로 적지 않는다
       if(j.type && !jobCardTypeSuffix(j, jobCardSubject(j))) metaTxt.push(j.type);
       fillHighlighted(metaLeft, metaTxt.join(' · '), terms);
@@ -5398,7 +5409,7 @@
     var terms = jobSearchTerms();
     fillHighlighted(document.getElementById('jdmOrg'), job.org + ' · ' + (job.type || '채용'), terms);
     fillHighlighted(document.getElementById('jdmTitle'), job.title, terms);
-    document.getElementById('jdmMeta').innerHTML = '<strong>지역:</strong> ' + escapeHtml(job.area) + '<br>' +
+    document.getElementById('jdmMeta').innerHTML = '<strong>지역:</strong> ' + escapeHtml(jobAreaDisplay(job)) + '<br>' +
       '<strong>급여:</strong> ' + escapeHtml(job.pay || '공고문 참고') + '<br>' +
       '<strong>접수:</strong> ' + escapeHtml(job.apply || '상세 참고') + '<br>' +
       '<strong>마감일:</strong> ' + escapeHtml(job.deadline || '상시채용') + '<br>' +
@@ -7481,7 +7492,7 @@
         var main = document.createElement('button'); main.type = 'button'; main.className = 'fav-row-main';
         var top = document.createElement('div'); top.style.display = 'flex'; top.style.gap = '5px'; top.style.flexWrap = 'wrap';
         var bd = document.createElement('span'); bd.className = 'jbadge ' + info.cls; bd.textContent = info.text; top.appendChild(bd);
-        var rg = document.createElement('span'); rg.className = 'jbadge dday'; rg.textContent = j.area || j.region || ''; top.appendChild(rg);
+        var rg = document.createElement('span'); rg.className = 'jbadge dday'; rg.textContent = jobAreaDisplay(j) || j.region || ''; top.appendChild(rg);
         var t = document.createElement('div'); t.className = 'fav-row-title'; t.textContent = j.org + ' · ' + j.title;
         var sub = document.createElement('div'); sub.className = 'fav-row-sub'; sub.textContent = (j.pay || '급여 협의');
         main.appendChild(top); main.appendChild(t); main.appendChild(sub);
@@ -9143,7 +9154,7 @@
       var t1 = document.createElement('strong');
       t1.textContent = j ? (j.org + ' · ' + j.title) : ('공고 ID ' + id);
       var t2 = document.createElement('small');
-      t2.textContent = j ? ((j.area || j.region || '') + ' · 마감 ' + (j.deadline || '공고 참고')) : '지금 목록에 없는 공고예요 (복구만 가능)';
+      t2.textContent = j ? ((jobAreaDisplay(j) || j.region || '') + ' · 마감 ' + (j.deadline || '공고 참고')) : '지금 목록에 없는 공고예요 (복구만 가능)';
       tx.appendChild(t1); tx.appendChild(t2);
       var btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'me-restore-btn'; btn.textContent = '복구';
