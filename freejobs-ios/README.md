@@ -4,7 +4,7 @@
 
 - 앱 이름(홈 화면): **프리잡스**
 - Bundle Identifier: `io.github.yyz3154.freejobs`
-- 버전: `1.0.0` (build 2), iOS 16.0 이상, iPhone 전용(세로)
+- 버전: `1.0.0` (build 2) → **`ios-next-siwa` 브랜치에서 다음 버전(v1.0.16 UI + 로그인/Apple 로그인/계정 탈퇴) 준비 중** (아직 App Store Connect 미제출), iOS 16.0 이상, iPhone 전용(세로)
 - 언어: 한국어
 
 ## 폴더 구조
@@ -20,10 +20,11 @@ freejobs-ios/
 │   ├── PrivacyInfo.xcprivacy       # 개인정보 매니페스트(추적 없음·수집 없음)
 │   ├── App/                        # SwiftUI 진입점·첫 화면·소개 시트·앱 상태
 │   ├── Core/                       # 번들 스킴 핸들러·공고 동기화·네트워크 감시·위치
-│   ├── Web/                        # WKWebView 연결, 공유 시트, 주입 스크립트
+│   ├── Web/                        # WKWebView 연결, 공유 시트, 주입 스크립트, Sign in with Apple 브리지
+│   ├── FreeJobs.entitlements       # Sign in with Apple (com.apple.developer.applesignin = Default)
 │   └── Resources/
 │       ├── Assets.xcassets         # AppIcon 1024(투명도 없음)·AccentColor·LaunchBackground
-│       └── Web/                    # index.html, jobs.json, privacy.html, 아이콘들
+│       └── Web/                    # index.html, supabase-config.js, jobs.json, privacy.html, 아이콘들
 └── (docs/APP_STORE_CONNECT_KO.md)  # 계정 활성화 후 할 일 체크리스트
 ```
 
@@ -77,14 +78,19 @@ xcodebuild -project FreeJobs.xcodeproj -scheme FreeJobs \
 | 공고 원문 열기 | `SFSafariViewController`(앱 안 Safari) 또는 공유 시트 선택 — 네이티브 액션 시트 |
 | 공유 시트 | 공고 링크 공유, CSV·백업 파일을 파일 앱에 저장/공유 |
 | 위치 권한 | iOS 한국어 권한 창(`NSLocationWhenInUseUsageDescription`) → CoreLocation 으로 거리순 정렬 |
+| Sign in with Apple | iOS 네이티브 `ASAuthorizationAppleIDProvider` + SHA-256 nonce → Supabase `grant_type=id_token` (Apple 웹 OAuth 없음) · 탈퇴 전 재인증(`reauthorizeApple`) |
+| 카카오·Google 로그인 | `ASWebAuthenticationSession` 으로 Supabase 승인 페이지 열기 → `freejobs://auth/callback` 복귀 → `FJAuth.handleOAuthCallback(url)` |
 | 첫 실행 소개 | 네이티브 SwiftUI 소개 화면(기능 3가지·개인정보 안내) |
 | 오류 화면 | 화면을 열지 못하면 네이티브 안내 + 다시 시도 |
 
 ## 개인정보
 
-- 회원가입·로그인 없음, 서버 전송 없음. 정산 기록은 WKWebView 저장소(기기 안)에만 남습니다.
-- 위치는 거리순 정렬을 켤 때만, 기기 안 거리 계산에만 씁니다.
-- `PrivacyInfo.xcprivacy`: 추적 없음, 수집하는 데이터 없음, UserDefaults 사용 사유만 신고.
+- v1.0.16(다음 버전, `ios-next-siwa`): 강제 로그인 게이트(아이디/이메일·카카오·Google·Apple)와 Supabase 계정 동기화,
+  대체강사·구직 게시판, `내 정보 → 계정 탈퇴`가 들어 있다. `supabase-config.js` 는 공개(publishable) 키만 담는다.
+- 빌드 2(현재 심사 중 버전): 회원가입·로그인 없음, 정산 기록은 WKWebView 저장소(기기 안)에만 남는다.
+- 위치는 거리순 정렬을 켤 때만, 기기 안 거리 계산에만 쓴다.
+- `PrivacyInfo.xcprivacy`: 추적 없음, 수집하는 데이터 없음, UserDefaults 사용 사유만 신고. (v1.0.16 에서는 계정·동기화
+  데이터가 생겨 이 파일과 `tax/privacy.html` 도 함께 갱신해야 한다.)
 - 개인정보처리방침: https://yyz3154.github.io/youngjun101/tax/privacy.html
 
 ## TestFlight 실기기 확인 목록

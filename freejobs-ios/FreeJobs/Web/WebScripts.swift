@@ -6,6 +6,9 @@ import Foundation
 ///    (WKWebView 기본 위치 프롬프트 대신, 한국어 안내 문구가 붙은 iOS 권한 창을 쓴다)
 /// 2. 파일 저장: `CSV 내보내기`·`백업 파일 저장` 은 blob 링크라 WKWebView 에서 저장이 안 되므로
 ///    클릭을 가로채 네이티브 공유 시트(파일 앱에 저장·공유)로 넘긴다.
+/// 3. Apple 로그인(v1.0.16+): `window.FreeJobsIOS.signInWithApple()` · `reauthorizeApple()` 를
+///    제공한다. 웹 화면은 이 객체가 있을 때만 Apple 로그인 버튼(html.fj-ios-native)을 보여 준다.
+///    요청은 `appleSignIn` · `appleReauth` 메시지로 올라가고, 결과는 `window.__fjAppleResult` 로 받는다.
 enum WebScripts {
 
     static let bridge = #"""
@@ -93,6 +96,55 @@ enum WebScripts {
       event.stopPropagation();
     }
   }, true);
+
+  // --- 3. Apple 로그인 (Sign in with Apple · 계정 탈퇴 재인증) ---
+  var appleSeq = 0;
+  var pendingApple = {};
+
+  window.__fjAppleResult = function (id, payload) {
+    var p = pendingApple[id];
+    if (!p) return;
+    delete pendingApple[id];
+    clearTimeout(p.timer);
+    var res = payload || {};
+    if (res.ok) {
+      p.resolve(res);
+    } else {
+      var msg = res.message || (res.error === 'canceled' ? 'Apple 인증을 취소했어요' : 'Apple 인증에 실패했어요');
+      var err = new Error(msg);
+      err.code = res.error || 'failed';
+      p.reject(err);
+    }
+  };
+
+  function appleRequest(type) {
+    return new Promise(function (resolve, reject) {
+      var id = 'a' + (++appleSeq);
+      var timer = setTimeout(function () {
+        var p = pendingApple[id];
+        if (!p) return;
+        delete pendingApple[id];
+        var err = new Error('Apple 인증 응답이 없어요. 다시 시도해 주세요');
+        err.code = 'timeout';
+        reject(err);
+      }, 300000);
+      pendingApple[id] = { resolve: resolve, reject: reject, timer: timer };
+      try {
+        handler.postMessage({ type: type, id: id });
+      } catch (e) {
+        delete pendingApple[id];
+        clearTimeout(timer);
+        var err = new Error('Apple 인증을 시작하지 못했어요');
+        err.code = 'failed';
+        reject(err);
+      }
+    });
+  }
+
+  window.FreeJobsIOS = {
+    signInWithApple: function () { return appleRequest('appleSignIn'); },
+    reauthorizeApple: function () { return appleRequest('appleReauth'); }
+  };
 })();
 """#
 

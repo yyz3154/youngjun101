@@ -28,11 +28,13 @@ targets:
       - path: FreeJobs
         excludes:
           - "Info.plist"
+          - "FreeJobs.entitlements"
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: io.github.yyz3154.freejobs
         PRODUCT_NAME: FreeJobs
         INFOPLIST_FILE: FreeJobs/Info.plist
+        CODE_SIGN_ENTITLEMENTS: FreeJobs/FreeJobs.entitlements
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         TARGETED_DEVICE_FAMILY: "1"
@@ -44,6 +46,7 @@ targets:
     dependencies:
       - sdk: SafariServices.framework
       - sdk: CoreLocation.framework
+      - sdk: AuthenticationServices.framework
 
 schemes:
   FreeJobs:
