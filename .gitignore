@@ -6,6 +6,7 @@ android/local.properties
 android/app/src/main/assets/index.html
 android/app/src/main/assets/jobs.json
 android/app/src/main/assets/privacy.html
+android/app/src/main/assets/delete-account.html
 android/app/src/main/assets/supabase-config.js
 
 # 키스토어·비밀값은 절대 커밋하지 않는다
