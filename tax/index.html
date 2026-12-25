@@ -1544,6 +1544,10 @@
   .ag-oauth .oauth-btn .oi{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:0;border-radius:0;background:transparent;flex:0 0 auto}
   .ag-oauth .oauth-btn.kakao .oi{background:transparent;border:0;width:24px;height:24px}
   .ag-oauth .oauth-btn.google .oi{background:transparent;border:0;width:22px;height:22px}
+  /* v1.0.17: 네이버 로그인 — 초록 원형 N 버튼(Edge Function naver-auth 경유) */
+  .ag-oauth .oauth-btn.naver{background:#03C75A;border:0;color:#FFFFFF}
+  .ag-oauth .oauth-btn.naver .oi{background:transparent;border:0;width:28px;height:28px}
+  .ag-oauth .oauth-btn.naver .oi svg{display:block;width:28px;height:28px}
   .ag-oauth .oauth-btn .oi svg{display:block}
   /* v1.0.16: Apple 로그인 — 로고만 있는 원형 버튼(검정 바탕·흰 로고). iOS 네이티브 앱(html.fj-ios-native)에서만 표시 */
   .ag-oauth .oauth-btn.apple{display:none;background:#000000;border:0;color:#FFFFFF;overflow:hidden}
@@ -1592,7 +1596,7 @@
   try {
     var a = JSON.parse(localStorage.getItem('fj_auth_v1') || 'null');
     var h = String(location.hash || ''), q = String(location.search || '');
-    var cb = h.indexOf('access_token=') !== -1 || h.indexOf('error_description=') !== -1 || q.indexOf('code=') !== -1;
+    var cb = h.indexOf('access_token=') !== -1 || h.indexOf('error_description=') !== -1 || q.indexOf('code=') !== -1 || h.indexOf('fj_naver_token_hash=') !== -1 || h.indexOf('fj_naver_error=') !== -1;
     if(a && a.user) c = 'fj-auth-ok';
     else if(cb) c = 'fj-auth-boot';
   } catch(e){ c = 'fj-auth-gate'; }
@@ -1662,6 +1666,8 @@
         <!-- v1.0.16: Apple 로그인 — iOS 네이티브 앱에서만 표시(html.fj-ios-native) -->
         <button type="button" class="oauth-btn apple" id="agAppleBtn" data-gate-oauth="apple" aria-label="Apple로 로그인" title="Apple로 로그인"><span class="oi" aria-hidden="true"><svg width="56" height="56" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><rect fill="#000000" x="6" y="6" width="44" height="44"></rect><path d="M28.2226562,20.3846154 C29.0546875,20.3846154 30.0976562,19.8048315 30.71875,19.0317864 C31.28125,18.3312142 31.6914062,17.352829 31.6914062,16.3744437 C31.6914062,16.2415766 31.6796875,16.1087095 31.65625,16 C30.7304687,16.0362365 29.6171875,16.640178 28.9492187,17.4494596 C28.421875,18.06548 27.9414062,19.0317864 27.9414062,20.0222505 C27.9414062,20.1671964 27.9648438,20.3121424 27.9765625,20.3604577 C28.0351562,20.3725366 28.1289062,20.3846154 28.2226562,20.3846154 Z M25.2929688,35 C26.4296875,35 26.9335938,34.214876 28.3515625,34.214876 C29.7929688,34.214876 30.109375,34.9758423 31.375,34.9758423 C32.6171875,34.9758423 33.4492188,33.792117 34.234375,32.6325493 C35.1132812,31.3038779 35.4765625,29.9993643 35.5,29.9389701 C35.4179688,29.9148125 33.0390625,28.9122695 33.0390625,26.0979021 C33.0390625,23.6579784 34.9140625,22.5588048 35.0195312,22.474253 C33.7773438,20.6382708 31.890625,20.5899555 31.375,20.5899555 C29.9804688,20.5899555 28.84375,21.4596313 28.1289062,21.4596313 C27.3554688,21.4596313 26.3359375,20.6382708 25.1289062,20.6382708 C22.8320312,20.6382708 20.5,22.5950413 20.5,26.2911634 C20.5,28.5861411 21.3671875,31.013986 22.4335938,32.5842339 C23.3476562,33.9129053 24.1445312,35 25.2929688,35 Z" fill="#FFFFFF" fill-rule="nonzero"></path></g></svg></span></button>
         <button type="button" class="oauth-btn kakao" id="agKakaoBtn" data-gate-oauth="kakao" aria-label="카카오로 시작하기" title="카카오로 시작하기"><span class="oi" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="#191600" d="M12 3.2C6.7 3.2 2.4 6.6 2.4 10.8c0 2.7 1.8 5.1 4.5 6.5l-.9 2.9c-.1.4.2.5.5.3l3.4-2.2c.7.1 1.4.2 2.1.2 5.3 0 9.6-3.4 9.6-7.7S17.3 3.2 12 3.2z"/><circle cx="8" cy="10.8" r="1.15" fill="#FEE500"/><circle cx="12" cy="10.8" r="1.15" fill="#FEE500"/><circle cx="16" cy="10.8" r="1.15" fill="#FEE500"/></svg></span></button>
+        <!-- v1.0.17: 네이버 로그인 — Edge Function naver-auth 경유(초록 원형 N) -->
+        <button type="button" class="oauth-btn naver" id="agNaverBtn" data-gate-oauth="naver" aria-label="네이버로 시작하기" title="네이버로 시작하기"><span class="oi" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#FFFFFF" d="M5.2 19V5h3.5l6.6 9.1V5h3.5v14h-3.5l-6.6-9.1V19H5.2z"/></svg></span></button>
         <button type="button" class="oauth-btn google" id="agGoogleBtn" data-gate-oauth="google" aria-label="Google로 계속하기" title="Google로 계속하기"><span class="oi" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.205c0-.638-.057-1.252-.164-1.841H9v3.482h4.844a4.14 4.14 0 0 1-1.797 2.716v2.258h2.909c1.702-1.567 2.684-3.874 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.909-2.258c-.806.54-1.835.86-3.047.86-2.344 0-4.328-1.584-5.037-3.71H.957v2.332A8.997 8.997 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.963 10.712A5.41 5.41 0 0 1 3.682 9c0-.594.102-1.17.281-1.712V4.956H.957A8.997 8.997 0 0 0 0 9c0 1.452.347 2.827.957 4.044l3.006-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.507.454 3.441 1.346l2.581-2.581C13.463.892 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.956l3.006 2.332C4.672 5.162 6.656 3.58 9 3.58z"/></svg></span></button>
       </div>
       <div class="ag-links">
@@ -8655,13 +8661,23 @@
     //   · Kakao  : 바로 사용 가능 (Providers > Kakao, REST API 키 + Client Secret, 이메일 미동의면 "Allow users without an email" ON)
     //   · Naver  : ⚠ 2단계(출시 후) — Supabase 기본 제공자가 없다. Custom OAuth2 Provider('custom:naver') +
     //              Edge Function 프록시(naver-userinfo, 비표준 /v1/nid/me 응답을 펼침)를 먼저 배포해야 동작한다.
+    // v1.0.17: 네이버 로그인 — Supabase 에 네이버 기본 provider 가 없어 Edge Function(naver-auth)이 OAuth 를 대신 처리한다.
+    //   /start(state 쿠키) → nid.naver.com → /callback → 앱 주소#fj_naver_token_hash=<hashed_token>
+    //   → 앱이 /auth/v1/verify(type=magiclink, token_hash) 로 정식 세션을 만들고 URL 해시를 즉시 지운다.
+    signInWithNaver: function(){
+      if(!fjSupaReady()) return Promise.reject(new Error('서버 설정을 확인해 주세요'));
+      var c = fjSupaCfg();
+      var startUrl = c.url + '/functions/v1/naver-auth/start?redirect_to=' + encodeURIComponent(fjNaverRedirectTarget());
+      location.href = startUrl;
+      return new Promise(function(){});
+    },
     signInWithOAuth: function(provider){
       if(!fjSupaReady()){
         return Promise.resolve({ ok:true, demo:true, session:null, profile:{ uid:'demo', id: provider + '_demo', email:'', name: this.providerLabel(provider) + ' 데모', provider: provider } });
       }
       if(provider === 'naver'){
-        // 2단계: Custom OAuth2 프록시(Edge Function naver-userinfo) 설정 후 provider 'custom:naver' 로 열 수 있다.
-        return Promise.reject(new Error('네이버 로그인은 Custom OAuth2(프록시) 설정 후 2단계에서 열려요'));
+        // v1.0.17: 네이버는 Edge Function naver-auth(/start → /callback → #fj_naver_token_hash) 흐름으로 로그인한다.
+        return FJAuth.signInWithNaver();
       }
       if(provider === 'apple'){
         // v1.0.16: Apple 로그인은 iOS 네이티브(FreeJobsIOS 브리지 → signInWithIdToken)에서만. 웹 OAuth 로 내보내지 않는다.
@@ -8820,6 +8836,9 @@
     handleOAuthCallback: function(url){
       try {
         var p = fjParseOAuthUrl(url);
+        // v1.0.17: 네이버 로그인(Edge Function naver-auth) 콜백 — #fj_naver_token_hash / #fj_naver_error
+        if(p.fj_naver_error){ fjNaverFail(fjNaverErrText(p.fj_naver_error)); return 'error'; }
+        if(p.fj_naver_token_hash){ fjNaverVerify(p.fj_naver_token_hash, p.fj_naver_type || 'magiclink'); return 'ok'; }
         var errDesc = p.error_description || p.error || '';
         if(errDesc){ fjAuthNotify('로그인에 실패했어요: ' + errDesc, 2800); return 'error'; }
         var at = p.access_token || '';
@@ -8879,12 +8898,13 @@
   function fjGateSetBusy(busy, which){
     fjGateBusy = !!busy;
     var lb = document.getElementById('agLoginBtn'), sb = document.getElementById('agSignupBtn');
-    var kk = document.getElementById('agKakaoBtn'), gg = document.getElementById('agGoogleBtn'), aa = document.getElementById('agAppleBtn');
+    var kk = document.getElementById('agKakaoBtn'), gg = document.getElementById('agGoogleBtn'), aa = document.getElementById('agAppleBtn'), nv = document.getElementById('agNaverBtn');
     if(lb){ lb.disabled = !!busy && which === 'login'; lb.textContent = (!busy || which !== 'login') ? '로그인' : '로그인 중…'; }
     if(sb){ sb.disabled = !!busy && which === 'signup'; sb.textContent = (!busy || which !== 'signup') ? '가입하고 시작하기' : '가입 중…'; }
     if(kk) kk.disabled = !!busy;
     if(gg) gg.disabled = !!busy;
     if(aa) aa.disabled = !!busy;
+    if(nv) nv.disabled = !!busy;
   }
   function fjGateResetToLogin(msg){
     try {
@@ -8902,7 +8922,7 @@
     var ok = !!(fjAuth && fjAuth.user);
     try { if (window.FreeJobsIOS) root.classList.add('fj-ios-native'); } catch(e){}
     root.classList.remove('fj-auth-gate', 'fj-auth-boot', 'fj-auth-ok');
-    root.classList.add(ok ? 'fj-auth-ok' : 'fj-auth-gate');
+    root.classList.add(ok ? 'fj-auth-ok' : (fjNaverPending ? 'fj-auth-boot' : 'fj-auth-gate'));
     var gate = document.getElementById('authGate');
     if(gate) gate.setAttribute('aria-hidden', ok ? 'true' : 'false');
     try {
@@ -9014,6 +9034,65 @@
     if(el && !el.hidden && el.className.indexOf('error') !== -1) fjGateMsg('');
   }
 
+  // ── v1.0.17: 네이버 로그인 — Edge Function naver-auth 경유 ─────────────────────
+  //   /start(state 쿠키) → nid.naver.com → /callback → 앱 주소#fj_naver_token_hash=<hashed_token>
+  //   → POST /auth/v1/verify (type=magiclink, token_hash) 로 정식 세션 생성 → URL 해시는 fjConsumeAuthRedirect 가 즉시 제거
+  var fjNaverPending = false;
+  function fjNaverRedirectTarget(){
+    try {
+      if(fjIsAndroidApp()) return 'freejobs://auth/callback';
+      if(fjIsIOSApp()) return 'freejobs://app/index.html';
+      if(location.protocol === 'https:' && /(^|\.)yyz3154\.github\.io$/i.test(location.hostname)) return location.origin + location.pathname;
+    } catch(e){}
+    return 'https://yyz3154.github.io/youngjun101/tax/index.html';
+  }
+  function fjNaverErrText(code){
+    var m = {
+      canceled:'네이버 로그인을 취소했어요', denied:'네이버 로그인을 취소했어요',
+      invalid_request:'네이버 로그인에 실패했어요. 다시 시도해 주세요',
+      naver_token:'네이버 로그인에 실패했어요. 잠시 후 다시 시도해 주세요',
+      naver_profile:'네이버 회원정보를 불러오지 못했어요. 다시 시도해 주세요',
+      token_generate:'로그인 정보를 만들지 못했어요. 잠시 후 다시 시도해 주세요',
+      rate_limited:'잠시 후 다시 시도해 주세요',
+      server:'로그인 처리 중 문제가 생겼어요. 잠시 후 다시 시도해 주세요',
+      invalid_redirect_to:'로그인을 시작할 수 없어요'
+    };
+    return m[String(code || '')] || '네이버 로그인에 실패했어요. 다시 시도해 주세요';
+  }
+  function fjNaverFail(msg){
+    fjNaverPending = false;
+    try { fjGateSetBusy(false); } catch(e){}
+    try { fjGateSync(); } catch(e){}
+    try { fjGateResetToLogin(''); } catch(e){}
+    try { fjGateMsg(msg || '네이버 로그인에 실패했어요. 다시 시도해 주세요', 'error'); } catch(e){}
+  }
+  function fjNaverVerify(tokenHash, type){
+    fjNaverPending = true;
+    try { fjGateMsg(''); } catch(e){}
+    try { fjGateSetBusy(true, 'naver'); } catch(e){}
+    try { fjGateSync(); } catch(e){}   // 세션 확인 스플래시(fj-auth-boot) 유지
+    var th = String(tokenHash || '').trim();
+    if(!fjSupaReady() || !th){ fjNaverFail('네이버 로그인 정보를 받지 못했어요. 다시 시도해 주세요'); return; }
+    var c = fjSupaCfg();
+    fetch(c.url + '/auth/v1/verify', {
+      method:'POST',
+      headers:{ 'apikey': c.anonKey, 'Content-Type':'application/json' },
+      body: JSON.stringify({ type: String(type || 'magiclink'), token_hash: th })
+    }).then(function(r){
+      return r.json().catch(function(){ return {}; }).then(function(d){
+        if(!r.ok || !d || !d.access_token) throw new Error(fjAuthErrKo((d && (d.error_description || d.msg || d.message || d.error_code)) || '네이버 로그인에 실패했어요'));
+        var res = fjSessionFromToken(d);
+        res.profile.provider = 'naver';   // 네이버로 로그인한 계정으로 표시
+        res.profile.naverLinked = true;
+        res.ok = true;
+        fjNaverPending = false;
+        try { fjGateSetBusy(false); } catch(e){}
+        fjAfterLogin(res, { fromGate: true });
+      });
+    }).catch(function(err){
+      fjNaverFail((err && err.message) || '네이버 로그인에 실패했어요. 다시 시도해 주세요');
+    });
+  }
   // URL 의 hash(#access_token=...) 와 query(?code=...) 를 모두 읽어 하나의 맵으로
   function fjParseOAuthUrl(url){
     var s = String(url || '');
@@ -9090,7 +9169,7 @@
   function fjConsumeAuthRedirect(){
     var s = String(location.href || '');
     var h = String(location.hash || ''), q = String(location.search || '');
-    if(h.indexOf('access_token=') === -1 && h.indexOf('error_description=') === -1 && q.indexOf('code=') === -1) return false;
+    if(h.indexOf('access_token=') === -1 && h.indexOf('error_description=') === -1 && q.indexOf('code=') === -1 && h.indexOf('fj_naver_token_hash=') === -1 && h.indexOf('fj_naver_error=') === -1 && q.indexOf('fj_naver_token_hash=') === -1 && q.indexOf('fj_naver_error=') === -1) return false;
     try { history.replaceState(null, '', location.pathname); } catch(e){}
     return FJAuth.handleOAuthCallback(s) !== 'error';
   }
