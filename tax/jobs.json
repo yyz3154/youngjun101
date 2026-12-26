@@ -1,8 +1,46 @@
 {
-  "updatedAt": "2026-12-26 08:42",
+  "updatedAt": "2026-12-26 12:17",
   "latestAppVersion": "1.0.16",
   "updateMessage": "관심 지역 새 공고 알림, 대체강사 모집 마감, 인천 신설구·부산진구 필터, 계정 탈퇴 링크가 추가됐어요.",
   "jobs": [
+    {
+      "id": "j4085",
+      "region": "경기",
+      "area": "경기 성남시",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "이매고등학교",
+      "title": "이매고등학교 일반사회 기간제교원 채용 공고(2차)",
+      "pay": "공무원보수규정 호봉 봉급(고정급)",
+      "deadline": "2026-12-28",
+      "apply": "이메일로 접수 · 이메일 접수 (imaehs@korea.kr) · 문의 031-704-4040",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=70104",
+      "posted": "2026-12-26",
+      "days": "",
+      "lat": 37.44447,
+      "lng": 127.13606
+    },
+    {
+      "id": "j4084",
+      "region": "서울",
+      "area": "서울 은평구",
+      "sports": [
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "서울은명초등학교병설유치원",
+      "title": "(은평구 은명병설유치원 방과후과정)에듀케어 휴가대체강사 1명 (27년 1월 7일~15일: 7일간 근무)",
+      "pay": "12,570원(생활임금 시급제)",
+      "deadline": "2026-12-29 23:50",
+      "apply": "이메일 접수 (myrara@sen.go.kr) · 문의 02-359-9510",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116232",
+      "posted": "2026-12-26",
+      "days": ". 1. 15.(금) 7일 11:00 ~ 19:00 (1일 8시간",
+      "lat": 37.6024,
+      "lng": 126.91502
+    },
     {
       "id": "j4083",
       "region": "충북",
