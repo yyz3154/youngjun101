@@ -3,14 +3,35 @@
 
 1순위: 같은 (기관, 지역)의 기존 공고 좌표 재사용
 2순위: 같은 (기관, 시·도)에 기존 좌표가 하나뿐이면 그 좌표
+2.5순위: geo_seed.json (2026-12-25 연구 단계에서 지오코딩해 둔 기관→지역·좌표, 추가 10개 시·도용)
 3순위: 지역(시·군·구) 중심 = 그 지역 기존 공고들의 중앙값
 4순위: 시·도 중심
 """
 from __future__ import annotations
 
 import collections
+import json
 import re
 import statistics
+from pathlib import Path
+
+_SEED_PATH = Path(__file__).with_name("geo_seed.json")
+_seed: dict | None = None
+
+
+def geo_seed() -> dict:
+    """추가 10개 시·도 기관의 지역·좌표 시드 (런타임 외부 지오코딩 없음)."""
+    global _seed
+    if _seed is None:
+        try:
+            _seed = json.loads(_SEED_PATH.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            _seed = {}
+    return _seed
+
+
+def seed_entry(region: str, org: str) -> dict | None:
+    return geo_seed().get(f"{(region or '').strip()}|{_norm_org(org)}")
 
 
 def _norm_org(org: str) -> str:
@@ -85,6 +106,9 @@ class Geocoder:
         hit = self.org_region.get((org, region))
         if hit:
             return hit[0], hit[1], "org-region"
+        sd = seed_entry(region, org)
+        if sd and sd.get("lat") is not None:
+            return float(sd["lat"]), float(sd["lng"]), "seed"
         hit = self._area_lookup(area)
         if hit:
             return hit[0], hit[1], "area"

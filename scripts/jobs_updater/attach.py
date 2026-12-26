@@ -7,12 +7,15 @@
 from __future__ import annotations
 
 import io
+import logging
 import re
 import zipfile
 import zlib
 
 from .config import MAX_ATTACHMENT_BYTES, MAX_ATT_TEXT
 from .net import Fetcher, FetchError
+
+logging.getLogger("pypdf").setLevel(logging.ERROR)  # 깨진 첨부 pdf 의 'EOF marker not found' 소음 억제
 
 
 def sniff_ext(data: bytes) -> str:
@@ -167,11 +170,12 @@ def extract_bytes(data: bytes) -> tuple[str, str]:
 
 
 def download_and_extract(fetcher: Fetcher, url: str, *, method: str = "GET", data=None,
-                         referer: str | None = None) -> tuple[str, str]:
+                         referer: str | None = None,
+                         max_bytes: int | None = None) -> tuple[str, str]:
     """첨부 URL 하나를 받아 (ext, text) 반환. 실패·미지원 형식이면 ('', '')."""
     try:
         r = fetcher.request(method, url, data=data, referer=referer, binary=True,
-                            max_bytes=MAX_ATTACHMENT_BYTES)
+                            max_bytes=max_bytes or MAX_ATTACHMENT_BYTES)
     except FetchError:
         return "", ""
     return extract_bytes(r.content)

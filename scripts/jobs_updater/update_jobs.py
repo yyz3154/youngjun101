@@ -5,10 +5,10 @@
 사용 예:
     python scripts/jobs_updater/update_jobs.py --dry-run          # jobs.json 은 안 건드리고 결과만 확인
     python scripts/jobs_updater/update_jobs.py                    # 실제로 tax/jobs.json 갱신
-    python scripts/jobs_updater/update_jobs.py --probe            # 포털 6곳 접속 가능 여부만 확인
+    python scripts/jobs_updater/update_jobs.py --probe            # 포털 16곳 접속 가능 여부만 확인
     python scripts/jobs_updater/update_jobs.py --only sen,goe     # 특정 포털만
 
-종료 코드: 0 = 정상(변경 없음 포함), 2 = 6개 포털 모두 실패, 1 = 치명적 오류
+종료 코드: 0 = 정상(변경 없음 포함), 2 = 요청한 포털 모두 실패, 1 = 치명적 오류
 """
 from __future__ import annotations
 
@@ -25,26 +25,33 @@ from zoneinfo import ZoneInfo
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from jobs_updater import portals as P  # type: ignore[no-redef]
+    from jobs_updater import portals_extra as PX  # type: ignore[no-redef]
     from jobs_updater import store as S  # type: ignore[no-redef]
     from jobs_updater.config import (  # type: ignore[no-redef]
-        MAX_NEW_ROWS, PORTALS, PRUNE_AFTER_DAYS,
+        INSECURE_TLS_HOSTS, LEGACY_TLS_HOSTS, MAX_NEW_ROWS, PORTALS, PRUNE_AFTER_DAYS,
     )
     from jobs_updater.geocode import Geocoder  # type: ignore[no-redef]
     from jobs_updater.net import Fetcher, FetchError, public_ip  # type: ignore[no-redef]
 else:
     from . import portals as P
+    from . import portals_extra as PX
     from . import store as S
-    from .config import MAX_NEW_ROWS, PORTALS, PRUNE_AFTER_DAYS
+    from .config import INSECURE_TLS_HOSTS, LEGACY_TLS_HOSTS, MAX_NEW_ROWS, PORTALS, PRUNE_AFTER_DAYS
     from .geocode import Geocoder
     from .net import Fetcher, FetchError, public_ip
 
 KST = ZoneInfo("Asia/Seoul")
+# 추가 10개 시·도 수집기 합치기 (portals.py + portals_extra.py = 16개 포털)
+P.COLLECTORS.update(PX.COLLECTORS)
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_JOBS = REPO_ROOT / "tax" / "jobs.json"
 
 PORTAL_LABEL = {
     "sen": "서울(SEN)", "goe": "경기(GOE)", "gne": "경남(GNE)",
     "dje": "대전(DJE)", "cbe": "충북(CBE)", "jje": "제주(JJE)",
+    "ice": "인천(ICE)", "pen": "부산(PEN)", "dge": "대구(DGE)",
+    "cne": "충남(CNE)", "gbe": "경북(GBE)", "jne": "전남(JNE)",
+    "jbe": "전북(JBE)", "gwe": "강원(GWE)", "gen": "광주(GEN)", "use": "울산(USE)",
 }
 
 
@@ -63,6 +70,16 @@ def probe_all(fetcher: Fetcher) -> dict:
         "dje": lambda: fetcher.post(P.DJE_LIST, data={"pageIndex": 1}),
         "cbe": lambda: fetcher.get(P.CBE_LIST, params={"mi": "10216", "bbsId": "1890", "currPage": 1}),
         "jje": lambda: fetcher.get(P.JJE_LIST + "1"),
+        "ice": lambda: fetcher.get(PX.ICE_LIST, params={"currPage": 1}),
+        "pen": lambda: fetcher.get(PX.PEN_LIST, params={"currPage": 1}),
+        "dge": lambda: PX.probe_dge(fetcher),
+        "cne": lambda: fetcher.get(PX.CNE_LIST.format(bid="643", p=1)),
+        "gbe": lambda: fetcher.get(PX.GBE_LIST.format(mi=3626, bbs=1887), params={"currPage": 1}),
+        "jne": lambda: fetcher.get(PX._jne_list_url(1)),
+        "jbe": lambda: fetcher.get(PX.JBE_LIST.format(code="M01060202", p=1)),
+        "gwe": lambda: fetcher.get(PX.GWE_LIST.format(p=1)),
+        "gen": lambda: fetcher.get(PX.GEN_LIST.format(cate="003001001001", p=1)),
+        "use": lambda: fetcher.get(PX.USE_LIST),
     }
     out = {}
     for name, fn in probes.items():
@@ -98,7 +115,8 @@ def run(args) -> int:
         log("실행할 포털이 없습니다.")
         return 1
 
-    fetcher = Fetcher(timeout=args.timeout, retries=args.retries)
+    fetcher = Fetcher(timeout=args.timeout, retries=args.retries,
+                      legacy_tls_hosts=LEGACY_TLS_HOSTS, insecure_hosts=INSECURE_TLS_HOSTS)
     ip = public_ip()
     log(f"run_at={run_at} KST, today={today}, dry_run={args.dry_run}, portals={only}, egress_ip={ip or '?'}")
 
@@ -327,8 +345,8 @@ def parse_args(argv=None):
     ap = argparse.ArgumentParser(description="프리잡스 채용공고 자동 수집기")
     ap.add_argument("--jobs", default=str(DEFAULT_JOBS), help="tax/jobs.json 경로")
     ap.add_argument("--dry-run", action="store_true", help="jobs.json 을 쓰지 않고 결과만 계산")
-    ap.add_argument("--probe", action="store_true", help="포털 6곳 접속 가능 여부만 확인")
-    ap.add_argument("--only", default="", help="쉼표 구분 포털 (sen,goe,gne,dje,cbe,jje)")
+    ap.add_argument("--probe", action="store_true", help="포털 16곳 접속 가능 여부만 확인")
+    ap.add_argument("--only", default="", help="쉼표 구분 포털 (sen,goe,gne,dje,cbe,jje,ice,pen,dge,cne,gbe,jne,jbe,gwe,gen,use)")
     ap.add_argument("--today", default="", help="오늘 날짜 강제 지정 (YYYY-MM-DD, 테스트용)")
     ap.add_argument("--max-new", type=int, default=MAX_NEW_ROWS, help="이번 실행 최대 신규 공고 수")
     ap.add_argument("--workers", type=int, default=4, help="포털별 상세 요청 동시 수")

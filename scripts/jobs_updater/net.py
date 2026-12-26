@@ -2,13 +2,32 @@
 """HTTP 요청 도우미 — 타임아웃·재시도·차단(403/429) 판별."""
 from __future__ import annotations
 
+import ssl
 import threading
 import time
 from dataclasses import dataclass, field
+from urllib.parse import urlparse
 
 import requests
+import urllib3
+from requests.adapters import HTTPAdapter
 
 from .config import HTTP_RETRIES, HTTP_TIMEOUT, UA
+
+# 인증서 검증을 생략하는 호스트(afschool.use.go.kr, after.gen.go.kr)용 경고만 끈다
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+
+
+class LegacyTLSAdapter(HTTPAdapter):
+    """옛 TLS 서버(DH_KEY_TOO_SMALL 등)용 어댑터 — 예: after.gen.go.kr."""
+
+    def init_poolmanager(self, *args, **kwargs):  # noqa: D401
+        ctx = ssl.create_default_context()
+        ctx.check_hostname = False
+        ctx.verify_mode = ssl.CERT_NONE
+        ctx.set_ciphers("DEFAULT@SECLEVEL=1")
+        kwargs["ssl_context"] = ctx
+        return super().init_poolmanager(*args, **kwargs)
 
 
 class FetchError(Exception):
@@ -44,10 +63,14 @@ class Fetcher:
     한 포털이 막혀도(403·타임아웃) 예외로 표시해 호출한 쪽이 그 포털만 건너뛰게 한다.
     """
 
-    def __init__(self, timeout: int = HTTP_TIMEOUT, retries: int = HTTP_RETRIES, delay: float = 0.0):
+    def __init__(self, timeout: int = HTTP_TIMEOUT, retries: int = HTTP_RETRIES, delay: float = 0.0,
+                 legacy_tls_hosts=(), insecure_hosts=()):
         self.timeout = timeout
         self.retries = retries
         self.delay = delay
+        # 호스트별 TLS 예외 설정 (기본 포털에는 영향 없음)
+        self.legacy_tls_hosts = set(legacy_tls_hosts)
+        self.insecure_hosts = set(insecure_hosts)
         self._local = threading.local()
 
     @property
@@ -62,6 +85,8 @@ class Fetcher:
                 "Accept-Language": "ko-KR,ko;q=0.9,en;q=0.8",
                 "Connection": "keep-alive",
             })
+            for host in self.legacy_tls_hosts:
+                s.mount(f"https://{host}/", LegacyTLSAdapter())
             self._local.session = s
         return s
 
@@ -72,11 +97,15 @@ class Fetcher:
             headers["Referer"] = referer
         last_err: FetchError | None = None
         t0 = time.time()
+        host = urlparse(url).hostname or ""
+        verify = None
+        if host in self.insecure_hosts or host in self.legacy_tls_hosts:
+            verify = False  # 인증서 체인 불완전/옛 TLS 서버 (해당 호스트 요청에만 적용)
         for attempt in range(self.retries + 1):
             try:
                 r = self.session.request(
                     method, url, params=params, data=data, headers=headers,
-                    timeout=self.timeout, allow_redirects=True, stream=binary,
+                    timeout=self.timeout, allow_redirects=True, stream=binary, verify=verify,
                 )
                 if r.status_code in (403, 429, 451):
                     raise FetchError(f"HTTP {r.status_code} (차단 의심)", _kind_for_status(r.status_code), r.status_code)

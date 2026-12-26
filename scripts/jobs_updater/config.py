@@ -24,7 +24,21 @@ PRUNE_AFTER_DAYS = 5
 MAX_NEW_ROWS = 400
 
 # 실행할 포털 목록 (순서 = 요약 출력 순서)
-PORTALS = ["sen", "goe", "gne", "dje", "cbe", "jje"]
+# 기존 6곳(서울·경기·경남·대전·충북·제주) + 추가 10곳(인천·부산·대구·충남·경북·전남·전북·광주·강원·울산)
+PORTALS = ["sen", "goe", "gne", "dje", "cbe", "jje",
+           "ice", "pen", "dge", "cne", "gbe", "jne", "jbe", "gwe", "gen", "use"]
+
+# 목록 페이지를 앞에서부터 읽을 때 "게시일" 기준으로 어디까지 내려갈지 (일)
+LIST_LOOKBACK_DAYS = 21
+
+# 마감일로 인정할 최대 미래 일수 (운영기간·계약기간 날짜를 마감일로 잘못 집는 것 방지)
+DEADLINE_MAX_DAYS = 180
+
+# 호스트별 TLS 예외 (기본 포털에는 영향 없음)
+#  - after.gen.go.kr: 옛 TLS(DH_KEY_TOO_SMALL) → SECLEVEL=1
+#  - afschool.use.go.kr: 인증서 체인 불완전 → 검증 생략
+LEGACY_TLS_HOSTS = ("after.gen.go.kr",)
+INSECURE_TLS_HOSTS = ("afschool.use.go.kr",)
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120.0 Safari/537.36")

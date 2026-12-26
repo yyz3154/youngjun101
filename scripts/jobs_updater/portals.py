@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
-"""6개 시·도 교육청 채용공고 사이트 수집기.
+"""16개 시·도 교육청 채용공고 사이트 수집기.
 
-서울(SEN) · 경기(GOE) · 경남(GNE) · 대전(DJE) · 충북(CBE) · 제주(JJE)
+기존 6곳: 서울(SEN) · 경기(GOE) · 경남(GNE) · 대전(DJE) · 충북(CBE) · 제주(JJE)
+추가 10곳: 인천·부산·대구·충남·경북·전남·전북·강원·광주·울산 → portals_extra.py
 각 포털은 완전히 독립적으로 동작한다: 한 포털이 차단(403)·타임아웃으로 실패해도
 PortalResult 로 상태만 남기고 나머지 포털은 계속 진행한다.
 """
@@ -981,3 +982,5 @@ COLLECTORS = {
     "cbe": collect_cbe,
     "jje": collect_jje,
 }
+# 추가 10개 시·도(인천·부산·대구·충남·경북·전남·전북·강원·광주·울산)는 portals_extra.py 에 있다.
+# update_jobs.py 가 시작할 때 COLLECTORS.update(portals_extra.COLLECTORS) 로 합친다.
