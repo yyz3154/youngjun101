@@ -410,8 +410,8 @@ def _att(ctx: Ctx, links: list, referer: str, max_bytes: int | None = None) -> s
     return "\n\n".join(texts)[:MAX_ATT_TEXT]
 
 
-def _finish_details(ctx: Ctx, res: PortalResult, cands: list, fn) -> None:
-    results = _parallel(fn, cands, ctx.workers)
+def _finish_details(ctx: Ctx, res: PortalResult, cands: list, fn, workers: int | None = None) -> None:
+    results = _parallel(fn, cands, workers or ctx.workers)
     for c, out in zip(cands, results):
         key = c.get("sn") or c.get("sid") or c.get("num") or "?"
         if isinstance(out, FetchError):
@@ -537,6 +537,17 @@ def collect_ice(ctx: Ctx) -> PortalResult:
         res.http = r.status
         res.list_pages = page
         items = _ice_parse_list(r.text)
+        if not items and page == 1:
+            # 해외·클라우드 IP 에서 빈 응답(HTTP 200)이 오는 경우가 있어 진단 정보를 남기고 한 번 더 시도
+            res.err(f"ice 목록 0건(1차): http={r.status} len={len(r.text)} final={r.url[:100]} "
+                    f"body={T.N(r.text)[:110]!r}")
+            time.sleep(1.5)
+            r = ctx.fetcher.get(ICE_LIST, params={"currPage": page}, referer=ICE_BASE + "/")
+            res.http = r.status
+            items = _ice_parse_list(r.text)
+            if not items:
+                res.err(f"ice 목록 0건(2차): http={r.status} len={len(r.text)} "
+                        f"body={T.N(r.text)[:110]!r}")
         if not items:
             break
         posted_page = []
@@ -1242,7 +1253,7 @@ def collect_gbe(ctx: Ctx) -> PortalResult:
                 break
     res.list_items = len(seen)
     res.candidates = len(cands)
-    _finish_details(ctx, res, cands, lambda c: _gbe_one(ctx, c))
+    _finish_details(ctx, res, cands, lambda c: _gbe_one(ctx, c), workers=min(ctx.workers, 3))
     res.elapsed_s = round(time.time() - t0, 1)
     res.status = "ok" if res.details_failed == 0 else "partial"
     return res
