@@ -101,11 +101,14 @@ class Fetcher:
         verify = None
         if host in self.insecure_hosts or host in self.legacy_tls_hosts:
             verify = False  # 인증서 체인 불완전/옛 TLS 서버 (해당 호스트 요청에만 적용)
+        req_timeout = self.timeout
+        if isinstance(self.timeout, (int, float)) and self.timeout > 12:
+            req_timeout = (10, self.timeout)  # (연결, 응답) — 연결 타임아웃 실패 비용을 줄인다
         for attempt in range(self.retries + 1):
             try:
                 r = self.session.request(
                     method, url, params=params, data=data, headers=headers,
-                    timeout=self.timeout, allow_redirects=True, stream=binary, verify=verify,
+                    timeout=req_timeout, allow_redirects=True, stream=binary, verify=verify,
                 )
                 if r.status_code in (403, 429, 451):
                     raise FetchError(f"HTTP {r.status_code} (차단 의심)", _kind_for_status(r.status_code), r.status_code)

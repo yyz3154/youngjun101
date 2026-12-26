@@ -410,17 +410,21 @@ def _att(ctx: Ctx, links: list, referer: str, max_bytes: int | None = None) -> s
     return "\n\n".join(texts)[:MAX_ATT_TEXT]
 
 
-def _finish_details(ctx: Ctx, res: PortalResult, cands: list, fn, workers: int | None = None) -> None:
+def _finish_details(ctx: Ctx, res: PortalResult, cands: list, fn, workers: int | None = None) -> list:
+    """상세 수집 결과를 res 에 반영하고, 실패(FetchError·예외)한 후보 목록을 돌려준다."""
     results = _parallel(fn, cands, workers or ctx.workers)
+    failed = []
     for c, out in zip(cands, results):
         key = c.get("sn") or c.get("sid") or c.get("num") or "?"
         if isinstance(out, FetchError):
             res.details_failed += 1
             res.err(f"{res.name} {key}: {out}")
+            failed.append(c)
             continue
         if isinstance(out, Exception):
             res.details_failed += 1
             res.err(f"{res.name} {key}: {type(out).__name__}: {out}")
+            failed.append(c)
             continue
         row, why = out
         res.details_ok += 1
@@ -429,6 +433,7 @@ def _finish_details(ctx: Ctx, res: PortalResult, cands: list, fn, workers: int |
             continue
         res.rows.append(row)
     res.kept = len(res.rows)
+    return failed
 
 
 def _strip_label(cell: str, label: str) -> str:
@@ -1253,7 +1258,12 @@ def collect_gbe(ctx: Ctx) -> PortalResult:
                 break
     res.list_items = len(seen)
     res.candidates = len(cands)
-    _finish_details(ctx, res, cands, lambda c: _gbe_one(ctx, c), workers=min(ctx.workers, 3))
+    failed = _finish_details(ctx, res, cands, lambda c: _gbe_one(ctx, c))
+    if failed:
+        # gbe.kr 는 클라우드 IP 에서 연결 타임아웃이 간헐적으로 난다 → 잠시 뒤 실패분만 한 번 더 시도
+        time.sleep(2.0)
+        res.details_failed -= len(failed)
+        _finish_details(ctx, res, failed, lambda c: _gbe_one(ctx, c))
     res.elapsed_s = round(time.time() - t0, 1)
     res.status = "ok" if res.details_failed == 0 else "partial"
     return res
