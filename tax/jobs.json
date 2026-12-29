@@ -1,8 +1,360 @@
 {
-  "updatedAt": "2026-12-30 02:29",
+  "updatedAt": "2026-12-30 08:38",
   "latestAppVersion": "1.0.17",
   "updateMessage": "네이버 로그인 버튼, 복구용 이메일·비밀번호 찾기, 문의 이메일 통일, 부산진구 표기 정비와 최신 공고가 반영됐어요.",
   "jobs": [
+    {
+      "id": "j5001",
+      "region": "강원",
+      "area": "강원 동해시",
+      "sports": [
+        "기타 방과후"
+      ],
+      "type": "방과후",
+      "org": "동해광희중학교",
+      "title": "[사립교원] 2027학년도 동해광희중학교 중등교사 임용후보자 선정 2차 시험 시행계획 공고",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-08 16:30",
+      "apply": "문의 033-520-0813",
+      "url": "https://www.gwe.go.kr/main/bbs/view.do?key=bTIzMDcyMTA1ODU2MzM=&bbsSn=59043&pageIndex=1",
+      "posted": "2026-12-30",
+      "days": ". 8.(금) [5일간], 09:00 ~ 16:30 동해광희중학교 / 027년 1월 13일(수) 09:30~12:00 (09:10",
+      "lat": 37.58635,
+      "lng": 128.28102
+    },
+    {
+      "id": "j5000",
+      "region": "강원",
+      "area": "강원",
+      "sports": [
+        "체육·뉴스포츠",
+        "영어",
+        "주산·수학",
+        "과학·레고·로봇",
+        "악기·오케스트라",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "유봉여자고등학교",
+      "title": "2027학년도 기간제교사 채용 공고",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-07",
+      "apply": "이메일 접수 (82soda@naver.com) · 문의 033-255-6015",
+      "url": "https://www.gwe.go.kr/main/bbs/view.do?key=bTIzMDcyMTA1ODU2MzM=&bbsSn=59044&pageIndex=1",
+      "posted": "2026-12-30",
+      "days": "",
+      "lat": 37.58635,
+      "lng": 128.28102
+    },
+    {
+      "id": "j4999",
+      "region": "부산",
+      "area": "부산",
+      "sports": [
+        "체육·뉴스포츠",
+        "미술·클레이",
+        "방송댄스·피아노",
+        "악기·오케스트라"
+      ],
+      "type": "방과후",
+      "org": "신호중학교",
+      "title": "2027학년도 신호중학교 자유학기활동 프로그램 개인위탁 운영자(강사) 모집 공고",
+      "pay": "시간당 35,000원(45분 수업 기준)",
+      "deadline": "2027-01-06",
+      "apply": "이메일 접수 (iyoussam@shinho.ms.kr)",
+      "url": "https://www.pen.go.kr/main/na/ntt/selectNttInfo.do?mi=30367&bbsId=2364&nttSn=1188062",
+      "posted": "2026-12-30",
+      "days": "수요일 5,6교시 (13:20~15:00",
+      "lat": 35.18559,
+      "lng": 129.06609
+    },
+    {
+      "id": "j4998",
+      "region": "부산",
+      "area": "부산 동래구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "부산내성중학교",
+      "title": "2027학년도 부산내성중학교 기간제교사 채용 공고(진로)(2차)",
+      "pay": "공무원보수규정 호봉 봉급(고정급)",
+      "deadline": "2027-01-04",
+      "apply": "공고문 참조",
+      "url": "https://www.pen.go.kr/main/na/ntt/selectNttInfo.do?mi=30367&bbsId=2364&nttSn=1188066",
+      "posted": "2026-12-30",
+      "days": "",
+      "lat": 35.20337,
+      "lng": 129.07701
+    },
+    {
+      "id": "j4997",
+      "region": "부산",
+      "area": "부산",
+      "sports": [
+        "체육·뉴스포츠",
+        "영어",
+        "미술·클레이",
+        "악기·오케스트라",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "가야고등학교",
+      "title": "2027학년도 가야고등학교 기간제교사 채용 공고(영어,일반사회,윤리,생물,음악,미술,체육,전문상담)",
+      "pay": "공무원보수규정 호봉 봉급(고정급)",
+      "deadline": "2027-01-05",
+      "apply": "이메일 접수 (kaya34@naver.com) · 문의 051-893-1881",
+      "url": "https://www.pen.go.kr/main/na/ntt/selectNttInfo.do?mi=30367&bbsId=2364&nttSn=1188067",
+      "posted": "2026-12-30",
+      "days": "",
+      "lat": 35.18559,
+      "lng": 129.06609
+    },
+    {
+      "id": "j4996",
+      "region": "인천",
+      "area": "인천 제물포구",
+      "sports": [
+        "영어",
+        "주산·수학",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "동산고등학교",
+      "title": "2027학년도 동산고등학교 기간제 교사(영어, 수학) 채용 공고",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-06",
+      "apply": "이메일 접수 (dongsan-hs@naver.com) · 문의 032-763-7825",
+      "url": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?mi=10994&bbsId=1981&nttSn=3394397",
+      "posted": "2026-12-30",
+      "days": "",
+      "lat": 37.47374,
+      "lng": 126.63998
+    },
+    {
+      "id": "j4995",
+      "region": "인천",
+      "area": "인천 제물포구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "제물포고등학교",
+      "title": "2027학년도 제물포고등학교 기간제교원(지리) 채용 계획",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-02",
+      "apply": "이메일 접수 (idjy91@naver.com) · 문의 032-770-4763",
+      "url": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?mi=10994&bbsId=1981&nttSn=3394399",
+      "posted": "2026-12-30",
+      "days": "027.08.08 전일제 (08:00~16:40) 기간제 교원",
+      "lat": 37.47374,
+      "lng": 126.63989
+    },
+    {
+      "id": "j4994",
+      "region": "경남",
+      "area": "경남 거제시",
+      "sports": [
+        "체육·뉴스포츠",
+        "미술·클레이",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "마전초",
+      "title": "2027학년도 돌봄교실 특기·적성 프로그램 개인위탁 외부강사 모집 공고",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-06",
+      "apply": "문의 055-681-7755",
+      "url": "https://www.gne.go.kr/works/user/recruitment/BD_recruitmentDetail.do?regSn=1818118",
+      "posted": "2026-12-30",
+      "days": "",
+      "lat": 34.88047,
+      "lng": 128.63814
+    },
+    {
+      "id": "j4993",
+      "region": "경남",
+      "area": "경남 거제시",
+      "sports": [
+        "배드민턴",
+        "영어",
+        "과학·레고·로봇",
+        "컴퓨터·코딩",
+        "요리·제과"
+      ],
+      "type": "방과후",
+      "org": "마전초",
+      "title": "2027학년도 방과후학교 개인위탁 외부강사 모집 공고",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-06",
+      "apply": "문의 055-681-7755",
+      "url": "https://www.gne.go.kr/works/user/recruitment/BD_recruitmentDetail.do?regSn=1818119",
+      "posted": "2026-12-30",
+      "days": "화,금), 컴퓨터(월,수), 로봇과학(수),",
+      "lat": 34.88047,
+      "lng": 128.63814
+    },
+    {
+      "id": "j4992",
+      "region": "경남",
+      "area": "경남 김해시",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "김해분성고",
+      "title": "2027학년도 김해분성고 계약제교원(기간제교원, 윤리)채용 공고",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-04",
+      "apply": "이메일 접수 (bunsunghs@hanmail.net) · 문의 055-331-2151",
+      "url": "https://www.gne.go.kr/works/user/recruitment/BD_recruitmentDetail.do?regSn=1818120",
+      "posted": "2026-12-30",
+      "days": "",
+      "lat": 35.22791,
+      "lng": 128.88954
+    },
+    {
+      "id": "j4991",
+      "region": "경남",
+      "area": "경남 김해시",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "월산중",
+      "title": "2027학년도 월산중 계약제교원(기간제교사-국어) 채용 공고",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-03",
+      "apply": "이메일 접수 (weolsanms@hanmail.net) · 문의 055-314-0582",
+      "url": "https://www.gne.go.kr/works/user/recruitment/BD_recruitmentDetail.do?regSn=1818121",
+      "posted": "2026-12-30",
+      "days": "",
+      "lat": 35.22791,
+      "lng": 128.88954
+    },
+    {
+      "id": "j4990",
+      "region": "경기",
+      "area": "경기 광명시",
+      "sports": [
+        "주산·수학",
+        "과학·레고·로봇",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "진성고등학교",
+      "title": "2027학년도 진성고등학교 기간제교원 채용 공고(국어,일반사회,생명과학,수학,물리)",
+      "pay": "공무원보수규정 호봉 봉급(고정급)",
+      "deadline": "2027-01-10",
+      "apply": "우편, 이메일 · 이메일 접수 (jinsunggo@korea.kr) · 문의 02-6204-3090",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=70365",
+      "posted": "2026-12-30",
+      "days": "",
+      "lat": 37.46399,
+      "lng": 126.87573
+    },
+    {
+      "id": "j4989",
+      "region": "서울",
+      "area": "서울 강북구",
+      "sports": [
+        "기타 방과후",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "서울애화학교",
+      "title": "2027학년도 서울애화학교 기간제 교원 채용공고",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-11 16:00",
+      "apply": "이메일 접수 (joyjoa319@sen.go.kr) · 문의 02-987-5161",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=117335",
+      "posted": "2026-12-30",
+      "days": "",
+      "lat": 37.63079,
+      "lng": 127.0236
+    },
+    {
+      "id": "j4988",
+      "region": "서울",
+      "area": "서울 은평구",
+      "sports": [
+        "영어",
+        "주산·수학",
+        "과학·레고·로봇",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "하나고등학교",
+      "title": "2027학년도 하나고등학교 기간제교원(국어,수학,영어,일반사회,물리,지구과학) 채용 공고",
+      "pay": "공무원보수규정 호봉 봉급(고정급)",
+      "deadline": "2027-01-03 23:59",
+      "apply": "이메일 접수 (hana2@hana.hs.kr) · 문의 02-6913-1702",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=117347",
+      "posted": "2026-12-30",
+      "days": "",
+      "lat": 37.6024,
+      "lng": 126.91582
+    },
+    {
+      "id": "j4987",
+      "region": "서울",
+      "area": "서울 은평구",
+      "sports": [
+        "악기·오케스트라",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "선일여자고등학교",
+      "title": "2027학년도 선일여자고등학교 계약제교원(기간제교사) 채용공고_음악(1)",
+      "pay": "공무원보수규정 호봉 봉급(고정급)",
+      "deadline": "2027-01-02 14:00",
+      "apply": "이메일 접수 (jjong0317@sen.go.kr) · 문의 02-355-9994",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=117352",
+      "posted": "2026-12-30",
+      "days": "",
+      "lat": 37.61925,
+      "lng": 126.91282
+    },
+    {
+      "id": "j4986",
+      "region": "서울",
+      "area": "서울 중랑구",
+      "sports": [
+        "주산·수학",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "면목고등학교",
+      "title": "2027학년도 면목고등학교 기간제 교원 채용공고_(국어,수학)",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-04 16:00",
+      "apply": "이메일 접수 (yjtati99@naver.com) · 문의 02-435-0003",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=117374",
+      "posted": "2026-12-30",
+      "days": "",
+      "lat": 37.58434,
+      "lng": 127.0966
+    },
+    {
+      "id": "j4985",
+      "region": "서울",
+      "area": "서울 중랑구",
+      "sports": [
+        "주산·수학",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "면목고등학교",
+      "title": "2027학년도 면목고등학교 기간제 교원 채용공고_(일반사회)",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-04 16:00",
+      "apply": "이메일 접수 (yjtati99@naver.com) · 문의 02-435-0003",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=117375",
+      "posted": "2026-12-30",
+      "days": "",
+      "lat": 37.58434,
+      "lng": 127.0966
+    },
     {
       "id": "j4984",
       "region": "부산",
