@@ -1,8 +1,253 @@
 {
-  "updatedAt": "2026-12-29 18:34",
+  "updatedAt": "2026-12-29 20:28",
   "latestAppVersion": "1.0.17",
   "updateMessage": "네이버 로그인 버튼, 복구용 이메일·비밀번호 찾기, 문의 이메일 통일, 부산진구 표기 정비와 최신 공고가 반영됐어요.",
   "jobs": [
+    {
+      "id": "j4979",
+      "region": "경북",
+      "area": "경북 안동시",
+      "sports": [
+        "컴퓨터·코딩"
+      ],
+      "type": "방과후",
+      "org": "서선초등학교",
+      "title": "2027학년도 선택형 교육 프로그램 개인위탁 외부강사 모집 공고[서선초]",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-06",
+      "apply": "이메일 접수 (hrp.adedu@gmail.com)",
+      "url": "https://www.gbe.kr/main/na/ntt/selectNttInfo.do?mi=3642&bbsId=1892&nttSn=1675956",
+      "posted": "2026-12-29",
+      "days": "",
+      "lat": 36.57454,
+      "lng": 128.7096
+    },
+    {
+      "id": "j4978",
+      "region": "경북",
+      "area": "경북 영천시",
+      "sports": [
+        "음악줄넘기",
+        "탁구",
+        "체육·뉴스포츠",
+        "영어",
+        "한자·한국사",
+        "미술·클레이",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "지곡초등학교",
+      "title": "2027학년도 지곡초등학교 초등돌봄·교육 프로그램 개인위탁 외부강사 모집 공고",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-07",
+      "apply": "이메일 접수 (sodami119@gbe.kr) · 문의 054-337-3015",
+      "url": "https://www.gbe.kr/main/na/ntt/selectNttInfo.do?mi=3642&bbsId=1892&nttSn=1675972",
+      "posted": "2026-12-29",
+      "days": "",
+      "lat": 35.99,
+      "lng": 128.90993
+    },
+    {
+      "id": "j4977",
+      "region": "경북",
+      "area": "경북 안동시",
+      "sports": [
+        "방송댄스·피아노"
+      ],
+      "type": "방과후",
+      "org": "일직초등학교",
+      "title": "2027학년도 선택형 교육 프로그램 개인위탁 외부강사 모집 공고[일직초]",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-06",
+      "apply": "이메일 접수 (hrp.adedu@gmail.com)",
+      "url": "https://www.gbe.kr/main/na/ntt/selectNttInfo.do?mi=3642&bbsId=1892&nttSn=1676007",
+      "posted": "2026-12-29",
+      "days": "",
+      "lat": 36.57454,
+      "lng": 128.7096
+    },
+    {
+      "id": "j4976",
+      "region": "경북",
+      "area": "경북 포항시",
+      "sports": [
+        "기타 방과후"
+      ],
+      "type": "방과후",
+      "org": "포항제철공업고등학교",
+      "title": "포항제철공업고등학교 창의적 체험활동 강사 채용 공고",
+      "pay": "강사료: 35,000원",
+      "deadline": "2027-01-05",
+      "apply": "공고문 참조",
+      "url": "https://www.gbe.kr/main/na/ntt/selectNttInfo.do?mi=3642&bbsId=1892&nttSn=1676010",
+      "posted": "2026-12-29",
+      "days": "",
+      "lat": 36.02204,
+      "lng": 129.32702
+    },
+    {
+      "id": "j4975",
+      "region": "인천",
+      "area": "인천 제물포구",
+      "sports": [
+        "기타 방과후"
+      ],
+      "type": "방과후",
+      "org": "인성여자고등학교",
+      "title": "2027학년도 학교법인 제일학원(인성여자고등학교) 중등학교교사(정규) 채용 제2차 시행 계획 공고",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-04",
+      "apply": "문의 032-627-1828",
+      "url": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?mi=10994&bbsId=1981&nttSn=3394402",
+      "posted": "2026-12-29",
+      "days": "(월) [4일간] 매근무일 10:00~16:00 단,점심시간( / 0~16:00 단,점심시간(11:30~12:30) 제외 인성여",
+      "lat": 37.47374,
+      "lng": 126.63998
+    },
+    {
+      "id": "j4974",
+      "region": "제주",
+      "area": "제주",
+      "sports": [
+        "체육·뉴스포츠",
+        "방송댄스·피아노"
+      ],
+      "type": "방과후",
+      "org": "해안초등학교",
+      "title": "2027학년도 해안초 자율동아리(방송댄스, 뉴스포츠) 강사 모집 공고",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-05 14:00",
+      "apply": "문의 064-797-8404",
+      "url": "https://www.jje.go.kr/board/view.jje?boardId=BBS_0000985&menuCd=DOM_000000103003010000&orderBy=REGISTER_DATE+DESC&paging=ok&startPage=1&dataSid=1492085",
+      "posted": "2026-12-29",
+      "days": "월요일 2시간 -연간 총 54시간 1 2 방송댄 / 수요일 2시간 -연간 54시간 1",
+      "lat": 33.40703,
+      "lng": 126.48921
+    },
+    {
+      "id": "j4973",
+      "region": "제주",
+      "area": "제주 제주시",
+      "sports": [
+        "영어"
+      ],
+      "type": "방과후",
+      "org": "삼성초등학교",
+      "title": "2027학년도 삼성초등학교 방과후학교 프로그램 개인위탁 외부강사 모집 공고 (2차)",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-05 15:00",
+      "apply": "문의 064)720-0704",
+      "url": "https://www.jje.go.kr/board/view.jje?boardId=BBS_0000985&menuCd=DOM_000000103003010000&orderBy=REGISTER_DATE+DESC&paging=ok&startPage=1&dataSid=1492130",
+      "posted": "2026-12-29",
+      "days": "1 1명 영어 A 1~2 14:10~14:50 09:00~0 / ~2 14:10~14:50 09:00~09:40 수 1 3시간",
+      "lat": 33.50308,
+      "lng": 126.52536
+    },
+    {
+      "id": "j4972",
+      "region": "제주",
+      "area": "제주 제주시",
+      "sports": [
+        "악기·오케스트라"
+      ],
+      "type": "방과후",
+      "org": "인화초등학교",
+      "title": "2027학년도 인화초 [학생오케스트라] 위탁 강사 모집 공고",
+      "pay": "시간당 40,000원",
+      "deadline": "2027-01-04 16:30",
+      "apply": "이메일 접수 (2eggfly@hanmail.net) · 문의 064-730-0906",
+      "url": "https://www.jje.go.kr/board/view.jje?boardId=BBS_0000985&menuCd=DOM_000000103003010000&orderBy=REGISTER_DATE+DESC&paging=ok&startPage=1&dataSid=1492191",
+      "posted": "2026-12-29",
+      "days": "금요일 3-6 금 (2시수) 학기 중 14:40~16:10 / 수요일 3-6 수 (2시수) 학기 중 14:40~16:10",
+      "lat": 33.50747,
+      "lng": 126.53789
+    },
+    {
+      "id": "j4971",
+      "region": "제주",
+      "area": "제주 제주시",
+      "sports": [
+        "수영·생존수영"
+      ],
+      "type": "방과후",
+      "org": "하귀초등학교",
+      "title": "2027학년도 하귀초등학교 방과후학교 프로그램(수영) 개인위탁 외부강사 모집 재공고",
+      "pay": "시간당 43,000원",
+      "deadline": "2027-01-04",
+      "apply": "이메일 접수 (qor588@korea.kr) · 문의 064-713-5449",
+      "url": "https://www.jje.go.kr/board/view.jje?boardId=BBS_0000985&menuCd=DOM_000000103003010000&orderBy=REGISTER_DATE+DESC&paging=ok&startPage=1&dataSid=1492288",
+      "posted": "2026-12-29",
+      "days": "수요일 5~6학년 14:00~15:30 / 목요일 3~4학년 14:00~15:30",
+      "lat": 33.47948,
+      "lng": 126.4019
+    },
+    {
+      "id": "j4970",
+      "region": "경기",
+      "area": "경기 포천시",
+      "sports": [
+        "체육·뉴스포츠",
+        "영어",
+        "주산·수학",
+        "한자·한국사",
+        "과학·레고·로봇",
+        "미술·클레이",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "동남고등학교",
+      "title": "2027학년도 동남고등학교 기간제교원 신규(1차) 채용 공고",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-04",
+      "apply": "방문접수,이메일 · 문의 031-540-5500",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=70360",
+      "posted": "2026-12-29",
+      "days": "27.01.06.( 수 ) 09:30~10:10 추후공지 수업",
+      "lat": 37.86182,
+      "lng": 127.15709
+    },
+    {
+      "id": "j4969",
+      "region": "경기",
+      "area": "경기 용인시 처인구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "포곡고등학교",
+      "title": "2027 포곡고등학교 기간제교원 채용 공고(2차)",
+      "pay": "공무원보수규정 호봉 봉급(고정급)",
+      "deadline": "2026-12-31",
+      "apply": "방문, 이메일 · 이메일 접수 (veach@naver.com) · 문의 031-329-3742",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=70361",
+      "posted": "2026-12-29",
+      "days": "",
+      "lat": 37.27274,
+      "lng": 127.22799
+    },
+    {
+      "id": "j4968",
+      "region": "서울",
+      "area": "서울 강북구",
+      "sports": [
+        "영어",
+        "주산·수학",
+        "한자·한국사",
+        "컴퓨터·코딩",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "성암국제무역고등학교",
+      "title": "2027학년도 성암국제무역고등학교 기간제교사 초빙 공고(영어,수학,역사(사회),상업,일본어,정보·컴퓨터)",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-04 11:00",
+      "apply": "이메일 접수 (nuridal121@sen.go.kr) · 문의 02-2179-1820",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=117353",
+      "posted": "2026-12-29",
+      "days": "08:20~16:20",
+      "lat": 37.63079,
+      "lng": 127.0236
+    },
     {
       "id": "j4967",
       "region": "전북",
