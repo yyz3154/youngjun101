@@ -1,8 +1,379 @@
 {
-  "updatedAt": "2026-12-31 02:14",
+  "updatedAt": "2026-12-31 08:40",
   "latestAppVersion": "1.0.17",
   "updateMessage": "네이버 로그인 버튼, 복구용 이메일·비밀번호 찾기, 문의 이메일 통일, 부산진구 표기 정비와 최신 공고가 반영됐어요.",
   "jobs": [
+    {
+      "id": "j5428",
+      "region": "광주",
+      "area": "광주",
+      "sports": [
+        "음악줄넘기",
+        "체육·뉴스포츠",
+        "주산·수학",
+        "과학·레고·로봇",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "광주용봉초등학교",
+      "title": "[공고]2027학년도 광주용봉초 방과후 프로그램 개인 위탁강사 선정",
+      "pay": "강사료: 31,040원",
+      "deadline": "2027-01-07 11:30",
+      "apply": "공고문 참조",
+      "url": "https://after.gen.go.kr/index.php?cate=003001001001&currentPage=1&productSeq=0&menu=0&sub=0&sh=&shc=&mode=&type=view&num=11064",
+      "posted": "2026-12-31",
+      "days": "월, 수 1~4 1부 13:45~14:25  32 / 화, 목 1~6 1부  화 목 13:45~14:2",
+      "lat": 35.1185,
+      "lng": 126.8504
+    },
+    {
+      "id": "j5427",
+      "region": "부산",
+      "area": "부산",
+      "sports": [
+        "주산·수학",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "선화여자중학교",
+      "title": "2027학년도 선화여자중학교 계약직 교원 선발 재공고(수학)",
+      "pay": "공무원보수규정 호봉 봉급(고정급)",
+      "deadline": "2027-01-05",
+      "apply": "문의 051-460-0650",
+      "url": "https://www.pen.go.kr/main/na/ntt/selectNttInfo.do?mi=30367&bbsId=2364&nttSn=1188230",
+      "posted": "2026-12-31",
+      "days": "금요일) 09:00 ~ 2027 / 화요일) 14:00 나",
+      "lat": 35.18559,
+      "lng": 129.06609
+    },
+    {
+      "id": "j5426",
+      "region": "부산",
+      "area": "부산",
+      "sports": [
+        "악기·오케스트라",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "부산기계공업고등학교",
+      "title": "부산기계공업고등학교 2027학년도 기간제교원 2차(음악, 전기전자통신)",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-05",
+      "apply": "이메일 접수 (jeong0929@korea.kr) · 문의 051-719-0111",
+      "url": "https://www.pen.go.kr/main/na/ntt/selectNttInfo.do?mi=30367&bbsId=2364&nttSn=1188232",
+      "posted": "2026-12-31",
+      "days": "",
+      "lat": 35.18559,
+      "lng": 129.06609
+    },
+    {
+      "id": "j5425",
+      "region": "인천",
+      "area": "인천 서해구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "인천청라고등학교",
+      "title": "2027학년도 인천청라고등학교 기간제교사 채용공고(일반사회, 1년)",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-03",
+      "apply": "이메일 접수 (yoonwin0208@ice.go.kr) · 문의 032-568-9692",
+      "url": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?mi=10994&bbsId=1981&nttSn=3394667",
+      "posted": "2026-12-31",
+      "days": "",
+      "lat": 37.50389,
+      "lng": 126.67056
+    },
+    {
+      "id": "j5424",
+      "region": "경남",
+      "area": "경남 창원시",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "반송중",
+      "title": "2027학년도 반송중 계약제 교원 채용 공고(국어,사회)",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-03",
+      "apply": "문의 055-282-2145",
+      "url": "https://www.gne.go.kr/works/user/recruitment/BD_recruitmentDetail.do?regSn=1818196",
+      "posted": "2026-12-31",
+      "days": "",
+      "lat": 35.22796,
+      "lng": 128.68186
+    },
+    {
+      "id": "j5423",
+      "region": "경남",
+      "area": "경남 하동군",
+      "sports": [
+        "영어",
+        "한자·한국사",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "하동여자고",
+      "title": "2027학년도 하동여자고등학교 기간제교사 채용 공고",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-08",
+      "apply": "이메일 접수 (gkehddurh4654@hanmail.net) · 문의 055-883-4654",
+      "url": "https://www.gne.go.kr/works/user/recruitment/BD_recruitmentDetail.do?regSn=1818197",
+      "posted": "2026-12-31",
+      "days": "",
+      "lat": 35.06792,
+      "lng": 127.88265
+    },
+    {
+      "id": "j5422",
+      "region": "서울",
+      "area": "서울 마포구",
+      "sports": [
+        "영어",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "홍익디자인고등학교",
+      "title": "2027학년도 홍익디자인고 계약제 교원(일본어, 영어) 채용 공고",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-03 16:00",
+      "apply": "이메일 접수 , 방문접수 · 이메일 접수 (mizwon@sen.go.kr) · 문의 02-3140-1390",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=117130",
+      "posted": "2026-12-31",
+      "days": "",
+      "lat": 37.55742,
+      "lng": 126.9164
+    },
+    {
+      "id": "j5421",
+      "region": "서울",
+      "area": "서울 서대문구",
+      "sports": [
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "서울대신초등학교",
+      "title": "(대신초)2027학년도 방과후·맞춤형 프로그램 강사 채용 공고",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-07 23:59",
+      "apply": "이메일 접수 (milkmin@sen.go.kr) · 문의 070-4613-6821",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=117132",
+      "posted": "2026-12-31",
+      "days": "자 1 A반 1-2학년 월 12:50~14:10 32,000 / 방과후실 B반 3-6학년 14:30~15:50 농구 1 A반",
+      "lat": 37.57907,
+      "lng": 126.94013
+    },
+    {
+      "id": "j5420",
+      "region": "서울",
+      "area": "서울 관악구",
+      "sports": [
+        "영어",
+        "주산·수학",
+        "한자·한국사",
+        "과학·레고·로봇",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "미림여자고등학교",
+      "title": "2027학년도 미림여고 기간제교원 채용공고",
+      "pay": "공무원보수규정 호봉 봉급(고정급)",
+      "deadline": "2027-01-07 00:00",
+      "apply": "이메일 접수 (mirimhs@sen.go.kr) · 문의 070-5099-8356",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=117419",
+      "posted": "2026-12-31",
+      "days": "",
+      "lat": 37.4782,
+      "lng": 126.94286
+    },
+    {
+      "id": "j5419",
+      "region": "서울",
+      "area": "서울 서대문구",
+      "sports": [
+        "체육·뉴스포츠",
+        "영어",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "이화여자대학교사범대학부속이화·금란중학교",
+      "title": "2027학년도 이대부속중학교 기간제 교원 공개 채용",
+      "pay": "공무원보수규정 호봉 봉급(고정급)",
+      "deadline": "2027-01-05 15:00",
+      "apply": "이메일 접수 (ewums2012@sen.go.kr) · 문의 02-2012-9626",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=116686",
+      "posted": "2026-12-31",
+      "days": "",
+      "lat": 37.57907,
+      "lng": 126.94013
+    },
+    {
+      "id": "j5418",
+      "region": "서울",
+      "area": "서울 서대문구",
+      "sports": [
+        "영어",
+        "과학·레고·로봇",
+        "미술·클레이",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "명지중학교",
+      "title": "2027학년도 학교법인 명지학원 명지중학교 기간제교원 채용 공고(국어, 영어, 과학, 기술가정, 미술, 진로진학)",
+      "pay": "공무원보수규정 호봉 봉급(고정급)",
+      "deadline": "2027-01-05 16:00",
+      "apply": "이메일 접수 (june7306@sen.go.kr) · 문의 02-303-2835",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=117479",
+      "posted": "2026-12-31",
+      "days": "",
+      "lat": 37.57907,
+      "lng": 126.94013
+    },
+    {
+      "id": "j5417",
+      "region": "서울",
+      "area": "서울 서대문구",
+      "sports": [
+        "기타 방과후",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "명지중학교",
+      "title": "2027학년도 학교법인 명지학원 명지중학교 기간제교원 채용 공고(사회)",
+      "pay": "공무원보수규정 호봉 봉급(고정급)",
+      "deadline": "2027-01-05 16:00",
+      "apply": "이메일 접수 (june7306@sen.go.kr) · 문의 02-303-2835",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=117480",
+      "posted": "2026-12-31",
+      "days": "",
+      "lat": 37.57907,
+      "lng": 126.94013
+    },
+    {
+      "id": "j5416",
+      "region": "서울",
+      "area": "서울 성북구",
+      "sports": [
+        "체육·뉴스포츠",
+        "주산·수학",
+        "한자·한국사",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "한성여자고등학교",
+      "title": "한성여자고등학교 기간제교사 채용 공고(국어,수학,역사,체육,기술가정)",
+      "pay": "공무원보수규정 호봉 봉급(고정급)",
+      "deadline": "2027-01-05 23:59",
+      "apply": "이메일 접수 (chamchem@sen.go.kr) · 문의 02)724-4901",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=117372",
+      "posted": "2026-12-31",
+      "days": "08:00~16:00",
+      "lat": 37.59359,
+      "lng": 127.01706
+    },
+    {
+      "id": "j5415",
+      "region": "서울",
+      "area": "서울 노원구",
+      "sports": [
+        "주산·수학",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "영신여자고등학교",
+      "title": "2027년 영신여자고등학교 기간제교사 채용공고",
+      "pay": "공무원보수규정 호봉 봉급(고정급)",
+      "deadline": "2027-01-05 17:00",
+      "apply": "이메일 접수 , 방문접수 · 이메일 접수 (smileho@sen.go.kr) · 문의 02-930-8455",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=117481",
+      "posted": "2026-12-31",
+      "days": "금요일) ～ 2027 / 화요일) 17:00까지 2) 장소: 영신여자고",
+      "lat": 37.64605,
+      "lng": 127.0567
+    },
+    {
+      "id": "j5414",
+      "region": "서울",
+      "area": "서울 구로구",
+      "sports": [
+        "미술·클레이",
+        "악기·오케스트라",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "예림디자인고등학교",
+      "title": "예림디자인고등학교(기간제교원) 디자인 또는 미술, 음악 교과 채용 공고",
+      "pay": "시급 25,000원",
+      "deadline": "2027-01-22 23:59",
+      "apply": "이메일 접수 (bath0130@gmail.com) · 문의 02-2688-3515",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=117482",
+      "posted": "2026-12-31",
+      "days": "8:10~16:10",
+      "lat": 37.4952,
+      "lng": 126.86577
+    },
+    {
+      "id": "j5413",
+      "region": "서울",
+      "area": "서울 은평구",
+      "sports": [
+        "한자·한국사",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "충암중학교",
+      "title": "충암중학교 기간제 교원 채용 공고(사회)",
+      "pay": "공무원보수규정 호봉 봉급(고정급)",
+      "deadline": "2027-01-03 23:00",
+      "apply": "이메일 접수 (bellee22@sen.go.kr) · 문의 070-5008-5726",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=117494",
+      "posted": "2026-12-31",
+      "days": "8:20-16:20(8시간 근무)",
+      "lat": 37.58529,
+      "lng": 126.92199
+    },
+    {
+      "id": "j5412",
+      "region": "서울",
+      "area": "서울 은평구",
+      "sports": [
+        "기타 방과후",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "충암중학교",
+      "title": "충암중학교 기간제 교원 채용 공고(도덕)",
+      "pay": "공무원보수규정 호봉 봉급(고정급)",
+      "deadline": "2027-01-03 23:00",
+      "apply": "이메일 접수 (shshmoon@sen.go.kr) · 문의 070-5008-5719",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=117484",
+      "posted": "2026-12-31",
+      "days": "8:20-16:20(8시간 근무)",
+      "lat": 37.58529,
+      "lng": 126.92199
+    },
+    {
+      "id": "j5411",
+      "region": "서울",
+      "area": "서울 관악구",
+      "sports": [
+        "영어",
+        "주산·수학",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "인헌고등학교",
+      "title": "(인헌고)2027학년도 계약제교원 채용 공고-물리, 보건, 영어, 수학",
+      "pay": "공무원보수규정 호봉 봉급(고정급)",
+      "deadline": "2027-01-06 16:00",
+      "apply": "이메일 접수 (ps0328@sen.go.kr)",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=117483",
+      "posted": "2026-12-31",
+      "days": "",
+      "lat": 37.4782,
+      "lng": 126.94286
+    },
     {
       "id": "j5410",
       "region": "광주",
