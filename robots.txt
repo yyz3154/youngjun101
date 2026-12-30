@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /tax/admin/
+
+Sitemap: https://yyz3154.github.io/youngjun101/sitemap.xml
