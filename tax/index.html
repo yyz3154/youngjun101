@@ -1644,6 +1644,100 @@
   /* 공고 로딩 실패 안내 카드의 [다시 불러오기] 버튼 */
   .jobs-retry-btn{margin-top:12px;padding:9px 18px;border-radius:12px;border:0;background:var(--blue);color:#fff;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer}
   .jobs-retry-btn:active{background:var(--blue-dark)}
+
+  /* ══════════════════════════════════════════════════════════════════
+     v1.0.18 — 공유 · 로그인 없이 둘러보기 · 지원 현황 트래커 · 광고·제휴 문의
+     ══════════════════════════════════════════════════════════════════ */
+  /* 강제 로그인 게이트: [로그인 없이 공고 먼저 둘러보기] */
+  .ag-guest-btn{
+    width:100%;height:50px;margin-top:16px;padding:0 16px;border-radius:12px;
+    border:1px solid #DFE4EA;background:#FFFFFF;color:#4E5968;
+    font-family:inherit;font-size:15px;font-weight:700;letter-spacing:-.2px;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;transition:background .15s ease,border-color .15s ease;
+  }
+  .ag-guest-btn:hover{background:#F7F8FA;border-color:#CFD5DC}
+  .ag-guest-btn:active{background:#F2F4F6}
+  .ag-guest-btn:focus-visible{outline:2px solid #3182F6;outline-offset:2px}
+  .ag-guest-note{margin:10px 4px 0;text-align:center;font-size:12px;font-weight:500;line-height:1.5;letter-spacing:-.15px;color:#8B95A1;word-break:keep-all}
+  html.fj-auth-guest .auth-gate{display:none !important}
+
+  /* 공고 카드: [공유] · [지원 완료 / 지원 중 · 상태] */
+  .job-actions{gap:6px}
+  .job-summary-btn{padding:11px 11px}
+  .job-share-btn{
+    flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:3px;
+    box-sizing:border-box;border:1px solid var(--line);-webkit-appearance:none;appearance:none;
+    font-family:inherit;line-height:1.2;padding:10px 11px;border-radius:10px;
+    background:var(--card);color:var(--sub);font-size:13px;font-weight:700;white-space:nowrap;
+    cursor:pointer;-webkit-tap-highlight-color:rgba(25,31,40,0.12);touch-action:manipulation;user-select:none;
+  }
+  .job-share-btn:active{transform:scale(0.98);opacity:0.9}
+  .job-track-btn{
+    display:flex;align-items:center;justify-content:center;gap:4px;
+    width:100%;box-sizing:border-box;margin-top:2px;padding:10px 12px;border-radius:10px;
+    border:1px dashed var(--line);background:var(--card-2);color:var(--sub);
+    font-family:inherit;font-size:12.5px;font-weight:800;line-height:1.2;letter-spacing:-.15px;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  }
+  .job-track-btn:active{transform:scale(0.99);opacity:0.9}
+  .job-track-btn.on{border:1px solid rgba(49,130,246,.42);background:var(--blue-soft);color:var(--blue)}
+  @media (prefers-color-scheme: dark){
+    .job-share-btn{background:var(--card-2)}
+  }
+
+  /* 목록 정렬 줄의 [마감 포함] 빠른 토글 */
+  .jobs-row-expired{flex:0 0 auto}
+
+  /* 요약 보기 모달: 공유 · 지원 · 이메일 복사 */
+  .jdm-actions{display:flex;gap:6px;flex-wrap:wrap}
+  .jdm-act{
+    flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;
+    box-sizing:border-box;padding:10px 8px;border-radius:10px;border:1px solid var(--line);
+    background:var(--card-2);color:var(--sub);font-family:inherit;font-size:12.5px;font-weight:800;
+    line-height:1.2;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .jdm-act:active{transform:scale(0.98);opacity:0.9}
+  .jdm-act.on{border-color:rgba(49,130,246,.42);background:var(--blue-soft);color:var(--blue)}
+  .jdm-act[hidden]{display:none !important}
+
+  /* 지원 현황 상태 시트 · 내가 지원한 곳 시트 */
+  .app-sheet-job{font-size:12.5px;font-weight:600;line-height:1.5;color:var(--sub);background:var(--bg);padding:10px 12px;border-radius:10px;word-break:keep-all}
+  .app-sheet-job b{display:block;font-size:13.5px;font-weight:800;color:var(--text);margin-bottom:2px}
+  .app-sheet-lbl{font-size:12.5px;font-weight:800;color:var(--text);margin-bottom:-6px}
+  .app-status-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .app-chip{
+    display:inline-flex;align-items:center;padding:8px 11px;border-radius:999px;border:1px solid var(--line);
+    background:var(--card);color:var(--sub);font-family:inherit;font-size:12.5px;font-weight:800;line-height:1.2;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap;
+  }
+  .app-chip.on{border-color:var(--blue);background:var(--blue-soft);color:var(--blue)}
+  .app-chip .ac-n{font-variant-numeric:tabular-nums;font-weight:800;opacity:.75;margin-left:3px}
+  .app-sheet-actions{display:flex;gap:8px;margin-top:2px}
+  .app-sheet-del{flex:0 0 auto;padding:0 16px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--danger);font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+  .app-sheet-del[hidden]{display:none !important}
+  .app-sheet-save{flex:1 1 auto;margin-top:0 !important}
+  /* 내가 지원한 곳 시트(myAppsSheetBg) 위에 상태 시트가 덜 수 있게 z-index 한 단계 위 */
+  #appSheetBg{z-index:46}
+  .my-apps-sheet{max-height:82vh;max-height:82dvh}
+  .my-apps-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .my-apps-list{display:flex;flex-direction:column;gap:8px;overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:80px;max-height:56vh}
+  .my-app-card{padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card-2);display:flex;flex-direction:column;gap:6px}
+  .my-app-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .my-app-org{font-size:12px;font-weight:800;color:var(--sub)}
+  .my-app-title{font-size:13px;font-weight:700;color:var(--text);line-height:1.45;word-break:keep-all;margin-top:1px}
+  .my-app-status{flex:0 0 auto;font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;background:var(--blue-soft);color:var(--blue);white-space:nowrap}
+  .my-app-status.s-done{background:var(--teal-soft);color:var(--teal)}
+  .my-app-status.s-fail{background:var(--card);color:var(--muted);border:1px solid var(--line)}
+  .my-app-meta{font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.45}
+  .my-app-memo{font-size:12px;font-weight:600;color:var(--sub);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 9px;line-height:1.45;word-break:break-word}
+  .my-app-btns{display:flex;gap:6px}
+  .my-app-btn{flex:1 1 0;padding:9px 8px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--sub);font-family:inherit;font-size:12px;font-weight:800;cursor:pointer}
+  .my-app-btn.del{color:var(--danger)}
+  .my-apps-empty{padding:26px 10px;text-align:center;font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.6;word-break:keep-all}
+
+  /* 내 정보 — 광고·제휴 문의 */
+  .me-ad-sec{margin-top:12px}
+  .me-ad-note{margin:0;font-size:11.5px;font-weight:500;line-height:1.5;color:var(--muted);text-align:center;word-break:keep-all}
 </style>
 <!-- v1.0.11: Supabase / OAuth 키 자리 (기본은 비어 있음 → 로컬 데모 모드) -->
 <!-- window.FREEJOBS_SUPABASE = { url, anonKey } — anonKey 에는 sb_publishable_... (Publishable key) 만. sb_secret_... 절대 금지 -->
@@ -1659,6 +1753,12 @@
     var cb = h.indexOf('access_token=') !== -1 || h.indexOf('error_description=') !== -1 || q.indexOf('code=') !== -1 || h.indexOf('fj_naver_token_hash=') !== -1 || h.indexOf('fj_naver_error=') !== -1;
     if(a && a.user) c = 'fj-auth-ok';
     else if(cb) c = 'fj-auth-boot';
+    else {
+      // v1.0.18: 로그인 없이 공고 먼저 둘러보기(guest) — 같은 탭에서 유지 · 공유 딥링크(?job=)는 게스트로 바로 연다
+      var g = false;
+      try { g = sessionStorage.getItem('fj_guest_browse') === '1' || /[?&]job=/.test(q); } catch(e2){}
+      if(g) c = 'fj-auth-guest';
+    }
   } catch(e){ c = 'fj-auth-gate'; }
   document.documentElement.classList.add(c);
 })();
@@ -1742,6 +1842,9 @@
         <button type="button" class="ag-text-link ag-back-link" id="agTabLogin" hidden>← 로그인으로 돌아가기</button>
       </div>
     </div>
+    <!-- v1.0.18: 로그인 없이 공고 먼저 둘러보기 — 공고 검색·요약 보기만 게스트로 허용 -->
+    <button type="button" class="ag-guest-btn" id="agGuestBtn">로그인 없이 공고 먼저 둘러보기</button>
+    <p class="ag-guest-note">공고 검색·필터·요약 보기는 로그인 없이 볼 수 있어요. 찜·알림·시간표·정산·지원 기록은 로그인 후에 저장돼요.</p>
   </div>
   <!-- v1.0.17: 비밀번호 찾기 시트 — 소셜 안내 + 자체 아이디는 관리자 문의 메일(1탭)·주소 복사 -->
   <div class="ag-sheet" id="agForgotSheet" role="dialog" aria-modal="true" aria-labelledby="agForgotTitle">
@@ -2115,6 +2218,11 @@
       <div class="jobs-meta-row">
         <div id="jobsCountLbl">총 0건</div>
         <div class="jobs-ctl">
+          <!-- v1.0.18: 목록 정렬 줄에서 바로 쓰는 [마감 포함] — 내 정보의 마감된 공고도 함께 보기(jobShowExpiredChk)와 양방향 동기화 -->
+          <label class="jchk jobs-row-expired" id="jobShowExpiredRowLbl" for="jobShowExpiredRowChk">
+            <input type="checkbox" id="jobShowExpiredRowChk">
+            <span>마감 포함</span>
+          </label>
           <div class="sort-box">
             <select class="sort-select" id="jobSortSel" aria-label="공고 정렬 기준">
               <option value="newest" selected>최신순</option>
@@ -2401,6 +2509,8 @@
         <button class="me-row" type="button" data-me-go="viewSchedule"><span class="me-row-ico" aria-hidden="true">📅</span><span class="me-row-txt"><strong>내 시간표 1·2·3</strong><small id="meRowSched">최근 업데이트: 방금 전</small></span><span class="me-row-arrow" aria-hidden="true">›</span></button>
         <button class="me-row" type="button" data-me-go="viewReport"><span class="me-row-ico" aria-hidden="true">📊</span><span class="me-row-txt"><strong>정산 가계부</strong><small id="meRowPay">이번 달 정산 내역</small></span><span class="me-row-arrow" aria-hidden="true">›</span></button>
         <button class="me-row" type="button" data-me-go="fav"><span class="me-row-ico" aria-hidden="true">⭐</span><span class="me-row-txt"><strong>찜한 공고</strong><small id="meRowFav">찜한 공고 0건 · 대체강사 0건</small></span><span class="me-row-arrow" aria-hidden="true">›</span></button>
+        <!-- v1.0.18: 내가 지원한 곳 (지원 현황 트래커) -->
+        <button class="me-row" type="button" data-me-go="apps"><span class="me-row-ico" aria-hidden="true">📝</span><span class="me-row-txt"><strong>내가 지원한 곳</strong><small id="meRowApps">지원 현황 0건</small></span><span class="me-row-arrow" aria-hidden="true">›</span></button>
       </div>
       <div class="me-list">
         <button class="me-row" type="button" id="meAlertRow"><span class="me-row-ico" aria-hidden="true">🔔</span><span class="me-row-txt"><strong>알림 설정</strong><small id="meAlertRowSub">관심 지역을 고르면 새 공고를 알려드려요</small></span><span class="me-row-arrow" aria-hidden="true">›</span></button>
@@ -2439,6 +2549,10 @@
         <span class="jub-sub">업데이트 · <span id="jobsUpdatedSub">불러오는 중</span></span>
       </div>
     </section>
+    <!-- v1.0.18: 광고·제휴 문의 — 로그인 전·후 어느 화면에서도 보이는 자리 -->
+    <div class="me-list me-ad-sec" aria-label="광고·제휴 문의">
+      <button class="me-row" type="button" id="meAdBtn"><span class="me-row-ico" aria-hidden="true">📣</span><span class="me-row-txt"><strong>광고·제휴 문의</strong><small>앱·배너 광고, 공고 제휴 · yyz3154@daum.net</small></span><span class="me-row-arrow" aria-hidden="true">›</span></button>
+    </div>
     <!-- v1.0.16: 계정 탈퇴 (App Store Guideline 5.1.1(v)) — 내 정보 맨 아래 작은 텍스트 링크 -->
     <div class="me-delete-link-wrap" id="meDeleteLinkWrap" hidden>
       <button class="me-delete-link" type="button" id="meDeleteAccountBtn">계정 탈퇴</button>
@@ -2506,11 +2620,66 @@
       <div class="jdm-days-body" id="jdmDaysBody"></div>
     </div>
     <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="jdm-actions" id="jdmActions">
+        <button type="button" class="jdm-act" id="jdmShareBtn" aria-label="공고 공유">공유</button>
+        <button type="button" class="jdm-act" id="jdmApplyBtn">지원 완료</button>
+        <button type="button" class="jdm-act" id="jdmEmailCopyBtn" hidden>이메일 복사</button>
+      </div>
       <a id="jdmExtLink" href="#">교육청·공식 원문 열기 ↗</a>
       <div id="jdmUrlLbl" style="font-size:11px;color:var(--muted);margin-top:4px">공고 원문 주소 (길게 눌러 복사):</div>
       <input class="inp" id="jdmUrlBox" readonly style="font-size:12px;padding:8px 10px;background:var(--card);color:var(--text);user-select:all;-webkit-user-select:all">
       <div id="jdmNoUrlNote" style="display:none;font-size:12px;color:var(--sub);background:var(--bg);padding:10px 12px;border-radius:10px;line-height:1.55">공식 원문 링크가 없는 공고예요. 위 <b>접수</b>에 적힌 이메일·전화·방문 접수처로 문의하거나 지원해 주세요.</div>
     </div>
+  </div>
+</div>
+
+<!-- v1.0.18: 지원 현황 — 상태·메모 수정 시트 -->
+<div class="modal-bg" id="appSheetBg">
+  <div class="modal app-sheet" role="dialog" aria-modal="true" aria-labelledby="appSheetTitle">
+    <div class="fj-modal-head">
+      <strong id="appSheetTitle">지원 현황</strong>
+      <button class="del" id="appSheetClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="app-sheet-job" id="appSheetJob"></div>
+    <div class="app-sheet-lbl">지원 상태</div>
+    <div class="app-status-chips" id="appStatusChips" role="group" aria-label="지원 상태 선택"></div>
+    <label class="app-sheet-lbl" for="appSheetMemo">메모 (선택)</label>
+    <input class="inp" id="appSheetMemo" type="text" maxlength="120" placeholder="예: 면접 1/8 14시 · 서류 이메일 제출">
+    <div class="app-sheet-actions">
+      <button class="app-sheet-del" id="appSheetDelete" type="button">삭제</button>
+      <button class="submit app-sheet-save" id="appSheetSave" type="button">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- v1.0.18: 내가 지원한 곳 — 상태별 필터 · 수정 · 삭제 -->
+<div class="modal-bg" id="myAppsSheetBg">
+  <div class="modal sheet my-apps-sheet" role="dialog" aria-modal="true" aria-labelledby="myAppsTitle">
+    <div class="fj-modal-head">
+      <strong id="myAppsTitle">내가 지원한 곳</strong>
+      <button class="del" id="myAppsClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="my-apps-chips" id="myAppsChips" role="group" aria-label="상태별 보기"></div>
+    <div class="my-apps-list" id="myAppsList"></div>
+  </div>
+</div>
+
+<!-- v1.0.18: 광고·제휴 문의 — 원클릭 주소 복사 + mailto -->
+<div class="modal-bg" id="meAdSheetBg">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="meAdTitle">
+    <div class="fj-modal-head">
+      <strong id="meAdTitle">광고·제휴 문의</strong>
+      <button class="del" id="meAdClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="me-doc-body">
+      <p>프리잡스에 <b>앱·배너 광고</b>나 <b>채용공고 제휴</b>를 원하시면 아래 이메일로 편하게 연락 주세요.</p>
+      <span class="me-doc-mail" id="meAdMail">yyz3154@daum.net</span>
+    </div>
+    <div class="me-doc-actions">
+      <a class="me-doc-link" id="meAdMailto" href="mailto:yyz3154@daum.net?subject=%5B%ED%94%84%EB%A6%AC%EC%9E%A1%EC%8A%A4%5D%20%EA%B4%91%EA%B3%A0%C2%B7%EC%A0%9C%ED%9C%B4%20%EB%AC%B8%EC%9D%98">메일 보내기</a>
+      <button class="me-doc-link sub" id="meAdCopy" type="button">이메일 복사</button>
+    </div>
+    <p class="me-ad-note">이메일 복사 후 메일 앱에서 직접 보내도 좋아요.</p>
   </div>
 </div>
 
@@ -2951,6 +3120,35 @@
 (function(){
   // 안드로이드 설치형 앱의 현재 버전. 스토어에 새 버전을 올릴 때 이 숫자를 올린다.
   var APP_VERSION = '1.0.16';
+  // ── v1.0.18: 로그인 없이 공고 먼저 둘러보기(guest) — 탭 세션 메모리(sessionStorage)에만 유지 ──
+  //   · guestBrowse=true 이면 게이트를 닫고 채용공고 검색·필터·요약 보기·공유를 그대로 쓴다.
+  //   · 찜·알림·시간표·정산·지원 기록 같은 개인 저장 동작은 fjNeedLogin()이 막고 게이트를 다시 연다.
+  //   · 공유 딥링크(?job=<id>)로 들어오면 로그인 전에도 게스트로 열어 해당 공고 요약을 바로 보여 준다.
+  var FJ_GUEST_KEY = 'fj_guest_browse';
+  var fjGuestBrowse = false;
+  try {
+    if(sessionStorage.getItem(FJ_GUEST_KEY) === '1') fjGuestBrowse = true;
+    if(/[?&]job=/.test(location.search)){ fjGuestBrowse = true; sessionStorage.setItem(FJ_GUEST_KEY, '1'); }
+  } catch(e){}
+  function fjIsLoggedIn(){ return !!(fjAuth && fjAuth.user); }
+  function fjNeedLogin(msg){
+    if(fjIsLoggedIn()) return true;
+    if(!fjGuestBrowse) return true;           // 게이트 화면(비게스트)에서는 앱 본문이 보이지 않으므로 그대로 둔다
+    var text = msg || '로그인 후 이용할 수 있어요';
+    try { toast(text, 2400); } catch(e){}
+    var root = document.documentElement;
+    root.classList.remove('fj-auth-ok', 'fj-auth-guest');
+    root.classList.add('fj-auth-gate');
+    var gate = document.getElementById('authGate');
+    if(gate) gate.setAttribute('aria-hidden', 'false');
+    try {
+      document.querySelectorAll('.app, #fjBottomNav, .modal-bg, .toast').forEach(function(el){ el.setAttribute('inert', ''); });
+    } catch(e){}
+    try { fjGateSetMode('login'); } catch(e){}
+    try { fjGateMsg(text, 'ok'); } catch(e){}
+    try { window.scrollTo(0, 0); } catch(e){}
+    return false;
+  }
   var KEY = 'ft_demo_records_v1';
   var KEY_SCHOOLS = 'ft_demo_schools_v1';
   var defaultSchools = [
@@ -3234,6 +3432,7 @@
     document.getElementById('qsModal').classList.remove('open');
   });
   document.getElementById('afSaveSchoolBtn').addEventListener('click', function(){
+    if(!fjNeedLogin('정산 입력은 로그인 후 이용할 수 있어요')) return;
     var name = document.getElementById('afSchool').value.trim();
     var unit = Math.max(0, parseFloat(document.getElementById('afUnit').value || '0'));
     var rate = Math.max(0, parseFloat(document.getElementById('afRateInp').value || '0'));
@@ -3283,6 +3482,7 @@
   document.getElementById('qsStu').addEventListener('input', updateQsPreview);
   document.getElementById('qsDays').addEventListener('input', updateQsPreview);
   document.getElementById('qsSave').addEventListener('click', function(){
+    if(!fjNeedLogin('정산 입력은 로그인 후 이용할 수 있어요')) return;
     var v = updateQsPreview();
     if(!v || v.gross <= 0){ toast('인원·일수를 확인해 주세요'); return; }
     var m = document.getElementById('qsMonth').value || (yyyy + '-' + mm);
@@ -3358,6 +3558,7 @@
 
   // Save Records from Input Tab
   document.getElementById('saveInc').addEventListener('click', function(){
+    if(!fjNeedLogin('정산 입력은 로그인 후 이용할 수 있어요')) return;
     var gross = Math.max(0, parseFloat(document.getElementById('grossInp').value || '0'));
     if(!gross){ toast('금액을 입력해 주세요'); return; }
     var d = document.getElementById('dateInp').value || todayStr;
@@ -3375,6 +3576,7 @@
   });
 
   document.getElementById('saveAfter').addEventListener('click', function(){
+    if(!fjNeedLogin('정산 입력은 로그인 후 이용할 수 있어요')) return;
     var v = calcAfterValues();
     if(v.gross <= 0){ toast('인원수(또는 차시)와 단가를 입력해 주세요'); return; }
     var school = document.getElementById('afSchool').value.trim() || '방과후';
@@ -3391,6 +3593,7 @@
   });
 
   document.getElementById('saveExp').addEventListener('click', function(){
+    if(!fjNeedLogin('정산 입력은 로그인 후 이용할 수 있어요')) return;
     var amt = Math.max(0, parseFloat(document.getElementById('expAmt').value || '0'));
     if(!amt){ toast('경비 금액을 입력해 주세요'); return; }
     var d = document.getElementById('expDate').value || todayStr;
@@ -3478,6 +3681,7 @@
     toast('내역을 삭제했어요');
   });
   document.getElementById('editSave').addEventListener('click', function(){
+    if(!fjNeedLogin('정산 입력은 로그인 후 이용할 수 있어요')) return;
     if(editingId === null) return;
     var arr = loadList(KEY);
     var idx = arr.findIndex(function(x){ return x.id === editingId; });
@@ -5217,7 +5421,21 @@
         })(j);
       }
 
+      // v1.0.18: [공유] — 시스템 공유 시트(미지원 시 링크 복사)
+      var shareBtn = document.createElement('button');
+      shareBtn.type = 'button';
+      shareBtn.className = 'job-share-btn';
+      shareBtn.textContent = '공유';
+      shareBtn.setAttribute('aria-label', '공고 공유하기');
+      (function(jobItem){
+        shareBtn.addEventListener('click', function(e){
+          if(e){ e.preventDefault(); e.stopPropagation(); }
+          fjShareJob(jobItem);
+        });
+      })(j);
+
       actionRow.appendChild(summaryBtn);
+      actionRow.appendChild(shareBtn);
       actionRow.appendChild(link);
 
       // 즐겨찾기 별표 (카드 오른쪽 위 ⭐/☆)
@@ -5231,8 +5449,26 @@
       (function(jobItem){
         favBtn.addEventListener('click', function(e){
           if(e){ e.preventDefault(); e.stopPropagation(); }
+          if(!fjNeedLogin('관심공고는 로그인 후 담을 수 있어요')) return;
           var added = favToggle(jobItem.id);
           toast(added ? '관심공고에 담았어요' : '관심공고에서 뺐어요');
+        });
+      })(j);
+
+      // v1.0.18: [지원 완료] / [지원 중 · {상태}] 토글 버튼 — 지원 현황 트래커
+      var appRec = fjAppFind(j.id);
+      var applyBtn = document.createElement('button');
+      applyBtn.type = 'button';
+      applyBtn.className = 'job-track-btn' + (appRec ? ' on' : '');
+      applyBtn.setAttribute('data-apply-job', String(j.id));
+      applyBtn.textContent = appRec ? ('지원 중 · ' + appRec.status) : '지원 완료';
+      applyBtn.setAttribute('aria-label', appRec ? ('지원 현황 · ' + appRec.status + ' (눌러서 수정)') : '지원 완료로 기록');
+      (function(jobItem){
+        applyBtn.addEventListener('click', function(e){
+          if(e){ e.preventDefault(); e.stopPropagation(); }
+          if(!fjNeedLogin('지원 현황은 로그인 후 기록할 수 있어요')) return;
+          if(fjAppFind(jobItem.id)) openAppSheet(jobItem.id);
+          else fjAppAdd(jobItem);
         });
       })(j);
 
@@ -5242,8 +5478,216 @@
       if(subLineEl) card.appendChild(subLineEl);
       card.appendChild(metaRow);
       card.appendChild(actionRow);
+      card.appendChild(applyBtn);
       listEl.appendChild(card);
     });
+  }
+
+  // ── v1.0.18: 지원 현황 트래커 ──────────────────────────────────────────
+  //   · 저장: localStorage fj_applications_v1 = { "u:<uid>": [record, ...], "local": [...] }
+  //     → 로그인한 계정별로 키를 분리(u:<uid>)하고, 로그인 전 로컬 기록은 'local'에 따로 둔다.
+  //   · record: { jobId, status, memo, appliedAt, updatedAt, job:{org,title,deadline,area,type,url} }
+  //     → 공고 스냅샷을 같이 저장해 공고가 jobs.json에서 사라져도 내 목록이 남는다.
+  //   · 추후 서버 동기화(user_sync_data.settings/applications)로 옮기기 쉽게 상태·메모·시각만 평범한 JSON으로 둔다.
+  var APPS_KEY = 'fj_applications_v1';
+  var APP_STATUSES = ['서류 대기', '1차 합격', '면접', '최종 합격', '불합격'];
+  var appSheetJobId = null;
+  var appSheetStatus = APP_STATUSES[0];
+  var myAppsFilter = '전체';
+  function fjAppsAccountKey(){
+    var u = (fjAuth && fjAuth.user) || null;
+    if(u) return 'u:' + String(u.uid || u.id || u.email || 'me');
+    return 'local';
+  }
+  function fjAppsLoadAll(){
+    try {
+      var raw = JSON.parse(localStorage.getItem(APPS_KEY) || '{}');
+      return (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+    } catch(e){ return {}; }
+  }
+  function fjAppsList(){
+    var arr = fjAppsLoadAll()[fjAppsAccountKey()];
+    return Array.isArray(arr) ? arr : [];
+  }
+  function fjAppsPersist(list){
+    var all = fjAppsLoadAll();
+    all[fjAppsAccountKey()] = list;
+    try { localStorage.setItem(APPS_KEY, JSON.stringify(all)); } catch(e){}
+  }
+  function fjAppFind(jobId){
+    var k = String(jobId), list = fjAppsList();
+    for(var i = 0; i < list.length; i++){ if(String(list[i].jobId) === k) return list[i]; }
+    return null;
+  }
+  function fjAppSnapshot(job){
+    return {
+      org: job.org || '', title: job.title || '', deadline: job.deadline || '',
+      area: (typeof jobAreaDisplay === 'function' ? jobAreaDisplay(job) : (job.area || '')),
+      type: job.type || '', url: job.url || ''
+    };
+  }
+  function isMyAppsOpen(){ var el = document.getElementById('myAppsSheetBg'); return !!(el && el.classList.contains('open')); }
+  function fjAppAdd(job){
+    if(!job || fjAppFind(job.id)) return;
+    var now = new Date().toISOString();
+    var list = fjAppsList();
+    list.unshift({ jobId: String(job.id), status: APP_STATUSES[0], memo: '', appliedAt: now, updatedAt: now, job: fjAppSnapshot(job) });
+    fjAppsPersist(list);
+    syncApplyButtons();
+    if(isMyAppsOpen()) renderMyAppsSheet();
+    try { toast('지원 완료로 기록했어요 · 다시 눌러서 상태·메모를 바꿀 수 있어요', 2600); } catch(e){}
+  }
+  function fjAppRemove(jobId){
+    var k = String(jobId), list = fjAppsList().filter(function(x){ return String(x.jobId) !== k; });
+    fjAppsPersist(list);
+    syncApplyButtons();
+    if(isMyAppsOpen()) renderMyAppsSheet();
+    try { toast('지원 현황에서 삭제했어요'); } catch(e){}
+  }
+  function syncJdmApply(){
+    var b = document.getElementById('jdmApplyBtn');
+    if(!b) return;
+    var rec = currentJobObj ? fjAppFind(currentJobObj.id) : null;
+    b.textContent = rec ? ('지원 중 · ' + rec.status) : '지원 완료';
+    b.classList.toggle('on', !!rec);
+    b.setAttribute('aria-pressed', rec ? 'true' : 'false');
+  }
+  function syncApplyButtons(){
+    try {
+      document.querySelectorAll('#jobsList [data-apply-job]').forEach(function(btn){
+        var rec = fjAppFind(btn.getAttribute('data-apply-job'));
+        btn.classList.toggle('on', !!rec);
+        btn.textContent = rec ? ('지원 중 · ' + rec.status) : '지원 완료';
+        btn.setAttribute('aria-label', rec ? ('지원 현황 · ' + rec.status + ' (눌러서 수정)') : '지원 완료로 기록');
+      });
+      syncJdmApply();
+      renderMyAppsCount();
+    } catch(e){}
+  }
+  function renderMyAppsCount(){
+    var el = document.getElementById('meRowApps');
+    if(!el) return;
+    var list = fjAppsList();
+    var interview = list.filter(function(x){ return x.status === '면접'; }).length;
+    el.textContent = list.length ? ('총 ' + list.length + '건' + (interview ? (' · 면접 ' + interview + '건') : '')) : '지원 현황 0건';
+  }
+  function renderAppStatusChips(){
+    var box = document.getElementById('appStatusChips');
+    if(!box) return;
+    box.innerHTML = '';
+    APP_STATUSES.forEach(function(st){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'app-chip' + (st === appSheetStatus ? ' on' : '');
+      b.textContent = st;
+      b.setAttribute('data-app-status', st);
+      b.setAttribute('aria-pressed', st === appSheetStatus ? 'true' : 'false');
+      b.addEventListener('click', function(){ appSheetStatus = st; renderAppStatusChips(); });
+      box.appendChild(b);
+    });
+  }
+  function openAppSheet(jobId){
+    var rec = fjAppFind(jobId);
+    if(!rec) return;
+    appSheetJobId = String(jobId);
+    appSheetStatus = APP_STATUSES.indexOf(rec.status) !== -1 ? rec.status : APP_STATUSES[0];
+    var jobEl = document.getElementById('appSheetJob');
+    if(jobEl){
+      jobEl.innerHTML = '';
+      var b = document.createElement('b'); b.textContent = (rec.job && rec.job.org) ? rec.job.org : ('공고 ' + jobId);
+      var s = document.createElement('span'); s.textContent = (rec.job && rec.job.title) ? rec.job.title : '';
+      jobEl.appendChild(b); jobEl.appendChild(s);
+    }
+    var memo = document.getElementById('appSheetMemo'); if(memo) memo.value = rec.memo || '';
+    var del = document.getElementById('appSheetDelete'); if(del) del.hidden = false;
+    renderAppStatusChips();
+    pjOverlayOpen('appSheetBg');
+  }
+  function appSheetSaveClick(){
+    if(!appSheetJobId) return;
+    var memo = String((document.getElementById('appSheetMemo') || {}).value || '').trim().slice(0, 120);
+    var k = String(appSheetJobId), list = fjAppsList(), hit = false;
+    for(var i = 0; i < list.length; i++){
+      if(String(list[i].jobId) === k){ list[i].status = appSheetStatus; list[i].memo = memo; list[i].updatedAt = new Date().toISOString(); hit = true; break; }
+    }
+    if(!hit) return;
+    fjAppsPersist(list);
+    syncApplyButtons();
+    if(isMyAppsOpen()) renderMyAppsSheet();
+    pjOverlayClose('appSheetBg');
+    try { toast('지원 현황을 저장했어요 · ' + appSheetStatus); } catch(e){}
+  }
+  function appSheetDeleteClick(){
+    if(!appSheetJobId) return;
+    var k = String(appSheetJobId);
+    appSheetJobId = null;
+    pjOverlayClose('appSheetBg');
+    fjAppRemove(k);
+  }
+  function myAppsFiltered(){
+    var list = fjAppsList();
+    if(myAppsFilter === '전체') return list;
+    return list.filter(function(x){ return x.status === myAppsFilter; });
+  }
+  function renderMyAppsSheet(){
+    var chips = document.getElementById('myAppsChips'), box = document.getElementById('myAppsList');
+    if(!chips || !box) return;
+    var list = fjAppsList();
+    var counts = {}; APP_STATUSES.forEach(function(s){ counts[s] = 0; });
+    list.forEach(function(x){ if(counts[x.status] !== undefined) counts[x.status]++; });
+    chips.innerHTML = '';
+    var title = document.getElementById('myAppsTitle'); if(title) title.textContent = '내가 지원한 곳 (' + list.length + ')';
+    var addChip = function(label, n, val){
+      var b = document.createElement('button'); b.type = 'button';
+      b.className = 'app-chip' + (myAppsFilter === val ? ' on' : '');
+      b.setAttribute('data-apps-filter', val);
+      b.setAttribute('aria-pressed', myAppsFilter === val ? 'true' : 'false');
+      b.textContent = label;
+      var sp = document.createElement('span'); sp.className = 'ac-n'; sp.textContent = String(n); b.appendChild(sp);
+      b.addEventListener('click', function(){ myAppsFilter = val; renderMyAppsSheet(); });
+      chips.appendChild(b);
+    };
+    addChip('전체', list.length, '전체');
+    APP_STATUSES.forEach(function(s){ addChip(s, counts[s], s); });
+    box.innerHTML = '';
+    var shown = myAppsFiltered();
+    if(!shown.length){
+      var em = document.createElement('div'); em.className = 'my-apps-empty';
+      em.textContent = list.length ? ('「' + myAppsFilter + '」 상태의 지원 현황이 없어요.') : '아직 지원 현황이 없어요. 공고 카드나 요약 보기에서 [지원 완료]를 누르면 여기에 모여요.';
+      box.appendChild(em);
+      return;
+    }
+    shown.forEach(function(rec){
+      var card = document.createElement('div'); card.className = 'my-app-card';
+      var top = document.createElement('div'); top.className = 'my-app-top';
+      var left = document.createElement('div'); left.style.minWidth = '0';
+      var org = document.createElement('div'); org.className = 'my-app-org'; org.textContent = (rec.job && rec.job.org) ? rec.job.org : '공고';
+      var ti = document.createElement('div'); ti.className = 'my-app-title'; ti.textContent = (rec.job && rec.job.title) ? rec.job.title : ('공고 ID ' + rec.jobId);
+      left.appendChild(org); left.appendChild(ti);
+      var stEl = document.createElement('span');
+      stEl.className = 'my-app-status' + (rec.status === '최종 합격' ? ' s-done' : (rec.status === '불합격' ? ' s-fail' : ''));
+      stEl.textContent = rec.status || APP_STATUSES[0];
+      top.appendChild(left); top.appendChild(stEl);
+      card.appendChild(top);
+      var meta = document.createElement('div'); meta.className = 'my-app-meta';
+      meta.textContent = [rec.job && rec.job.area ? rec.job.area : '', rec.job && rec.job.deadline ? ('마감 ' + rec.job.deadline) : ''].filter(Boolean).join(' · ');
+      if(meta.textContent) card.appendChild(meta);
+      if(rec.memo){ var mm = document.createElement('div'); mm.className = 'my-app-memo'; mm.textContent = rec.memo; card.appendChild(mm); }
+      var btns = document.createElement('div'); btns.className = 'my-app-btns';
+      var edit = document.createElement('button'); edit.type = 'button'; edit.className = 'my-app-btn'; edit.textContent = '상태·메모 수정';
+      edit.addEventListener('click', function(){ openAppSheet(rec.jobId); });
+      var del = document.createElement('button'); del.type = 'button'; del.className = 'my-app-btn del'; del.textContent = '삭제';
+      del.addEventListener('click', function(){ fjAppRemove(rec.jobId); });
+      btns.appendChild(edit); btns.appendChild(del);
+      card.appendChild(btns);
+      box.appendChild(card);
+    });
+  }
+  function openMyAppsSheet(){
+    if(!fjNeedLogin('내가 지원한 곳은 로그인 후 볼 수 있어요')) return;
+    myAppsFilter = '전체';
+    renderMyAppsSheet();
+    pjOverlayOpen('myAppsSheetBg');
   }
 
   // ── 앱 업데이트 알림 ────────────────────────────────────────────
@@ -5326,6 +5770,7 @@
       if(viewOn()) renderJobs();
       checkAppUpdate(d);
       fjAlertAfterJobsLoad();
+      try { fjTryOpenDeepLinkJob(); } catch(e){}   // v1.0.18: 공유 딥링크 ?job=<id> 자동 열기
       done('ok', true);
     }).catch(function(){
       clearTimeout(timer);
@@ -5334,10 +5779,26 @@
   }
   loadJobsFirst();
   var jobShowExpiredEl = document.getElementById('jobShowExpiredChk');
+  var jobShowExpiredRowEl = document.getElementById('jobShowExpiredRowChk');
+  // v1.0.18: 목록 정렬 줄의 [마감 포함](jobShowExpiredRowChk) ↔ 내 정보의 [마감된 공고도 함께 보기](jobShowExpiredChk) 양방향 동기화
+  function fjSyncExpiredToggles(src){
+    var a = document.getElementById('jobShowExpiredChk');
+    var b = document.getElementById('jobShowExpiredRowChk');
+    var on = !!(src && src.checked);
+    if(a && a !== src) a.checked = on;
+    if(b && b !== src) b.checked = on;
+    var la = document.getElementById('jobShowExpiredLbl'); if(la) la.classList.toggle('on', on);
+    var lb = document.getElementById('jobShowExpiredRowLbl'); if(lb) lb.classList.toggle('on', on);
+  }
   if(jobShowExpiredEl){
     jobShowExpiredEl.addEventListener('change', function(){
-      var lbl = document.getElementById('jobShowExpiredLbl');
-      if(lbl) lbl.classList.toggle('on', this.checked);
+      fjSyncExpiredToggles(this);
+      renderJobs();
+    });
+  }
+  if(jobShowExpiredRowEl){
+    jobShowExpiredRowEl.addEventListener('change', function(){
+      fjSyncExpiredToggles(this);
       renderJobs();
     });
   }
@@ -5624,6 +6085,76 @@
   var jdmFavBtn = document.getElementById('jdmFavBtn');
   var currentJobUrl = '';
   var currentJobObj = null;
+  var currentJobEmail = '';
+
+  // ── v1.0.18: 공고 공유 · ?job=<id> 딥링크 ─────────────────────────────────
+  //   · 공유 텍스트: [프리잡스] {기관명} · {제목} (마감: {마감일}) {링크}?job={id}
+  //   · navigator.share 가 있으면 시스템 공유 시트, 없으면 클립보드 복사 + "공고 링크를 복사했어요!" 토스트
+  function fjJobShareUrl(job){
+    var base = String(location.href || '').split('#')[0].split('?')[0];
+    return base + '?job=' + encodeURIComponent(String(job.id));
+  }
+  function fjJobShareText(job){
+    var org = String(job.org || '').trim();
+    var title = String(job.title || '').trim();
+    var dl = String(job.deadline || '').trim() || '상시채용';
+    return '[프리잡스] ' + org + ' · ' + title + ' (마감: ' + dl + ') ' + fjJobShareUrl(job);
+  }
+  function fjShareCopyText(text){
+    fjCopyPlainText(text, function(ok){
+      try { toast(ok ? '공고 링크를 복사했어요!' : '공유 링크를 복사하지 못했어요', 2200); } catch(e){}
+    });
+  }
+  function fjShareJob(job){
+    if(!job) return;
+    var text = fjJobShareText(job);
+    var title = '[프리잡스] ' + (job.org || '') + ' · ' + (job.title || '');
+    if(typeof navigator !== 'undefined' && navigator.share){
+      try {
+        navigator.share({ title: title, text: text }).catch(function(err){
+          if(err && err.name === 'AbortError') return;
+          fjShareCopyText(text);
+        });
+        return;
+      } catch(e){}
+    }
+    fjShareCopyText(text);
+  }
+  function fjJobEmail(job){
+    if(!job) return '';
+    var s = String(job.apply || '') + ' ' + String(job.title || '') + ' ' + String(job.url || '');
+    var m = s.match(/[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/);
+    return m ? m[0].replace(/[.,;]+$/, '') : '';
+  }
+  var fjDeepJobId = '';
+  try {
+    var _fjMq = String(location.search || '').match(/[?&]job=([^&#]+)/);
+    if(_fjMq) fjDeepJobId = decodeURIComponent(_fjMq[1]).trim();
+  } catch(e){}
+  function fjStripJobQuery(){
+    try {
+      if(!window.URL || !history.replaceState) return;
+      var u = new URL(location.href);
+      if(!u.searchParams.has('job')) return;
+      u.searchParams.delete('job');
+      history.replaceState(history.state, '', u.pathname + (u.search || '') + (u.hash || ''));
+    } catch(e){}
+  }
+  // jobs.json 을 맨 처음 받아온 뒤 호출된다 — ?job=<id> 가 있으면 해당 공고의 [요약 보기] 모달을 자동으로 연다.
+  function fjTryOpenDeepLinkJob(){
+    if(!fjDeepJobId) return;
+    var jobs = (jobsStore && jobsStore.jobs) ? jobsStore.jobs : [];
+    if(!jobs.length) return;                     // 공고를 아직 못 불러왔으면 로딩이 끝난 뒤에 다시 시도
+    var id = fjDeepJobId;
+    fjDeepJobId = '';
+    var hit = null;
+    for(var i = 0; i < jobs.length; i++){ if(String(jobs[i].id) === String(id)){ hit = jobs[i]; break; } }
+    fjStripJobQuery();
+    if(!hit){ try { toast('공유된 공고를 찾지 못했어요', 2200); } catch(e){} return; }
+    try { switchView('viewJobs'); } catch(e){}
+    try { openJobModal(hit); } catch(e){}
+  }
+
   function syncJdmFav(){
     if(!jdmFavBtn) return;
     var isFav = currentJobObj ? favHas(currentJobObj.id) : false;
@@ -5677,17 +6208,56 @@
       if(urlLbl) urlLbl.style.display = 'none';
       if(noUrlNote) noUrlNote.style.display = 'block';
     }
+    // v1.0.18: 공유·지원·이메일 복사 버튼 상태
+    var em = fjJobEmail(job);
+    currentJobEmail = em;
+    var emailBtn = document.getElementById('jdmEmailCopyBtn');
+    if(emailBtn) emailBtn.hidden = !em;
+    syncJdmApply();
     syncJdmFav();
     pjOverlayOpen('jobDetailModalBg');
   }
   if(jdmFavBtn){
     jdmFavBtn.addEventListener('click', function(){
       if(!currentJobObj) return;
+      if(!fjNeedLogin('관심공고는 로그인 후 담을 수 있어요')) return;
       var added = favToggle(currentJobObj.id);
       syncJdmFav();
       toast(added ? '관심공고에 담았어요' : '관심공고에서 뺐어요');
     });
   }
+  // v1.0.18: 요약 보기 모달의 [공유] · [지원 완료/지원 중] · [이메일 복사]
+  var jdmShareBtn = document.getElementById('jdmShareBtn');
+  if(jdmShareBtn) jdmShareBtn.addEventListener('click', function(){
+    if(currentJobObj) fjShareJob(currentJobObj);
+  });
+  var jdmApplyBtn = document.getElementById('jdmApplyBtn');
+  if(jdmApplyBtn) jdmApplyBtn.addEventListener('click', function(){
+    if(!currentJobObj) return;
+    if(!fjNeedLogin('지원 현황은 로그인 후 기록할 수 있어요')) return;
+    if(fjAppFind(currentJobObj.id)) openAppSheet(currentJobObj.id);
+    else fjAppAdd(currentJobObj);
+  });
+  var jdmEmailCopyBtn = document.getElementById('jdmEmailCopyBtn');
+  if(jdmEmailCopyBtn) jdmEmailCopyBtn.addEventListener('click', function(){
+    if(!currentJobEmail) return;
+    fjCopyPlainText(currentJobEmail, function(ok){
+      try { toast(ok ? '이메일 주소를 복사했어요' : currentJobEmail, 2000); } catch(e){}
+    });
+  });
+  // 지원 현황 상태 시트 · 내가 지원한 곳 시트 이벤트
+  var appSheetCloseBtn = document.getElementById('appSheetClose');
+  if(appSheetCloseBtn) appSheetCloseBtn.addEventListener('click', function(){ pjOverlayClose('appSheetBg'); });
+  var appSheetBgEl = document.getElementById('appSheetBg');
+  if(appSheetBgEl) appSheetBgEl.addEventListener('click', function(e){ if(e.target === appSheetBgEl) pjOverlayClose('appSheetBg'); });
+  var appSheetSaveBtn = document.getElementById('appSheetSave');
+  if(appSheetSaveBtn) appSheetSaveBtn.addEventListener('click', appSheetSaveClick);
+  var appSheetDelBtn = document.getElementById('appSheetDelete');
+  if(appSheetDelBtn) appSheetDelBtn.addEventListener('click', appSheetDeleteClick);
+  var myAppsCloseBtn = document.getElementById('myAppsClose');
+  if(myAppsCloseBtn) myAppsCloseBtn.addEventListener('click', function(){ pjOverlayClose('myAppsSheetBg'); });
+  var myAppsBgEl = document.getElementById('myAppsSheetBg');
+  if(myAppsBgEl) myAppsBgEl.addEventListener('click', function(e){ if(e.target === myAppsBgEl) pjOverlayClose('myAppsSheetBg'); });
   if(jdmClose){ jdmClose.addEventListener('click', function(){ pjOverlayClose('jobDetailModalBg'); }); }
   if(jdmBg){ jdmBg.addEventListener('click', function(e){ if(e.target === jdmBg) pjOverlayClose('jobDetailModalBg'); }); }
   /* 원문 열기: 앱치의 기본 동작으로 원문으로 이동한다.
@@ -6211,6 +6781,7 @@
   }
   var schRenamingTbl = 0;
   function schOpenRename(id){
+    if(!fjNeedLogin('시간표 저장은 로그인 후 이용할 수 있어요')) return;
     var n = schTblId(id);
     if(!n) return;
     schRenamingTbl = n;
@@ -6456,6 +7027,7 @@
     if(b){ b.classList.remove('armed'); b.textContent = '삭제'; }
   }
   function schOpenAdd(dayIdx, hour){
+    if(!fjNeedLogin('내 시간표 저장은 로그인 후 이용할 수 있어요')) return;
     schEditingId = null;
     schFormDays = [(typeof dayIdx === 'number' && dayIdx >= 0 && dayIdx <= 6) ? dayIdx : schSelectedDay];
     schFormCat = 'school';
@@ -6477,6 +7049,7 @@
     pjOverlayOpen('schSheetBg');
   }
   function schOpenEdit(id){
+    if(!fjNeedLogin('내 시간표 저장은 로그인 후 이용할 수 있어요')) return;
     var raw = null;
     try { raw = localStorage.getItem(SCH_PREFIX + id); } catch(e){}
     if(!raw) return;
@@ -6505,6 +7078,7 @@
     pjOverlayClose('schSheetBg');
   }
   function schSaveItem(){
+    if(!fjNeedLogin('내 시간표 저장은 로그인 후 이용할 수 있어요')) return;
     var nameEl = document.getElementById('schName');
     var name = String(nameEl.value || '').trim();
     if(!name){ toast('일정 이름을 입력해 주세요'); try { nameEl.focus(); } catch(e){} return; }
@@ -6531,6 +7105,7 @@
     toast(wasEdit ? '일정을 수정했어요' : '일정을 추가했어요');
   }
   function schDeleteClick(){
+    if(!fjNeedLogin('내 시간표 저장은 로그인 후 이용할 수 있어요')) return;
     if(!schEditingId) return;
     var b = document.getElementById('schDeleteBtn');
     if(!schDelArmed){
@@ -6756,6 +7331,7 @@
   function favSubHas(id){ return favSubs.indexOf(String(id)) !== -1; }
   function favSubSave(){ try { localStorage.setItem(FAV_SUBS_KEY, JSON.stringify(favSubs)); } catch(e){} }
   function favSubToggle(id){
+    if(!fjNeedLogin('찜은 로그인 후 이용할 수 있어요')) return null;
     var k = String(id), i = favSubs.indexOf(k), added = (i === -1);
     if(added) favSubs.push(k); else favSubs.splice(i, 1);
     favSubSave();
@@ -7238,6 +7814,7 @@
     document.body.classList.toggle('tab-jobs', jobsOn);
   }
   function fjSetSubPane(pane){
+    if((pane === 'post' || pane === 'profile') && !fjNeedLogin('대체강사 글쓰기는 로그인 후 이용할 수 있어요')) return;
     fjSubState.pane = pane;
     var m = document.getElementById('jobMainPane');
     var s = document.getElementById('subScreen');
@@ -7361,6 +7938,7 @@
       fav.addEventListener('click', function(e){
         e.preventDefault(); e.stopPropagation();
         var added = favSubToggle(s.id);
+        if(added === null) return;
         toast(added ? '찜했어요' : '찜에서 뺐어요');
         renderSubList();
       });
@@ -7478,6 +8056,7 @@
     contactBtn.classList.toggle('is-closed', !!detailClosed);
     contactBtn.setAttribute('aria-disabled', detailClosed ? 'true' : 'false');
     contactBtn.onclick = function(){
+      if(!fjNeedLogin('지원·연락은 로그인 후 이용할 수 있어요')) return;
       if(detailClosed){ toast('모집이 마감된 글이에요', 1800); return; }
       if(isPost && s.remote){
         if(!fjRemoteActive()){ toast('로그인 후 지원할 수 있어요', 2200); return; }
@@ -7541,6 +8120,7 @@
     favBtn.textContent = favSubHas(s.id) ? '★ 찜 해제' : '☆ 찜하기';
     favBtn.onclick = function(){
       var added = favSubToggle(s.id);
+      if(added === null) return;
       favBtn.textContent = added ? '★ 찜 해제' : '☆ 찜하기';
       if(document.getElementById('subScreen') && !document.getElementById('subScreen').hidden) renderSubList();
     };
@@ -7778,6 +8358,7 @@
         var fb = document.createElement('button'); fb.type = 'button'; fb.className = 'job-fav on'; fb.textContent = '★'; fb.setAttribute('aria-label', '찜에서 빼기');
         fb.addEventListener('click', function(){
           var added = favSubToggle(s.id);
+          if(added === null) return;
           toast(added ? '찜했어요' : '찜에서 뺐어요');
           renderFavModal();
           if(document.getElementById('subScreen') && !document.getElementById('subScreen').hidden) renderSubList();
@@ -7787,11 +8368,17 @@
     }
   }
   function openFavModal(){
+    if(!fjNeedLogin('찜한 목록은 로그인 후 볼 수 있어요')) return;
     renderFavModal();
     pjOverlayOpen('favModalBg');
   }
 
   // ── 6) 알림 (🔔) ────────────────────────────────────────────────
+  function openNotiSheet(){
+    if(!fjNeedLogin('알림 설정은 로그인 후 이용할 수 있어요')) return;
+    renderNotiModal();
+    pjOverlayOpen('notiModalBg');
+  }
   function renderNotiModal(){
     var box = document.getElementById('notiList');
     if(!box) return;
@@ -8251,7 +8838,7 @@
       if(any){ fjAlertSaveInbox(); fjAlertRender(); fjAlertSyncNative(); toast('알림을 모두 읽음 처리했어요'); }
     });
     var mr = document.getElementById('meAlertRow');
-    if(mr) mr.addEventListener('click', function(){ renderNotiModal(); pjOverlayOpen('notiModalBg'); });
+    if(mr) mr.addEventListener('click', function(){ openNotiSheet(); });
     fjAlertRender();
   })();
 
@@ -8437,6 +9024,7 @@
     };
   }
   function submitSubPost(){
+    if(!fjNeedLogin('대체강사 글쓰기는 로그인 후 이용할 수 있어요')) return;
     var date = document.getElementById('spDate').value;
     var start = document.getElementById('spStart').value, end = document.getElementById('spEnd').value;
     var sido = document.getElementById('spSido').value, sub = document.getElementById('spSub').value;
@@ -8637,6 +9225,7 @@
     };
   }
   function submitSubProfile(){
+    if(!fjNeedLogin('강사 구직 프로필은 로그인 후 등록할 수 있어요')) return;
     var name = String(document.getElementById('pfName').value || '').trim();
     var contactVal = String(document.getElementById('pfContactVal').value || '').trim();
     var memo = String(document.getElementById('pfMemo').value || '').trim();
@@ -8974,7 +9563,7 @@
           if(row.settings.widgetTheme){ schWidgetTheme = schNormWidgetTheme(row.settings.widgetTheme); try { localStorage.setItem(SCH_WIDGET_THEME_KEY, schWidgetTheme); } catch(e){} }
           if(typeof row.settings.jobShowExpired === 'boolean'){
             var chk = document.getElementById('jobShowExpiredChk');
-            if(chk){ chk.checked = row.settings.jobShowExpired; var lbl = document.getElementById('jobShowExpiredLbl'); if(lbl) lbl.classList.toggle('on', chk.checked); }
+            if(chk){ chk.checked = row.settings.jobShowExpired; try { fjSyncExpiredToggles(chk); } catch(e){} }
           }
           // v1.0.12: 기본 정렬을 최신순으로 바꿈 — 예전 기본값('deadline')으로 자동 저장된 스냅샷이 첫 화면을 되돌리지 않도록 'distance'(:거리순)만 복원한다.
           if(row.settings.sort){ jobSortMode = (row.settings.sort === 'distance') ? 'distance' : 'newest'; var ss = document.getElementById('jobSortSel'); if(ss) ss.value = jobSortMode; }
@@ -9099,20 +9688,33 @@
     } catch(e){}
   }
   // 세션 상태에 맞춰 게이트·스플래시·앱을 전환한다(부팅·로그인·로그아웃·OAuth 콜백 모두 여기로).
+  // v1.0.18: 게스트 둘러보기(fjGuestBrowse)도 앱을 보여 주는 상태로 추가 — 로그인하면 게스트 상태는 해제된다.
   function fjGateSync(){
     var root = document.documentElement;
     var ok = !!(fjAuth && fjAuth.user);
+    if(ok && fjGuestBrowse){ fjGuestBrowse = false; try { sessionStorage.removeItem(FJ_GUEST_KEY); } catch(e){} }
+    var guest = !ok && fjGuestBrowse && !fjNaverPending;
     try { if (window.FreeJobsIOS) root.classList.add('fj-ios-native'); } catch(e){}
-    root.classList.remove('fj-auth-gate', 'fj-auth-boot', 'fj-auth-ok');
-    root.classList.add(ok ? 'fj-auth-ok' : (fjNaverPending ? 'fj-auth-boot' : 'fj-auth-gate'));
+    root.classList.remove('fj-auth-gate', 'fj-auth-boot', 'fj-auth-ok', 'fj-auth-guest');
+    root.classList.add(ok ? 'fj-auth-ok' : (fjNaverPending ? 'fj-auth-boot' : (guest ? 'fj-auth-guest' : 'fj-auth-gate')));
     var gate = document.getElementById('authGate');
-    if(gate) gate.setAttribute('aria-hidden', ok ? 'true' : 'false');
+    if(gate) gate.setAttribute('aria-hidden', (ok || guest) ? 'true' : 'false');
     try {
+      var appVisible = ok || guest;
       document.querySelectorAll('.app, #fjBottomNav, .modal-bg, .toast').forEach(function(el){
-        if(ok) el.removeAttribute('inert'); else el.setAttribute('inert', '');
+        if(appVisible) el.removeAttribute('inert'); else el.setAttribute('inert', '');
       });
     } catch(e){}
     if(ok){ fjGateResetToLogin(''); fjGateSetBusy(false); }
+  }
+  // 게이트의 [로그인 없이 공고 먼저 둘러보기] — 이미 게스트면 게이트만 다시 닫는다(개인 저장 동작으로 게이트가 열렸을 때).
+  function fjEnterGuestBrowse(){
+    fjGuestBrowse = true;
+    try { sessionStorage.setItem(FJ_GUEST_KEY, '1'); } catch(e){}
+    try { fjGateMsg(''); fjGateSetMode('login'); fjGateSetBusy(false); } catch(e){}
+    fjGateSync();
+    try { switchView('viewJobs'); } catch(e){}
+    try { toast('로그인 없이 공고를 둘러보는 중이에요', 2000); } catch(e){}
   }
   // refresh_token 이 서버에서 명시적으로 거부됐을 때(만료·회수) — 로컬 세션을 지우고 게이트로 보낸다.
   function fjForceReauth(msg){
@@ -9325,6 +9927,9 @@
           setTimeout(function(){ fgCopy.textContent = old; }, 1800);
         });
       });
+      // v1.0.18: 로그인 없이 공고 먼저 둘러보기
+      var gb = document.getElementById('agGuestBtn');
+      if(gb) gb.addEventListener('click', fjEnterGuestBrowse);
     } catch(e){}
   }
   function fjGateClearErrorOnFix(){
@@ -9671,6 +10276,7 @@
     fjMeAdminVisible();
     var rowFav = document.getElementById('meRowFav');
     if(rowFav) rowFav.textContent = '찜한 공고 ' + fjFavJobList().length + '건 · 대체강사 ' + fjFavSubList().length + '건';
+    try { renderMyAppsCount(); } catch(e){}
     var rowSched = document.getElementById('meRowSched');
     if(rowSched){
       var cnt = 0; try { for(var t = 1; t <= SCH_TBL_COUNT; t++) cnt += schLoadItems(t).length; } catch(e){}
@@ -9853,9 +10459,9 @@
     document.querySelectorAll('.js-fav-open').forEach(function(el){ el.addEventListener('click', function(){ openFavModal(); }); });
     ['notiBtn'].forEach(function(id){
       var el = document.getElementById(id);
-      if(el) el.addEventListener('click', function(){ renderNotiModal(); pjOverlayOpen('notiModalBg'); });
+      if(el) el.addEventListener('click', function(){ openNotiSheet(); });
     });
-    document.querySelectorAll('.js-noti-open').forEach(function(el){ el.addEventListener('click', function(){ renderNotiModal(); pjOverlayOpen('notiModalBg'); }); });
+    document.querySelectorAll('.js-noti-open').forEach(function(el){ el.addEventListener('click', function(){ openNotiSheet(); }); });
 
     var notiClose = document.getElementById('notiCloseBtn');
     if(notiClose) notiClose.addEventListener('click', function(){ pjOverlayClose('notiModalBg'); });
@@ -10061,6 +10667,7 @@
       b.addEventListener('click', function(){
         var go2 = b.getAttribute('data-me-go');
         if(go2 === 'fav'){ openFavModal(); return; }
+        if(go2 === 'apps'){ openMyAppsSheet(); return; }
         switchView(go2);
       });
     });
@@ -10114,6 +10721,22 @@
     if(privacyBtn) privacyBtn.addEventListener('click', function(){ openMeDoc('privacy'); });
     var contactBtn = document.getElementById('meContactBtn');
     if(contactBtn) contactBtn.addEventListener('click', function(){ openMeDoc('contact'); });
+    // v1.0.18: 내 정보 — 광고·제휴 문의 (원클릭 주소 복사 + mailto 안내 시트)
+    var adBtn = document.getElementById('meAdBtn');
+    if(adBtn) adBtn.addEventListener('click', function(){ pjOverlayOpen('meAdSheetBg'); });
+    var adClose = document.getElementById('meAdClose');
+    if(adClose) adClose.addEventListener('click', function(){ pjOverlayClose('meAdSheetBg'); });
+    var adBg = document.getElementById('meAdSheetBg');
+    if(adBg) adBg.addEventListener('click', function(e){ if(e.target === adBg) pjOverlayClose('meAdSheetBg'); });
+    var adCopy = document.getElementById('meAdCopy');
+    if(adCopy) adCopy.addEventListener('click', function(){
+      var old = adCopy.textContent;
+      fjCopyPlainText(FJ_CONTACT_EMAIL, function(ok){
+        adCopy.textContent = ok ? '복사했어요 ✓' : FJ_CONTACT_EMAIL;
+        try { toast(ok ? '이메일 주소를 복사했어요' : FJ_CONTACT_EMAIL, 2000); } catch(e){}
+        setTimeout(function(){ adCopy.textContent = old; }, 1800);
+      });
+    });
     var docClose = document.getElementById('meDocClose');
     if(docClose) docClose.addEventListener('click', function(){ pjOverlayClose('meDocSheetBg'); });
     var docBg = document.getElementById('meDocSheetBg');
