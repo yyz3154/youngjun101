@@ -1,8 +1,693 @@
 {
-  "updatedAt": "2026-12-30 12:37",
+  "updatedAt": "2026-12-30 13:06",
   "latestAppVersion": "1.0.17",
   "updateMessage": "네이버 로그인 버튼, 복구용 이메일·비밀번호 찾기, 문의 이메일 통일, 부산진구 표기 정비와 최신 공고가 반영됐어요.",
   "jobs": [
+    {
+      "id": "j5184",
+      "region": "강원",
+      "area": "강원 동해시",
+      "sports": [
+        "체육·뉴스포츠",
+        "영어",
+        "주산·수학",
+        "과학·레고·로봇",
+        "악기·오케스트라",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "동해광희고등학교",
+      "title": "2027학년도 기간제교사 채용 공고 동해광희고",
+      "pay": "공무원보수규정 호봉 봉급(고정급)",
+      "deadline": "2027-01-07",
+      "apply": "이메일 접수 (dhkh-hs@naver.com) · 문의 033-520-0745",
+      "url": "https://www.gwe.go.kr/main/bbs/view.do?key=bTIzMDcyMTA1ODU2MzM=&bbsSn=59058&pageIndex=1",
+      "posted": "2026-12-30",
+      "days": "",
+      "lat": 37.58635,
+      "lng": 128.28102
+    },
+    {
+      "id": "j5183",
+      "region": "전북",
+      "area": "전북",
+      "sports": [
+        "미술·클레이",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "이리북초등학교",
+      "title": "2027학년도 이리북초 방과후학교 개인위탁 외부강사 모집 재공고(미술)",
+      "pay": "시간당 40,000원",
+      "deadline": "2027-01-04 16:00",
+      "apply": "문의 070-4811-0928",
+      "url": "https://office.jbedu.kr/afterschool/M01060202/view/7031713.do",
+      "posted": "2026-12-30",
+      "days": "월, 수 13:50~14:30 맞춤형 맞춤형 시간 / 월, 수 B반 13:50~14:30 37,000원",
+      "lat": 35.82989,
+      "lng": 127.02919
+    },
+    {
+      "id": "j5182",
+      "region": "경북",
+      "area": "경북 문경시",
+      "sports": [
+        "기타 방과후"
+      ],
+      "type": "방과후",
+      "org": "문경교육지원청 학교지원센터",
+      "title": "[문경교육지원청 학교지원센터]2027학년도 문경 방과후학교 개인위탁 외부강사 모집 공고(1차, 관내 초,중,고 모집)",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-06",
+      "apply": "이메일 접수 (rumpkin@gbe.kr)",
+      "url": "https://www.gbe.kr/main/na/ntt/selectNttInfo.do?mi=3642&bbsId=1892&nttSn=1676063",
+      "posted": "2026-12-30",
+      "days": "",
+      "lat": 36.73684,
+      "lng": 128.10428
+    },
+    {
+      "id": "j5181",
+      "region": "경북",
+      "area": "경북 경산시",
+      "sports": [
+        "기타 방과후"
+      ],
+      "type": "방과후",
+      "org": "경산교육지원청 학교지원센터",
+      "title": "[경산]2027학년도 선택형 교육 프로그램 개인위탁 외부강사 모집 공고",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-06",
+      "apply": "이메일 접수 (lemon77@gyo6.net) · 문의 053-810-7539",
+      "url": "https://www.gbe.kr/main/na/ntt/selectNttInfo.do?mi=3642&bbsId=1892&nttSn=1676106",
+      "posted": "2026-12-30",
+      "days": ", 토·일요일 및 점심시간(12:00~13:00) 제외 ※ 이",
+      "lat": 35.83575,
+      "lng": 128.81567
+    },
+    {
+      "id": "j5180",
+      "region": "경북",
+      "area": "경북 영양군",
+      "sports": [
+        "영어"
+      ],
+      "type": "방과후",
+      "org": "영양여자고등학교",
+      "title": "영양여자고등학교 농어촌 우수 외래 강사 모집 공고(2차)",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-05",
+      "apply": "공고문 참조",
+      "url": "https://www.gbe.kr/main/na/ntt/selectNttInfo.do?mi=3642&bbsId=1892&nttSn=1676114",
+      "posted": "2026-12-30",
+      "days": "",
+      "lat": 36.11955,
+      "lng": 128.68287
+    },
+    {
+      "id": "j5179",
+      "region": "경북",
+      "area": "경북 경주시",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "근화여자중학교",
+      "title": "2027학년도 근화여자중학교 계약제교원 채용 공고(국어, 기술가정)",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-08",
+      "apply": "공고문 참조",
+      "url": "https://www.gbe.kr/main/na/ntt/selectNttInfo.do?mi=3626&bbsId=1887&nttSn=1676158",
+      "posted": "2026-12-30",
+      "days": "",
+      "lat": 35.85432,
+      "lng": 129.22026
+    },
+    {
+      "id": "j5178",
+      "region": "충남",
+      "area": "충남 천안시",
+      "sports": [
+        "영어",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "천안월봉중학교",
+      "title": "[붙임2]2027학년도 천안월봉중학교 계약제교원(영어, 가정, 국어과 기간제) 채용 공고",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-03 08:00",
+      "apply": "이메일 접수 (dnjfqhdwnd@cne.go.kr)",
+      "url": "https://www.cne.go.kr/apply/list.do?s=cne&m=032101&empmn_realm_no=12767",
+      "posted": "2026-12-30",
+      "days": "",
+      "lat": 36.81388,
+      "lng": 127.1377
+    },
+    {
+      "id": "j5177",
+      "region": "인천",
+      "area": "인천 남동구",
+      "sports": [
+        "악기·오케스트라",
+        "기타 방과후"
+      ],
+      "type": "방과후",
+      "org": "세계로국제중고등학교",
+      "title": "2027학년도 문화·예술 선택교과 강사 채용",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-08",
+      "apply": "이메일 접수 (elan2002@ice.go.kr) · 문의 032-627-2262",
+      "url": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?mi=10994&bbsId=1981&nttSn=3394421",
+      "posted": "2026-12-30",
+      "days": "수요일 1,2교시(9:00~10:40 / 금요일 5,6교시(13:25~15:05",
+      "lat": 37.44873,
+      "lng": 126.72511
+    },
+    {
+      "id": "j5176",
+      "region": "인천",
+      "area": "인천 연수구",
+      "sports": [
+        "한자·한국사",
+        "과학·레고·로봇"
+      ],
+      "type": "코치·센터",
+      "org": "인천생활과학고등학교",
+      "title": "2027학년도 학교운동부(롤러) 지도자 채용",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-06",
+      "apply": "이메일 접수 (truster75@ice.go.kr) · 문의 032-820-6518",
+      "url": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?mi=10994&bbsId=1981&nttSn=3394422",
+      "posted": "2026-12-30",
+      "days": "월요일 ~ 금요일 13:00 ~ 21:00",
+      "lat": 37.41379,
+      "lng": 126.64881
+    },
+    {
+      "id": "j5175",
+      "region": "인천",
+      "area": "인천 부평구",
+      "sports": [
+        "한자·한국사"
+      ],
+      "type": "방과후",
+      "org": "인천예림학교",
+      "title": "2027학년도 사회복지법인 손과손(인천예림학교) 특수(초등)교사 임용후보자 선정경쟁시험 2차 시행 계획 공고",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-08",
+      "apply": "문의 032-502-0804",
+      "url": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?mi=10994&bbsId=1981&nttSn=3394426",
+      "posted": "2026-12-30",
+      "days": "(2일간) (단, 점심시간(12:00~13:00) 제외) 나.",
+      "lat": 37.48604,
+      "lng": 126.7285
+    },
+    {
+      "id": "j5174",
+      "region": "인천",
+      "area": "인천 제물포구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "재능고등학교",
+      "title": "2027학년도 1학기 재능고등학교 꿈두레 공동교육과정 운영 시간제강사 초빙_물리",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-05",
+      "apply": "이메일 접수 (dizzyksh@naver.com) · 문의 032-890-7635",
+      "url": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?mi=10994&bbsId=1981&nttSn=3394428",
+      "posted": "2026-12-30",
+      "days": "",
+      "lat": 37.47576,
+      "lng": 126.6516
+    },
+    {
+      "id": "j5173",
+      "region": "인천",
+      "area": "인천 서해구",
+      "sports": [
+        "영어",
+        "컴퓨터·코딩",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "인천보건고등학교",
+      "title": "2027학년도 인천보건고등학교 기간제교사(국어,영어,일본어,정보·컴퓨터,보건) 채용 공고",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-05",
+      "apply": "이메일 접수 (sohable21@ice.go.kr) · 문의 032-455-0005",
+      "url": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?mi=10994&bbsId=1981&nttSn=3394430",
+      "posted": "2026-12-30",
+      "days": "",
+      "lat": 37.50389,
+      "lng": 126.67056
+    },
+    {
+      "id": "j5172",
+      "region": "인천",
+      "area": "인천 검단구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "인천해든초등학교",
+      "title": "2027학년도 인천해든초등학교 계약제교원(영양교사) 채용 공고 1차",
+      "pay": "공무원보수규정 호봉 봉급(고정급)",
+      "deadline": "2027-01-04",
+      "apply": "이메일 접수 (leems75@ice.go.kr) · 문의 032-453-9236",
+      "url": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?mi=10994&bbsId=1981&nttSn=3394413",
+      "posted": "2026-12-30",
+      "days": "",
+      "lat": 37.59246,
+      "lng": 126.70322
+    },
+    {
+      "id": "j5171",
+      "region": "인천",
+      "area": "인천 옹진군",
+      "sports": [
+        "과학·레고·로봇",
+        "컴퓨터·코딩",
+        "미술·클레이",
+        "보드게임·창의",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "북포초등학교",
+      "title": "2027학년도 초등 방과후 돌봄 개인 위탁 외부 강사 재공고",
+      "pay": "차시당 40,000원",
+      "deadline": "2027-01-04",
+      "apply": "이메일 접수 (sorlovely@ice.go.kr) · 문의 032-836-0208",
+      "url": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?mi=10994&bbsId=1981&nttSn=3394415",
+      "posted": "2026-12-30",
+      "days": "고 1 당구 5~6학년 월 14:40~15:20 1 방과후 프 / 2 창의미술 1~2학년 화 14:40~15:20 1 맞춤형 프",
+      "lat": 37.50805,
+      "lng": 126.65086
+    },
+    {
+      "id": "j5170",
+      "region": "인천",
+      "area": "인천 제물포구",
+      "sports": [
+        "과학·레고·로봇",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "영화국제관광고등학교",
+      "title": "2027학년도 영화국제관광고교 기간제교사(과학) 채용 공고",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-03",
+      "apply": "문의 032-764-7920",
+      "url": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?mi=10994&bbsId=1981&nttSn=3394417",
+      "posted": "2026-12-30",
+      "days": "), 병행( ) 근무 시간 8:30~16:30 (전일제) 지",
+      "lat": 37.47374,
+      "lng": 126.63998
+    },
+    {
+      "id": "j5169",
+      "region": "인천",
+      "area": "인천 강화군",
+      "sports": [
+        "영어",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "강화여자고등학교",
+      "title": "2027학년도 기간제 교원 채용 공고(영어, 물리)",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-15",
+      "apply": "이메일 접수 (soremwp@ice.go.kr) · 문의 032-570-0523",
+      "url": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?mi=10994&bbsId=1981&nttSn=3394436",
+      "posted": "2026-12-30",
+      "days": "",
+      "lat": 37.75349,
+      "lng": 126.47971
+    },
+    {
+      "id": "j5168",
+      "region": "인천",
+      "area": "인천 계양구",
+      "sports": [
+        "체육·뉴스포츠",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "계산공업고등학교",
+      "title": "2027학년도 계약제교원(식품가공, 체육) 채용 공고",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-04",
+      "apply": "이메일 접수 (pswbluesky@ice.go.kr) · 문의 032-627-3186",
+      "url": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?mi=10994&bbsId=1981&nttSn=3394452",
+      "posted": "2026-12-30",
+      "days": "",
+      "lat": 37.54417,
+      "lng": 126.74428
+    },
+    {
+      "id": "j5167",
+      "region": "인천",
+      "area": "인천 부평구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "부개여자고등학교",
+      "title": "2027학년도 부개여자고등학교 기간제교원(화학) 채용 공고",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-02",
+      "apply": "이메일 접수 (dreaming821@ice.go.kr) · 문의 032-510-6722",
+      "url": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?mi=10994&bbsId=1981&nttSn=3394465",
+      "posted": "2026-12-30",
+      "days": "",
+      "lat": 37.48958,
+      "lng": 126.71616
+    },
+    {
+      "id": "j5166",
+      "region": "인천",
+      "area": "인천 남동구",
+      "sports": [
+        "체육·뉴스포츠",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "인천청선학교",
+      "title": "2027학년도 인천청선학교 방과후·돌봄 프로그램 강사 채용 공고(2차)",
+      "pay": "시간당 45,000원 (1시간당 40분 수업)",
+      "deadline": "2027-01-06",
+      "apply": "이메일 접수 (lool2533@ice.go.kr) · 문의 032-770-9403",
+      "url": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?mi=10994&bbsId=1981&nttSn=3394481",
+      "posted": "2026-12-30",
+      "days": "월요일 13:00~14:30",
+      "lat": 37.44873,
+      "lng": 126.72511
+    },
+    {
+      "id": "j5165",
+      "region": "인천",
+      "area": "인천 미추홀구",
+      "sports": [
+        "체육·뉴스포츠",
+        "악기·오케스트라"
+      ],
+      "type": "방과후",
+      "org": "인천경원초등학교병설유치원",
+      "title": "인천경원초등학고병설유치원 방과후 과정 특성화 활동 강사(개인위탁] 모집공고",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-06",
+      "apply": "문의 032-438-9321",
+      "url": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?mi=10994&bbsId=1981&nttSn=3394482",
+      "posted": "2026-12-30",
+      "days": "목 시간 월 목 체육 음악 13:40~14:10 3,4,5 혼 / 14:10 3,4,5 혼합 14:40~15:30 3,4,5 혼",
+      "lat": 37.46942,
+      "lng": 126.65312
+    },
+    {
+      "id": "j5164",
+      "region": "인천",
+      "area": "인천 미추홀구",
+      "sports": [
+        "주산·수학",
+        "한자·한국사",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "선인중학교",
+      "title": "선인중1학기/사회/27.3.1~8.16/기간제교사 채용",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-29",
+      "apply": "이메일 접수 (yellow3197@naver.com) · 문의 032-629-2933",
+      "url": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?mi=10994&bbsId=1981&nttSn=3394467",
+      "posted": "2026-12-30",
+      "days": "",
+      "lat": 37.46942,
+      "lng": 126.65312
+    },
+    {
+      "id": "j5163",
+      "region": "인천",
+      "area": "인천 남동구",
+      "sports": [
+        "체육·뉴스포츠"
+      ],
+      "type": "코치·센터",
+      "org": "인천고잔중학교",
+      "title": "2027학년도 인천고잔중학교 학교운동부지도자(볼링) 채용",
+      "pay": "1인당 200,000원",
+      "deadline": "2027-01-11",
+      "apply": "이메일 접수 (jkfeel79@ice.go.kr) · 문의 032-438-1380",
+      "url": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?mi=10994&bbsId=1981&nttSn=3394487",
+      "posted": "2026-12-30",
+      "days": "월요일~금요일 12:00~20:00",
+      "lat": 37.44873,
+      "lng": 126.72511
+    },
+    {
+      "id": "j5162",
+      "region": "인천",
+      "area": "인천 연수구",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "인천연송고등학교",
+      "title": "2027학년도 기간제교사(국어) 채용 공고",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-03",
+      "apply": "이메일 접수 (teacherbb@ice.go.kr) · 문의 032-712-2011",
+      "url": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?mi=10994&bbsId=1981&nttSn=3394493",
+      "posted": "2026-12-30",
+      "days": "",
+      "lat": 37.41379,
+      "lng": 126.64881
+    },
+    {
+      "id": "j5161",
+      "region": "인천",
+      "area": "인천 남동구",
+      "sports": [
+        "컴퓨터·코딩",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "인천장아초등학교",
+      "title": "2026학년도 인천장아초등학교 초등 방과후·돌봄 연계 겨울방학 특강 「AI 코딩교육」 강사 모집 공고",
+      "pay": "강사료: 1차시당(40분 기준) 40,000원",
+      "deadline": "2027-01-04",
+      "apply": "이메일 접수 (miran0515@ice.go.kr) · 문의 032-770-7095",
+      "url": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?mi=10994&bbsId=1981&nttSn=3394477",
+      "posted": "2026-12-30",
+      "days": "",
+      "lat": 37.44873,
+      "lng": 126.72511
+    },
+    {
+      "id": "j5160",
+      "region": "인천",
+      "area": "인천 남동구",
+      "sports": [
+        "체육·뉴스포츠",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "인천인수초등학교",
+      "title": "2027학년도 인천인수초등학교 「초등방과후.돌봄」 오후돌봄교실 특기적성프로그램 개인위탁 외부강사 모집 공고",
+      "pay": "시간당 40,000원",
+      "deadline": "2027-01-06",
+      "apply": "이메일 접수 (oolove02@ice.go.kr) · 문의 032)629-4534",
+      "url": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?mi=10994&bbsId=1981&nttSn=3394501",
+      "posted": "2026-12-30",
+      "days": "집인원 강사료 세계놀이 월 14:00 ~ 14:50 (50분, 1 / 40,000원 뉴스포츠 수 14:30 ~ 15:20 (50분, 1",
+      "lat": 37.45389,
+      "lng": 126.73606
+    },
+    {
+      "id": "j5159",
+      "region": "인천",
+      "area": "인천 남동구",
+      "sports": [
+        "영어",
+        "한자·한국사",
+        "컴퓨터·코딩",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "세계로국제중고등학교",
+      "title": "2027학년도 세계로국제중고등학교 계약제교원 채용 공고",
+      "pay": "시간당 35,000원",
+      "deadline": "2027-01-05",
+      "apply": "이메일 접수 (tme013@ice.go.kr) · 문의 032-627-2296",
+      "url": "https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?mi=10994&bbsId=1981&nttSn=3394503",
+      "posted": "2026-12-30",
+      "days": "",
+      "lat": 37.44873,
+      "lng": 126.72511
+    },
+    {
+      "id": "j5158",
+      "region": "대전",
+      "area": "대전 유성구",
+      "sports": [
+        "음악줄넘기",
+        "체육·뉴스포츠",
+        "미술·클레이",
+        "보드게임·창의",
+        "바둑·체스",
+        "맞춤형·늘봄"
+      ],
+      "type": "방과후",
+      "org": "대전자운초등학교",
+      "title": "2027학년도 초등돌봄교실 특기적성 프로그램 위탁운영자 공모(개인위탁)",
+      "pay": "40,000원 (학기중)",
+      "deadline": "2027-01-05 12:45",
+      "apply": "문의 042)862-6472",
+      "url": "https://as.dje.go.kr/prog/joPbanc/kr/sub04_01/view.do?pbancNo=2313",
+      "posted": "2026-12-30",
+      "days": "월,수)1일 2회 50분 1회 40,000원 / 월,화,수)/1일 3회 창의놀이 1명 학기중",
+      "lat": 36.37528,
+      "lng": 127.33426
+    },
+    {
+      "id": "j5157",
+      "region": "경남",
+      "area": "경남 창원시",
+      "sports": [
+        "주산·수학",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "창원성민여자고",
+      "title": "2027학년도 창원성민여고 계약제 교원 채용 공고",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-07",
+      "apply": "문의 055-251-6708",
+      "url": "https://www.gne.go.kr/works/user/recruitment/BD_recruitmentDetail.do?regSn=1818153",
+      "posted": "2026-12-30",
+      "days": "",
+      "lat": 35.22796,
+      "lng": 128.68186
+    },
+    {
+      "id": "j5156",
+      "region": "경남",
+      "area": "경남 통영시",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "충무여자중",
+      "title": "충무여자중학교 기간제교사(사회) 채용 공고",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-03",
+      "apply": "문의 055-645-8412",
+      "url": "https://www.gne.go.kr/works/user/recruitment/BD_recruitmentDetail.do?regSn=1818155",
+      "posted": "2026-12-30",
+      "days": "",
+      "lat": 34.85048,
+      "lng": 128.42052
+    },
+    {
+      "id": "j5155",
+      "region": "경남",
+      "area": "경남 창원시",
+      "sports": [
+        "방송댄스·피아노"
+      ],
+      "type": "방과후",
+      "org": "합포초",
+      "title": "2027학년도 방과후학교 댄스 개인위탁 외부강사 모집 재공고",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-04",
+      "apply": "문의 055-246-2418",
+      "url": "https://www.gne.go.kr/works/user/recruitment/BD_recruitmentDetail.do?regSn=1818156",
+      "posted": "2026-12-30",
+      "days": "",
+      "lat": 35.21151,
+      "lng": 128.5839
+    },
+    {
+      "id": "j5154",
+      "region": "경기",
+      "area": "경기 평택시",
+      "sports": [
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "청담고등학교",
+      "title": "2027학년도 청담고등학교 취업전문교사 채용 공고",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-05",
+      "apply": "직접 제출 및 우편접수 · 문의 031-691-8095",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=70411",
+      "posted": "2026-12-30",
+      "days": "",
+      "lat": 37.00024,
+      "lng": 127.08299
+    },
+    {
+      "id": "j5153",
+      "region": "경기",
+      "area": "경기 고양시 덕양구",
+      "sports": [
+        "과학·레고·로봇",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "티엘비유글로벌학교(중)",
+      "title": "티엘비유글로벌학교 초등 및 중등 과학 기간제 교사 구인",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-08",
+      "apply": "이메일 접수 (jobs@tlbugs.ac.kr) · 문의 031-962-1171",
+      "url": "https://www.goe.go.kr/recruit/ad/func/pb/hnfpPbancInfoView.do?mi=10502&pbancSn=70414",
+      "posted": "2026-12-30",
+      "days": "",
+      "lat": 37.62383,
+      "lng": 126.83369
+    },
+    {
+      "id": "j5152",
+      "region": "서울",
+      "area": "서울 강남구",
+      "sports": [
+        "축구",
+        "농구",
+        "체육·뉴스포츠",
+        "방송댄스·피아노",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "세곡중학교",
+      "title": "[세곡중]2027 학교스포츠클럽 강사 모집(배구 여,남학생/농구/뉴스포츠/축구/댄스) 화, 수 5,6,7교시(2일 6시간)",
+      "pay": "30,000원",
+      "deadline": "2027-01-06 10:00",
+      "apply": "이메일 접수 (dnfkr1215@gmail.com) · 문의 02-2040-2960",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=117416",
+      "posted": "2026-12-30",
+      "days": "화, 수요일 교시 시간 5 13:20~14:05",
+      "lat": 37.4957,
+      "lng": 127.05437
+    },
+    {
+      "id": "j5151",
+      "region": "서울",
+      "area": "서울 강남구",
+      "sports": [
+        "체육·뉴스포츠",
+        "기간제·시간강사"
+      ],
+      "type": "기간제",
+      "org": "은성중학교",
+      "title": "2027학년도 은성중학교 기간제교원 채용 공고",
+      "pay": "공무원보수규정 호봉 봉급(고정급)",
+      "deadline": "2027-01-05 14:00",
+      "apply": "이메일 접수 (eunseongms@sen.go.kr) · 문의 02-3462-2003",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=117418",
+      "posted": "2026-12-30",
+      "days": "",
+      "lat": 37.4957,
+      "lng": 127.05437
+    },
     {
       "id": "j5150",
       "region": "강원",
