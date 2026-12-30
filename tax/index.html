@@ -10845,5 +10845,22 @@
 
 })();
 </script>
+<script>
+/* 2026-12-31: 프리잡스 PWA 서비스 워커(tax/sw.js) 등록 — 지하철·운전 중 인터넷이 끊겨도 앱 셸과 마지막 공고를 보여 준다.
+   · index.html · jobs.json 은 네트워크 우선이라 온라인이면 항상 최신 파일을 쓴다(구버전 화면에 갇히지 않음).
+   · 설치 앱(안드로이드 WebView·iOS WKWebView), file://, iframe(미니앱) 안에서는 등록하지 않는다. */
+(function(){
+  try {
+    if (!('serviceWorker' in navigator)) return;
+    if (location.protocol.indexOf('http') !== 0) return;
+    if (window.top !== window.self) return;
+    if (window.FreeJobsAndroid || window.FreeJobsIOS) return;
+    if ((location.hostname || '').toLowerCase() === 'appassets.androidplatform.net') return;
+    window.addEventListener('load', function(){
+      try { navigator.serviceWorker.register('./sw.js').catch(function(){}); } catch (e) {}
+    });
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
