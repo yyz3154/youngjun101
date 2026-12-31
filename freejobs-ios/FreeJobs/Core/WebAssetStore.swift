@@ -19,8 +19,10 @@ enum WebAssetStore {
     /// 스킴 핸들러가 응답할 수 있는 번들 파일 목록. 목록 밖의 요청은 응답하지 않는다.
     static let bundledFiles: [String] = [
         "index.html",
+        "supabase-config.js",
         "jobs.json",
         "privacy.html",
+        "delete-account.html",
         "manifest.webmanifest",
         "icon-192.png",
         "icon-512.png",

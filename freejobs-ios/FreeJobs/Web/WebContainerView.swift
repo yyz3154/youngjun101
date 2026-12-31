@@ -1,3 +1,4 @@
+import AuthenticationServices
 import SafariServices
 import SwiftUI
 import WebKit
@@ -74,11 +75,14 @@ struct WebContainerView: UIViewRepresentable {
 
     // MARK: - Coordinator
 
-    final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
+    final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler, ASWebAuthenticationPresentationContextProviding {
 
         private let state: AppState
         private weak var webView: WKWebView?
         let schemeHandler = FreeJobsSchemeHandler()
+        private let appleSignIn = AppleSignInController()
+        private var webAuthSession: ASWebAuthenticationSession?
+        private var webAuthAnchor: ASPresentationAnchor?
         var handledReloadTicket = 0
         private var didStartInitialLoad = false
         private var didReloadAfterSync = false
@@ -148,14 +152,61 @@ struct WebContainerView: UIViewRepresentable {
                 }
             case "file":
                 saveSharedFile(body)
+            case "appleSignIn", "appleReauth":
+                guard let id = body["id"] as? String else { return }
+                let reauth = type == "appleReauth"
+                Task { @MainActor in
+                    self.requestAppleSignIn(id: id, reauth: reauth)
+                }
             default:
                 break
             }
         }
 
+        /// Apple 로그인(또는 탈퇴 전 재인증) 시트를 띄우고, 결과를 웹 콜백 `window.__fjAppleResult` 로 보낸다.
+        @MainActor
+        private func requestAppleSignIn(id: String, reauth: Bool) {
+            let safeID = Self.safeScriptID(id)
+            let anchor = webView?.window
+            let completion: (AppleSignInController.Result) -> Void = { [weak self] result in
+                Task { @MainActor in
+                    self?.deliverAppleResult(id: safeID, reauth: reauth, result: result)
+                }
+            }
+            if reauth {
+                appleSignIn.reauthorize(anchor: anchor, completion: completion)
+            } else {
+                appleSignIn.signIn(anchor: anchor, completion: completion)
+            }
+        }
+
+        /// 네이티브 결과를 JSON 으로 직렬화해 `window.__fjAppleResult(id, payload)` 를 호출한다.
+        @MainActor
+        private func deliverAppleResult(id: String, reauth: Bool, result: AppleSignInController.Result) {
+            var payload: [String: Any] = ["ok": result.ok]
+            if result.ok {
+                if let identityToken = result.identityToken { payload["identityToken"] = identityToken }
+                if let code = result.authorizationCode { payload["authorizationCode"] = code }
+                if let nonce = result.nonce { payload["nonce"] = nonce }
+                if let fullName = result.fullName { payload["fullName"] = fullName }
+                if let email = result.email { payload["email"] = email }
+            } else {
+                payload["error"] = result.error ?? "failed"
+                payload["message"] = result.message ?? (reauth ? "Apple 인증을 취소했어요" : "Apple 인증에 실패했어요")
+            }
+            guard let data = try? JSONSerialization.data(withJSONObject: payload),
+                  let json = String(data: data, encoding: .utf8) else { return }
+            let script = "window.__fjAppleResult && window.__fjAppleResult('\(id)', \(json));"
+            webView?.evaluateJavaScript(script, completionHandler: nil)
+        }
+
+        private static func safeScriptID(_ id: String) -> String {
+            id.filter { $0.isLetter || $0.isNumber }
+        }
+
         @MainActor
         private func requestLocation(id: String) {
-            let safeID = id.filter { $0.isLetter || $0.isNumber }
+            let safeID = Self.safeScriptID(id)
             LocationService.shared.request(id: safeID) { [weak self] granted, latitude, longitude in
                 Task { @MainActor in
                     let grantedJS = granted ? "true" : "false"
@@ -201,6 +252,13 @@ struct WebContainerView: UIViewRepresentable {
             }
             switch url.scheme?.lowercased() {
             case "http", "https":
+                // 카카오·Google 로그인처럼 Supabase OAuth 승인 화면으로 나가는 이동은
+                // 앱 안 시스템 로그인 창(ASWebAuthenticationSession)으로 대신 연다.
+                if isSupabaseAuthorize(url) {
+                    decisionHandler(.cancel)
+                    Task { @MainActor in self.startWebOAuth(url) }
+                    return
+                }
                 // 앱 화면은 번들(freejobs://)만 연다. 공고 원문 같은 외부 주소는
                 // 웹뷰 안에서 이동시키지 않고 Safari·공유 액션 시트로 넘긴다.
                 decisionHandler(.cancel)
@@ -255,6 +313,67 @@ struct WebContainerView: UIViewRepresentable {
                 Task { @MainActor in self.presentLinkActions(url) }
             }
             return nil
+        }
+
+        // MARK: - 카카오·Google OAuth (ASWebAuthenticationSession)
+
+        /// Supabase OAuth 승인 주소(`…/auth/v1/authorize?...`)인지 판단한다.
+        private func isSupabaseAuthorize(_ url: URL) -> Bool {
+            guard let host = url.host?.lowercased(), host.hasSuffix(".supabase.co") else { return false }
+            return url.path == "/auth/v1/authorize"
+        }
+
+        /// Supabase OAuth 승인 화면을 시스템 로그인 창으로 연다.
+        /// 돌아올 주소(redirect_to)는 앱 딥링크 `freejobs://auth/callback`(Supabase Redirect URLs 에 등록됨)으로 바꾼다.
+        @MainActor
+        private func startWebOAuth(_ authorizeURL: URL) {
+            guard var components = URLComponents(url: authorizeURL, resolvingAgainstBaseURL: false) else { return }
+            var items = components.queryItems ?? []
+            items.removeAll { $0.name == "redirect_to" }
+            items.append(URLQueryItem(name: "redirect_to", value: "freejobs://auth/callback"))
+            components.queryItems = items
+            guard let url = components.url else { return }
+
+            webAuthAnchor = webView?.window
+            let session = ASWebAuthenticationSession(url: url, callbackURLScheme: FreeJobsSchemeHandler.scheme) { [weak self] callbackURL, _ in
+                Task { @MainActor in
+                    self?.finishWebOAuth(callbackURL: callbackURL)
+                }
+            }
+            session.presentationContextProvider = self
+            session.prefersEphemeralWebBrowserSession = false
+            webAuthSession = session
+            _ = session.start()
+        }
+
+        /// OAuth 결과 URL 을 웹 화면(`FJAuth.handleOAuthCallback`)에 넘긴다. 취소·실패면 게이트 잠금을 푼다.
+        @MainActor
+        private func finishWebOAuth(callbackURL: URL?) {
+            webAuthSession = nil
+            webAuthAnchor = nil
+            guard let callbackURL,
+                  let data = try? JSONSerialization.data(withJSONObject: [callbackURL.absoluteString]),
+                  let json = String(data: data, encoding: .utf8) else {
+                // 사용자가 로그인 창을 닫았다 — 안드로이드 Custom Tab 복귀(pageshow)와 같은 효과로 버튼 잠금을 푼다.
+                let reset = "window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: false }));"
+                webView?.evaluateJavaScript(reset, completionHandler: nil)
+                return
+            }
+            let script = """
+            (function(){
+              var ok = false;
+              try { ok = !!(window.FJAuth && window.FJAuth.handleOAuthCallback((\(json))[0]) === 'ok'); } catch (e) {}
+              if (!ok) { try { window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: false })); } catch (e) {} }
+            })();
+            """
+            webView?.evaluateJavaScript(script, completionHandler: nil)
+        }
+
+        // MARK: - ASWebAuthenticationPresentationContextProviding
+
+        func presentationAnchor(for session: ASWebAuthenticationSession) -> ASPresentationAnchor {
+            if let webAuthAnchor { return webAuthAnchor }
+            return ASPresentationAnchor(frame: .zero)
         }
 
         // MARK: - Helpers

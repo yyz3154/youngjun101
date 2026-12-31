@@ -9,7 +9,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DEST="$ROOT/FreeJobs/Resources/Web"
-FILES=(index.html jobs.json privacy.html manifest.webmanifest icon-192.png icon-512.png apple-touch-icon.png)
+FILES=(index.html supabase-config.js jobs.json privacy.html delete-account.html manifest.webmanifest icon-192.png icon-512.png apple-touch-icon.png)
 
 SRC=""
 for candidate in "${1:-}" "$ROOT/../tax" "$ROOT/../gh-youngjun101/tax"; do
