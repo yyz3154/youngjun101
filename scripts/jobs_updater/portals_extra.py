@@ -1794,7 +1794,7 @@ def _use_one(ctx: Ctx, cand: dict) -> tuple[dict | None, str]:
     typ = _infer_type(title)
     sp = T.fix_sports(T.classify(title + " " + cand.get("title_attr", "") + " " +
                                  " ".join(fields_parts) + " " + body[:600]), typ)
-    days = " / ".join(days_parts)[:150] or T.extract_days(body)
+    days = T.clip_days(" / ".join(days_parts)) or T.extract_days(body)
     pay = T.clean_pay(pay_parts[0] if pay_parts else "") or T.clean_pay(T.extract_pay(body)) or "공고문 참고"
     dl = _fallback_dl(cand["dl"], body[:600])
     apply_ = T.make_apply("", body)

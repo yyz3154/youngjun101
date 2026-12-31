@@ -163,19 +163,53 @@ def clean_pay(p: str | None) -> str:
     return p
 
 
+# 요일 표현: '월요일', '월·화', '화~목', '월-금', '수' (요일 하나) 모두 요일로 본다.
+#   · 예전에는 '·', ',', '/' 세 구분자만 인정해서 '화~목 7,8교시(14:25~15:50)' 처럼 흔한 표기를 놓쳤고,
+#     그러면 마지막 TR_RE(시간대 앞 15자·뒤 8자를 그냥 잘라내기)로 떨어져
+#     '록 1 화~목 7,8교시 …' / '고 1 당구 5~6학년 월 14:40~15:20 …' 처럼 앞글자가 잘린 값이 나왔다.
+#   · 단일 요일은 뒤에 한글·숫자가 이어지면('수업', '5월') 요일이 아니므로 제외한다.
+_DAY_SEP = r"[·,/∼~\-–]"
+_DAY = r"[월화수목금토]"
+_DAYEXPR = rf"(?:{_DAY}(?:\s*{_DAY_SEP}\s*{_DAY})*\s*(?:요일)?)(?![가-힣0-9])"
 TD_RE = re.compile(
-    r"(?<![가-힣])(?:[월화수목금토]\s*(?:[·,/]\s*[월화수목금토])+\s*요일?|[월화수목금토]요일)"
-    r"\s*[^.<>\n]{0,18}?\d{1,2}:\d{2}\s*[~∼\-–]\s*\d{1,2}:\d{2}"
+    r"(?<![가-힣0-9])" + _DAYEXPR +
+    r"\s*[^.<>\n]{0,18}?\d{1,2}:\d{2}\s*[~∼\-–]\s*\d{1,2}:\d{2}\)?"
 )
 TD2_RE = re.compile(
-    r"(?<![가-힣])(?:[월화수목금토]\s*[·,/]\s*[월화수목금토]\s*(?:요일)?|[월화수목금토]요일)"
-    r"\s*[^.<>\n]{0,22}"
+    r"(?<![가-힣0-9])(?:" + _DAY + r"(?:\s*" + _DAY_SEP + r"\s*" + _DAY + r")+\s*(?:요일)?|" +
+    _DAY + r"요일)\s*[^.<>\n]{0,22}"
 )
 TR_RE = re.compile(r"\d{1,2}:\d{2}\s*[~∼\-–]\s*\d{1,2}:\d{2}")
+# 날짜(예: '1월 29일', '2027.1.4')는 요일이 아니다 — 요일 자리에 '월'이 있어도 걸러 낸다.
+DATE_RE = re.compile(r"\d{1,2}\s*월\s*\d{1,2}\s*일|\d{4}\s*[.\-/]\s*\d{1,2}\s*[.\-/]\s*\d{1,2}")
 BADDAY = ("접수", "공고", "마감", "발표", "면접", "심사", "제출", "등록", "시험", "개강",
           "운영기간", "근무기간", "계약", "만료", "시작", "종료", "선발", "합격", "문의",
           "상담", "연락", "방문", "평일", "이후", "예정", "통보", "도착", "1차", "2차",
           "합격자", "근무시간", "휴일")
+
+
+def clip_days(s: str | None, limit: int = 150) -> str:
+    """days 문자열을 limit 자 안에서 ' / ' 항목이나 단어 경계에서 자른다(뒤가 잘려 깨지지 않게)."""
+    s = (s or "").strip()
+    if len(s) <= limit:
+        return s
+    cut = s[:limit]
+    for sep in (" / ", " "):
+        k = cut.rfind(sep)
+        if k >= limit // 3:
+            return cut[:k].rstrip(" ,·/;")
+    return cut
+
+
+def _word_window(t: str, start: int, end: int, left: int = 15, right: int = 8) -> str:
+    """시간대 앞뒤를 단어 경계까지만 넓혀(잘린 글자 없이) 창을 만든다."""
+    s = max(0, start - left)
+    while s > 0 and not t[s - 1].isspace():
+        s -= 1
+    e = min(len(t), end + right)
+    while e < len(t) and not t[e].isspace():
+        e += 1
+    return t[s:e].strip()
 
 
 def extract_days(t: str | None) -> str:
@@ -183,7 +217,7 @@ def extract_days(t: str | None) -> str:
     res: list[str] = []
     for m in TD_RE.finditer(t):
         s = m.group(0).strip()
-        if any(x in s for x in BADDAY):
+        if DATE_RE.search(s) or any(x in s for x in BADDAY):
             continue
         if s not in res:
             res.append(s)
@@ -202,14 +236,14 @@ def extract_days(t: str | None) -> str:
                 break
     if not res:
         for m in TR_RE.finditer(t):
-            s = t[max(0, m.start() - 15):m.end() + 8].strip()
-            if any(x in s for x in BADDAY):
+            s = _word_window(t, m.start(), m.end())
+            if DATE_RE.search(s) or any(x in s for x in BADDAY):
                 continue
             if s not in res:
                 res.append(s)
             if len(res) >= 2:
                 break
-    return " / ".join(res)[:150]
+    return clip_days(" / ".join(res))
 
 
 def extract_contacts(t: str | None) -> tuple[list[str], list[str]]:
