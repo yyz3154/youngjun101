@@ -1,8 +1,88 @@
 {
-  "updatedAt": "2027-01-01 18:40",
+  "updatedAt": "2027-01-01 20:38",
   "latestAppVersion": "1.0.17",
   "updateMessage": "네이버 로그인 버튼, 복구용 이메일·비밀번호 찾기, 문의 이메일 통일, 부산진구 표기 정비와 최신 공고가 반영됐어요.",
   "jobs": [
+    {
+      "id": "j5846",
+      "region": "서울",
+      "area": "서울 은평구",
+      "sports": [
+        "주산·수학",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "충암초등학교",
+      "title": "(충암초)2027학년도 창의수학강사 채용 공고",
+      "pay": "시간당 27,000원",
+      "deadline": "2027-01-06 12:00",
+      "apply": "이메일 접수 (recruit@choongam.es.kr) · 문의 02-302-2430",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=117626",
+      "posted": "2027-01-01",
+      "days": "",
+      "lat": 37.6024,
+      "lng": 126.91582
+    },
+    {
+      "id": "j5845",
+      "region": "서울",
+      "area": "서울 은평구",
+      "sports": [
+        "영어",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "충암초등학교",
+      "title": "(충암초) 2027학년도 영어강사(내국인) 채용 공고",
+      "pay": "시간당 27,000원",
+      "deadline": "2027-01-06 12:00",
+      "apply": "이메일 접수 (recruit@choongam.es.kr) · 문의 02-302-2430",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=117625",
+      "posted": "2027-01-01",
+      "days": "월~금요일 4",
+      "lat": 37.6024,
+      "lng": 126.91582
+    },
+    {
+      "id": "j5844",
+      "region": "서울",
+      "area": "서울 은평구",
+      "sports": [
+        "미술·클레이",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "충암초등학교",
+      "title": "(충암초)2027학년도 미술강사 채용 공고",
+      "pay": "시간당 27,000원",
+      "deadline": "2027-01-06 12:00",
+      "apply": "이메일 접수 (recruit@choongam.es.kr) · 문의 02-302-2430",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=117624",
+      "posted": "2027-01-01",
+      "days": "월~금요일 중 4일 4",
+      "lat": 37.6024,
+      "lng": 126.91582
+    },
+    {
+      "id": "j5843",
+      "region": "서울",
+      "area": "서울 은평구",
+      "sports": [
+        "체육·뉴스포츠",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "충암초등학교",
+      "title": "(충암초)2027학년도 체육강사 채용 공고",
+      "pay": "시간당 30,000원",
+      "deadline": "2027-01-06 12:00",
+      "apply": "이메일 접수 (recruit@choongam.es.kr) · 문의 02-302-2430",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=117627",
+      "posted": "2027-01-01",
+      "days": "월~금요일 4 / 월~금 주 5시간) 라",
+      "lat": 37.6024,
+      "lng": 126.91582
+    },
     {
       "id": "j5842",
       "region": "경북",
