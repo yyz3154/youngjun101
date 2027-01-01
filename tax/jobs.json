@@ -1,8 +1,27 @@
 {
-  "updatedAt": "2027-01-01 08:40",
+  "updatedAt": "2027-01-01 12:40",
   "latestAppVersion": "1.0.17",
   "updateMessage": "네이버 로그인 버튼, 복구용 이메일·비밀번호 찾기, 문의 이메일 통일, 부산진구 표기 정비와 최신 공고가 반영됐어요.",
   "jobs": [
+    {
+      "id": "j5838",
+      "region": "경북",
+      "area": "경북 예천군",
+      "sports": [
+        "기타 방과후"
+      ],
+      "type": "방과후",
+      "org": "용궁초등학교병설유치원",
+      "title": "2026학년도 용궁초등학교병설유치원 방학 중 방과후과정 강사 채용 공고",
+      "pay": "공고문 참고",
+      "deadline": "2027-01-06",
+      "apply": "공고문 참조",
+      "url": "https://www.gbe.kr/main/na/ntt/selectNttInfo.do?mi=3626&bbsId=1887&nttSn=1676574",
+      "posted": "2027-01-01",
+      "days": "",
+      "lat": 36.60925,
+      "lng": 128.27748
+    },
     {
       "id": "j5837",
       "region": "경기",
