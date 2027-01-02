@@ -1,8 +1,50 @@
 {
-  "updatedAt": "2027-01-02 02:39",
+  "updatedAt": "2027-01-02 12:38",
   "latestAppVersion": "1.0.17",
   "updateMessage": "네이버 로그인 버튼, 복구용 이메일·비밀번호 찾기, 문의 이메일 통일, 부산진구 표기 정비와 최신 공고가 반영됐어요.",
   "jobs": [
+    {
+      "id": "j5855",
+      "region": "경남",
+      "area": "경남 창원시",
+      "sports": [
+        "기타 방과후"
+      ],
+      "type": "방과후",
+      "org": "현대배꽃유치원",
+      "title": "2027학년도 현대배꽃유치원 방과후 교사를 채용합니다.",
+      "pay": "800,000원(4대보험)",
+      "deadline": "2027-02-28",
+      "apply": "이메일 접수 (joeunsunnn@hanmail.net) · 문의 055-284-2583",
+      "url": "https://www.gne.go.kr/works/user/recruitment/BD_recruitmentDetail.do?regSn=1818264",
+      "posted": "2027-01-02",
+      "days": "",
+      "lat": 35.22796,
+      "lng": 128.68186
+    },
+    {
+      "id": "j5854",
+      "region": "서울",
+      "area": "서울 강남구",
+      "sports": [
+        "배드민턴",
+        "축구",
+        "탁구",
+        "체육·뉴스포츠",
+        "기간제·시간강사"
+      ],
+      "type": "시간강사",
+      "org": "수서중학교",
+      "title": "2027학년도 수서중 스포츠클럽(탁구, 배드민턴, 축구, 요가 ) 강사 채용 공고",
+      "pay": "시간당 30,000원",
+      "deadline": "2027-01-05 10:00",
+      "apply": "이메일 접수 (lucky48642@naver.com) · 문의 02-451-7092",
+      "url": "https://work.sen.go.kr/work/search/recInfo/BD_selectRecDetail.do?q_rcrtSn=117609",
+      "posted": "2027-01-02",
+      "days": "화·목 5~7교시) 3",
+      "lat": 37.4957,
+      "lng": 127.05437
+    },
     {
       "id": "j5853",
       "region": "경기",
